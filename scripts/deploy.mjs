@@ -1,4 +1,4 @@
-// 部署 5 个 Worker：4 个发现分片（各带 1 个 cron）+ 1 个媒体 Worker（无 cron，由 shard 0 触发）。
+﻿// 部署 5 个 Worker：4 个发现分片（各带 1 个 cron）+ 1 个媒体 Worker（无 cron，由 shard 0 触发）。
 // 免费版每账号只有 5 个 cron 槽位，其中 1 个被账号里已有的 ai-daily 占用，所以只能用这种结构。
 import { spawnSync } from "node:child_process";
 import path from "node:path";
@@ -24,7 +24,7 @@ for (let i = 0; i < SHARDS; i++) {
       `SHARD:${i}`,
       `SHARDS:${SHARDS}`,
       "ROLE:discover",
-      "BUDGET:24",
+      "BUDGET:28",
       "COLD_START_MIN:720",
       `RUN_TOKEN:${RUN_TOKEN}`,
       `MEDIA_URL:${MEDIA_URL}`,

@@ -250,13 +250,31 @@ async function enrich(rows) {
     const byId = new Map((got ?? []).map((x) => [String(x.id), x]));
     for (const r of part) {
       const g = byId.get(String(r.id));
+      let importance = g?.importance ?? 2;
+      let ai_related = g?.ai_related ?? true;
+
+      // 规则兜底：中国大模型公司发模型，强制重要度 5。
+      // 模型打分波动很大（同一批数据两轮能差 2 分），关键发布不能靠运气。
+      const srcHandle = String(r.author_handle || r.handle).toLowerCase();
+      const text = String(r.text || "");
+      const isCnModelCo = CN_MODEL_HANDLES.has(srcHandle);
+      const isEventNotice = /出席|演讲|参加|报名|直播预告|devcon|meetup|webinar|conference|summit|报名开启/i.test(text);
+      const isModelRelease =
+        !isEventNotice &&
+        /发布|开源|上线|推出|首发|开放权重|正式推出|release|launch|open.?source|introduc|announc|available|now live|shipping|unveil/i.test(text) &&
+        /模型|大模型|参数|权重|M\d|[\u4e00-\u9fa5]{2,}\d|model|parameter|weights|context/i.test(text);
+      if (isCnModelCo && isModelRelease) {
+        importance = 5;
+        ai_related = true;
+      }
+
       out.push({
         ...r,
-        ai_related: g?.ai_related ?? true,
+        ai_related,
         zh: g?.zh ?? null,
         summary: g?.summary ?? String(r.text).replace(/\s+/g, " ").slice(0, 120),
-        category: g?.category ?? "其他",
-        importance: g?.importance ?? 2,
+        category: g?.category ?? (isCnModelCo && isModelRelease ? "发布" : "其他"),
+        importance,
         // event_key 不带日期：跨天去重靠它稳定匹配同一个事件
         event_key: g?.event_key ?? `${r.handle}-${r.id}`,
         rumor: g?.rumor ?? false,
@@ -269,6 +287,58 @@ async function enrich(rows) {
     await sleep(1200);
   }
   return out;
+}
+
+// ---------- 中国大模型公司优先 ----------
+// 用户要求：中国大模型公司发模型必须排在最前（今天第一条应是 MiniMax M4；
+// 如果 DeepSeek 发模型，第一条应是 DeepSeek）。所以排序不只看 importance。
+const CN_MODEL_HANDLES = new Set([
+  "deepseek_ai", "deepseekharness",
+  "kimi_moonshot", "kimidevs",
+  "alibaba_qwen", "qwendevs", "alibabagroup", "alibaba_cloud",
+  "zai_org", "zhipuai",
+  "minimax_ai", "minimax_code", "hailuo_ai",
+  "stepfun_ai",
+  "baidu_inc",
+  "kling_ai",
+  "tencenthunyuan", "tencentcloud",
+  "xiaomi", "xiaomimimo", "xiaomimimodevs",
+  "trae_ai", "bytedancetalk", "bytedanceoss", "bytedanceseed_",
+  "openbmb", "antlingagi", "baaibeijing", "vidu_ai", "longcat_ai",
+  "manusai", "sheriyuo", "justinlin610", "jietang", "tianyi",
+]);
+
+function cnPriority(e) {
+  const isCn = (e.sources || []).some((s) => CN_MODEL_HANDLES.has(String(s.handle).toLowerCase()));
+  if (!isCn) return 0;
+  const t = String(e.title_zh || "");
+  // 「发布/开源/上线」是强信号；「完成预训练/技术报告」是弱信号
+  if (/发布|开源|上线|推出|首发|开放权重|正式推出|release|launch|open.?source/i.test(t)) return 3;
+  if (/完成预训练|技术报告|预告|即将|内测/i.test(t)) return 2;
+  return 1;
+}
+
+function engagementScore(e) {
+  let max = 0;
+  for (const s of e.sources || []) {
+    const m = s.metrics || {};
+    const v = (m.likes ?? 0) + (m.reposts ?? 0) * 3 + (m.views ?? 0) / 1000;
+    if (v > max) max = v;
+  }
+  return max;
+}
+
+function finalSort(a, b) {
+  // 中国模型公司加成：重要性翻倍，再按发布强度加分。
+  // 这样 DeepSeek 发模型（5×2=10）会压过 OpenAI 发模型（5×1=5）。
+  const scoreA = a.importance * (cnPriority(a) > 0 ? 2 : 1) + (cnPriority(a) === 3 ? 1 : 0);
+  const scoreB = b.importance * (cnPriority(b) > 0 ? 2 : 1) + (cnPriority(b) === 3 ? 1 : 0);
+  return (
+    scoreB - scoreA ||
+    b.importance - a.importance ||
+    engagementScore(b) - engagementScore(a) ||
+    (b.sources?.length ?? 0) - (a.sources?.length ?? 0)
+  );
 }
 
 // ---------- 同型号二次合并 ----------
@@ -328,7 +398,7 @@ function mergeByModel(events) {
       merged.push(list[0]);
       continue;
     }
-    list.sort((a, b) => b.importance - a.importance || b.sources.length - a.sources.length);
+    list.sort(finalSort);
     const lead = list[0];
     const seen = new Set();
     const sources = [];
@@ -349,7 +419,7 @@ function mergeByModel(events) {
       merged_from: list.length,
     });
   }
-  merged.sort((a, b) => b.importance - a.importance || b.sources.length - a.sources.length);
+  merged.sort(finalSort);
   return merged;
 }
 
@@ -388,7 +458,7 @@ function cluster(items) {
       })),
     };
   });
-  return events.sort((a, b) => b.importance - a.importance || b.sources.length - a.sources.length);
+  return events.sort(finalSort);
 }
 
 function loadPublishedIndex() {
@@ -543,7 +613,7 @@ ${list}`;
     const list2 = arr.map((x) => events[Number(x) - 1]).filter(Boolean);
     if (!list2.length) continue;
     if (list2.length === 1) { out.push(list2[0]); continue; }
-    list2.sort((a, b) => b.importance - a.importance || b.sources.length - a.sources.length);
+    list2.sort(finalSort);
     const lead = list2[0];
     const seen = new Set();
     const sources = [];
@@ -562,7 +632,7 @@ ${list}`;
       merged_from: (lead.merged_from ?? 1) + list2.length - 1,
     });
   }
-  out.sort((a, b) => b.importance - a.importance || b.sources.length - a.sources.length);
+  out.sort(finalSort);
   return out;
 }
 
