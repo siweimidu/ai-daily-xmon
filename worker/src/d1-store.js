@@ -2,7 +2,9 @@
 
 import { keyFor, priorityFor } from "./archive.js";
 
-const CHUNK = 20; // 26 列 × 20 行 = 520 参数，稳在 SQLite 999 上限内
+// D1 单条语句最多 100 个绑定参数（不是 SQLite 的 999）。
+// tweets 19 列 × 5 行 = 95 参数，卡在上限内。
+const CHUNK = 5;
 
 function chunk(arr, n) {
   const out = [];
