@@ -271,6 +271,88 @@ async function enrich(rows) {
   return out;
 }
 
+// ---------- 同型号二次合并 ----------
+// 模型给同一个产品发布的不同推文起了不同 event_key，实测 MiniCPM5 被拆成 5 条、
+// MiniMax M4 被拆成 2 条。这里按标题里的"型号 token"做并查集合并。
+function modelTokens(title) {
+  const out = new Set();
+  const t = String(title || "");
+  // MiniCPM5 / A2.5B / M4 / GPT-6.2 / Qwen3.5
+  for (const m of t.matchAll(/[A-Za-z][A-Za-z0-9.\-_]{0,24}\d[A-Za-z0-9.\-_]*/g)) {
+    if (m[0].length >= 2) out.add(m[0].toLowerCase());
+  }
+  // "Step 5" / "Gemini 4" 这种「字母词 + 空格 + 数字」
+  for (const m of t.matchAll(/\b([A-Z][a-z]{2,})\s(\d{1,2})\b/g)) {
+    out.add(`${m[1]}${m[2]}`.toLowerCase());
+  }
+  // 3 位以上全大写缩写：GLM / OCR / GGUF
+  for (const m of t.matchAll(/\b[A-Z]{3,}\b/g)) out.add(m[0].toLowerCase());
+  // 去掉过于通用的词，避免误合并
+  for (const w of ["api", "ai", "llm", "gpu", "tpu", "agi", "ceo", "app", "m4"]) out.delete(w);
+  return out;
+}
+
+function mergeByModel(events) {
+  const n = events.length;
+  const parent = Array.from({ length: n }, (_, i) => i);
+  const find = (x) => (parent[x] === x ? x : (parent[x] = find(parent[x])));
+  const union = (a, b) => {
+    const ra = find(a), rb = find(b);
+    if (ra !== rb) parent[rb] = ra;
+  };
+
+  const tokenMap = new Map();
+  events.forEach((e, i) => {
+    for (const tk of modelTokens(e.title_zh)) {
+      if (!tokenMap.has(tk)) tokenMap.set(tk, []);
+      tokenMap.get(tk).push(i);
+    }
+  });
+  for (const [, idxs] of tokenMap) {
+    // token 出现在 2~6 个事件里才认为是同一产品；太常见说明是泛词，跳过
+    if (idxs.length >= 2 && idxs.length <= 6) {
+      for (let k = 1; k < idxs.length; k++) union(idxs[0], idxs[k]);
+    }
+  }
+
+  const groups = new Map();
+  events.forEach((e, i) => {
+    const r = find(i);
+    if (!groups.has(r)) groups.set(r, []);
+    groups.get(r).push(e);
+  });
+
+  const merged = [];
+  for (const list of groups.values()) {
+    if (list.length === 1) {
+      merged.push(list[0]);
+      continue;
+    }
+    list.sort((a, b) => b.importance - a.importance || b.sources.length - a.sources.length);
+    const lead = list[0];
+    const seen = new Set();
+    const sources = [];
+    for (const e of list) {
+      for (const s of e.sources) {
+        const k = s.url || `${s.handle}-${s.created_at}`;
+        if (seen.has(k)) continue;
+        seen.add(k);
+        sources.push(s);
+      }
+    }
+    merged.push({
+      ...lead,
+      importance: Math.max(...list.map((x) => x.importance)),
+      ai_related: list.some((x) => x.ai_related),
+      rumor: list.every((x) => x.rumor),
+      sources: sources.slice(0, 6),
+      merged_from: list.length,
+    });
+  }
+  merged.sort((a, b) => b.importance - a.importance || b.sources.length - a.sources.length);
+  return merged;
+}
+
 // ---------- 聚类 + 跨期去重 ----------
 function cluster(items) {
   const map = new Map();
@@ -404,6 +486,84 @@ function renderMarkdown(report) {
     lines.push("");
   }
   return lines.join("\n");
+}
+
+// ---------- LLM 二次归并 ----------
+// 规则合并只能抓"型号 token"，抓不到"同一件事的不同说法"（如两条 Perplexity 安全事件、
+// 两条 OpenAI 插件更新）。这里把标题列表交给模型做一次分组，成本很低（只发标题）。
+async function dedupeByLLM(events) {
+  if (events.length < 2) return events;
+  const list = events.map((e, i) => `${i + 1}. [${e.category}] ${e.title_zh}（来源 @${e.sources[0]?.handle ?? "?"}）`).join("\n");
+  const prompt = `下面是同一天的 AI 新闻标题。请找出描述**同一件事**的条目并分组。
+
+规则：
+- 只有确实在讲同一件事才合并（同一产品发布的不同侧面算同一件，例如"发布模型"和"该模型登顶榜单"）
+- 不同公司、不同产品、不同事件一律分开
+- 每个编号必须出现且只出现一次
+
+只输出 JSON，不要解释：
+{"groups": [[1,5],[2],[3],[4]]}
+
+标题列表：
+${list}`;
+
+  let groups = null;
+  for (let attempt = 0; attempt < 3 && !groups; attempt++) {
+    try {
+      const txt = await chat([{ role: "user", content: prompt }], { maxTokens: 1200 });
+      const s = txt.indexOf("{");
+      const e2 = txt.lastIndexOf("}");
+      if (s < 0 || e2 < s) throw new Error("没有 JSON");
+      const obj = JSON.parse(txt.slice(s, e2 + 1));
+      const g = obj.groups;
+      if (!Array.isArray(g)) throw new Error("groups 不是数组");
+      // 校验：编号必须恰好覆盖 1..n 各一次
+      const seen = new Set();
+      let okAll = true;
+      for (const arr of g) {
+        if (!Array.isArray(arr)) { okAll = false; break; }
+        for (const x of arr) {
+          const k = Number(x);
+          if (!Number.isInteger(k) || k < 1 || k > events.length || seen.has(k)) { okAll = false; break; }
+          seen.add(k);
+        }
+        if (!okAll) break;
+      }
+      if (!okAll || seen.size !== events.length) throw new Error(`分组不完整 ${seen.size}/${events.length}`);
+      groups = g;
+    } catch (e) {
+      console.error(`  归并第 ${attempt + 1} 次失败: ${String(e.message).slice(0, 80)}`);
+      await sleep(1500);
+    }
+  }
+  if (!groups) return events;
+
+  const out = [];
+  for (const arr of groups) {
+    const list2 = arr.map((x) => events[Number(x) - 1]).filter(Boolean);
+    if (!list2.length) continue;
+    if (list2.length === 1) { out.push(list2[0]); continue; }
+    list2.sort((a, b) => b.importance - a.importance || b.sources.length - a.sources.length);
+    const lead = list2[0];
+    const seen = new Set();
+    const sources = [];
+    for (const e of list2) for (const s of e.sources) {
+      const k = s.url || `${s.handle}-${s.created_at}`;
+      if (seen.has(k)) continue;
+      seen.add(k);
+      sources.push(s);
+    }
+    out.push({
+      ...lead,
+      importance: Math.max(...list2.map((x) => x.importance)),
+      ai_related: list2.some((x) => x.ai_related),
+      rumor: list2.every((x) => x.rumor),
+      sources: sources.slice(0, 6),
+      merged_from: (lead.merged_from ?? 1) + list2.length - 1,
+    });
+  }
+  out.sort((a, b) => b.importance - a.importance || b.sources.length - a.sources.length);
+  return out;
 }
 
 // ---------- 今日摘要 ----------
@@ -686,8 +846,14 @@ const MAX_EVENTS = Number(process.env.MAX_EVENTS || 40);
 const allEvents = cluster(enriched);
 const relevant = allEvents.filter((e) => e.ai_related !== false && e.importance >= MIN_IMPORTANCE);
 const noiseDropped = allEvents.length - relevant.length;
-const events = relevant.slice(0, MAX_EVENTS);
-console.log(`聚类 ${allEvents.length} 个事件 → 剔除噪音/低价值 ${noiseDropped} 个 → 取前 ${events.length} 个（重要度≥${MIN_IMPORTANCE}）`);
+const mergedEvents = mergeByModel(relevant);
+const mergeSaved = relevant.length - mergedEvents.length;
+console.log(`聚类 ${allEvents.length} → 剔除噪音 ${noiseDropped} → 同型号合并省 ${mergeSaved}`);
+const llmMerged = NO_LLM || mergedEvents.length < 2 ? mergedEvents : await dedupeByLLM(mergedEvents);
+const llmMergeSaved = mergedEvents.length - llmMerged.length;
+if (llmMergeSaved > 0) console.log(`LLM 二次归并再省 ${llmMergeSaved} 条`);
+const events = llmMerged.slice(0, MAX_EVENTS);
+console.log(`最终收录 ${events.length} 个事件（重要度≥${MIN_IMPORTANCE}）`);
 
 const index = loadPublishedIndex();
 const { fresh, dropped } = dedupeAcrossDays(events, index);
@@ -710,6 +876,7 @@ const report = {
     prefiltered: filtered.length,
     clustered: allEvents.length,
     noise_dropped: noiseDropped,
+    merge_saved: mergeSaved + llmMergeSaved,
     events: events.length,
     deduped: dropped.length,
     llm_enriched: enriched.filter((x) => x.enriched).length,
