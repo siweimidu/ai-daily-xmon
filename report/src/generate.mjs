@@ -99,23 +99,37 @@ function prefilter(rows) {
     const m = JSON.parse(r.metrics_json || "{}");
     const likes = m.likes ?? 0;
     const reposts = m.reposts ?? 0;
-    // 分档收紧：355 个账号全放进来会有 300+ 条，模型必被限流。
-    // S 档全要；A 档要关键词或有互动；B/C 档只留关键词或高互动。
+
+    // S 档是 AI 公司/实验室官方号，发什么都与 AI 相关，全收。
     if (r.tier === "S") return true;
-    if (r.tier === "A") return r.keyword_hit || likes >= 100 || reposts >= 20 || r.is_quote;
-    if (r.keyword_hit) return true;
-    return likes >= 500 || reposts >= 100;
+
+    // A/B/C 档（研究员、高管、媒体、爆料号）会发大量个人动态（Spotify Wrapped、
+    // GitHub 年度回顾、吐槽互联网生态…）。必须命中 AI 关键词才算相关，光有互动不算。
+    if (!r.keyword_hit) return false;
+
+    // C 档账号多、噪音大，再要求一点互动量
+    if (r.tier === "C") return likes >= 100 || reposts >= 20;
+    return true;
   });
 }
 
 // ---------- 第二层：LLM ----------
-const SYS = `你是 AI 行业情报编辑。输入是一批 X 推文，输出严格 JSON 数组，每条对应一条输入，字段：
-{"id":string,"zh":string,"summary":string,"category":"发布|融资|研究|产品|生态|观点|其他","importance":1-5,"event_key":string,"rumor":boolean}
+const SYS = `你是 AI 行业情报编辑，只关心 AI / 大模型 / 芯片算力 / AI 产品与融资相关的信息。
+
+输入是一批 X 推文，输出严格 JSON 数组，每条对应一条输入，字段：
+{"id":string,"ai_related":boolean,"zh":string,"summary":string,"category":"发布|融资|研究|产品|生态|观点|其他","importance":1-5,"event_key":string,"rumor":boolean}
+
 要求：
-- zh 是中文译文，保留专有名词原文（模型名、公司名、论文名不翻）。
-- summary 是 40 字内的中文事实摘要，只写推文说了什么，不评价。
-- importance：5=一线实验室重大发布/重大融资，4=重要产品更新或可复现研究，3=有价值信息，2=一般动态，1=噪音。
-- event_key 用 "公司-主题" 形式（不要带日期，日期由程序统一加），同一事件的多条推文必须给同一个 key。
+- ai_related：这条内容是否真的与 AI 行业相关。个人生活分享、社交平台吐槽、非 AI 话题（体育/娱乐/天气/个人项目进度/年度总结/找朋友）、纯互动闲聊 → false。拿不准就给 false。
+- zh：中文译文，保留专有名词原文（模型名、公司名、论文名不翻）。
+- summary：40 字内的中文事实摘要，只写推文说了什么，不评价。
+- importance（只有 ai_related=true 才有意义）：
+  5 = 一线实验室重大模型发布 / 重大融资并购 / 行业级政策
+  4 = 重要产品更新、可复现研究、有名字的模型/论文发布
+  3 = 有价值的行业信息、观点、数据
+  2 = 一般动态、例行宣传
+  1 = 噪音、无信息量
+- event_key：用 "公司-主题" 形式，同一事件的多条推文必须给同一个 key。
 - rumor：只有"未经官方确认的爆料"才为 true，官方账号自述一律 false。
 - 不要输出 JSON 以外的任何文字。`;
 
@@ -201,6 +215,7 @@ async function enrich(rows) {
       const g = byId.get(String(r.id));
       out.push({
         ...r,
+        ai_related: g?.ai_related ?? true,
         zh: g?.zh ?? null,
         summary: g?.summary ?? String(r.text).replace(/\s+/g, " ").slice(0, 120),
         category: g?.category ?? "其他",
@@ -236,6 +251,8 @@ function cluster(items) {
       title_zh: (official ?? lead).summary,
       category: lead.category,
       importance: Math.max(...list.map((x) => x.importance)),
+      // 只要有一条来源是 AI 相关，这个事件就算相关
+      ai_related: list.some((x) => x.ai_related),
       rumor: list.every((x) => x.rumor),
       sources: list.map((x) => ({
         id: x.id,
@@ -302,7 +319,7 @@ function renderMarkdown(report) {
   lines.push(`# AI 日报素材 · ${report.date}`);
   lines.push("");
   lines.push(`> 采集窗口 ${report.window.start_iso} → ${report.window.end_iso}（UTC+${TZ_OFFSET}）`);
-  lines.push(`> 入库推文 ${report.stats.rows} 条，初筛保留 ${report.stats.prefiltered} 条，聚合为 ${report.stats.events} 个事件，跨期去重丢弃 ${report.stats.deduped} 个`);
+  lines.push(`> 入库推文 ${report.stats.rows} 条，初筛保留 ${report.stats.prefiltered} 条，剔除噪音/低价值 ${report.stats.noise_dropped || 0} 个，收录 ${report.stats.events} 个事件，跨期去重丢弃 ${report.stats.deduped} 个`);
   lines.push("");
   report.events.forEach((e, i) => {
     lines.push(`## ${i + 1}. ${e.title_zh}`);
@@ -421,7 +438,7 @@ footer{color:#9ca3af;font-size:12px;text-align:center;margin-top:32px}
 <div class="wrap">
 <h1>AI 日报 · ${esc(report.date)}</h1>
 <div class="sub">采集窗口 ${esc(report.window.start_iso)} → ${esc(report.window.end_iso)}（UTC+${TZ_OFFSET}）<br>
-入库 ${report.stats.rows} 条推文 · 初筛保留 ${report.stats.prefiltered} 条 · 聚合为 ${report.stats.events} 个事件</div>
+入库 ${report.stats.rows} 条推文 · 初筛保留 ${report.stats.prefiltered} 条 · 剔除噪音 ${report.stats.noise_dropped || 0} 个 · 收录 ${report.stats.events} 个事件</div>
 ${cards}
 <footer>由 ai-daily-xmon 自动生成 · 图片来源 X，已归档至 Cloudflare R2</footer>
 </div></html>`;
@@ -440,6 +457,7 @@ console.log(`规则初筛保留 ${filtered.length} 条`);
 const enriched = NO_LLM
   ? filtered.map((r) => ({
       ...r,
+      ai_related: true,
       zh: null,
       summary: String(r.text).replace(/\s+/g, " ").slice(0, 120),
       category: "其他",
@@ -451,7 +469,18 @@ const enriched = NO_LLM
   : await enrich(filtered);
 if (NO_LLM) console.log("（--no-llm 或未配 LLM_API_KEY：跳过模型加工）");
 
-const events = cluster(enriched);
+// 第三层：成稿过滤。
+// 模型会把个人动态判成 ai_related=false / importance 1-2（实测能到 37%），
+// 这些不进日报；再按重要度和来源数截断，保证日报长度可控。
+const MIN_IMPORTANCE = Number(process.env.MIN_IMPORTANCE || 3);
+const MAX_EVENTS = Number(process.env.MAX_EVENTS || 40);
+
+const allEvents = cluster(enriched);
+const relevant = allEvents.filter((e) => e.ai_related !== false && e.importance >= MIN_IMPORTANCE);
+const noiseDropped = allEvents.length - relevant.length;
+const events = relevant.slice(0, MAX_EVENTS);
+console.log(`聚类 ${allEvents.length} 个事件 → 剔除噪音/低价值 ${noiseDropped} 个 → 取前 ${events.length} 个（重要度≥${MIN_IMPORTANCE}）`);
+
 const index = loadPublishedIndex();
 const { fresh, dropped } = dedupeAcrossDays(events, index);
 
@@ -467,6 +496,8 @@ const report = {
   stats: {
     rows: rows.length,
     prefiltered: filtered.length,
+    clustered: allEvents.length,
+    noise_dropped: noiseDropped,
     events: events.length,
     deduped: dropped.length,
     llm_enriched: enriched.filter((x) => x.enriched).length,
