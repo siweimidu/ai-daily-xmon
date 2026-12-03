@@ -358,6 +358,12 @@ function renderMarkdown(report) {
   lines.push(`> 采集窗口 ${report.window.start_iso} → ${report.window.end_iso}（UTC+${TZ_OFFSET}）`);
   lines.push(`> 入库推文 ${report.stats.rows} 条，初筛保留 ${report.stats.prefiltered} 条，剔除噪音/低价值 ${report.stats.noise_dropped || 0} 个，收录 ${report.stats.events} 个事件，跨期去重丢弃 ${report.stats.deduped} 个`);
   lines.push("");
+  if (report.digest) {
+    lines.push("## 今日摘要");
+    lines.push("");
+    lines.push(report.digest);
+    lines.push("");
+  }
   report.events.forEach((e, i) => {
     lines.push(`## ${i + 1}. ${e.title_zh}`);
     lines.push("");
@@ -398,6 +404,65 @@ function renderMarkdown(report) {
     lines.push("");
   }
   return lines.join("\n");
+}
+
+// ---------- 今日摘要 ----------
+// 借鉴上游 dailyAnalysisPrompt 的思路：不是罗列条目，而是提炼趋势与影响。
+async function makeDigest(events) {
+  if (!events.length) return "";
+  const list = events
+    .slice(0, 24)
+    .map((e, i) => `${i + 1}. [${e.category}/重要度${e.importance}] ${e.title_zh}`)
+    .join("\n");
+  const prompt = `你是资深 AI 行业分析师。下面是今天的 AI 日报事件清单。
+
+请写一段 150–220 字的「今日摘要」，要求：
+- 只提炼今天最值得关注的 3–5 件事，不要逐条罗列
+- 说清「发生了什么 + 意味着什么」，点出趋势或竞争格局的变化
+- 对关键公司名/模型名加**加粗**
+- 客观，不吹捧，不预测股价，不编造原文没有的信息
+- 只输出摘要正文，不要标题、不要 Markdown 代码块
+
+事件清单：
+${list}`;
+  try {
+    const txt = await chat([{ role: "user", content: prompt }], { maxTokens: 600 });
+    return String(txt).trim().replace(/^```\w*\s*/i, "").replace(/```$/, "").trim();
+  } catch (e) {
+    console.error("今日摘要生成失败:", e.message);
+    return "";
+  }
+}
+
+// ---------- RSS ----------
+function renderRss(report, baseUrl) {
+  const items = report.events
+    .map((e) => {
+      const lead = e.sources[0] || {};
+      const desc = [
+        e.title_zh,
+        "",
+        ...e.sources.slice(0, 3).map((s) => `@${s.handle}：${s.summary || ""}`),
+        lead.url ? `\n原文：${lead.url}` : "",
+      ].join("\n");
+      return `    <item>
+      <title>${esc(e.title_zh)}</title>
+      <link>${esc(lead.url || baseUrl)}</link>
+      <guid isPermaLink="false">${esc(report.date)}-${esc(e.event_key)}</guid>
+      <category>${esc(e.category)}</category>
+      <description>${esc(desc)}</description>
+    </item>`;
+    })
+    .join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+  <title>AI 日报 · ${esc(report.date)}</title>
+  <link>${esc(baseUrl)}</link>
+  <description>AI 日报 X 实时监控采集 · ${esc(report.date)}</description>
+  <language>zh-cn</language>
+  <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
+${items}
+</channel></rss>`;
 }
 
 // ---------- 图文 HTML ----------
@@ -498,6 +563,9 @@ a{color:inherit}
 main{min-width:0}
 h1{font-size:28px;margin:0 0 6px}
 .sub{color:#6b7280;font-size:13px;margin-bottom:22px}
+.digest{background:linear-gradient(135deg,#eff6ff,#f5f3ff);border:1px solid #dbeafe;border-radius:14px;padding:18px 22px;margin:0 0 22px;font-size:15px;line-height:1.8;color:#1f2937}
+.digest-h{font-size:12px;font-weight:700;letter-spacing:.08em;color:#2563eb;margin-bottom:8px}
+.digest b{color:#111827}
 .card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:22px 24px;margin:0 0 18px;scroll-margin-top:80px}
 .card.hide{display:none}
 .card header{display:flex;gap:12px;align-items:flex-start}
@@ -551,6 +619,7 @@ footer{color:#9ca3af;font-size:12px;text-align:center;margin-top:28px}
     <h1>AI 日报 · ${esc(report.date)}</h1>
     <div class="sub">采集窗口 ${esc(report.window.start_iso)} → ${esc(report.window.end_iso)}（UTC+${TZ_OFFSET}）<br>
     入库 ${report.stats.rows} 条推文 · 初筛保留 ${report.stats.prefiltered} 条 · 剔除噪音 ${report.stats.noise_dropped || 0} 个 · 收录 ${report.stats.events} 个事件</div>
+    ${report.digest ? `<div class="digest"><div class="digest-h">今日摘要</div>${report.digest.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>")}</div>` : ""}
     ${cards}
     <footer>由 ai-daily-xmon 自动生成 · 图片来源 X，已归档至 Cloudflare R2</footer>
   </main>
@@ -623,8 +692,12 @@ console.log(`聚类 ${allEvents.length} 个事件 → 剔除噪音/低价值 ${n
 const index = loadPublishedIndex();
 const { fresh, dropped } = dedupeAcrossDays(events, index);
 
+console.log("生成今日摘要…");
+const digest = NO_LLM ? "" : await makeDigest(fresh);
+
 const report = {
   date: DAY,
+  digest,
   generated_at: new Date().toISOString(),
   window: {
     start: range[0],
@@ -649,8 +722,9 @@ fs.mkdirSync(OUT_DIR, { recursive: true });
 fs.writeFileSync(path.join(OUT_DIR, `${DAY}.json`), JSON.stringify(report, null, 2));
 fs.writeFileSync(path.join(OUT_DIR, `${DAY}.md`), renderMarkdown(report));
 fs.writeFileSync(path.join(OUT_DIR, `${DAY}.html`), renderHtml(report));
+fs.writeFileSync(path.join(OUT_DIR, `${DAY}.xml`), renderRss(report, `https://siweimidu.github.io/ai-daily-xmon/${DAY}.html`));
 fs.writeFileSync(path.join(OUT_DIR, "index.json"), JSON.stringify(updateIndex(index, fresh), null, 2));
 
-console.log(`\n输出 report/out/${DAY}.json / .md / .html`);
+console.log(`\n输出 report/out/${DAY}.{json,md,html,xml}`);
 console.log(`事件 ${fresh.length} 个（重要度 5 的 ${fresh.filter((e) => e.importance === 5).length} 个，未经证实 ${fresh.filter((e) => e.rumor).length} 个）`);
 for (const e of fresh.slice(0, 8)) console.log(`  [${e.importance}] ${e.title_zh}  ← ${e.sources.map((s) => "@" + s.handle).join(",")}`);
