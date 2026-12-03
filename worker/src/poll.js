@@ -93,7 +93,8 @@ export async function runShard({
         handle: acct.handle,
         found: 0,
         inserted: 0,
-        update: { handle: acct.handle, pollTs: nowSec, source: result.source },
+        // prevFail>0 才写回，用来清零历史失败计数（否则偶发 404 会一直累积到把账号停用）
+        update: { handle: acct.handle, pollTs: nowSec, source: result.source, prevFail: acct.fail_count },
       };
     }
 
@@ -137,14 +138,17 @@ export async function runShard({
       handle: acct.handle,
       found: fresh.length,
       inserted,
-      update: { handle: acct.handle, seenTs: newest, pollTs: nowSec, source: result.source },
+      update: { handle: acct.handle, seenTs: newest, pollTs: nowSec, source: result.source, prevFail: acct.fail_count },
     };
   });
 
-  // 只写"有变化"的账号（发现新帖或报错）。无新帖的账号不动 last_poll_ts——
-  // D1 的 batch 里每条语句都算子请求，29 个账号全写就等于又用掉 29 次预算。
+  // 只写"有变化"的账号（发现新帖 / 报错 / 有历史失败要清零）。
+  // D1 的 batch 里每条语句都算子请求，全量写会把预算吃光。
   await store.applyAccountUpdates(
-    outcomes.filter(Boolean).map((o) => o.update).filter((u) => u.seenTs || u.error)
+    outcomes
+      .filter(Boolean)
+      .map((o) => o.update)
+      .filter((u) => u.seenTs || u.error || u.prevFail > 0)
   );
 
   for (const o of outcomes) {
