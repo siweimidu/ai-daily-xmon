@@ -7,6 +7,11 @@ on:
       - "report/out/**"
       - "scripts/build-pages.mjs"
       - ".github/workflows/pages.yml"
+  # 关键：daily-report 用 GITHUB_TOKEN 提交，不会触发其他 workflow（GitHub 防递归）。
+  # 所以必须显式监听它的完成事件，否则 Pages 永远停留在旧版本。
+  workflow_run:
+    workflows: ["daily-report"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -20,12 +25,15 @@ concurrency:
 
 jobs:
   deploy:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - uses: actions/setup-node@v4
         with:
