@@ -96,11 +96,15 @@ function prefilter(rows) {
     if (r.is_retweet) return false;
     if (neg.some((n) => text === n || text.startsWith(n + " "))) return false;
     if (!r.text || r.text.trim().length < 25) return false;
-    if (r.keyword_hit) return true;
-    if (["S", "A"].includes(r.tier)) return true;
-    if (r.is_quote) return true;
     const m = JSON.parse(r.metrics_json || "{}");
-    return (m.likes ?? 0) >= 200 || (m.reposts ?? 0) >= 50;
+    const likes = m.likes ?? 0;
+    const reposts = m.reposts ?? 0;
+    // 分档收紧：355 个账号全放进来会有 300+ 条，模型必被限流。
+    // S 档全要；A 档要关键词或有互动；B/C 档只留关键词或高互动。
+    if (r.tier === "S") return true;
+    if (r.tier === "A") return r.keyword_hit || likes >= 100 || reposts >= 20 || r.is_quote;
+    if (r.keyword_hit) return true;
+    return likes >= 500 || reposts >= 100;
   });
 }
 
@@ -115,11 +119,12 @@ const SYS = `你是 AI 行业情报编辑。输入是一批 X 推文，输出严
 - rumor：只有"未经官方确认的爆料"才为 true，官方账号自述一律 false。
 - 不要输出 JSON 以外的任何文字。`;
 
-async function chat(messages) {
-  // 主 + 备两路。任何一路失败自动切下一路，避免单一免费渠道抖动把日报打空。
+async function chat(messages, { maxTokens = 4000 } = {}) {
+  // 主 + 备 + 兜底三路。任何一路失败自动切下一路，避免单一免费渠道抖动把日报打空。
   const providers = [
-    { name: process.env.LLM_MODEL || "gemini-3.1-flash-lite", base: process.env.LLM_BASE_URL, key: process.env.LLM_API_KEY },
+    { name: process.env.LLM_MODEL, base: process.env.LLM_BASE_URL, key: process.env.LLM_API_KEY },
     { name: process.env.LLM2_MODEL, base: process.env.LLM2_BASE_URL, key: process.env.LLM2_API_KEY },
+    { name: process.env.LLM3_MODEL, base: process.env.LLM3_BASE_URL, key: process.env.LLM3_API_KEY },
   ].filter((p) => p.base && p.key && p.name);
 
   if (!providers.length) throw new Error("没有可用的 LLM 配置");
@@ -127,22 +132,31 @@ async function chat(messages) {
   let lastErr;
   for (const p of providers) {
     const base = p.base.replace(/\/$/, "");
-    try {
-      const res = await fetch(`${base}/chat/completions`, {
-        method: "POST",
-        headers: { Authorization: `Bearer ${p.key}`, "content-type": "application/json" },
-        body: JSON.stringify({ model: p.name, messages, temperature: 0.2 }),
-        signal: AbortSignal.timeout(90_000),
-      });
-      if (!res.ok) throw new Error(`${p.name} ${res.status}: ${(await res.text()).slice(0, 200)}`);
-      const j = await res.json();
-      const c = j.choices?.[0]?.message?.content ?? "";
-      if (!c) throw new Error(`${p.name} 返回空内容`);
-      return c;
-    } catch (e) {
-      lastErr = e;
-      console.error(`  ! ${p.name} 失败: ${e.message}`);
+    // 429/503 这类临时错误，同一provider重试一次（等一下就好）
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const res = await fetch(`${base}/chat/completions`, {
+          method: "POST",
+          headers: { Authorization: `Bearer ${p.key}`, "content-type": "application/json" },
+          body: JSON.stringify({ model: p.name, messages, temperature: 0.2, max_tokens: maxTokens }),
+          signal: AbortSignal.timeout(120_000),
+        });
+        if (res.status === 429 || res.status >= 500) {
+          lastErr = new Error(`${p.name} ${res.status}`);
+          if (attempt === 0) { await sleep(8000); continue; }
+          break;
+        }
+        if (!res.ok) throw new Error(`${p.name} ${res.status}: ${(await res.text()).slice(0, 160)}`);
+        const j = await res.json();
+        const c = j.choices?.[0]?.message?.content ?? "";
+        if (!c) throw new Error(`${p.name} 返回空内容`);
+        return c;
+      } catch (e) {
+        lastErr = e;
+        if (attempt === 0) { await sleep(3000); continue; }
+      }
     }
+    console.error(`  ! ${p.name} 不可用: ${String(lastErr?.message).slice(0, 100)}`);
   }
   throw lastErr;
 }
@@ -154,17 +168,21 @@ function parseJsonArray(text) {
   return JSON.parse(text.slice(s, e + 1));
 }
 
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
 async function enrich(rows) {
   const out = [];
-  const BATCH = 20;
+  // 批次 8 条、正文截 500 字：Groq 免费档 8000 TPM，20 条大文本一批直接打满。
+  const BATCH = Number(process.env.LLM_BATCH || 8);
+  const TEXT_LIMIT = 500;
   for (let i = 0; i < rows.length; i += BATCH) {
     const part = rows.slice(i, i + BATCH);
     const input = part.map((r) => ({
       id: r.id,
       handle: r.author_handle || r.handle,
       tier: r.tier,
-      text: String(r.text).slice(0, 1200),
-      quoted: r.quoted_json ? JSON.parse(r.quoted_json).text?.slice(0, 400) ?? null : null,
+      text: String(r.text).slice(0, TEXT_LIMIT),
+      quoted: r.quoted_json ? JSON.parse(r.quoted_json).text?.slice(0, 200) ?? null : null,
     }));
     let got = null;
     for (let attempt = 0; attempt < 3 && !got; attempt++) {
@@ -174,7 +192,8 @@ async function enrich(rows) {
           { role: "user", content: JSON.stringify(input) },
         ]));
       } catch (e) {
-        console.error(`  批 ${i / BATCH + 1} 第 ${attempt + 1} 次失败: ${e.message}`);
+        console.error(`  批 ${Math.floor(i / BATCH) + 1} 第 ${attempt + 1} 次失败: ${String(e.message).slice(0, 90)}`);
+        await sleep(4000 * (attempt + 1));
       }
     }
     const byId = new Map((got ?? []).map((x) => [String(x.id), x]));
@@ -192,7 +211,10 @@ async function enrich(rows) {
         enriched: !!g,
       });
     }
-    console.log(`  批 ${i / BATCH + 1}: ${part.length} 条，命中 ${got ? got.length : 0}`);
+    const hit = got ? got.length : 0;
+    console.log(`  批 ${Math.floor(i / BATCH) + 1}/${Math.ceil(rows.length / BATCH)}: ${part.length} 条，命中 ${hit}`);
+    // 主动限速，别把免费档的 TPM 打满
+    await sleep(1200);
   }
   return out;
 }

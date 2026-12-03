@@ -38,6 +38,9 @@ jobs:
           LLM2_API_KEY: ${{ secrets.LLM2_API_KEY }}
           LLM2_BASE_URL: ${{ secrets.LLM2_BASE_URL }}
           LLM2_MODEL: ${{ secrets.LLM2_MODEL }}
+          LLM3_API_KEY: ${{ secrets.LLM3_API_KEY }}
+          LLM3_BASE_URL: ${{ secrets.LLM3_BASE_URL }}
+          LLM3_MODEL: ${{ secrets.LLM3_MODEL }}
           R2_PUBLIC_BASE: ${{ secrets.R2_PUBLIC_BASE }}
           TZ_OFFSET: "8"
         run: node report/src/generate.mjs ${{ github.event.inputs.date && format('--date {0}', github.event.inputs.date) || '' }}
