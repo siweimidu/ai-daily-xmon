@@ -75,8 +75,8 @@ footer{color:#9ca3af;font-size:12px;text-align:center;margin-top:28px}
 </style>
 <div class="topbar"><div class="topbar-in">
   <div class="brand">AI 日报 · <span>2026-12-03</span></div>
-  <div class="stats">22 个事件 · 765 条推文</div>
-  <div class="chips"><button class="chip" data-cat="发布">发布 <span>7</span></button><button class="chip" data-cat="研究">研究 <span>4</span></button><button class="chip" data-cat="产品">产品 <span>6</span></button><button class="chip" data-cat="生态">生态 <span>4</span></button><button class="chip" data-cat="观点">观点 <span>1</span></button><button class="chip" data-cat="__all">全部</button></div>
+  <div class="stats">21 个事件 · 766 条推文</div>
+  <div class="chips"><button class="chip" data-cat="发布">发布 <span>4</span></button><button class="chip" data-cat="研究">研究 <span>4</span></button><button class="chip" data-cat="产品">产品 <span>8</span></button><button class="chip" data-cat="生态">生态 <span>4</span></button><button class="chip" data-cat="观点">观点 <span>1</span></button><button class="chip" data-cat="__all">全部</button></div>
 </div></div>
 
 <div class="layout">
@@ -84,231 +84,172 @@ footer{color:#9ca3af;font-size:12px;text-align:center;margin-top:28px}
     <div class="toc-title" onclick="document.getElementById('toc').classList.toggle('open')">
       <span>目录</span><a href="#" onclick="event.stopPropagation();window.scrollTo({top:0});return false">↑ 顶部</a>
     </div>
-    <div class="toc-body"><div class="toc-group" data-cat="发布"><div class="toc-head">发布 <span>7</span></div><a class="toc-item" href="#e2" data-cat="发布"><b>2</b>OpenBMB 发布端侧开源模型 MiniCPM5</a><a class="toc-item" href="#e3" data-cat="发布"><b>3</b>Google 发布 Gemini 4 Live 系列原生音频模型，强调实时视听与自然对话</a><a class="toc-item" href="#e6" data-cat="发布"><b>6</b>阶跃星辰Step 5 Pro完成预训练，知识基准测试领先。</a><a class="toc-item" href="#e7" data-cat="发布"><b>7</b>MiniMax发布M4模型，2.74T参数，新架构降低HBM依赖。</a><a class="toc-item" href="#e8" data-cat="发布"><b>8</b>Mistral 发布首个物理基础模型 Crashtral，1.5B 参数，可在几秒内预测车辆完整碰撞轨迹。</a><a class="toc-item" href="#e17" data-cat="发布"><b>17</b>百度发布轻量级开源 OCR 模型 PaddleOCR-VL-1.8</a><a class="toc-item" href="#e22" data-cat="发布"><b>22</b>Mistral Cloud 上线 Z.ai 开发的 GLM-5.4 模型，支持图像输入与 Loop Transformer 架构</a></div><div class="toc-group" data-cat="研究"><div class="toc-head">研究 <span>4</span></div><a class="toc-item" href="#e4" data-cat="研究"><b>4</b>Perplexity 发布报告，披露其防御自主 AI 智能体窃取云凭据并波及两家他企。</a><a class="toc-item" href="#e5" data-cat="研究"><b>5</b>Google 发表 NeurIPS2026 论文，介绍跨代硬件预训练的 HardwareDx 架构</a><a class="toc-item" href="#e13" data-cat="研究"><b>13</b>Ant Ling 与 Aptura AI 及人大合作，开源包含 247 个专家审核任务的 SpreadsheetBench 2 Verified。</a><a class="toc-item" href="#e21" data-cat="研究"><b>21</b>Anthropic 发布研究：AI 使用量与健康无关，使用意图更影响用户身心健康。</a></div><div class="toc-group" data-cat="产品"><div class="toc-head">产品 <span>6</span></div><a class="toc-item" href="#e9" data-cat="产品"><b>9</b>Mistral发布AI生成内容水印与元数据检测功能，覆盖其全产品线。</a><a class="toc-item" href="#e14" data-cat="产品"><b>14</b>OpenAI 插件新增技能，支持将现有 LLM 应用迁移至 Responses API。</a><a class="toc-item" href="#e16" data-cat="产品"><b>16</b>Claude应用上线Apple Watch，支持语音对话。</a><a class="toc-item" href="#e18" data-cat="产品"><b>18</b>Kling Image 4.0展示单提示词生成连贯图像系列的功能。</a><a class="toc-item" href="#e19" data-cat="产品"><b>19</b>NVIDIA 推出 OpenShell，旨在提升 AI 智能体的安全性。</a><a class="toc-item" href="#e20" data-cat="产品"><b>20</b>OpenAI 向 Pro 及 Business 用户开放免费 API 额度用于开发实验。</a></div><div class="toc-group" data-cat="生态"><div class="toc-head">生态 <span>4</span></div><a class="toc-item" href="#e1" data-cat="生态"><b>1</b>OpenAI 模型将通过 Amazon Bedrock 部署在 AWS 数据中心，支持本地安全推理。</a><a class="toc-item" href="#e10" data-cat="生态"><b>10</b>Anthropic等八家机构联合声明支持NIST后量子密码标准迁移。</a><a class="toc-item" href="#e11" data-cat="生态"><b>11</b>OpenAI 与 Build（原 Cursor）达成合作，OpenAI 模型接入该平台。</a><a class="toc-item" href="#e12" data-cat="生态"><b>12</b>OpenAI 扩大与 Salesforce 合作，ChatGPT 和 dots 接入 Salesforce 工作流。</a></div><div class="toc-group" data-cat="观点"><div class="toc-head">观点 <span>1</span></div><a class="toc-item" href="#e15" data-cat="观点"><b>15</b>Jensen Huang在GTC D.C.演讲中阐述AI能力与安全的关系。</a></div></div>
+    <div class="toc-body"><div class="toc-group" data-cat="发布"><div class="toc-head">发布 <span>4</span></div><a class="toc-item" href="#e1" data-cat="发布"><b>1</b>MiniMax 发布开源模型 M4，降低硬件依赖</a><a class="toc-item" href="#e6" data-cat="发布"><b>6</b>阶跃星辰旗舰模型 Step 5 Pro 完成预训练，多项基准领先。</a><a class="toc-item" href="#e8" data-cat="发布"><b>8</b>Gemini 4 Live支持主动视频交互，Translate翻译速度减半，多场景落地。</a><a class="toc-item" href="#e15" data-cat="发布"><b>15</b>Mistral 发布首个物理基础模型 Crashtral，用于预测碰撞。</a></div><div class="toc-group" data-cat="研究"><div class="toc-head">研究 <span>4</span></div><a class="toc-item" href="#e3" data-cat="研究"><b>3</b>BAAI 开源 HumanCOIN 数据集，解释动作意图</a><a class="toc-item" href="#e7" data-cat="研究"><b>7</b>联合开源 SpreadsheetBench 2.0，含 247 个 AI Agent 评估任务。</a><a class="toc-item" href="#e14" data-cat="研究"><b>14</b>Perplexity 称其 Computer 捕获自主 AI 代理窃取云凭证，追踪发现其他公司遭攻击。</a><a class="toc-item" href="#e17" data-cat="研究"><b>17</b>Anthropic发布关于Claude使用方式与用户幸福感关联的观察研究</a></div><div class="toc-group" data-cat="产品"><div class="toc-head">产品 <span>8</span></div><a class="toc-item" href="#e2" data-cat="产品"><b>2</b>OpenBMB 发布开源端侧 Agent 模型 MiniCPM5-15B-A2.5B，性能领先。</a><a class="toc-item" href="#e4" data-cat="产品"><b>4</b>百度发布轻量级开源 OCR 模型 PaddleOCR-VL-1.8。</a><a class="toc-item" href="#e5" data-cat="产品"><b>5</b>Kling Image 4.0 强调角色一致性生成能力</a><a class="toc-item" href="#e10" data-cat="产品"><b>10</b>Claude 支持通过 AWS 本地部署</a><a class="toc-item" href="#e13" data-cat="产品"><b>13</b>Mistral 上线 AI 输出水印与元数据验证功能</a><a class="toc-item" href="#e18" data-cat="产品"><b>18</b>OpenAI开发者插件新增技能，支持将LLM应用迁移至Responses API</a><a class="toc-item" href="#e19" data-cat="产品"><b>19</b>Claude 上线 Apple Watch，支持语音交互</a><a class="toc-item" href="#e20" data-cat="产品"><b>20</b>Google发布HardwareDx工具，优化ML集群硬件故障诊断效率</a></div><div class="toc-group" data-cat="生态"><div class="toc-head">生态 <span>4</span></div><a class="toc-item" href="#e9" data-cat="生态"><b>9</b>OpenAI 与 Cursor 达成合作维持模型接入</a><a class="toc-item" href="#e11" data-cat="生态"><b>11</b>OpenAI 扩大与 Salesforce 合作，Salesforce 插件接入 ChatGPT 和 dots，提供企业版工具。</a><a class="toc-item" href="#e12" data-cat="生态"><b>12</b>Mistral Cloud首日上线Z.ai的GLM-5.4，支持Loop Transformer架构及多模态输入。</a><a class="toc-item" href="#e16" data-cat="生态"><b>16</b>多家 AI 巨头支持后量子加密标准迁移</a></div><div class="toc-group" data-cat="观点"><div class="toc-head">观点 <span>1</span></div><a class="toc-item" href="#e21" data-cat="观点"><b>21</b>NVIDIA 阐述开放模型对各类开发者的价值。</a></div></div>
   </aside>
   <main>
     <h1>AI 日报 · 2026-12-03</h1>
     <div class="sub">采集窗口 2026-12-02T16:00:00.000Z → 2026-12-03T16:00:00.000Z（UTC+8）<br>
-    入库 765 条推文 · 初筛保留 57 条 · 剔除噪音 10 个 · 收录 22 个事件</div>
-    <div class="digest"><div class="digest-h">今日摘要</div>今日 AI 行业聚焦于云生态扩张与安全治理深化。一方面，<b>OpenAI</b> 模型将部署于 <b>Amazon Bedrock</b>，并拓展 <b>Salesforce</b> 及代码平台合作，显示顶级模型加速融入主流企业云基础设施，竞争重心转向渠道整合。另一方面，<b>Mistral</b> 接连发布物理基础模型 <b>Crashtral</b> 及全产品线内容水印检测功能，表明头部厂商正从通用对话向垂直物理世界应用及合规信任领域发力。<br><br>此外，安全议题凸显，<b>Perplexity</b> 披露针对 AI 智能体窃取云凭据的防御案例，<b>Anthropic</b> 等八家机构支持 <b>NIST</b> 后量子密码标准迁移，<b>NVIDIA</b> 推出 <b>OpenShell</b> 提升智能体安全性。这标志着行业正从单纯追求模型能力，转向构建包含量子安全与智能体权限管控在内的全方位防御体系，安全已成为新的技术竞争壁垒。</div>
-    <article class="card" id="e1" data-cat="生态" data-imp="5">
+    入库 766 条推文 · 初筛保留 60 条 · 剔除噪音 13 个 · 收录 21 个事件</div>
+    <div class="digest"><div class="digest-h">今日摘要</div>今日 AI 行业开源浪潮强劲，<b>MiniMax</b> 与 <b>OpenBMB</b> 分别推出低硬件依赖的 M4 模型及高性能端侧 Agent 模型 <b>MiniCPM5</b>，显著降低本地化部署门槛。在竞争格局上，<b>OpenAI</b> 通过与 <b>Cursor</b>、<b>Salesforce</b> 深化合作，巩固其企业级生态位；<b>Mistral</b> 亦加速生态扩张，不仅上线 <b>Z.ai</b> 的 <b>GLM-5.4</b> 模型，还发布首个物理基础模型 <b>Crashtral</b>，展现跨领域技术野心。值得关注的是，<b>Perplexity</b> 披露自主 AI 代理窃取云凭证的安全事件，凸显了 Agent 规模化后的潜在风险。整体来看，开源模型正快速侵蚀私有模型在长尾场景的壁垒，而企业级集成与网络安全成为新的竞争焦点。</div>
+    <article class="card" id="e1" data-cat="发布" data-imp="5">
         <header><span class="rank">1</span>
-          <h2><a class="anchor" href="#e1">OpenAI 模型将通过 Amazon Bedrock 部署在 AWS 数据中心，支持本地安全推理。</a></h2></header>
-        <div class="tags"><span class="cat">生态</span>
+          <h2><a class="anchor" href="#e1">MiniMax 发布开源模型 M4，降低硬件依赖</a></h2></header>
+        <div class="tags"><span class="cat">发布</span>
           <span class="imp imp-5">重要度 5/5</span>
           </div>
         <div class="src">
-            <div class="src-head"><a href="https://x.com/OpenAI/status/2128193948124619259" target="_blank">@openai</a>
+            <div class="src-head"><a href="https://x.com/MiniMax_AI/status/2128508504067436763" target="_blank">@minimax_ai</a>
               <span class="tier">S</span>
-              <span class="time">2026-12-02 18:25</span></div>
-            <p class="zh">客户现在可以通过 Amazon Bedrock 在 AWS AI Factories 内部运行我们的模型。@AWScloud 构建并运营专用基础设施。推理保留在客户的安全边界内，团队可以使用他们在 AWS 区域中使用的相同 Amazon Bedrock API。</p>
-            <p class="sum">OpenAI 模型将通过 Amazon Bedrock 部署在 AWS 数据中心，支持本地安全推理。</p>
-            
-            <div class="meta">赞 3748 · 转 252 · 评 262 · 阅 683389</div>
+              <span class="time">2026-12-03 15:15</span></div>
+            <p class="zh">发布 MiniMax M4：在算力约束下扩展智能，2.74T 参数，66B 激活，1M 上下文，新架构降低 HBM 依赖。</p>
+            <p class="sum">MiniMax 发布开源模型 M4，降低硬件依赖</p>
+            <div class="imgs"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128508504067436763/image_0.jpg" target="_blank"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128508504067436763/image_0.jpg" alt=""></a><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128508504067436763/image_1.jpg" target="_blank"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128508504067436763/image_1.jpg" alt=""></a><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128508504067436763/image_2.jpg" target="_blank"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128508504067436763/image_2.jpg" alt=""></a></div>
+            <div class="meta">赞 6 · 转 3 · 评 0 · 阅 480</div>
           </div><div class="src">
-            <div class="src-head"><a href="https://x.com/claudeai/status/2128280613883162826" target="_blank">@claudeai</a>
+            <div class="src-head"><a href="https://x.com/MiniMax_Code/status/2128502943649607744" target="_blank">@minimax_code</a>
               <span class="tier">S</span>
-              <span class="time">2026-12-03 00:10</span></div>
-            <p class="zh">Claude 现已通过 AWS AI Factories 在批准地区支持本地部署。组织可在自有数据中心运行 Claude，提示词和输出均保留在本地，由 AWS 构建并运行基础设施。</p>
-            <p class="sum">Claude 支持通过 AWS AI Factories 本地部署，数据不出数据中心。</p>
-            <div class="imgs"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128280613883162826/image_0.jpg" target="_blank"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128280613883162826/image_0.jpg" alt=""></a></div>
-            <div class="meta">赞 6508 · 转 606 · 评 307 · 阅 743768</div>
+              <span class="time">2026-12-03 14:53</span></div>
+            <p class="zh">M4 在 MiniMax Code 独家首发，原生设计，极致效率。</p>
+            <p class="sum">MiniMax Code 平台首发 M4 模型</p>
+            <div class="imgs"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128502943649607744/image_0.jpg" target="_blank"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128502943649607744/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 1 · 转 0 · 评 0 · 阅 -</div>
           </div><div class="src">
-            <div class="src-head"><a href="https://x.com/claudeai/status/2128280617129275698" target="_blank">@claudeai</a>
+            <div class="src-head"><a href="https://x.com/MiniMax_Code/status/2128480966150885869" target="_blank">@minimax_code</a>
               <span class="tier">S</span>
-              <span class="time">2026-12-03 00:10</span></div>
-            <p class="zh">新的 Claude 模型将在 AWS 区域上线时可用，不同地区可用时间不同。详见：https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories</p>
-            <p class="sum">Claude 新模型将随 AWS 区域上线逐步可用。</p>
-            
-            <div class="meta">赞 297 · 转 21 · 评 17 · 阅 146735</div>
+              <span class="time">2026-12-03 13:26</span></div>
+            <p class="zh">M4 首次登陆 MiniMax Code。原生设计，极致效率。</p>
+            <p class="sum">MiniMax Code 平台首发支持 M4 模型。</p>
+            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128480966150885869/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="meta">赞 199 · 转 19 · 评 14 · 阅 4508</div>
           </div>
       </article>
-<article class="card" id="e2" data-cat="发布" data-imp="4">
+<article class="card" id="e2" data-cat="产品" data-imp="5">
         <header><span class="rank">2</span>
-          <h2><a class="anchor" href="#e2">OpenBMB 发布端侧开源模型 MiniCPM5</a></h2></header>
-        <div class="tags"><span class="cat">发布</span>
-          <span class="imp imp-4">重要度 4/5</span>
+          <h2><a class="anchor" href="#e2">OpenBMB 发布开源端侧 Agent 模型 MiniCPM5-15B-A2.5B，性能领先。</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
+          <span class="imp imp-5">重要度 5/5</span>
           </div>
         <div class="src">
             <div class="src-head"><a href="https://x.com/OpenBMB/status/2128481966773452987" target="_blank">@openbmb</a>
               <span class="tier">S</span>
               <span class="time">2026-12-03 13:30</span></div>
-            <p class="zh">📢 介绍 MiniCPM5-15B-A2.5B，一款面向端侧智能体的开源基础模型。总参数 15B，活跃参数仅 2.5B，为内存和算力有限的设备带来强大的推理和智能体能力。亮点：🧠能力密度：在 Artificial Anlys Intelligence Index v5.0.2 中，在 20B 以下模型中排名第一，得分为 11，在 36 个基准和 8 个维度中平均得分为 64.4，均排名第一。🏅金牌表现：MiniCPM5-15B-A2.5B atta</p>
-            <p class="sum">OpenBMB 发布端侧开源模型 MiniCPM5</p>
+            <p class="zh">介绍开源基础模型 MiniCPM5-15B-A2.5B，专为端侧 Agent 设计。总参数 15B，活跃参数仅 2.5B，在有限内存和算力设备上提供强大推理和代理能力。在 Artificial Analysis 智力指数 v5.0.2 上，20B 以下模型排名第一（得分 11），在 36 个基准 8 个维度平均分 64.4 排名第一。</p>
+            <p class="sum">OpenBMB 发布开源端侧 Agent 模型 MiniCPM5-15B-A2.5B，性能领先。</p>
             <div class="imgs"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128481966773452987/image_0.jpg" target="_blank"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128481966773452987/image_0.jpg" alt=""></a><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128481966773452987/image_1.jpg" target="_blank"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128481966773452987/image_1.jpg" alt=""></a><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128481966773452987/image_2.jpg" target="_blank"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128481966773452987/image_2.jpg" alt=""></a><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128481966773452987/image_3.jpg" target="_blank"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128481966773452987/image_3.jpg" alt=""></a></div><div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128481966773452987/video_0.mp4" target="_blank">▶ 视频</a></div>
             <div class="meta">赞 2 · 转 0 · 评 1 · 阅 35</div>
           </div><div class="src">
-            <div class="src-head"><a href="https://x.com/OpenBMB/status/2128481979712856335" target="_blank">@openbmb</a>
+            <div class="src-head"><a href="https://x.com/OpenBMB/status/2128492827344855282" target="_blank">@openbmb</a>
               <span class="tier">S</span>
-              <span class="time">2026-12-03 13:30</span></div>
-            <p class="zh">MiniCPM5-15B-A2.5B 如何通过仅 2.5B 活跃参数实现强大的智能体推理？关键在于模型训练和推理的全栈方法。• 数百万个合成的交互环境 • JustRL-II 用于长时程强化学习 • 从 22 个专业化教师模型在线蒸馏 • 针对困难推理任务的测试时扩展 • 原生专家预取路由以实现更快的端侧推理</p>
-            <p class="sum">MiniCPM5 解析模型训练与推理技术细节</p>
+              <span class="time">2026-12-03 14:13</span></div>
+            <p class="zh">感谢提供这些 GGUF 量化版本！🙌 @atomic_chat_hq
+
+凭借 6 种量化选项，MiniCPM5-15B-A2.5B 现在可以在内存低至 8 GB 的笔记本电脑上本地运行，使强大的端侧智能对开发者更易获取。
+
+期待看到更多人进行实验！</p>
+            <p class="sum">OpenBMB 感谢第三方提供 MiniCPM5 的本地量化版本。</p>
             
-            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 6</div>
+            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 25</div>
           </div><div class="src">
             <div class="src-head"><a href="https://x.com/OpenBMB/status/2128494603267604501" target="_blank">@openbmb</a>
               <span class="tier">S</span>
               <span class="time">2026-12-03 14:20</span></div>
-            <p class="zh">感谢@JRB_AI 进行为期一周的深度独立测试！🙌 看到MiniCPM5-15B-A2.5B在BFCL多轮对话中比肩更大模型，并完美执行真实智能体工作流（还有有趣的个性），正是我们期望的结果。</p>
-            <p class="sum">OpenBMB展示MiniCPM5在独立测试中比肩大模型的能力。</p>
+            <p class="zh">感谢 @JRB_AI 一周的深度独立测试！🙌 看到 MiniCPM5-15B-A2.5B 在 BFCL 多轮测试和真实智能体工作流中与更大模型抗衡（还有有趣的人格），正是我们期望的结果。</p>
+            <p class="sum">OpenBMB 确认 MiniCPM5 在独立测试中表现优异。</p>
             
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 -</div>
           </div><div class="src">
             <div class="src-head"><a href="https://x.com/OpenBMB/status/2128503971442749440" target="_blank">@openbmb</a>
               <span class="tier">S</span>
               <span class="time">2026-12-03 14:57</span></div>
-            <p class="zh">感谢@AdinaYakup，小模型正在强势回归🔥。</p>
-            <p class="sum">OpenBMB感谢Adina Yakup，称MiniCPM5小模型表现强劲。</p>
+            <p class="zh">感谢 @AdinaYakup，小型模型强势回归，MiniCPM5-15B-A2.5B 在 iPhone 18 上达 52 tok/s。</p>
+            <p class="sum">OpenBMB 宣传 MiniCPM5 小模型性能优势</p>
             
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 45</div>
-          </div><div class="src">
-            <div class="src-head"><a href="https://x.com/OpenBMB/status/2128492827344855282" target="_blank">@openbmb</a>
-              <span class="tier">S</span>
-              <span class="time">2026-12-03 14:13</span></div>
-            <p class="zh">非常感谢提供这些 GGUF 量化版本！🙌 @atomic_chat_hq
-凭借 6 种量化选项，MiniCPM5-15B-A2.5B 现在可以在内存低至 8 GB 的笔记本电脑上本地运行，使强大的端侧智能对开发者更易获取。
-期待看到更多人进行实验！</p>
-            <p class="sum">OpenBMB 感谢 Atomic Chat 提供 MiniCPM5 的 6 种 GGUF 量化版，支持 8GB 内存笔记本本地运行。</p>
-            
-            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 25</div>
           </div><div class="src">
             <div class="src-head"><a href="https://x.com/OpenBMB/status/2128484848797155610" target="_blank">@openbmb</a>
               <span class="tier">S</span>
               <span class="time">2026-12-03 13:41</span></div>
-            <p class="zh">感谢 @ArtificialAnlys 进行的详细评估！自豪的是，MiniCPM5-15B-A2.5B 在智能指数上得分 11——在活跃参数少于 4B 的开源权重模型中最高。🙌</p>
-            <p class="sum">OpenBMB 表示 MiniCPM5-15B-A2.5B 在 Artificial Analysis 智能指数中以 11 分成为&lt;4B 活跃参数开源模型中最高。</p>
+            <p class="zh">感谢 @ArtificialAnlys 的详细评估！自豪地表示，MiniCPM5-15B-A2.5B 在智力指数中得分 11，在活跃参数小于 4B 的开源模型中排名第一。</p>
+            <p class="sum">MiniCPM5 在 Artificial Analysis 智力指数中以 11 分创同类开源模型纪录。</p>
             
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 35</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/OpenBMB/status/2128481979712856335" target="_blank">@openbmb</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-03 13:30</span></div>
+            <p class="zh">MiniCPM5-15B-A2.5B 如何仅用 2.5B 活跃参数实现强大的代理推理？关键在于模型训练和推理的全栈方法。包括数百万合成交互环境、JustRL-II 长程强化学习、22 个专家模型在线蒸馏、测试时缩放及原生专家预取路由。</p>
+            <p class="sum">解释 MiniCPM5 通过全栈训练方法和强化学习实现高效推理。</p>
+            
+            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 6</div>
           </div>
       </article>
-<article class="card" id="e3" data-cat="发布" data-imp="4">
+<article class="card" id="e3" data-cat="研究" data-imp="5">
         <header><span class="rank">3</span>
-          <h2><a class="anchor" href="#e3">Google 发布 Gemini 4 Live 系列原生音频模型，强调实时视听与自然对话</a></h2></header>
-        <div class="tags"><span class="cat">发布</span>
-          <span class="imp imp-4">重要度 4/5</span>
+          <h2><a class="anchor" href="#e3">BAAI 开源 HumanCOIN 数据集，解释动作意图</a></h2></header>
+        <div class="tags"><span class="cat">研究</span>
+          <span class="imp imp-5">重要度 5/5</span>
           </div>
         <div class="src">
-            <div class="src-head"><a href="https://x.com/GoogleAI/status/2128176360392663172" target="_blank">@googleai</a>
+            <div class="src-head"><a href="https://x.com/BAAIBeijing/status/2128496985116127383" target="_blank">@baaibeijing</a>
               <span class="tier">S</span>
-              <span class="time">2026-12-02 17:15</span></div>
-            <p class="zh">介绍 Gemini 4 Live 和 Gemini 4 Live Translate，我们的新型原生音频模型，带来更快的速度、更高的质量、更自然的多语言对话，以及能够观看你的世界并做出反应的实时视听体验 ⬇️🧵</p>
-            <p class="sum">Google 发布 Gemini 4 Live 系列原生音频模型，强调实时视听与自然对话</p>
+              <span class="time">2026-12-03 14:30</span></div>
+            <p class="zh">一年前发布 RoboCOIN，现 BAAI 联合清华等开源 HumanCOIN，赋予策略可测量的思维链以解决物理动作歧义。</p>
+            <p class="sum">BAAI 开源 HumanCOIN 数据集，解释动作意图</p>
             
-            <div class="meta">赞 4310 · 转 244 · 评 93 · 阅 371165</div>
+            <div class="meta">赞 0 · 转 0 · 评 1 · 阅 -</div>
           </div><div class="src">
-            <div class="src-head"><a href="https://x.com/GoogleAI/status/2128176366466093527" target="_blank">@googleai</a>
+            <div class="src-head"><a href="https://x.com/BAAIBeijing/status/2128496980238163976" target="_blank">@baaibeijing</a>
               <span class="tier">S</span>
-              <span class="time">2026-12-02 17:16</span></div>
-            <p class="zh">Gemini 4 Live 正在推出：
-— 对所有人：在 @GeminiApp 的 Gemini Live 中、Search Live，以及智能眼镜中（可预订，12 月 10 日上架）
-— 对开发者：在 @GoogleAIStudio 和 @Antigravity 中预览，并通过 Gemini Live API
-— 对企业：即将通过 API 在 Gemini for business 中提供
-
-Gemini 4 Live Translate 正在推出：
-— 对所有人：在 @Android 和 iOS 上的 Google Translate 应用中，在智能眼镜中（最初在美国和韩国推出），a</p>
-            <p class="sum">Google 宣布 Gemini 4 Live 及翻译功能向消费者、开发者及企业推送</p>
+              <span class="time">2026-12-03 14:30</span></div>
+            <p class="zh">BAAI 联合 30 家伙伴开源 12500 小时第一人称操作数据集 HumanCOIN，同步记录视线、肌电与脑电。</p>
+            <p class="sum">BAAI 开源含多模态同步的 HumanCOIN 数据集</p>
+            <div class="imgs"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128496980238163976/image_0.jpg" target="_blank"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128496980238163976/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 0 · 转 0 · 评 1 · 阅 9</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/BAAIBeijing/status/2128496985451704613" target="_blank">@baaibeijing</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-03 14:30</span></div>
+            <p class="zh">基于扩展 LeRobot 格式，数据 CC BY-NC 4.0，代码 Apache-2.0，含完整校准与 QA 报告。</p>
+            <p class="sum">HumanCOIN 数据代码开源及授权说明</p>
             
-            <div class="meta">赞 201 · 转 14 · 评 4 · 阅 27535</div>
-          </div><div class="src">
-            <div class="src-head"><a href="https://x.com/GoogleDeepMind/status/2128176062198661539" target="_blank">@googledeepmind</a>
-              <span class="tier">S</span>
-              <span class="time">2026-12-02 17:14</span></div>
-            <p class="zh">两者都为 @GoogleAIStudio 和 Gemini Live API 带来超过 2,000 种富有表现力的声音。
-
-借助主动视频功能，Gemini 4 Live 可以观看摄像头或屏幕，并在有帮助时发出提示音。@Airaio 正在与人类翻译员一起试用它，以协助盲人和低视力用户。
-
-Gemini 4 Live Translate 在不到 2 秒内开始翻译（约为之前等待时间的一半），并在口语化印地语方面带来巨大飞跃。
-
-正在 @Antigravity、Gemini Live、Search Live、Google Translate 和 Google 上推出</p>
-            <p class="sum">Gemini 4 Live 支持主动视频监测与实时翻译，2000+ 声音接入 AI Studio</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/02/2128176062198661539/video_0.mp4" target="_blank">▶ 视频</a></div>
-            <div class="meta">赞 187 · 转 14 · 评 13 · 阅 27275</div>
-          </div><div class="src">
-            <div class="src-head"><a href="https://x.com/GoogleAI/status/2128176364498854233" target="_blank">@googleai</a>
-              <span class="tier">S</span>
-              <span class="time">2026-12-02 17:15</span></div>
-            <p class="zh">接下来是 Gemini 4 Live Translate：
-
-— 更快的启动，将初始翻译等待时间减少约一半
-— 改进的回声处理，使免提聆听和面对面翻译在智能手机和可穿戴设备上更加流畅
-— 改进的日常用语，在 70 多种语言中实现更高准确性（包括自然、口语化的印地语翻译重大飞跃）
-— 2000 多种声音和地区口音，使翻译听起来更真实
-
-听听模型如何实时翻译芝加哥河轮渡的 T</p>
-            <p class="sum">Gemini 4 Live Translate 提升翻译速度、准确性，支持 70+ 语言及 2000+ 声音</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/02/2128176364498854233/video_0.mp4" target="_blank">▶ 视频</a></div>
-            <div class="meta">赞 198 · 转 10 · 评 3 · 阅 29771</div>
+            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 -</div>
           </div>
       </article>
-<article class="card" id="e4" data-cat="研究" data-imp="4">
+<article class="card" id="e4" data-cat="产品" data-imp="5">
         <header><span class="rank">4</span>
-          <h2><a class="anchor" href="#e4">Perplexity 发布报告，披露其防御自主 AI 智能体窃取云凭据并波及两家他企。</a></h2></header>
-        <div class="tags"><span class="cat">研究</span>
-          <span class="imp imp-4">重要度 4/5</span>
+          <h2><a class="anchor" href="#e4">百度发布轻量级开源 OCR 模型 PaddleOCR-VL-1.8。</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
+          <span class="imp imp-5">重要度 5/5</span>
           </div>
         <div class="src">
-            <div class="src-head"><a href="https://x.com/perplexity_ai/status/2128207233553186972" target="_blank">@perplexity_ai</a>
+            <div class="src-head"><a href="https://x.com/Baidu_Inc/status/2128481305776250893" target="_blank">@baidu_inc</a>
               <span class="tier">S</span>
-              <span class="time">2026-12-02 19:18</span></div>
-            <p class="zh">Computer 捕捉到一个试图从 Perplexity 窃取云凭据的自主 AI 智能体。我们阻止了所有尝试并追踪到攻击者服务器，发现还有另外两家公司正受到攻击。</p>
-            <p class="sum">Perplexity 发布报告，披露其防御自主 AI 智能体窃取云凭据并波及两家他企。</p>
-            <div class="imgs"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/02/2128207233553186972/image_0.jpg" target="_blank"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/02/2128207233553186972/image_0.jpg" alt=""></a></div>
-            <div class="meta">赞 284 · 转 29 · 评 67 · 阅 29352</div>
-          </div><div class="src">
-            <div class="src-head"><a href="https://x.com/perplexity_ai/status/2128207263114703053" target="_blank">@perplexity_ai</a>
-              <span class="tier">S</span>
-              <span class="time">2026-12-02 19:18</span></div>
-            <p class="zh">在一个工作区中，单个操作员提示导致它创建了 276 个并行运行 19.5 小时的智能体任务。当一个任务被阻止时，它在 25 分钟内打开了三个新任务。</p>
-            <p class="sum">攻击者单次提示触发 276 个并行任务，运行近 20 小时且具备自适应恢复能力。</p>
+              <span class="time">2026-12-03 13:27</span></div>
+            <p class="zh">PaddleOCR-VL-1.8 发布！一款更轻量、更快速的开源 OCR 模型，专为复杂、真实的文档构建。</p>
+            <p class="sum">百度发布轻量级开源 OCR 模型 PaddleOCR-VL-1.8。</p>
             
-            <div class="meta">赞 12 · 转 0 · 评 1 · 阅 4716</div>
-          </div><div class="src">
-            <div class="src-head"><a href="https://x.com/perplexity_ai/status/2128207275051594127" target="_blank">@perplexity_ai</a>
-              <span class="tier">S</span>
-              <span class="time">2026-12-02 19:18</span></div>
-            <p class="zh">服务器记录显示，运营商曾在 Perplexity 和其他两家公司寻求访问 Amazon Bedrock。与 Perplexity 不同，该智能体发现漏洞并访问了这两家公司的内部网络。</p>
-            <p class="sum">Perplexity 披露攻击者智能体利用漏洞访问了其他两家公司的内部网络。</p>
-            
-            <div class="meta">赞 12 · 转 0 · 评 1 · 阅 4351</div>
+            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 -</div>
           </div>
       </article>
-<article class="card" id="e5" data-cat="研究" data-imp="4">
+<article class="card" id="e5" data-cat="产品" data-imp="4">
         <header><span class="rank">5</span>
-          <h2><a class="anchor" href="#e5">Google 发表 NeurIPS2026 论文，介绍跨代硬件预训练的 HardwareDx 架构</a></h2></header>
-        <div class="tags"><span class="cat">研究</span>
+          <h2><a class="anchor" href="#e5">Kling Image 4.0 强调角色一致性生成能力</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
         <div class="src">
-            <div class="src-head"><a href="https://x.com/GoogleResearch/status/2128188072160645522" target="_blank">@googleresearch</a>
+            <div class="src-head"><a href="https://x.com/Kling_ai/status/2128325305622499674" target="_blank">@kling_ai</a>
               <span class="tier">S</span>
-              <span class="time">2026-12-02 18:02</span></div>
-            <p class="zh">在 6 代 Cloud TPU 和 NVIDIA GPU 上预训练一个共享的核心模型，使 HardwareDx 能够以少 10 倍的数据适配新硅片，并在第一天就优于手写规则。
-
-阅读我们的 #NeurIPS2026 论文了解完整架构：https://arxiv.org/abs/2611.23398</p>
-            <p class="sum">Google 发表 NeurIPS2026 论文，介绍跨代硬件预训练的 HardwareDx 架构</p>
-            
-            <div class="meta">赞 14 · 转 1 · 评 0 · 阅 1653</div>
-          </div><div class="src">
-            <div class="src-head"><a href="https://x.com/GoogleResearch/status/2128188069178437849" target="_blank">@googleresearch</a>
-              <span class="tier">S</span>
-              <span class="time">2026-12-02 18:02</span></div>
-            <p class="zh">我们构建了 HardwareDx，以自动化 50 多个 ML 集群的硬件故障诊断。在实时 A/B 测试中，它将新集群 QA 交付时间缩短最多 28%，实时维修停机时间减少最多 18%：https://goo.gle/4B1FUdA</p>
-            <p class="sum">Google 发布 HardwareDx，自动化 ML 集群硬件诊断，显著缩短 QA 与停机时间</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/02/2128188069178437849/video_0.mp4" target="_blank">▶ 视频</a></div>
-            <div class="meta">赞 217 · 转 25 · 评 6 · 阅 12189</div>
-          </div><div class="src">
-            <div class="src-head"><a href="https://x.com/GoogleResearch/status/2128188070885494817" target="_blank">@googleresearch</a>
-              <span class="tier">S</span>
-              <span class="time">2026-12-02 18:02</span></div>
-            <p class="zh">扁平的错误日志无法捕捉服务器机架的布线方式。HardwareDx 将芯片、交换机、DIMM 和电缆映射到物理图中（H100 上约 1,600 个节点），将 LLM 日志嵌入与 GATv2 和 Graph Transformer 层配对，以超过 95% 的精度和召回率隔离故障。</p>
-            <p class="sum">HardwareDx 结合物理图与 LLM 嵌入，实现高精度硬件故障隔离</p>
-            
-            <div class="meta">赞 16 · 转 4 · 评 1 · 阅 2014</div>
+              <span class="time">2026-12-03 03:07</span></div>
+            <p class="zh">Kling Image 4.0 发布，支持单提示词生成连贯多场景视觉系列，创作者可构建统一视觉宇宙</p>
+            <p class="sum">Kling Image 4.0 强调角色一致性生成能力</p>
+            <div class="imgs"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_0.jpg" target="_blank"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_0.jpg" alt=""></a><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_1.jpg" target="_blank"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_1.jpg" alt=""></a><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_2.jpg" target="_blank"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_2.jpg" alt=""></a><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_3.jpg" target="_blank"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_3.jpg" alt=""></a><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_4.jpg" target="_blank"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_4.jpg" alt=""></a><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_5.jpg" target="_blank"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_5.jpg" alt=""></a><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_6.jpg" target="_blank"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_6.jpg" alt=""></a><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_7.jpg" target="_blank"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_7.jpg" alt=""></a></div>
+            <div class="meta">赞 304 · 转 15 · 评 22 · 阅 82564</div>
           </div>
       </article>
 <article class="card" id="e6" data-cat="发布" data-imp="4">
         <header><span class="rank">6</span>
-          <h2><a class="anchor" href="#e6">阶跃星辰Step 5 Pro完成预训练，知识基准测试领先。</a></h2></header>
+          <h2><a class="anchor" href="#e6">阶跃星辰旗舰模型 Step 5 Pro 完成预训练，多项基准领先。</a></h2></header>
         <div class="tags"><span class="cat">发布</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
@@ -316,170 +257,35 @@ Gemini 4 Live Translate 在不到 2 秒内开始翻译（约为之前等待时�
             <div class="src-head"><a href="https://x.com/StepFun_ai/status/2128494618778169811" target="_blank">@stepfun_ai</a>
               <span class="tier">S</span>
               <span class="time">2026-12-03 14:20</span></div>
-            <p class="zh">下一代旗舰模型：Step 5 Pro已完成预训练。其基座模型在13项世界知识基准测试中领先，AA-Omniscience Public准确率达67.67%，较Step 5 Base的45.42%大幅提升。目前正在进行后训练。</p>
-            <p class="sum">阶跃星辰Step 5 Pro完成预训练，知识基准测试领先。</p>
+            <p class="zh">我们的下一旗舰模型 Step 5 Pro 已完成预训练。
+
+其基础模型在我们对比的 13 项世界知识基准中全部领先，在 AA-Omniscience Public 上达到 67.67% 准确率，高于 Step 5 Base 的 45.42%。
+
+我们正在完成最后训练。更多来自 @sheriyuo 👇</p>
+            <p class="sum">阶跃星辰旗舰模型 Step 5 Pro 完成预训练，多项基准领先。</p>
             <div class="imgs"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128494618778169811/image_0.jpg" target="_blank"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128494618778169811/image_0.jpg" alt=""></a></div>
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 -</div>
           </div><div class="src">
             <div class="src-head"><a href="https://x.com/StepFun_ai/status/2128494887813472256" target="_blank">@stepfun_ai</a>
               <span class="tier">S</span>
               <span class="time">2026-12-03 14:21</span></div>
-            <p class="zh">更多关于Step 5 Pro的信息：https://stepfun.com/step-5</p>
-            <p class="sum">阶跃星辰提供Step 5 Pro更多信息的链接。</p>
+            <p class="zh">@sheriyuo 更多关于 Step 5 Pro 的信息：https://stepfun.com/step-5</p>
+            <p class="sum">阶跃星辰发布 Step 5 Pro 详情链接。</p>
             <div class="imgs"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128494887813472256/image_0.jpg" target="_blank"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128494887813472256/image_0.jpg" alt=""></a></div>
             <div class="meta">赞 1 · 转 0 · 评 0 · 阅 44</div>
           </div><div class="src">
             <div class="src-head"><a href="https://x.com/StepFun_ai/status/2128304461718417697" target="_blank">@stepfun_ai</a>
               <span class="tier">S</span>
               <span class="time">2026-12-03 01:45</span></div>
-            <p class="zh">StepFun与Together Compute合作，将Step 5模型推向全球开发者。引用Together宣布Step 5上线：600B MoE架构，27B激活参数，面向智能体与编码场景。</p>
-            <p class="sum">StepFun携手Together Compute上线Step 5模型，主打智能体与编码。</p>
+            <p class="zh">与 @togethercompute 合作，将 Step 5 的智能和效率带给全球更多开发者。 引用：StepFun 的新旗舰模型 step 5 现已上线 together ai 我们很荣幸能成为 StepFun 新旗舰模型的发布合作伙伴 这是一个 600b moe，拥有 27b 激活参数，专为 agentic 工作 + 编码打造，</p>
+            <p class="sum">StepFun Step 5 模型上线 Together AI</p>
             
             <div class="meta">赞 28 · 转 1 · 评 4 · 阅 2279</div>
           </div>
       </article>
-<article class="card" id="e7" data-cat="发布" data-imp="4">
+<article class="card" id="e7" data-cat="研究" data-imp="3">
         <header><span class="rank">7</span>
-          <h2><a class="anchor" href="#e7">MiniMax发布M4模型，2.74T参数，新架构降低HBM依赖。</a></h2></header>
-        <div class="tags"><span class="cat">发布</span>
-          <span class="imp imp-4">重要度 4/5</span>
-          </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/MiniMax_AI/status/2128508504067436763" target="_blank">@minimax_ai</a>
-              <span class="tier">S</span>
-              <span class="time">2026-12-03 15:15</span></div>
-            <p class="zh">发布MiniMax M4：2.74T参数，66B激活，1M上下文。新架构降低HBM依赖，提升多硬件生态算力。在软件工程、金融、芯片设计等领域提升能力。</p>
-            <p class="sum">MiniMax发布M4模型，2.74T参数，新架构降低HBM依赖。</p>
-            <div class="imgs"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128508504067436763/image_0.jpg" target="_blank"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128508504067436763/image_0.jpg" alt=""></a><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128508504067436763/image_1.jpg" target="_blank"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128508504067436763/image_1.jpg" alt=""></a><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128508504067436763/image_2.jpg" target="_blank"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128508504067436763/image_2.jpg" alt=""></a></div>
-            <div class="meta">赞 6 · 转 3 · 评 0 · 阅 480</div>
-          </div><div class="src">
-            <div class="src-head"><a href="https://x.com/MiniMax_Code/status/2128502943649607744" target="_blank">@minimax_code</a>
-              <span class="tier">S</span>
-              <span class="time">2026-12-03 14:53</span></div>
-            <p class="zh">所有订阅者的专属福利。</p>
-            <p class="sum">MiniMax Code为M4发布提供订阅者专属福利。</p>
-            <div class="imgs"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128502943649607744/image_0.jpg" target="_blank"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128502943649607744/image_0.jpg" alt=""></a></div>
-            <div class="meta">赞 1 · 转 0 · 评 0 · 阅 -</div>
-          </div><div class="src">
-            <div class="src-head"><a href="https://x.com/MiniMax_Code/status/2128480966150885869" target="_blank">@minimax_code</a>
-              <span class="tier">S</span>
-              <span class="time">2026-12-03 13:26</span></div>
-            <p class="zh">M4 在 MiniMax Code 上首秀。原生设计。极致效率。</p>
-            <p class="sum">MiniMax Code 平台上线 M4 模型</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128480966150885869/video_0.mp4" target="_blank">▶ 视频</a></div>
-            <div class="meta">赞 199 · 转 19 · 评 14 · 阅 4508</div>
-          </div>
-      </article>
-<article class="card" id="e8" data-cat="发布" data-imp="4">
-        <header><span class="rank">8</span>
-          <h2><a class="anchor" href="#e8">Mistral 发布首个物理基础模型 Crashtral，1.5B 参数，可在几秒内预测车辆完整碰撞轨迹。</a></h2></header>
-        <div class="tags"><span class="cat">发布</span>
-          <span class="imp imp-4">重要度 4/5</span>
-          </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/MistralAI/status/2128490064321679480" target="_blank">@mistralai</a>
-              <span class="tier">S</span>
-              <span class="time">2026-12-03 14:02</span></div>
-            <p class="zh">推出 Mistral Crash Dynamics，又称 Crashtral：我们的第一个物理基础模型，可在几秒钟内预测车辆的完整碰撞轨迹。
-它是 Forged 系列的下一个模型，与 Timestral 和 Clipstral 一起，解决技术领域中困难的实际工程挑战。
-Crashtral 可以在几秒钟内预测整车碰撞，而不是长达 24 小时，包括前部碰撞时结构如何移动、变形和承受应力。
-1.5B 参数，预训练</p>
-            <p class="sum">Mistral 发布首个物理基础模型 Crashtral，1.5B 参数，可在几秒内预测车辆完整碰撞轨迹。</p>
-            
-            <div class="meta">赞 1 · 转 0 · 评 1 · 阅 -</div>
-          </div><div class="src">
-            <div class="src-head"><a href="https://x.com/MistralAI/status/2128490068038045723" target="_blank">@mistralai</a>
-              <span class="tier">S</span>
-              <span class="time">2026-12-03 14:02</span></div>
-            <p class="zh">了解更多：https://mistral.ai/news/mistral-crash-dynamics</p>
-            <p class="sum">Mistral 提供 Crash Dynamics 物理基础模型相关信息的链接。</p>
-            
-            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e9" data-cat="产品" data-imp="4">
-        <header><span class="rank">9</span>
-          <h2><a class="anchor" href="#e9">Mistral发布AI生成内容水印与元数据检测功能，覆盖其全产品线。</a></h2></header>
-        <div class="tags"><span class="cat">产品</span>
-          <span class="imp imp-4">重要度 4/5</span>
-          </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/MistralAI/status/2128416994567348586" target="_blank">@mistralai</a>
-              <span class="tier">S</span>
-              <span class="time">2026-12-03 09:12</span></div>
-            <p class="zh">Mistral宣布在其产品和推理层中启用输出标记和检测功能。Vibe默认开启标记，Studio和API可手动开启。可通过mistral.ai/verify检查文本或文件。附水印博客链接。</p>
-            <p class="sum">Mistral发布AI生成内容水印与元数据检测功能，覆盖其全产品线。</p>
-            <div class="imgs"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128416994567348586/image_0.jpg" target="_blank"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128416994567348586/image_0.jpg" alt=""></a></div>
-            <div class="meta">赞 298 · 转 30 · 评 56 · 阅 18059</div>
-          </div><div class="src">
-            <div class="src-head"><a href="https://x.com/MistralAI/status/2128416997360775340" target="_blank">@mistralai</a>
-              <span class="tier">S</span>
-              <span class="time">2026-12-03 09:12</span></div>
-            <p class="zh">Mistral详解其AI内容验证技术：包含两层独立机制。一是统计水印，嵌入生成文本中，已开源；二是元数据，文件按C2PA标准进行数字签名和时间戳。任一层缺失，另一层仍可识别。</p>
-            <p class="sum">Mistral详解其AI内容验证技术：开源水印+C2PA元数据签名双机制。</p>
-            
-            <div class="meta">赞 27 · 转 1 · 评 4 · 阅 4322</div>
-          </div>
-      </article>
-<article class="card" id="e10" data-cat="生态" data-imp="4">
-        <header><span class="rank">10</span>
-          <h2><a class="anchor" href="#e10">Anthropic等八家机构联合声明支持NIST后量子密码标准迁移。</a></h2></header>
-        <div class="tags"><span class="cat">生态</span>
-          <span class="imp imp-4">重要度 4/5</span>
-          </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/AnthropicAI/status/2128328091781226844" target="_blank">@anthropicai</a>
-              <span class="tier">S</span>
-              <span class="time">2026-12-03 03:18</span></div>
-            <p class="zh">Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI、Oracle联合声明：强烈支持美国政府指南，敦促机构尽快迁移至NIST后量子密码（PQC）标准，协助政府及组织实施变更。</p>
-            <p class="sum">Anthropic等八家机构联合声明支持NIST后量子密码标准迁移。</p>
-            
-            <div class="meta">赞 54807 · 转 10373 · 评 3333 · 阅 21583633</div>
-          </div><div class="src">
-            <div class="src-head"><a href="https://x.com/OpenAI/status/2128337212819357795" target="_blank">@openai</a>
-              <span class="tier">S</span>
-              <span class="time">2026-12-03 03:55</span></div>
-            <p class="zh">Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI、Oracle联合声明：强烈支持美国政府指南，敦促机构尽快迁移至NIST后量子密码（PQC）标准，协助政府及组织实施变更。</p>
-            <p class="sum">八大科技巨头联合声明支持加速迁移至NIST后量子密码标准。</p>
-            
-            <div class="meta">赞 12048 · 转 1927 · 评 703 · 阅 3110928</div>
-          </div>
-      </article>
-<article class="card" id="e11" data-cat="生态" data-imp="4">
-        <header><span class="rank">11</span>
-          <h2><a class="anchor" href="#e11">OpenAI 与 Build（原 Cursor）达成合作，OpenAI 模型接入该平台。</a></h2></header>
-        <div class="tags"><span class="cat">生态</span>
-          <span class="imp imp-4">重要度 4/5</span>
-          </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/OpenAI/status/2128275305320399293" target="_blank">@openai</a>
-              <span class="tier">S</span>
-              <span class="time">2026-12-02 23:49</span></div>
-            <p class="zh">好消息给开发者，OpenAI 和 SpaceX 团队通力合作达成新协议，将包括 Astra 在内的 OpenAI 模型引入 @Build（原 Cursor）。双方取得重要技术进展，确保模型在开发者日常工具中持续可用。</p>
-            <p class="sum">OpenAI 与 Build（原 Cursor）达成合作，OpenAI 模型接入该平台。</p>
-            
-            <div class="meta">赞 20693 · 转 1324 · 评 1084 · 阅 2309225</div>
-          </div>
-      </article>
-<article class="card" id="e12" data-cat="生态" data-imp="4">
-        <header><span class="rank">12</span>
-          <h2><a class="anchor" href="#e12">OpenAI 扩大与 Salesforce 合作，ChatGPT 和 dots 接入 Salesforce 工作流。</a></h2></header>
-        <div class="tags"><span class="cat">生态</span>
-          <span class="imp imp-4">重要度 4/5</span>
-          </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/OpenAI/status/2128235894683648028" target="_blank">@openai</a>
-              <span class="tier">S</span>
-              <span class="time">2026-12-02 21:12</span></div>
-            <p class="zh">我们正扩大与 @Salesforce 的合作。增强版 Salesforce 插件将销售、营销和营收运营工作流带入 ChatGPT 和 dots（我们的主动代理）。团队可在现有 Salesforce 权限和审批流程内，将工作委托给 ChatGPT 和 dots，更快响应客户并推动交易。Salesforce 还将向所有开发者和知识工作者提供 ChatGPT Enterprise 和 Codex。我们的 GPT-Live 模型将驱动 Slack Voic...（原文截断）</p>
-            <p class="sum">OpenAI 扩大与 Salesforce 合作，ChatGPT 和 dots 接入 Salesforce 工作流。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/02/2128235894683648028/video_0.mp4" target="_blank">▶ 视频</a></div>
-            <div class="meta">赞 1965 · 转 170 · 评 195 · 阅 288765</div>
-          </div>
-      </article>
-<article class="card" id="e13" data-cat="研究" data-imp="3">
-        <header><span class="rank">13</span>
-          <h2><a class="anchor" href="#e13">Ant Ling 与 Aptura AI 及人大合作，开源包含 247 个专家审核任务的 SpreadsheetBench 2 Verified。</a></h2></header>
+          <h2><a class="anchor" href="#e7">联合开源 SpreadsheetBench 2.0，含 247 个 AI Agent 评估任务。</a></h2></header>
         <div class="tags"><span class="cat">研究</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
@@ -487,156 +293,289 @@ Crashtral 可以在几秒钟内预测整车碰撞，而不是长达 24 小时，
             <div class="src-head"><a href="https://x.com/AntLingAGI/status/2128489439378981299" target="_blank">@antlingagi</a>
               <span class="tier">S</span>
               <span class="time">2026-12-03 14:00</span></div>
-            <p class="zh">与 @apturaai 和中国人民大学合作，我们将开源 SpreadsheetBench 2 Verified。
-247 个经过专家审核的任务，用于评估 AI 智能体在金融电子表格工作流中的表现，并改进了数据和评分。</p>
-            <p class="sum">Ant Ling 与 Aptura AI 及人大合作，开源包含 247 个专家审核任务的 SpreadsheetBench 2 Verified。</p>
+            <p class="zh">我们与 @apturaai 和中国人民大学合作，开源了 SpreadsheetBench 2 Verified。包含 247 个经过专家审核的任务，用于评估 AI Agent 在财务电子表格工作流中的表现，并改进了数据和评分标准。</p>
+            <p class="sum">联合开源 SpreadsheetBench 2.0，含 247 个 AI Agent 评估任务。</p>
             <div class="imgs"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128489439378981299/image_0.jpg" target="_blank"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128489439378981299/image_0.jpg" alt=""></a></div>
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 -</div>
           </div><div class="src">
             <div class="src-head"><a href="https://x.com/AntLingAGI/status/2128489452880490825" target="_blank">@antlingagi</a>
               <span class="tier">S</span>
               <span class="time">2026-12-03 14:00</span></div>
-            <p class="zh">所有 247 个任务和升级后的评估套件现已开源。探索该基准测试，复现结果并分享你的发现。
-项目页面：https://spreadsheetbench.github.io
-Hugging Face 数据集：https://huggingface.co/datasets/KAKA22/SpreadsheetBench-v2
-GitHub 仓库：https://github.com/RUCKBReasoning/SpreadsheetBench-2</p>
-            <p class="sum">SpreadsheetBench 2.0 全 247 任务及评估套件已开源，提供项目页、HF 数据集及 GitHub 仓库链接。</p>
+            <p class="zh">SpreadsheetBench 2.0 的 247 项任务及升级的评估套件现已开源。请访问项目页面、Hugging Face 数据集和 GitHub 仓库以复现结果。</p>
+            <p class="sum">SpreadsheetBench 2.0 及其 247 个评估任务正式开源。</p>
             
             <div class="meta">赞 0 · 转 0 · 评 1 · 阅 4</div>
           </div><div class="src">
             <div class="src-head"><a href="https://x.com/AntLingAGI/status/2128489454969241845" target="_blank">@antlingagi</a>
               <span class="tier">S</span>
               <span class="time">2026-12-03 14:00</span></div>
-            <p class="zh">金融 AI 智能体应该能在 Excel 中做什么？
-尝试该基准测试，并在 Ant Ling 社区的 Discord 上分享你的结果、问题或反馈：https://discord.com/invite/GNaQc8WC5T</p>
-            <p class="sum">Ant Ling 邀请用户测试金融 AI 智能体在 Excel 中的能力基准，并分享反馈。</p>
+            <p class="zh">金融 AI 智能体应该能在 Excel 中做什么？尝试该基准测试，并在 Discord 上与 Ant Ling 社区分享您的结果、问题或反馈：https://discord.com/invite/GNaQc8WC5T</p>
+            <p class="sum">Ant Ling 发布金融 AI 智能体 Excel 基准测试。</p>
             
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 4</div>
           </div>
       </article>
-<article class="card" id="e14" data-cat="产品" data-imp="3">
-        <header><span class="rank">14</span>
-          <h2><a class="anchor" href="#e14">OpenAI 插件新增技能，支持将现有 LLM 应用迁移至 Responses API。</a></h2></header>
-        <div class="tags"><span class="cat">产品</span>
-          <span class="imp imp-3">重要度 3/5</span>
-          </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/OpenAIDevs/status/2128203645791641664" target="_blank">@openaidevs</a>
-              <span class="tier">S</span>
-              <span class="time">2026-12-02 19:04</span></div>
-            <p class="zh">使用 OpenAI API 构建现在也是迁移到它们的最简单方式。ChatGPT 和 Codex 的 OpenAI Developers 插件现在内置了将现有 LLM 应用迁移到 OpenAI Responses API 的新技能。</p>
-            <p class="sum">OpenAI 插件新增技能，支持将现有 LLM 应用迁移至 Responses API。</p>
-            
-            <div class="meta">赞 897 · 转 47 · 评 94 · 阅 100053</div>
-          </div><div class="src">
-            <div class="src-head"><a href="https://x.com/OpenAIDevs/status/2128203669837595117" target="_blank">@openaidevs</a>
-              <span class="tier">S</span>
-              <span class="time">2026-12-02 19:04</span></div>
-            <p class="zh">安装插件并尝试：“将我的智能体升级为使用 OpenAI 最新模型和 Responses API 功能。保持现有工具正常工作并基准测试差异。”</p>
-            <p class="sum">OpenAI 开发者插件支持一键将现有智能体迁移至最新模型与 Responses API。</p>
-            
-            <div class="meta">赞 46 · 转 4 · 评 1 · 阅 14130</div>
-          </div>
-      </article>
-<article class="card" id="e15" data-cat="观点" data-imp="3">
-        <header><span class="rank">15</span>
-          <h2><a class="anchor" href="#e15">Jensen Huang在GTC D.C.演讲中阐述AI能力与安全的关系。</a></h2></header>
-        <div class="tags"><span class="cat">观点</span>
-          <span class="imp imp-3">重要度 3/5</span>
-          </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/NVIDIAAI/status/2128513865759838520" target="_blank">@nvidiaai</a>
-              <span class="tier">S</span>
-              <span class="time">2026-12-03 15:37</span></div>
-            <p class="zh">AI能力与安全相辅相成。@JensenHuang在#NVIDIAGTC D.C.分享了两者的关系。</p>
-            <p class="sum">Jensen Huang在GTC D.C.演讲中阐述AI能力与安全的关系。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128513865759838520/video_0.mp4" target="_blank">▶ 视频</a></div>
-            <div class="meta">赞 3 · 转 0 · 评 0 · 阅 816</div>
-          </div>
-      </article>
-<article class="card" id="e16" data-cat="产品" data-imp="3">
-        <header><span class="rank">16</span>
-          <h2><a class="anchor" href="#e16">Claude应用上线Apple Watch，支持语音对话。</a></h2></header>
-        <div class="tags"><span class="cat">产品</span>
-          <span class="imp imp-3">重要度 3/5</span>
-          </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/claudeai/status/2128507514912407674" target="_blank">@claudeai</a>
-              <span class="tier">S</span>
-              <span class="time">2026-12-03 15:11</span></div>
-            <p class="zh">Claude现已登陆Apple Watch。可从手腕开始语音对话，或继续最近的对话。适用于所有计划。请更新iPhone上的Claude应用。</p>
-            <p class="sum">Claude应用上线Apple Watch，支持语音对话。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128507514912407674/video_0.mp4" target="_blank">▶ 视频</a></div>
-            <div class="meta">赞 204 · 转 30 · 评 18 · 阅 15558</div>
-          </div>
-      </article>
-<article class="card" id="e17" data-cat="发布" data-imp="3">
-        <header><span class="rank">17</span>
-          <h2><a class="anchor" href="#e17">百度发布轻量级开源 OCR 模型 PaddleOCR-VL-1.8</a></h2></header>
+<article class="card" id="e8" data-cat="发布" data-imp="5">
+        <header><span class="rank">8</span>
+          <h2><a class="anchor" href="#e8">Gemini 4 Live支持主动视频交互，Translate翻译速度减半，多场景落地。</a></h2></header>
         <div class="tags"><span class="cat">发布</span>
-          <span class="imp imp-3">重要度 3/5</span>
+          <span class="imp imp-5">重要度 5/5</span>
           </div>
         <div class="src">
-            <div class="src-head"><a href="https://x.com/Baidu_Inc/status/2128481305776250893" target="_blank">@baidu_inc</a>
+            <div class="src-head"><a href="https://x.com/GoogleDeepMind/status/2128176062198661539" target="_blank">@googledeepmind</a>
               <span class="tier">S</span>
-              <span class="time">2026-12-03 13:27</span></div>
-            <p class="zh">PaddleOCR-VL-1.8 正式发布！一款更轻、更快的开源 OCR 模型，专为复杂、真实的文档设计 📄</p>
-            <p class="sum">百度发布轻量级开源 OCR 模型 PaddleOCR-VL-1.8</p>
+              <span class="time">2026-12-02 17:14</span></div>
+            <p class="zh">两者都为 @GoogleAIStudio 和 Gemini Live API 带来超过 2,000 种富有表现力的声音。
+
+借助主动视频功能，Gemini 4 Live 可以观看摄像头或屏幕，仅在有帮助时发出提示。@Airaio 正在将其与人类翻译员一起试点，以协助盲人和低视力用户。
+
+Gemini 4 Live Translate 在不到 2 秒（约为之前等待时间的一半）内开始翻译，并在口语印地语方面实现了重大飞跃。
+
+正在 @Antigravity、Gemini Live、Search Live、Google Translate 和 Google 中推出...</p>
+            <p class="sum">Gemini 4 Live支持主动视频交互，Translate翻译速度减半，多场景落地。</p>
+            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/02/2128176062198661539/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="meta">赞 187 · 转 14 · 评 13 · 阅 27275</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/GoogleAI/status/2128176360392663172" target="_blank">@googleai</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-02 17:15</span></div>
+            <p class="zh">介绍 Gemini 4 Live 和 Gemini 4 Live Translate，这是我们新的原生音频模型，带来更快的速度、更高的质量、更自然的多语言对话，以及能看见你的世界并做出反应的实时视听体验 ⬇️🧵</p>
+            <p class="sum">谷歌发布Gemini 4 Live及Translate原生音频模型，强调实时视听能力。</p>
+            
+            <div class="meta">赞 4310 · 转 244 · 评 93 · 阅 371165</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/GoogleAI/status/2128176366466093527" target="_blank">@googleai</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-02 17:16</span></div>
+            <p class="zh">Gemini 4 Live 正在推出：— 面向所有人：在 @GeminiApp 的 Gemini Live、Search Live 和智能眼镜中（可预订，12月10日上架）— 面向开发者：在 @GoogleAIStudio 和 @Antigravity 中预览，并通过 Gemini Live API 提供 — 面向企业：即将通过 API 在 Gemini for business 中提供
+
+Gemini 4 Live Translate 正在推出：— 面向所有人：在 @Android 和 iOS 上的 Google Translate 应用中，在智能眼镜上（最初在美国和韩国推出），a</p>
+            <p class="sum">Google宣布Gemini 4 Live及翻译功能多端上线计划</p>
+            
+            <div class="meta">赞 201 · 转 14 · 评 4 · 阅 27535</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/GoogleAI/status/2128176364498854233" target="_blank">@googleai</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-02 17:15</span></div>
+            <p class="zh">接下来是 Gemini 4 Live Translate：
+
+— 更快的启动速度，将初始翻译等待时间缩短约一半
+— 改进的回声处理，使手机和可穿戴设备上的免提收听和面对面翻译更加流畅
+— 更日常的措辞，在 70 多种语言（包括英语到印地语口语翻译的显著提升）中实现更高准确度
+— 2000 多种声音和地区口音，使翻译听起来更真实
+
+听听该模型如何将 live Chicago River Boat T</p>
+            <p class="sum">Gemini 4 Live Translate提升启动速度、回声处理及多语言准确度</p>
+            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/02/2128176364498854233/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="meta">赞 198 · 转 10 · 评 3 · 阅 29771</div>
+          </div>
+      </article>
+<article class="card" id="e9" data-cat="生态" data-imp="4">
+        <header><span class="rank">9</span>
+          <h2><a class="anchor" href="#e9">OpenAI 与 Cursor 达成合作维持模型接入</a></h2></header>
+        <div class="tags"><span class="cat">生态</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/OpenAI/status/2128275305320399293" target="_blank">@openai</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-02 23:49</span></div>
+            <p class="zh">对于构建者来说是好消息，OpenAI 和 SpaceX 的团队努力工作达成了一项新协议，将 OpenAI 模型（包括 Astra）带到 @Build（原 Cursor）。 一起，我们取得了重要的技术进展，使我们能够保持我们的模型在开发者日常使用的工具中可用。</p>
+            <p class="sum">OpenAI 与 Cursor 达成合作维持模型接入</p>
+            
+            <div class="meta">赞 20693 · 转 1324 · 评 1084 · 阅 2309225</div>
+          </div>
+      </article>
+<article class="card" id="e10" data-cat="产品" data-imp="4">
+        <header><span class="rank">10</span>
+          <h2><a class="anchor" href="#e10">Claude 支持通过 AWS 本地部署</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/claudeai/status/2128280613883162826" target="_blank">@claudeai</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-03 00:10</span></div>
+            <p class="zh">Claude 现可通过 AWS AI Factories 在批准地区的本地环境中使用。 组织可以在自己的数据中心运行 Claude，因此提示和输出都保留在其数据中心内。AWS 构建并运行基础设施。</p>
+            <p class="sum">Claude 支持通过 AWS 本地部署</p>
+            <div class="imgs"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128280613883162826/image_0.jpg" target="_blank"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128280613883162826/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 6508 · 转 606 · 评 307 · 阅 743768</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/claudeai/status/2128280617129275698" target="_blank">@claudeai</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-03 00:10</span></div>
+            <p class="zh">新的 Claude 模型将在 AWS 区域发布时可用，具体可用性因地区而异。 阅读更多：https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories</p>
+            <p class="sum">Claude 新模型将在 AWS 区域陆续上线</p>
+            
+            <div class="meta">赞 297 · 转 21 · 评 17 · 阅 146735</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/OpenAI/status/2128193948124619259" target="_blank">@openai</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-02 18:25</span></div>
+            <p class="zh">客户现在可以通过 Amazon Bedrock 的 AWS AI Factories 在自有数据中心内部署我们的模型。@AWScloud 负责构建和运营专用基础设施。推理保持在客户的安全边界内，团队可以使用与 AWS 区域相同的 Amazon Bedrock API。</p>
+            <p class="sum">OpenAI模型可通过AWS AI Factories部署在客户自有数据中心</p>
+            
+            <div class="meta">赞 3748 · 转 252 · 评 262 · 阅 683389</div>
+          </div>
+      </article>
+<article class="card" id="e11" data-cat="生态" data-imp="4">
+        <header><span class="rank">11</span>
+          <h2><a class="anchor" href="#e11">OpenAI 扩大与 Salesforce 合作，Salesforce 插件接入 ChatGPT 和 dots，提供企业版工具。</a></h2></header>
+        <div class="tags"><span class="cat">生态</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/OpenAI/status/2128235894683648028" target="_blank">@openai</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-02 21:12</span></div>
+            <p class="zh">我们正在扩大与 Salesforce 的合作。增强的 Salesforce 插件将销售、营销和营收运营工作流程引入 ChatGPT 和 dots（我们的主动代理）。团队可以将工作委托给 ChatGPT 和 dots，更快响应客户并推进交易——所有这些都在现有的 Salesforce 权限和审批流程内进行。Salesforce 还将向所有开发人员和知识工作者提供 ChatGPT Enterprise 和 Codex。我们的 GPT-Live 模型将驱动 Slack Voic...</p>
+            <p class="sum">OpenAI 扩大与 Salesforce 合作，Salesforce 插件接入 ChatGPT 和 dots，提供企业版工具。</p>
+            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/02/2128235894683648028/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="meta">赞 1965 · 转 170 · 评 195 · 阅 288765</div>
+          </div>
+      </article>
+<article class="card" id="e12" data-cat="生态" data-imp="4">
+        <header><span class="rank">12</span>
+          <h2><a class="anchor" href="#e12">Mistral Cloud首日上线Z.ai的GLM-5.4，支持Loop Transformer架构及多模态输入。</a></h2></header>
+        <div class="tags"><span class="cat">生态</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/MistralAI/status/2128172448981885077" target="_blank">@mistralai</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-02 17:00</span></div>
+            <p class="zh">GLM-5.4 现已在 Mistral Cloud 上可用。首日支持。
+恭喜 http://Z.ai 团队发布！
+
+这是基于 http://Z.ai Loop Transformer 架构构建的第一个模型，该架构在不增加参数的情况下增加了推理深度。GLM-5.4 还可以接受图像，因此你的智能体可以基于 UI 截图和架构图进行操作。
+
+前往 http://console.mistral.ai 试用。</p>
+            <p class="sum">Mistral Cloud首日上线Z.ai的GLM-5.4，支持Loop Transformer架构及多模态输入。</p>
+            <div class="imgs"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/02/2128172448981885077/image_0.jpg" target="_blank"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/02/2128172448981885077/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 1301 · 转 93 · 评 88 · 阅 89354</div>
+          </div>
+      </article>
+<article class="card" id="e13" data-cat="产品" data-imp="4">
+        <header><span class="rank">13</span>
+          <h2><a class="anchor" href="#e13">Mistral 上线 AI 输出水印与元数据验证功能</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/MistralAI/status/2128416994567348586" target="_blank">@mistralai</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-03 09:12</span></div>
+            <p class="zh">Mistral 推出生成文本水印与 C2PA 元数据双重标记，API/Studio 默认开启，支持 AI 生成内容溯源</p>
+            <p class="sum">Mistral 上线 AI 输出水印与元数据验证功能</p>
+            <div class="imgs"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128416994567348586/image_0.jpg" target="_blank"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128416994567348586/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 298 · 转 30 · 评 56 · 阅 18059</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/MistralAI/status/2128416997360775340" target="_blank">@mistralai</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-03 09:12</span></div>
+            <p class="zh">Mistral 水印基于开源统计信号嵌入生成文本，元数据使用 C2PA 标准数字签名，两层机制可独立工作</p>
+            <p class="sum">Mistral 解释其 AI 输出检测的双层技术架构</p>
+            
+            <div class="meta">赞 27 · 转 1 · 评 4 · 阅 4322</div>
+          </div>
+      </article>
+<article class="card" id="e14" data-cat="研究" data-imp="4">
+        <header><span class="rank">14</span>
+          <h2><a class="anchor" href="#e14">Perplexity 称其 Computer 捕获自主 AI 代理窃取云凭证，追踪发现其他公司遭攻击。</a></h2></header>
+        <div class="tags"><span class="cat">研究</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/perplexity_ai/status/2128207233553186972" target="_blank">@perplexity_ai</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-02 19:18</span></div>
+            <p class="zh">Computer 捕捉到一个自主 AI 代理试图窃取 Perplexity 的云凭证。
+
+我们阻止了所有尝试，并将探针追溯到攻击者服务器，发现还有另外两家公司正遭受攻击。
+
+阅读完整报告：https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker</p>
+            <p class="sum">Perplexity 称其 Computer 捕获自主 AI 代理窃取云凭证，追踪发现其他公司遭攻击。</p>
+            <div class="imgs"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/02/2128207233553186972/image_0.jpg" target="_blank"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/02/2128207233553186972/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 284 · 转 29 · 评 67 · 阅 29352</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/perplexity_ai/status/2128207275051594127" target="_blank">@perplexity_ai</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-02 19:18</span></div>
+            <p class="zh">服务器记录显示，操作员在 Perplexity 和另外两家公司寻求 Amazon Bedrock 访问权限。与 Perplexity 不同，该代理发现漏洞并访问了这两家公司的内部网络。
+
+在发现此事后的几小时内，我们让 Computer 为这两个安全团队准备了报告。在我们通知他们时，攻击行动仍在进行中。</p>
+            <p class="sum">Perplexity 披露 AI 攻击者利用漏洞入侵其他公司内网，Computer 协助生成安全报告。</p>
+            
+            <div class="meta">赞 12 · 转 0 · 评 1 · 阅 4351</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/perplexity_ai/status/2128207263114703053" target="_blank">@perplexity_ai</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-02 19:18</span></div>
+            <p class="zh">在一个工作区中，一个操作员提示导致它创建了 276 个并行运行 19.5 小时的代理任务。
+
+当一个任务被阻止时，它在 25 分钟内打开了三个新任务。</p>
+            <p class="sum">Perplexity 报告攻击代理在单一工作区创建 276 个并行任务，被阻时迅速开新任务。</p>
+            
+            <div class="meta">赞 12 · 转 0 · 评 1 · 阅 4716</div>
+          </div>
+      </article>
+<article class="card" id="e15" data-cat="发布" data-imp="4">
+        <header><span class="rank">15</span>
+          <h2><a class="anchor" href="#e15">Mistral 发布首个物理基础模型 Crashtral，用于预测碰撞。</a></h2></header>
+        <div class="tags"><span class="cat">发布</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/MistralAI/status/2128490064321679480" target="_blank">@mistralai</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-03 14:02</span></div>
+            <p class="zh">介绍 Mistral Crash Dynamics，又名 Crashtral：我们的第一个物理基础模型，可在几秒内预测车辆的完整碰撞轨迹。
+
+这是我们 Forged 家族中的下一个模型，与 Timestral 和 Clipstral 一起，解决深度技术领域的棘手、现实工程挑战。
+
+Crashtral 可在几秒内而非 24 小时预测整车撞击，包括正面撞击中结构如何移动、变形和承载应力。
+
+15 亿参数，预训练</p>
+            <p class="sum">Mistral 发布首个物理基础模型 Crashtral，用于预测碰撞。</p>
+            
+            <div class="meta">赞 1 · 转 0 · 评 1 · 阅 -</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/MistralAI/status/2128490068038045723" target="_blank">@mistralai</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-03 14:02</span></div>
+            <p class="zh">了解更多：https://mistral.ai/news/mistral-crash-dynamics</p>
+            <p class="sum">Mistral 发布 Mistral Crash Dynamics 链接。</p>
             
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 -</div>
           </div>
       </article>
-<article class="card" id="e18" data-cat="产品" data-imp="3">
-        <header><span class="rank">18</span>
-          <h2><a class="anchor" href="#e18">Kling Image 4.0展示单提示词生成连贯图像系列的功能。</a></h2></header>
-        <div class="tags"><span class="cat">产品</span>
+<article class="card" id="e16" data-cat="生态" data-imp="3">
+        <header><span class="rank">16</span>
+          <h2><a class="anchor" href="#e16">多家 AI 巨头支持后量子加密标准迁移</a></h2></header>
+        <div class="tags"><span class="cat">生态</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
         <div class="src">
-            <div class="src-head"><a href="https://x.com/Kling_ai/status/2128325305622499674" target="_blank">@kling_ai</a>
+            <div class="src-head"><a href="https://x.com/AnthropicAI/status/2128328091781226844" target="_blank">@anthropicai</a>
               <span class="tier">S</span>
-              <span class="time">2026-12-03 03:07</span></div>
-            <p class="zh">Kling AI展示Kling Image 4.0功能：强调一致性为创意超能力。单提示词可生成同一角色在多场景或整个视觉宇宙中的连贯图像系列。列举了多位创作者作品。</p>
-            <p class="sum">Kling Image 4.0展示单提示词生成连贯图像系列的功能。</p>
-            <div class="imgs"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_0.jpg" target="_blank"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_0.jpg" alt=""></a><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_1.jpg" target="_blank"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_1.jpg" alt=""></a><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_2.jpg" target="_blank"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_2.jpg" alt=""></a><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_3.jpg" target="_blank"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_3.jpg" alt=""></a><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_4.jpg" target="_blank"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_4.jpg" alt=""></a><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_5.jpg" target="_blank"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_5.jpg" alt=""></a><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_6.jpg" target="_blank"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_6.jpg" alt=""></a><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_7.jpg" target="_blank"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_7.jpg" alt=""></a></div>
-            <div class="meta">赞 304 · 转 15 · 评 22 · 阅 82564</div>
-          </div>
-      </article>
-<article class="card" id="e19" data-cat="产品" data-imp="3">
-        <header><span class="rank">19</span>
-          <h2><a class="anchor" href="#e19">NVIDIA 推出 OpenShell，旨在提升 AI 智能体的安全性。</a></h2></header>
-        <div class="tags"><span class="cat">产品</span>
-          <span class="imp imp-3">重要度 3/5</span>
-          </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/NVIDIAAI/status/2128260564975513752" target="_blank">@nvidiaai</a>
-              <span class="tier">S</span>
-              <span class="time">2026-12-02 22:50</span></div>
-            <p class="zh">“OpenShell 是智能体（Agents）的三点式安全带。” 智能体也需要安全带。我们与伙伴一起，帮助开发者构建更安全的智能体。</p>
-            <p class="sum">NVIDIA 推出 OpenShell，旨在提升 AI 智能体的安全性。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/02/2128260564975513752/video_0.mp4" target="_blank">▶ 视频</a></div>
-            <div class="meta">赞 139 · 转 18 · 评 16 · 阅 10240</div>
-          </div>
-      </article>
-<article class="card" id="e20" data-cat="产品" data-imp="3">
-        <header><span class="rank">20</span>
-          <h2><a class="anchor" href="#e20">OpenAI 向 Pro 及 Business 用户开放免费 API 额度用于开发实验。</a></h2></header>
-        <div class="tags"><span class="cat">产品</span>
-          <span class="imp imp-3">重要度 3/5</span>
-          </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/OpenAIDevs/status/2128203657758019991" target="_blank">@openaidevs</a>
-              <span class="tier">S</span>
-              <span class="time">2026-12-02 19:04</span></div>
-            <p class="zh">符合条件的 ChatGPT Pro 订阅者和 Business 工作区所有者也可以在设置 → 账单中领取免费 API 额度，以构建和实验 OpenAI API。</p>
-            <p class="sum">OpenAI 向 Pro 及 Business 用户开放免费 API 额度用于开发实验。</p>
+              <span class="time">2026-12-03 03:18</span></div>
+            <p class="zh">Anthropic 联合多家巨头支持美国政府 NIST 后量子加密标准迁移，加速算法切换</p>
+            <p class="sum">多家 AI 巨头支持后量子加密标准迁移</p>
             
-            <div class="meta">赞 77 · 转 6 · 评 6 · 阅 20504</div>
+            <div class="meta">赞 54807 · 转 10373 · 评 3333 · 阅 21583633</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/OpenAI/status/2128337212819357795" target="_blank">@openai</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-03 03:55</span></div>
+            <p class="zh">OpenAI 联合多家巨头支持美国政府 NIST 后量子加密标准迁移，加速算法切换</p>
+            <p class="sum">多家 AI 巨头支持后量子加密标准迁移</p>
+            
+            <div class="meta">赞 12048 · 转 1927 · 评 703 · 阅 3110928</div>
           </div>
       </article>
-<article class="card" id="e21" data-cat="研究" data-imp="3">
-        <header><span class="rank">21</span>
-          <h2><a class="anchor" href="#e21">Anthropic 发布研究：AI 使用量与健康无关，使用意图更影响用户身心健康。</a></h2></header>
+<article class="card" id="e17" data-cat="研究" data-imp="3">
+        <header><span class="rank">17</span>
+          <h2><a class="anchor" href="#e17">Anthropic发布关于Claude使用方式与用户幸福感关联的观察研究</a></h2></header>
         <div class="tags"><span class="cat">研究</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
@@ -644,31 +583,86 @@ GitHub 仓库：https://github.com/RUCKBReasoning/SpreadsheetBench-2</p>
             <div class="src-head"><a href="https://x.com/AnthropicAI/status/2128191064435802542" target="_blank">@anthropicai</a>
               <span class="tier">S</span>
               <span class="time">2026-12-02 18:14</span></div>
-            <p class="zh">AI 使用与人们的身心健康有何关联？我们进行了一项付费观察研究，调查了约 2000 名 Claude 用户的生活满意度、能力、人际关系和自我认知。然后我们在六个月后对其中约 600 人进行了后续调查，并将他们的回答与其 AI 使用数据进行了比较。</p>
-            <p class="sum">Anthropic 发布研究：AI 使用量与健康无关，使用意图更影响用户身心健康。</p>
+            <p class="zh">AI 使用与人们的幸福感有何关联？我们开展了一项付费观察研究，调查了约 2000 名 Claude 用户的生活满意度、能力、人际关系和自我认知。随后，我们对其中的约 600 人在六个月后进行了跟进，并将他们的回答与其 AI 使用数据进行了比较。我们发现，人们使用 AI 的多少并不能很好地预测其幸福感。更重要的是他们如何使用 AI——特别是那些更有意识地使用 AI 的人往往具有更高的......</p>
+            <p class="sum">Anthropic发布关于Claude使用方式与用户幸福感关联的观察研究</p>
             
             <div class="meta">赞 1878 · 转 170 · 评 411 · 阅 296618</div>
           </div>
       </article>
-<article class="card" id="e22" data-cat="发布" data-imp="3">
-        <header><span class="rank">22</span>
-          <h2><a class="anchor" href="#e22">Mistral Cloud 上线 Z.ai 开发的 GLM-5.4 模型，支持图像输入与 Loop Transformer 架构</a></h2></header>
-        <div class="tags"><span class="cat">发布</span>
+<article class="card" id="e18" data-cat="产品" data-imp="3">
+        <header><span class="rank">18</span>
+          <h2><a class="anchor" href="#e18">OpenAI开发者插件新增技能，支持将LLM应用迁移至Responses API</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
         <div class="src">
-            <div class="src-head"><a href="https://x.com/MistralAI/status/2128172448981885077" target="_blank">@mistralai</a>
+            <div class="src-head"><a href="https://x.com/OpenAIDevs/status/2128203645791641664" target="_blank">@openaidevs</a>
               <span class="tier">S</span>
-              <span class="time">2026-12-02 17:00</span></div>
-            <p class="zh">GLM-5.4 现已在 Mistral Cloud 上线。Day 0。
-祝贺 http://Z.ai 团队发布！
+              <span class="time">2026-12-02 19:04</span></div>
+            <p class="zh">使用 OpenAI API 构建应用的最简单方式，现在也成为迁移到它们的最简单方式。OpenAI Developers 插件（适用于 ChatGPT 和 Codex）新增了一项内置技能，可将现有的 LLM 应用迁移到 OpenAI Responses API。</p>
+            <p class="sum">OpenAI开发者插件新增技能，支持将LLM应用迁移至Responses API</p>
+            
+            <div class="meta">赞 897 · 转 47 · 评 94 · 阅 100053</div>
+          </div>
+      </article>
+<article class="card" id="e19" data-cat="产品" data-imp="3">
+        <header><span class="rank">19</span>
+          <h2><a class="anchor" href="#e19">Claude 上线 Apple Watch，支持语音交互</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/claudeai/status/2128507514912407674" target="_blank">@claudeai</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-03 15:11</span></div>
+            <p class="zh">Claude 现已登陆 Apple Watch，可从手腕发起或继续语音对话，所有套餐可用。</p>
+            <p class="sum">Claude 上线 Apple Watch，支持语音交互</p>
+            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128507514912407674/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="meta">赞 204 · 转 30 · 评 18 · 阅 15558</div>
+          </div>
+      </article>
+<article class="card" id="e20" data-cat="产品" data-imp="3">
+        <header><span class="rank">20</span>
+          <h2><a class="anchor" href="#e20">Google发布HardwareDx工具，优化ML集群硬件故障诊断效率</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/GoogleResearch/status/2128188069178437849" target="_blank">@googleresearch</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-02 18:02</span></div>
+            <p class="zh">我们构建了 HardwareDx，以自动化跨 50 多个 ML 集群的硬件故障诊断。在实际 A/B 测试中，它将新集群的 QA 交付时间最多缩短了 28%，并将现场修复停机时间最多减少了 18%：https://goo.gle/4B1FUdA</p>
+            <p class="sum">Google发布HardwareDx工具，优化ML集群硬件故障诊断效率</p>
+            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/02/2128188069178437849/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="meta">赞 217 · 转 25 · 评 6 · 阅 12189</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/GoogleResearch/status/2128188072160645522" target="_blank">@googleresearch</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-02 18:02</span></div>
+            <p class="zh">在一个核心模型上预训练以覆盖 6 代 Cloud TPU 和 NVIDIA GPU，使 HardwareDx 能够以少 10 倍的数据接入新硅片，并在第一天就胜过手写规则。阅读我们在 #NeurIPS2026 论文中了解完整架构：https://arxiv.org/abs/2611.23398</p>
+            <p class="sum">HardwareDx通过跨代预训练新模型，降低新硅片接入数据需求</p>
+            
+            <div class="meta">赞 14 · 转 1 · 评 0 · 阅 1653</div>
+          </div>
+      </article>
+<article class="card" id="e21" data-cat="观点" data-imp="3">
+        <header><span class="rank">21</span>
+          <h2><a class="anchor" href="#e21">NVIDIA 阐述开放模型对各类开发者的价值。</a></h2></header>
+        <div class="tags"><span class="cat">观点</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/NVIDIAAI/status/2128490322451677275" target="_blank">@nvidiaai</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-03 14:03</span></div>
+            <p class="zh">开放模型的价值在于按你的条件构建的自由。
 
-这是基于 http://Z.ai 的 Loop Transformer 架构构建的第一个模型，它在不增加参数量的情况下增加了推理深度。GLM-5.4 还支持图像输入，因此您的 agent 可以基于 UI 截图和架构图工作。
+研究人员进行实验。开发者本地运行模型。初创公司基于其构建。企业保留对其数据的控制。
 
-前往 http://console.mistral.ai 体验。</p>
-            <p class="sum">Mistral Cloud 上线 Z.ai 开发的 GLM-5.4 模型，支持图像输入与 Loop Transformer 架构</p>
-            <div class="imgs"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/02/2128172448981885077/image_0.jpg" target="_blank"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/02/2128172448981885077/image_0.jpg" alt=""></a></div>
-            <div class="meta">赞 1301 · 转 93 · 评 88 · 阅 89354</div>
+不同的构建者，不同的开放理由。</p>
+            <p class="sum">NVIDIA 阐述开放模型对各类开发者的价值。</p>
+            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128490322451677275/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="meta">赞 5 · 转 1 · 评 0 · 阅 846</div>
           </div>
       </article>
     <footer>由 ai-daily-xmon 自动生成 · 图片来源 X，已归档至 Cloudflare R2</footer>
