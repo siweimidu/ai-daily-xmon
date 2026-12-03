@@ -24,3 +24,8 @@ bucket_name = "ai-xmon-media"
 [[services]]
 binding = "MEDIA"
 service = "ai-xmon-media"
+
+# 兜底：第 5 个 cron 触发器（ai-xmon-4）在免费版上生效很慢，由 shard 0 顺带触发一次
+[[services]]
+binding = "SHARD4"
+service = "ai-xmon-4"

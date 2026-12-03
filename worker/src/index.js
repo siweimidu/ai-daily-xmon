@@ -50,18 +50,23 @@ async function runOnce(env, startedAt, overrides = {}) {
     logs.push(`fatal: ${e.message}`);
   }
 
-  // 媒体排水兜底：ai-xmon-media 自己有 cron，但实测新建的 cron 触发器生效慢/偶发不触发。
-  // shard 0 每分钟稳定跑，这里顺带触发一次（有 RUN_TOKEN 保护，重复下载同 key 只是覆盖，无副作用）。
-  if (role !== "media" && Number(env.SHARD || 0) === 0 && env.MEDIA) {
-    try {
-      const u = new URL("https://media.internal/run");
-      if (env.RUN_TOKEN) u.searchParams.set("token", env.RUN_TOKEN);
-      const r = await env.MEDIA.fetch(u.toString(), { headers: { "User-Agent": "ai-xmon-orchestrator/1.0" } });
-      const j = await r.json().catch(() => null);
-      logs.push(`media: ${r.status} done=${j?.found ?? "?"} of ${j?.polled ?? "?"}`);
-    } catch (e) {
-      logs.push(`media-trigger-failed: ${e.message}`);
-    }
+  // 媒体排水兜底 + 第 5 分片兜底：ai-xmon-media 与 ai-xmon-4 都有各自的触发器/绑定，
+  // 但免费版新建的 cron 生效慢（实测 shard4 十几分钟才跑一次），由 shard 0 每轮顺带触发。
+  if (role !== "media" && Number(env.SHARD || 0) === 0) {
+    const fire = async (binding, label) => {
+      if (!binding) return;
+      try {
+        const u = new URL(`https://${label}.internal/run`);
+        if (env.RUN_TOKEN) u.searchParams.set("token", env.RUN_TOKEN);
+        const r = await binding.fetch(u.toString(), { headers: { "User-Agent": "ai-xmon-orchestrator/1.0" } });
+        const j = await r.json().catch(() => null);
+        logs.push(`${label}: ${r.status} done=${j?.found ?? "?"} of ${j?.polled ?? "?"}`);
+      } catch (e) {
+        logs.push(`${label}-trigger-failed: ${e.message}`);
+      }
+    };
+    await fire(env.MEDIA, "media");
+    await fire(env.SHARD4, "shard4");
   }
 
   await store.recordRun({
