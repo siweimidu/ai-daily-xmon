@@ -18,7 +18,7 @@ const has = (n) => argv.includes(`--${n}`);
 
 const TZ_OFFSET = Number(process.env.TZ_OFFSET ?? 8);
 const USE_LOCAL = has("local");
-const NO_LLM = has("no-llm") || !process.env.LLM_API_KEY;
+const NO_LLM = has("no-llm") || !(process.env.LLM_POOL_JSON || process.env.LLM_API_KEY || process.env.LLM_BASE_URL);
 const OUT_DIR = path.resolve("report/out");
 const RULES = JSON.parse(fs.readFileSync("config/rules.json", "utf8"));
 // R2 公共读域名（r2.dev managed domain）。图片/封面直接公网可访问，日报才能"看见图文"。
@@ -133,53 +133,90 @@ const SYS = `你是 AI 行业情报编辑，只关心 AI / 大模型 / 芯片算
 - rumor：只有"未经官方确认的爆料"才为 true，官方账号自述一律 false。
 - 不要输出 JSON 以外的任何文字。`;
 
-async function chat(messages, { maxTokens = 4000 } = {}) {
-  // 主 + 备 + 兜底三路。任何一路失败自动切下一路，避免单一免费渠道抖动把日报打空。
-  const providers = [
-    { name: process.env.LLM_MODEL, base: process.env.LLM_BASE_URL, key: process.env.LLM_API_KEY },
-    { name: process.env.LLM2_MODEL, base: process.env.LLM2_BASE_URL, key: process.env.LLM2_API_KEY },
-    { name: process.env.LLM3_MODEL, base: process.env.LLM3_BASE_URL, key: process.env.LLM3_API_KEY },
-  ].filter((p) => p.base && p.key && p.name);
-
-  if (!providers.length) throw new Error("没有可用的 LLM 配置");
-
-  let lastErr;
-  for (const p of providers) {
-    const base = p.base.replace(/\/$/, "");
-    // 429/503 这类临时错误，同一provider重试一次（等一下就好）
-    for (let attempt = 0; attempt < 2; attempt++) {
-      try {
-        const res = await fetch(`${base}/chat/completions`, {
-          method: "POST",
-          headers: { Authorization: `Bearer ${p.key}`, "content-type": "application/json" },
-          body: JSON.stringify({ model: p.name, messages, temperature: 0.2, max_tokens: maxTokens }),
-          signal: AbortSignal.timeout(120_000),
-        });
-        if (res.status === 429 || res.status >= 500) {
-          lastErr = new Error(`${p.name} ${res.status}`);
-          if (attempt === 0) { await sleep(8000); continue; }
-          break;
-        }
-        if (!res.ok) throw new Error(`${p.name} ${res.status}: ${(await res.text()).slice(0, 160)}`);
-        const j = await res.json();
-        const c = j.choices?.[0]?.message?.content ?? "";
-        if (!c) throw new Error(`${p.name} 返回空内容`);
-        return c;
-      } catch (e) {
-        lastErr = e;
-        if (attempt === 0) { await sleep(3000); continue; }
-      }
+// ---------- LLM 密钥池 ----------
+// LLM_POOL_JSON 形如 [{"name":"Agnes-1","base":"https://...","key":"sk-...","model":"agnes-3.0-flash"}, ...]
+// 每批轮着用下一把，某把报错（401/403/429/5xx）就标记为本次运行不可用并换下一把。
+let POOL = [];
+(function initPool() {
+  if (process.env.LLM_POOL_JSON) {
+    try {
+      POOL = JSON.parse(process.env.LLM_POOL_JSON);
+    } catch (e) {
+      console.error("LLM_POOL_JSON 解析失败:", e.message);
     }
-    console.error(`  ! ${p.name} 不可用: ${String(lastErr?.message).slice(0, 100)}`);
   }
-  throw lastErr;
+  if (!POOL.length) {
+    POOL = [
+      { name: process.env.LLM_MODEL, base: process.env.LLM_BASE_URL, key: process.env.LLM_API_KEY, model: process.env.LLM_MODEL },
+      { name: process.env.LLM2_MODEL, base: process.env.LLM2_BASE_URL, key: process.env.LLM2_API_KEY, model: process.env.LLM2_MODEL },
+      { name: process.env.LLM3_MODEL, base: process.env.LLM3_BASE_URL, key: process.env.LLM3_API_KEY, model: process.env.LLM3_MODEL },
+    ].filter((p) => p.base && p.key && p.model);
+  }
+  // Agnes 优先（实测最稳），然后 Groq，Google 放最后
+  const rank = (p) => (p.group === "agnes" ? 0 : p.group === "groq" ? 1 : 2);
+  POOL.sort((a, b) => rank(a) - rank(b));
+  console.log(`LLM 密钥池：${POOL.length} 个 provider`);
+})();
+
+let poolCursor = 0;
+const deadProviders = new Set();
+
+async function chat(messages, { maxTokens = 4000 } = {}) {
+  if (!POOL.length) throw new Error("没有可用的 LLM 配置");
+
+  const tried = [];
+  for (let i = 0; i < POOL.length; i++) {
+    const p = POOL[poolCursor++ % POOL.length];
+    if (deadProviders.has(p.name) || !p.base || !p.key) continue;
+    tried.push(p.name);
+
+    const base = p.base.replace(/\/$/, "");
+    try {
+      const res = await fetch(`${base}/chat/completions`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${p.key}`, "content-type": "application/json" },
+        body: JSON.stringify({ model: p.model, messages, temperature: 0.2, max_tokens: maxTokens }),
+        signal: AbortSignal.timeout(90_000),
+      });
+      if (!res.ok) {
+        const body = (await res.text()).slice(0, 120).replace(/\s+/g, " ");
+        // 401/403 = 这把 key 废了；429 = 限流；5xx = 服务端问题。都换下一把。
+        if (res.status === 401 || res.status === 403) deadProviders.add(p.name);
+        console.error(`  ! ${p.name} HTTP ${res.status}: ${body}`);
+        continue;
+      }
+      const j = await res.json();
+      const c = j.choices?.[0]?.message?.content ?? "";
+      if (!c) {
+        console.error(`  ! ${p.name} 返回空内容`);
+        continue;
+      }
+      return c;
+    } catch (e) {
+      console.error(`  ! ${p.name} 网络错误: ${String(e.message).slice(0, 80)}`);
+    }
+  }
+  throw new Error(`所有 provider 均失败（尝试 ${tried.length} 个：${tried.slice(0, 6).join(",")}…）`);
 }
 
 function parseJsonArray(text) {
-  const s = text.indexOf("[");
-  const e = text.lastIndexOf("]");
-  if (s < 0 || e < s) throw new Error("模型没有返回 JSON 数组");
-  return JSON.parse(text.slice(s, e + 1));
+  // 去掉 ```json 围栏
+  let s = String(text).replace(/^\s*```(?:json)?\s*/i, "").replace(/\s*```\s*$/i, "").trim();
+  // 优先找数组
+  let a = s.indexOf("[");
+  let b = s.lastIndexOf("]");
+  if (a >= 0 && b > a) {
+    const arr = JSON.parse(s.slice(a, b + 1));
+    if (Array.isArray(arr)) return arr;
+  }
+  // 模型有时只返回单个对象，包成数组
+  const oa = s.indexOf("{");
+  const ob = s.lastIndexOf("}");
+  if (oa >= 0 && ob > oa) {
+    const obj = JSON.parse(s.slice(oa, ob + 1));
+    return Array.isArray(obj) ? obj : [obj];
+  }
+  throw new Error("模型没有返回 JSON");
 }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -368,6 +405,12 @@ const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 function renderHtml(report) {
+  const CATS = ["发布", "融资", "研究", "产品", "生态", "观点", "其他"];
+  // 按分类统计，用于目录分组和筛选按钮
+  const catCount = {};
+  for (const e of report.events) catCount[e.category] = (catCount[e.category] ?? 0) + 1;
+  const activeCats = CATS.filter((c) => catCount[c]);
+
   const cards = report.events
     .map((e, i) => {
       const srcs = e.sources
@@ -392,9 +435,9 @@ function renderHtml(report) {
           </div>`;
         })
         .join("");
-      return `<article class="card">
+      return `<article class="card" id="e${i + 1}" data-cat="${esc(e.category)}" data-imp="${e.importance}">
         <header><span class="rank">${i + 1}</span>
-          <h2>${esc(e.title_zh)}</h2></header>
+          <h2><a class="anchor" href="#e${i + 1}">${esc(e.title_zh)}</a></h2></header>
         <div class="tags"><span class="cat">${esc(e.category)}</span>
           <span class="imp imp-${e.importance}">重要度 ${e.importance}/5</span>
           ${e.rumor ? '<span class="rumor">未经证实</span>' : ""}</div>
@@ -403,45 +446,141 @@ function renderHtml(report) {
     })
     .join("\n");
 
+  // 目录：按分类分组
+  const toc = activeCats
+    .map((c) => {
+      const items = report.events
+        .map((e, i) => ({ e, i }))
+        .filter(({ e }) => e.category === c)
+        .map(({ e, i }) => `<a class="toc-item" href="#e${i + 1}" data-cat="${esc(c)}"><b>${i + 1}</b>${esc(e.title_zh)}</a>`)
+        .join("");
+      return `<div class="toc-group" data-cat="${esc(c)}"><div class="toc-head">${esc(c)} <span>${catCount[c]}</span></div>${items}</div>`;
+    })
+    .join("");
+
+  const chips = activeCats
+    .map((c) => `<button class="chip" data-cat="${esc(c)}">${esc(c)} <span>${catCount[c]}</span></button>`)
+    .join("");
+
   return `<!doctype html><html lang="zh-CN"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI 日报 · ${esc(report.date)}</title>
 <style>
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{margin:0;background:#f6f7f9;color:#16181d;font:16px/1.65 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
-.wrap{max-width:860px;margin:0 auto;padding:32px 20px 80px}
-h1{font-size:30px;margin:0 0 8px}
-.sub{color:#6b7280;font-size:14px;margin-bottom:28px}
-.card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:22px 24px;margin:0 0 20px}
+a{color:inherit}
+/* 顶栏 */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid #e5e7eb}
+.topbar-in{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:17px;white-space:nowrap}
+.brand span{color:#2563eb}
+.stats{color:#6b7280;font-size:13px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.chip{border:1px solid #e5e7eb;background:#fff;border-radius:999px;padding:3px 10px;font-size:12px;color:#374151;cursor:pointer;transition:.15s}
+.chip:hover{border-color:#93c5fd}
+.chip.on{background:#2563eb;border-color:#2563eb;color:#fff}
+.chip span{opacity:.65;font-size:11px}
+/* 布局 */
+.layout{max-width:1180px;margin:0 auto;padding:24px 20px 80px;display:grid;grid-template-columns:268px 1fr;gap:28px;align-items:start}
+/* 目录 */
+.toc{position:sticky;top:72px;max-height:calc(100vh - 100px);overflow:auto;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 14px;font-size:13px}
+.toc-title{font-weight:700;font-size:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.toc-title a{font-size:11px;color:#9ca3af;text-decoration:none;font-weight:400}
+.toc-group{margin-bottom:14px}
+.toc-head{font-size:11px;color:#9ca3af;letter-spacing:.06em;margin-bottom:6px;display:flex;justify-content:space-between}
+.toc-item{display:block;padding:5px 6px;border-radius:7px;color:#374151;text-decoration:none;line-height:1.45;margin-bottom:1px}
+.toc-item:hover{background:#eff6ff;color:#1d4ed8}
+.toc-item b{display:inline-block;min-width:20px;color:#9ca3af;font-weight:600}
+.toc-item.on{background:#eff6ff;color:#1d4ed8}
+.toc-item.on b{color:#2563eb}
+/* 正文 */
+main{min-width:0}
+h1{font-size:28px;margin:0 0 6px}
+.sub{color:#6b7280;font-size:13px;margin-bottom:22px}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:22px 24px;margin:0 0 18px;scroll-margin-top:80px}
+.card.hide{display:none}
 .card header{display:flex;gap:12px;align-items:flex-start}
 .rank{flex:0 0 30px;height:30px;border-radius:8px;background:#111827;color:#fff;display:grid;place-items:center;font-size:14px;font-weight:600}
-h2{font-size:20px;line-height:1.4;margin:0}
-.tags{margin:10px 0 16px;display:flex;gap:8px;flex-wrap:wrap}
+h2{font-size:19px;line-height:1.45;margin:0}
+.anchor{text-decoration:none;color:inherit}
+.anchor:hover{color:#2563eb}
+.tags{margin:10px 0 14px;display:flex;gap:8px;flex-wrap:wrap}
 .tags span{font-size:12px;padding:2px 9px;border-radius:999px;background:#f3f4f6;color:#374151}
 .imp-5{background:#fee2e2!important;color:#991b1b!important}
 .imp-4{background:#ffedd5!important;color:#9a3412!important}
 .rumor{background:#fef3c7!important;color:#92400e!important}
-.src{border-top:1px solid #f0f1f3;padding:14px 0 6px}
+.src{border-top:1px solid #f0f1f3;padding:13px 0 5px}
 .src:first-of-type{border-top:none}
-.src-head{display:flex;gap:10px;align-items:center;font-size:14px;margin-bottom:6px}
+.src-head{display:flex;gap:10px;align-items:center;font-size:14px;margin-bottom:5px;flex-wrap:wrap}
 .src-head a{color:#2563eb;text-decoration:none;font-weight:600}
 .tier{font-size:11px;background:#eef2ff;color:#3730a3;padding:1px 7px;border-radius:999px}
 .time{color:#9ca3af;font-size:12px}
-.zh{margin:6px 0;font-size:15px}
-.sum{margin:4px 0;color:#4b5563;font-size:14px}
-.imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin:10px 0}
-.imgs img{width:100%;height:180px;object-fit:cover;border-radius:10px;border:1px solid #e5e7eb;display:block}
+.zh{margin:5px 0;font-size:15px}
+.sum{margin:3px 0;color:#4b5563;font-size:14px}
+.imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:10px 0}
+.imgs img{width:100%;height:170px;object-fit:cover;border-radius:10px;border:1px solid #e5e7eb;display:block}
 .vids a{display:inline-block;margin:6px 8px 0 0;font-size:13px;color:#2563eb}
-.meta{color:#9ca3af;font-size:12px;margin-top:8px}
-footer{color:#9ca3af;font-size:12px;text-align:center;margin-top:32px}
+.meta{color:#9ca3af;font-size:12px;margin-top:6px}
+footer{color:#9ca3af;font-size:12px;text-align:center;margin-top:28px}
+.backtop{position:fixed;right:24px;bottom:24px;width:42px;height:42px;border-radius:50%;background:#111827;color:#fff;display:grid;place-items:center;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18);font-size:18px;z-index:60}
+/* 移动端：目录折叠 */
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr;padding-top:16px}
+  .toc{position:static;max-height:none;order:-1}
+  .toc-body{display:none}
+  .toc.open .toc-body{display:block}
+  .toc-title{cursor:pointer;margin:0}
+  .imgs img{height:150px}
+}
 </style>
-<div class="wrap">
-<h1>AI 日报 · ${esc(report.date)}</h1>
-<div class="sub">采集窗口 ${esc(report.window.start_iso)} → ${esc(report.window.end_iso)}（UTC+${TZ_OFFSET}）<br>
-入库 ${report.stats.rows} 条推文 · 初筛保留 ${report.stats.prefiltered} 条 · 剔除噪音 ${report.stats.noise_dropped || 0} 个 · 收录 ${report.stats.events} 个事件</div>
-${cards}
-<footer>由 ai-daily-xmon 自动生成 · 图片来源 X，已归档至 Cloudflare R2</footer>
-</div></html>`;
+<div class="topbar"><div class="topbar-in">
+  <div class="brand">AI 日报 · <span>${esc(report.date)}</span></div>
+  <div class="stats">${report.stats.events} 个事件 · ${report.stats.rows} 条推文</div>
+  <div class="chips">${chips}<button class="chip" data-cat="__all">全部</button></div>
+</div></div>
+
+<div class="layout">
+  <aside class="toc" id="toc">
+    <div class="toc-title" onclick="document.getElementById('toc').classList.toggle('open')">
+      <span>目录</span><a href="#" onclick="event.stopPropagation();window.scrollTo({top:0});return false">↑ 顶部</a>
+    </div>
+    <div class="toc-body">${toc}</div>
+  </aside>
+  <main>
+    <h1>AI 日报 · ${esc(report.date)}</h1>
+    <div class="sub">采集窗口 ${esc(report.window.start_iso)} → ${esc(report.window.end_iso)}（UTC+${TZ_OFFSET}）<br>
+    入库 ${report.stats.rows} 条推文 · 初筛保留 ${report.stats.prefiltered} 条 · 剔除噪音 ${report.stats.noise_dropped || 0} 个 · 收录 ${report.stats.events} 个事件</div>
+    ${cards}
+    <footer>由 ai-daily-xmon 自动生成 · 图片来源 X，已归档至 Cloudflare R2</footer>
+  </main>
+</div>
+<a class="backtop" href="#" title="回到顶部">↑</a>
+<script>
+(function(){
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('.card');
+  var tocItems = document.querySelectorAll('.toc-item');
+  var tocGroups = document.querySelectorAll('.toc-group');
+  function apply(cat){
+    cards.forEach(function(c){ c.classList.toggle('hide', cat!=='__all' && c.dataset.cat!==cat); });
+    tocItems.forEach(function(t){ t.style.display = (cat==='__all'||t.dataset.cat===cat)?'':'none'; });
+    tocGroups.forEach(function(g){ g.style.display = (cat==='__all'||g.dataset.cat===cat)?'':'none'; });
+    chips.forEach(function(b){ b.classList.toggle('on', b.dataset.cat===cat); });
+  }
+  chips.forEach(function(b){ b.addEventListener('click', function(){ apply(b.dataset.cat); }); });
+  // 滚动高亮当前条目
+  var obs = new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if(en.isIntersecting){
+        tocItems.forEach(function(t){ t.classList.toggle('on', t.getAttribute('href')==='#'+en.target.id); });
+      }
+    });
+  }, {rootMargin:'-80px 0px -70% 0px'});
+  cards.forEach(function(c){ obs.observe(c); });
+})();
+</script>
+</html>`;
 }
 
 // ---------- main ----------
