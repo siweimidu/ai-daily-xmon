@@ -1,0 +1,189 @@
+// 分片轮询编排：不碰 env / D1 / R2，只依赖注入进来的 store / sources，方便本地干跑验证。
+
+import { normalizeStatus, matchKeywords } from "./normalize.js";
+
+/** 分级轮询间隔（分钟）。355 账号按这个配比算出约 105 次/分钟，5 分片 × 24 预算 = 120，余量 1.14x。 */
+export const TIER_INTERVAL_MIN = { S: 1, A: 3, B: 6, C: 15 };
+
+/** 各档图片归档质量：S 存原图，其余存 1024px（省 80%+ 存储） */
+const TIER_IMAGE_QUALITY = { S: "orig", A: "large", B: "large", C: "large" };
+
+/** 免费版单次调用 50 个子请求：轮询 N 次 + 批量写 D1 约 5~6 次 + 媒体触发 1 次，N 取 40 留足余量 */
+export const DEFAULT_BUDGET = 40;
+
+/**
+ * 并发度 6：实测单账号一次往返约 1.6s，48 个串行要 77s，必然跨过 1 分钟窗口。
+ * 6 并发后压到 ~13s；Workers 对单次调用同时打开的连接数也有上限，6 是安全值。
+ */
+export const CONCURRENCY = 6;
+
+async function mapLimit(items, limit, fn) {
+  const out = new Array(items.length);
+  let cursor = 0;
+  const runners = Array.from({ length: Math.min(limit, items.length) }, async () => {
+    while (cursor < items.length) {
+      const i = cursor++;
+      out[i] = await fn(items[i], i);
+    }
+  });
+  await Promise.all(runners);
+  return out;
+}
+
+export function shardOf(handle, shards) {
+  let h = 0;
+  const s = String(handle).toLowerCase();
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+  return h % shards;
+}
+
+/** 错开相位：同一档账号不会挤在同一分钟被一起摸 */
+export function inThisMinute(handle, tier, minuteNum) {
+  const interval = TIER_INTERVAL_MIN[tier] ?? 15;
+  if (interval <= 1) return true;
+  let h = 0;
+  const s = String(handle).toLowerCase();
+  for (let i = 0; i < s.length; i++) h = (h * 17 + s.charCodeAt(i)) >>> 0;
+  return (minuteNum + h) % interval === 0;
+}
+
+/**
+ * 跑一个分片的发现循环。
+ * @returns {{polled:number, found:number, inserted:number, code:string, failures:Array}}
+ */
+export async function runShard({
+  store,
+  sources,
+  shard,
+  shards,
+  nowSec,
+  budget = DEFAULT_BUDGET,
+  keywords = [],
+  coldStartMin = 30,
+  force = false,
+  log = () => {},
+}) {
+  const minuteNum = Math.floor(nowSec / 60);
+  const accounts = await store.getAccountsForShard(shard, shards);
+  // 分级闸门先筛，再按预算截断——budget 就是子请求上限，超了会被平台杀掉
+  // force=true 用于一次性回填：忽略分级间隔，把所有账号都摸一遍
+  const dueAll = force ? accounts : accounts.filter((a) => inThisMinute(a.handle, a.tier, minuteNum));
+  const due = dueAll.slice(0, budget);
+  const stats = { polled: 0, found: 0, inserted: 0, code: "ok", failures: [] };
+
+  const outcomes = await mapLimit(due, CONCURRENCY, async (acct) => {
+    const since = acct.last_seen_ts > 0 ? acct.last_seen_ts : nowSec - coldStartMin * 60;
+    let result;
+    try {
+      result = await sources.statusesWithFallback(acct.handle, since);
+    } catch (e) {
+      return {
+        ok: false,
+        handle: acct.handle,
+        error: e.message,
+        status: e.status ?? 0,
+        update: { handle: acct.handle, pollTs: nowSec, error: e.message },
+      };
+    }
+
+    const fresh = (result.items || []).filter((it) => Number(it?.created_timestamp ?? 0) > since && it?.id);
+    if (!fresh.length) {
+      return {
+        ok: true,
+        handle: acct.handle,
+        found: 0,
+        inserted: 0,
+        update: { handle: acct.handle, pollTs: nowSec, source: result.source },
+      };
+    }
+
+    const wantVideo = acct.tier === "S";
+    const quality = TIER_IMAGE_QUALITY[acct.tier] ?? "large";
+    const rows = [];
+    const mediaRows = [];
+
+    for (const it of fresh) {
+      const kw = matchKeywords(it.text, keywords);
+      const norm = normalizeStatus(it, {
+        source: result.source,
+        handle: acct.handle,
+        nowSec,
+        quality,
+        // 视频只在 S 档或命中关键词时才下，否则只留封面 + URL（存储预算见 docs/COST.md）
+        wantVideo: wantVideo || kw,
+      });
+      norm.row.keyword_hit = kw ? 1 : 0;
+      rows.push(norm.row);
+      // 转发内容不进日报，也不归档媒体（省约 30% 存储）。原帖链接在 raw_json 里。
+      if (norm.row.is_retweet) continue;
+      for (const md of norm.media) {
+        mediaRows.push({
+          tweet_id: norm.row.id,
+          kind: md.kind,
+          idx: md.idx,
+          src_url: md.src_url,
+          ext: md.ext,
+          created_at: norm.row.created_at,
+        });
+      }
+    }
+
+    const inserted = await store.saveTweets(rows);
+    if (mediaRows.length) await store.enqueueMedia(mediaRows);
+    const newest = fresh.reduce((mx, it) => Math.max(mx, Number(it.created_timestamp)), since);
+    log(`+${fresh.length} @${acct.handle} via ${result.source}`);
+    return {
+      ok: true,
+      handle: acct.handle,
+      found: fresh.length,
+      inserted,
+      update: { handle: acct.handle, seenTs: newest, pollTs: nowSec, source: result.source },
+    };
+  });
+
+  // 只写"有变化"的账号（发现新帖或报错）。无新帖的账号不动 last_poll_ts——
+  // D1 的 batch 里每条语句都算子请求，29 个账号全写就等于又用掉 29 次预算。
+  await store.applyAccountUpdates(
+    outcomes.filter(Boolean).map((o) => o.update).filter((u) => u.seenTs || u.error)
+  );
+
+  for (const o of outcomes) {
+    if (!o) continue;
+    if (!o.ok) {
+      stats.failures.push({ handle: o.handle, error: o.error, status: o.status });
+      continue;
+    }
+    stats.polled++;
+    stats.found += o.found;
+    stats.inserted += o.inserted;
+  }
+  if (dueAll.length > due.length) stats.code = "budget-truncated";
+  return stats;
+}
+
+/**
+ * 媒体排水：按优先级把 pending 的媒体下到桶里。
+ * 每次调用有子请求上限，所以 limit 默认 40，慢一点没关系——发现延迟才是关键指标。
+ */
+export async function runMediaDrain({ store, bucket, writer, limit = 40, log = () => {} }) {
+  const items = await store.takeMedia(limit);
+  let done = 0;
+  let failed = 0;
+  for (const it of items) {
+    const key = it.r2_key;
+    const r = await writer({ bucket, key, url: it.src_url });
+    if (r.ok) {
+      done++;
+      await store.markMedia(it.id, "done", null, r.bytes ?? null);
+    } else if (r.permanent) {
+      // 404/403 这类永久失败直接判死，不占队列
+      failed++;
+      await store.markMedia(it.id, "failed", r.error, null);
+    } else {
+      failed++;
+      await store.markMedia(it.id, it.tries + 1 >= 3 ? "failed" : "pending", r.error, null);
+    }
+  }
+  if (items.length) log(`media: done=${done} failed=${failed} of ${items.length}`);
+  return { done, failed, taken: items.length };
+}

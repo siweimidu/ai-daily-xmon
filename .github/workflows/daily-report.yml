@@ -1,0 +1,62 @@
+name: daily-report
+
+on:
+  schedule:
+    # 06:30 CST = 22:30 UTC（前一天）。日报对时效是小时级，故意避开 Actions 高峰。
+    - cron: "30 22 * * *"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "指定日期 YYYY-MM-DD，留空用今天（UTC+8）"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-report
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: 生成日报素材
+        env:
+          CF_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CF_D1_DATABASE_ID: ${{ secrets.CF_D1_DATABASE_ID }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+          LLM2_API_KEY: ${{ secrets.LLM2_API_KEY }}
+          LLM2_BASE_URL: ${{ secrets.LLM2_BASE_URL }}
+          LLM2_MODEL: ${{ secrets.LLM2_MODEL }}
+          R2_PUBLIC_BASE: ${{ secrets.R2_PUBLIC_BASE }}
+          TZ_OFFSET: "8"
+        run: node report/src/generate.mjs ${{ github.event.inputs.date && format('--date {0}', github.event.inputs.date) || '' }}
+
+      - name: 提交结果
+        run: |
+          git config user.name  "ai-xmon-bot"
+          git config user.email "ai-xmon-bot@users.noreply.github.com"
+          git add report/out
+          if git diff --staged --quiet; then
+            echo "无变化，跳过提交"
+          else
+            git commit -m "daily: $(date -u +%F) 日报素材"
+            git push
+          fi
+
+      - name: 上传产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-daily-${{ github.run_id }}
+          path: report/out/
+          retention-days: 30

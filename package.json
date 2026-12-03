@@ -1,0 +1,18 @@
+{
+  "name": "ai-xmon",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "AI 日报 · X 账号实时监控采集（Cloudflare Worker 1 分钟发现 + GitHub Actions 日报）",
+  "scripts": {
+    "test": "node scripts/test-poll.mjs",
+    "validate": "node --use-env-proxy scripts/validate-accounts.mjs",
+    "dryrun": "node --use-env-proxy scripts/dryrun.mjs",
+    "seed-sql": "node scripts/gen-seed-sql.mjs",
+    "report": "node report/src/generate.mjs",
+    "deploy": "node scripts/deploy.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^3.99.0"
+  }
+}

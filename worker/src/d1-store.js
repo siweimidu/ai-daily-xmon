@@ -1,0 +1,216 @@
+// D1 实现。写只发生在新帖/状态变更，读是每分钟几十行——符合免费额度。
+
+import { keyFor, priorityFor } from "./archive.js";
+
+const CHUNK = 20; // 26 列 × 20 行 = 520 参数，稳在 SQLite 999 上限内
+
+function chunk(arr, n) {
+  const out = [];
+  for (let i = 0; i < arr.length; i += n) out.push(arr.slice(i, i + n));
+  return out;
+}
+
+export class D1Store {
+  constructor(db) {
+    this.db = db;
+  }
+
+  async getAccountsForShard(shard) {
+    // 按档位优先级取。每片每分钟"到期"的账号约 34 个，预算 40，全部能覆盖，
+    // 所以不需要按 last_poll_ts 轮转排序（那个字段现在只在有新内容时才更新）。
+    const { results } = await this.db
+      .prepare(
+        `SELECT handle, tier, last_seen_ts, last_poll_ts, fail_count
+           FROM accounts
+          WHERE enabled = 1 AND shard = ?
+          ORDER BY CASE tier WHEN 'S' THEN 0 WHEN 'A' THEN 1 WHEN 'B' THEN 2 ELSE 3 END, handle
+          LIMIT 120`
+      )
+      .bind(shard)
+      .all();
+    return results ?? [];
+  }
+
+  /**
+   * 批量应用账号轮询结果。关键：免费版单次调用只有 50 个子请求，
+   * 每个账号单独 UPDATE 会吃满预算（实测报 "Too many subrequests"），
+   * 所以全部攒起来一次 batch 写完。
+   * updates: [{handle, seenTs?, pollTs, source?, error?, countFail?}]
+   */
+  async applyAccountUpdates(updates) {
+    if (!updates.length) return;
+    const stmt = this.db.prepare(
+      `UPDATE accounts
+          SET last_seen_ts = MAX(last_seen_ts, ?),
+              last_poll_ts = ?,
+              last_source = COALESCE(?, last_source),
+              fail_count = CASE WHEN ? = 1 THEN fail_count + 1 ELSE 0 END,
+              last_error = ?,
+              updated_at = ?,
+              enabled = CASE WHEN ? = 1 AND fail_count + 1 >= 20 THEN 0 ELSE enabled END
+        WHERE handle = ?`
+    );
+    const batch = updates.map((u) =>
+      stmt.bind(
+        u.seenTs ?? 0,
+        u.pollTs,
+        u.source ?? null,
+        u.error ? 1 : 0,
+        u.error ? String(u.error).slice(0, 300) : null,
+        u.pollTs,
+        u.error ? 1 : 0,
+        u.handle
+      )
+    );
+    for (let i = 0; i < batch.length; i += 50) {
+      await this.db.batch(batch.slice(i, i + 50));
+    }
+  }
+
+  async touchAccount(handle, nowSec, source) {
+    await this.db
+      .prepare(
+        `UPDATE accounts
+            SET last_poll_ts = ?, last_source = ?, fail_count = 0, last_error = NULL, updated_at = ?
+          WHERE handle = ?`
+      )
+      .bind(nowSec, source ?? null, nowSec, handle)
+      .run();
+  }
+
+  async commitSeen(handle, newestTs, nowSec, source) {
+    await this.db
+      .prepare(
+        `UPDATE accounts
+            SET last_seen_ts = MAX(last_seen_ts, ?),
+                last_poll_ts = ?,
+                last_source = ?,
+                fail_count = 0,
+                last_error = NULL,
+                updated_at = ?
+          WHERE handle = ?`
+      )
+      .bind(newestTs, nowSec, source ?? null, nowSec, handle)
+      .run();
+  }
+
+  async recordPollFailure(handle, error, nowSec) {
+    // 实测接口会偶发 404 / 短时限流，一次失败不代表账号死了。
+    // 只有连续 20 次失败才停用；syndication 的冷却/限流错误不计入（那是通道问题，不是账号问题）。
+    const counts = /syndication|cooldown|429/i.test(String(error)) ? 0 : 1;
+    await this.db
+      .prepare(
+        `UPDATE accounts
+            SET fail_count = CASE WHEN ? = 0 THEN fail_count ELSE fail_count + 1 END,
+                last_error = ?,
+                last_poll_ts = ?,
+                updated_at = ?,
+                enabled = CASE WHEN fail_count + ? >= 20 THEN 0 ELSE enabled END
+          WHERE handle = ?`
+      )
+      .bind(counts, String(error).slice(0, 300), nowSec, nowSec, counts, handle)
+      .run();
+  }
+
+  /**
+   * 多行 INSERT 写成一条语句。关键：D1 的 batch 里每条语句都算一次子请求，
+   * 20 行拆成 20 条 statement 就是 20 次预算（实测会触发 Too many subrequests）。
+   */
+  async saveTweets(rows) {
+    if (!rows.length) return 0;
+    const COLS = 19;
+    let inserted = 0;
+    for (const part of chunk(rows, CHUNK)) {
+      const values = part.map(() => `(${Array(COLS).fill("?").join(",")})`).join(",");
+      const sql = `INSERT OR IGNORE INTO tweets
+        (id, handle, author_handle, author_name, created_at, text, lang, url,
+         is_reply, is_retweet, is_quote, quoted_id, quoted_json,
+         has_media, media_json, metrics_json, raw_json, discovered_at, source)
+        VALUES ${values}`;
+      const params = [];
+      for (const r of part) {
+        params.push(
+          r.id, r.handle, r.author_handle, r.author_name, r.created_at, r.text, r.lang, r.url,
+          r.is_reply, r.is_retweet, r.is_quote, r.quoted_id, r.quoted_json,
+          r.has_media, r.media_json, r.metrics_json, r.raw_json, r.discovered_at, r.source
+        );
+      }
+      const res = await this.db.prepare(sql).bind(...params).run();
+      inserted += res?.meta?.changes ?? 0;
+    }
+    return inserted;
+  }
+
+  async enqueueMedia(items) {
+    if (!items.length) return;
+    const COLS = 7;
+    for (const part of chunk(items, CHUNK)) {
+      const values = part.map(() => `(${Array(COLS).fill("?").join(",")})`).join(",");
+      const sql = `INSERT OR IGNORE INTO media_pending
+        (tweet_id, kind, idx, src_url, r2_key, priority, created_at) VALUES ${values}`;
+      const params = [];
+      for (const m of part) {
+        params.push(
+          m.tweet_id, m.kind, m.idx, m.src_url,
+          keyFor({ tweetId: m.tweet_id, createdAt: m.created_at, kind: m.kind, idx: m.idx, ext: m.ext ?? (m.kind === "video" ? "mp4" : "jpg") }),
+          priorityFor(m.kind), m.created_at
+        );
+      }
+      await this.db.prepare(sql).bind(...params).run();
+    }
+  }
+
+  async takeMedia(limit) {
+    const { results } = await this.db
+      .prepare(
+        `SELECT id, tweet_id, kind, idx, src_url, r2_key, tries
+           FROM media_pending
+          WHERE state = 'pending'
+          ORDER BY priority ASC, id ASC
+          LIMIT ?`
+      )
+      .bind(limit)
+      .all();
+    return results ?? [];
+  }
+
+  async markMedia(id, state, error, bytes) {
+    // tries 必须递增，否则永久 404 的媒体会无限重试占住队列
+    await this.db
+      .prepare(
+        `UPDATE media_pending
+            SET state = ?, last_error = ?, bytes = COALESCE(?, bytes), tries = tries + 1
+          WHERE id = ?`
+      )
+      .bind(state, error ? String(error).slice(0, 300) : null, bytes ?? null, id)
+      .run();
+  }
+
+  async recordRun(row) {
+    await this.db
+      .prepare(`INSERT INTO runs (role, shard, started_at, dur_ms, polled, found, code, detail) VALUES (?,?,?,?,?,?,?,?)`)
+      .bind(row.role, row.shard ?? null, row.started_at, row.dur_ms, row.polled ?? 0, row.found ?? 0, row.code ?? "ok", row.detail ?? null)
+      .run();
+  }
+
+  /** 健康快照：给 /health 和 health.yml 用。账号新鲜度以 runs 为准（不再每分钟刷 accounts.last_poll_ts） */
+  async health() {
+    const nowSec = Math.floor(Date.now() / 1000);
+    const [acct, tweets24, mediaPending, lastRun, recentRuns] = await this.db.batch([
+      this.db.prepare(`SELECT COUNT(*) AS n FROM accounts WHERE enabled = 1`),
+      this.db.prepare(`SELECT COUNT(*) AS n FROM tweets WHERE created_at > ?`).bind(nowSec - 86400),
+      this.db.prepare(`SELECT COUNT(*) AS n FROM media_pending WHERE state = 'pending'`),
+      this.db.prepare(`SELECT started_at, code FROM runs ORDER BY id DESC LIMIT 1`),
+      this.db.prepare(`SELECT COUNT(*) AS n FROM runs WHERE role='discover' AND started_at > ?`).bind(nowSec - 300),
+    ]);
+    return {
+      accounts: acct.results?.[0]?.n ?? 0,
+      // 近 5 分钟有跑过分片就算健康；stale_accounts 改为"近 5 分钟无成功分片轮次则为账号数"
+      stale_accounts: (recentRuns.results?.[0]?.n ?? 0) > 0 ? 0 : acct.results?.[0]?.n ?? 0,
+      tweets_24h: tweets24.results?.[0]?.n ?? 0,
+      media_pending: mediaPending.results?.[0]?.n ?? 0,
+      last_run: lastRun.results?.[0] ?? null,
+      now: nowSec,
+    };
+  }
+}

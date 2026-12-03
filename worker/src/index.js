@@ -1,0 +1,118 @@
+// Worker 入口。同一份代码部署 5 次：
+//   ai-xmon-0..3  ROLE=discover SHARD=0..3
+//   ai-xmon-media ROLE=media
+// 5 个 cron 正好是 Cloudflare 免费版的上限。
+
+import { createSources } from "./sources.js";
+import { D1Store } from "./d1-store.js";
+import { fetchToBucket } from "./archive.js";
+import { runShard, runMediaDrain } from "./poll.js";
+
+const SHARDS = 4;
+
+/** 抽出来，cron 和手动 /run 走同一条路径 */
+async function runOnce(env, startedAt, overrides = {}) {
+  const t0 = Date.now();
+  const store = new D1Store(env.DB);
+  const role = env.ROLE || "discover";
+  const logs = [];
+  const log = (m) => logs.push(m);
+  let stats = { polled: 0, found: 0, code: "ok" };
+
+  try {
+    if (role === "media") {
+      const r = await runMediaDrain({
+        store,
+        bucket: env.BUCKET,
+        writer: (args) => fetchToBucket(args),
+        limit: Number(env.MEDIA_LIMIT || 40),
+        log,
+      });
+      stats = { polled: r.taken, found: r.done, code: r.failed ? "partial" : "ok" };
+    } else {
+      const shard = Number(env.SHARD || 0);
+      const keywords = env.KEYWORDS ? env.KEYWORDS.split(",").map((s) => s.trim()).filter(Boolean) : [];
+      stats = await runShard({
+        store,
+        sources: createSources({ log }),
+        shard,
+        shards: Number(env.SHARDS || SHARDS),
+        nowSec: startedAt,
+        budget: Number(env.BUDGET || 48),
+        keywords,
+        coldStartMin: Number(overrides.coldStartMin ?? env.COLD_START_MIN ?? 30),
+        force: !!overrides.force,
+        log,
+      });
+    }
+  } catch (e) {
+    stats.code = "fatal";
+    logs.push(`fatal: ${e.message}`);
+  }
+
+  // 媒体排水兜底：ai-xmon-media 自己有 cron，但实测新建的 cron 触发器生效慢/偶发不触发。
+  // shard 0 每分钟稳定跑，这里顺带触发一次（有 RUN_TOKEN 保护，重复下载同 key 只是覆盖，无副作用）。
+  if (role !== "media" && Number(env.SHARD || 0) === 0 && env.MEDIA) {
+    try {
+      const u = new URL("https://media.internal/run");
+      if (env.RUN_TOKEN) u.searchParams.set("token", env.RUN_TOKEN);
+      const r = await env.MEDIA.fetch(u.toString(), { headers: { "User-Agent": "ai-xmon-orchestrator/1.0" } });
+      const j = await r.json().catch(() => null);
+      logs.push(`media: ${r.status} done=${j?.found ?? "?"} of ${j?.polled ?? "?"}`);
+    } catch (e) {
+      logs.push(`media-trigger-failed: ${e.message}`);
+    }
+  }
+
+  await store.recordRun({
+    role,
+    shard: role === "media" ? null : Number(env.SHARD || 0),
+    started_at: startedAt,
+    dur_ms: Date.now() - t0,
+    polled: stats.polled ?? 0,
+    found: stats.found ?? 0,
+    code: stats.code ?? "ok",
+    detail: logs.slice(0, 20).join(" | ").slice(0, 900),
+  });
+
+  return { ...stats, role, shard: env.SHARD ?? null, ms: Date.now() - t0, log: logs.slice(0, 30) };
+}
+
+export default {
+  async scheduled(event, env, ctx) {
+    const startedAt = Math.floor(Date.now() / 1000);
+    // 用 waitUntil 让任务跑完再结束调用；返回值供 /run 使用
+    const p = runOnce(env, startedAt);
+    ctx.waitUntil(p);
+    return p;
+  },
+
+  /** /health 给 health.yml 与排障用；/run 手动触发一轮（带 RUN_TOKEN 保护） */
+  async fetch(request, env) {
+    const url = new URL(request.url);
+
+    if (url.pathname === "/run") {
+      if (env.RUN_TOKEN && url.searchParams.get("token") !== env.RUN_TOKEN) {
+        return new Response("forbidden\n", { status: 403 });
+      }
+      const out = await runOnce(env, Math.floor(Date.now() / 1000), {
+        // ?cold=1440 一次性深度回填 24 小时用；只在 RUN_TOKEN 保护下手动触发
+        coldStartMin: url.searchParams.get("cold") || undefined,
+        force: url.searchParams.get("force") === "1",
+      });
+      return new Response(JSON.stringify(out, null, 2), {
+        headers: { "content-type": "application/json; charset=utf-8" },
+      });
+    }
+
+    if (url.pathname !== "/health") return new Response("ai-xmon\n", { status: 200 });
+
+    const store = new D1Store(env.DB);
+    const h = await store.health();
+    const stale = h.last_run ? h.now - h.last_run.started_at > 300 : true;
+    return new Response(JSON.stringify({ ok: !stale, stale, ...h }, null, 2), {
+      status: stale ? 503 : 200,
+      headers: { "content-type": "application/json; charset=utf-8" },
+    });
+  },
+};

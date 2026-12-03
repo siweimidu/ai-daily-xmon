@@ -1,0 +1,54 @@
+name: health
+
+on:
+  schedule:
+    # 小时级。GitHub 按分钟向上取整计费，私有库每 30 分钟跑一次会吃掉 1440 分钟/月，
+    # 和日报合计就顶到 2000 分钟免费额度了。公开库可以改成 */15。
+    - cron: "0 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: 检查采集链路
+        id: check
+        continue-on-error: true
+        env:
+          HEALTH_URL: ${{ secrets.HEALTH_URL }}
+        run: node scripts/health-check.mjs
+
+      - name: 断流告警（自动开 issue）
+        if: steps.check.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HEALTH_URL: ${{ secrets.HEALTH_URL }}
+        run: |
+          OPEN=$(gh issue list --label incident --state open --search "采集断流 in:title" --json number --jq 'length')
+          if [ "$OPEN" -gt 0 ]; then
+            echo "已有未关闭的告警 issue，跳过"
+            exit 0
+          fi
+          {
+            echo "health 检查失败，或超过 5 分钟没有成功轮询。"
+            echo ""
+            echo "检查清单："
+            echo "1. npx wrangler tail ai-xmon-0 —— 看是否有 1102（CPU 超限）或子请求报错"
+            echo "2. curl \$HEALTH_URL —— 看 stale_accounts / media_pending"
+            echo "3. FxTwitter 是否整体不可用：curl -H 'User-Agent: ai-xmon/1.0' 'https://api.fxtwitter.com/2/profile/OpenAI/statuses?since=0&count=5'"
+            echo "4. 若连续 429，调低 BUDGET 或检查是否有别的程序共用出口 IP"
+          } > /tmp/body.md
+          gh issue create \
+            --title "采集断流 $(date -u +%Y-%m-%dT%H:%MZ)" \
+            --label incident \
+            --body-file /tmp/body.md

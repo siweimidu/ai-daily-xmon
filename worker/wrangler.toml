@@ -1,0 +1,26 @@
+name = "ai-xmon"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+# 每分钟一次。免费版全账号最多 5 个 cron，本方案正好用满：
+# ai-xmon-0..3（发现）+ ai-xmon-media（媒体排水）
+[triggers]
+crons = ["* * * * *"]
+
+[observability]
+enabled = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ai_xmon"
+database_id = "c90ac313-8963-4ea2-a644-96b1975fd742"
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "ai-xmon-media"
+
+# Worker 之间必须走 service binding；用 *.workers.dev 公网地址互调会被 Cloudflare 拦成 404。
+[[services]]
+binding = "MEDIA"
+service = "ai-xmon-media"
