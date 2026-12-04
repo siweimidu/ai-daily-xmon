@@ -3,11 +3,15 @@ name: daily-report
 on:
   schedule:
     # 06:30 CST = 22:30 UTC（前一天）。日报对时效是小时级，故意避开 Actions 高峰。
+    # 注意：GitHub 自带 schedule 在本仓库实测从不触发，真正可靠的是下面两个入口。
     - cron: "30 22 * * *"
+  # 由 Cloudflare Worker 每天 22:30 UTC 调用 GitHub API 主动派发（可靠入口）
+  repository_dispatch:
+    types: [daily-report]
   workflow_dispatch:
     inputs:
       date:
-        description: "指定日期 YYYY-MM-DD，留空用今天（UTC+8）"
+        description: "指定日期 YYYY-MM-DD，留空用昨天（UTC+8）"
         required: false
 
 permissions:
@@ -44,7 +48,14 @@ jobs:
           LLM3_MODEL: ${{ secrets.LLM3_MODEL }}
           R2_PUBLIC_BASE: ${{ secrets.R2_PUBLIC_BASE }}
           TZ_OFFSET: "8"
-        run: node report/src/generate.mjs ${{ github.event.inputs.date && format('--date {0}', github.event.inputs.date) || '' }}
+        run: |
+          D="${{ github.event.inputs.date }}"
+          if [ -z "$D" ]; then
+            # 定时在 22:30 UTC（次日 06:30 CST）跑，此时「昨天」才是刚结束的完整一天
+            D=$(TZ=Asia/Shanghai date -d 'yesterday' +%F)
+          fi
+          echo "生成 $D 的日报"
+          node report/src/generate.mjs --date "$D"
 
       - name: 提交结果
         run: |

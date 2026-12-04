@@ -10,6 +10,7 @@ on:
 permissions:
   contents: read
   issues: write
+  actions: write
 
 jobs:
   check:
@@ -27,6 +28,18 @@ jobs:
         env:
           HEALTH_URL: ${{ secrets.HEALTH_URL }}
         run: node scripts/health-check.mjs
+
+      - name: 补跑缺失的日报
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # GitHub 的 schedule 触发器实测经常不触发（本仓库跑了几天一次 schedule 事件都没有），
+          # 所以每小时检查一次：UTC 23 点（CST 07:00）如果昨天的日报不存在，就手动触发补跑。
+          if [ "$(date -u +%H)" != "23" ]; then exit 0; fi
+          D=$(TZ=Asia/Shanghai date -d 'yesterday' +%F)
+          if [ -f "report/out/$D.json" ]; then echo "已有 $D 的日报，跳过"; exit 0; fi
+          echo "缺少 $D 的日报，触发补跑"
+          gh workflow run daily-report.yml --repo "$GITHUB_REPOSITORY" -f date="$D"
 
       - name: 断流告警（自动开 issue）
         if: steps.check.outcome == 'failure'

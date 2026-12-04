@@ -50,6 +50,30 @@ async function runOnce(env, startedAt, overrides = {}) {
     logs.push(`fatal: ${e.message}`);
   }
 
+  // 每天 22:30 UTC 主动派发 GitHub 的日报工作流。
+  // 原因：GitHub 自带的 schedule 触发器在本仓库实测从不触发（几天下来 0 条 schedule 事件），
+  // 只能靠我们自己的 cron 每分钟跑着，到点调用 GitHub API。
+  if (role !== "media" && Number(env.SHARD || 0) === 0 && env.GH_DISPATCH_TOKEN && env.GH_REPO) {
+    const dt = new Date(startedAt * 1000);
+    if (dt.getUTCHours() === 22 && dt.getUTCMinutes() === 30) {
+      try {
+        const r = await fetch(`https://api.github.com/repos/${env.GH_REPO}/dispatches`, {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${env.GH_DISPATCH_TOKEN}`,
+            Accept: "application/vnd.github+json",
+            "User-Agent": "ai-xmon-worker",
+            "content-type": "application/json",
+          },
+          body: JSON.stringify({ event_type: "daily-report" }),
+        });
+        logs.push(`github dispatch: ${r.status}`);
+      } catch (e) {
+        logs.push(`github dispatch failed: ${e.message}`);
+      }
+    }
+  }
+
   // R2 存储上限保护：每小时整点检查一次，超过 9GB 就从最早上传的对象开始删到 8.5GB。
   // R2 生命周期只能按时间删、不能按容量删，所以这部分必须用代码做。
   if (role === "media" && new Date(startedAt * 1000).getUTCMinutes() === 0) {

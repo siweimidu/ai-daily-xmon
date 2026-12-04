@@ -1,4 +1,4 @@
-﻿// 部署 5 个 Worker：4 个发现分片（各带 1 个 cron）+ 1 个媒体 Worker（无 cron，由 shard 0 触发）。
+// 部署 5 个 Worker：4 个发现分片（各带 1 个 cron）+ 1 个媒体 Worker（无 cron，由 shard 0 触发）。
 // 免费版每账号只有 5 个 cron 槽位，其中 1 个被账号里已有的 ai-daily 占用，所以只能用这种结构。
 import { spawnSync } from "node:child_process";
 import path from "node:path";
@@ -11,6 +11,12 @@ if (!RUN_TOKEN) {
   console.error("缺 RUN_TOKEN 环境变量（/run 端点的访问口令）");
   process.exit(1);
 }
+
+// GitHub 派发用：Worker 每天 22:30 UTC 调用 GitHub API 触发日报（GitHub 自带 schedule 在本仓库不生效）
+import fs from "node:fs";
+let GH_TOKEN = process.env.GH_DISPATCH_TOKEN || "";
+if (!GH_TOKEN && fs.existsSync(".gh-token")) GH_TOKEN = fs.readFileSync(".gh-token", "utf8").trim();
+const GH_REPO = process.env.GH_REPO || "siweimidu/ai-daily-xmon";
 
 // 媒体 Worker 的公网地址（workers.dev 子域 = 账号名）
 const MEDIA_URL = process.env.MEDIA_URL || "https://ai-xmon-media.352388732.workers.dev";
@@ -28,6 +34,8 @@ for (let i = 0; i < SHARDS; i++) {
       "COLD_START_MIN:720",
       `RUN_TOKEN:${RUN_TOKEN}`,
       `MEDIA_URL:${MEDIA_URL}`,
+      ...(GH_TOKEN ? [`GH_DISPATCH_TOKEN:${GH_TOKEN}`] : []),
+      `GH_REPO:${GH_REPO}`,
     ],
   });
 }
