@@ -1,0 +1,542 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 日报 · 2026-12-04</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f6f7f9;color:#16181d;font:16px/1.65 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+a{color:inherit}
+/* 顶栏 */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid #e5e7eb}
+.topbar-in{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:17px;white-space:nowrap}
+.brand span{color:#2563eb}
+.stats{color:#6b7280;font-size:13px}
+.tk{background:#f0fdf4;color:#166534;border:1px solid #bbf7d0;border-radius:999px;padding:1px 8px;font-size:12px;white-space:nowrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.chip{border:1px solid #e5e7eb;background:#fff;border-radius:999px;padding:3px 10px;font-size:12px;color:#374151;cursor:pointer;transition:.15s}
+.chip:hover{border-color:#93c5fd}
+.chip.on{background:#2563eb;border-color:#2563eb;color:#fff}
+.chip span{opacity:1;font-size:12px;color:#4b5563}
+/* 布局 */
+.layout{max-width:1180px;margin:0 auto;padding:24px 20px 80px;display:grid;grid-template-columns:268px 1fr;gap:28px;align-items:start}
+/* 目录 */
+.toc{position:sticky;top:72px;max-height:calc(100vh - 100px);overflow:auto;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 14px;font-size:13px}
+.toc-title{font-weight:700;font-size:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.toc-title a{font-size:12px;color:#6b7280;text-decoration:none;font-weight:400;padding:6px 8px;display:inline-block;min-height:24px}
+.toc-group{margin-bottom:14px}
+.toc-head{font-size:12px;color:#6b7280;letter-spacing:.04em;margin-bottom:6px;display:flex;justify-content:space-between}
+.toc-item{display:block;padding:5px 6px;border-radius:7px;color:#374151;text-decoration:none;line-height:1.45;margin-bottom:1px}
+.toc-item:hover{background:#eff6ff;color:#1d4ed8}
+.toc-item b{display:inline-block;min-width:20px;color:#6b7280;font-weight:600}
+.toc-item.on{background:#eff6ff;color:#1d4ed8}
+.toc-item.on b{color:#2563eb}
+/* 正文 */
+main{min-width:0}
+h1{font-size:28px;margin:0 0 6px}
+.sub{color:#6b7280;font-size:13px;margin-bottom:22px}
+.digest{background:linear-gradient(135deg,#eff6ff,#f5f3ff);border:1px solid #dbeafe;border-radius:14px;padding:18px 22px;margin:0 0 22px;font-size:15px;line-height:1.85;color:#1f2937;max-width:46em;overflow-wrap:anywhere}
+.digest-h{font-size:12px;font-weight:700;letter-spacing:.08em;color:#2563eb;margin-bottom:8px}
+.digest b{color:#111827}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:22px 24px;margin:0 0 18px;scroll-margin-top:80px}
+.card.hide{display:none}
+.card header{display:flex;gap:12px;align-items:flex-start}
+.rank{flex:0 0 30px;height:30px;border-radius:8px;background:#111827;color:#fff;display:grid;place-items:center;font-size:14px;font-weight:600}
+h2{font-size:18px;line-height:1.45;margin:0}
+.anchor{text-decoration:none;color:inherit}
+.anchor:hover{color:#2563eb}
+.tags{margin:10px 0 14px;display:flex;gap:8px;flex-wrap:wrap}
+.tags span{font-size:12px;padding:2px 9px;border-radius:999px;background:#f3f4f6;color:#374151}
+.imp-5{background:#fee2e2!important;color:#991b1b!important}
+.imp-4{background:#ffedd5!important;color:#9a3412!important}
+.rumor{background:#fef3c7!important;color:#92400e!important}
+.src{border-top:1px solid #f0f1f3;padding:13px 0 5px}
+.src:first-of-type{border-top:none}
+.src-head{display:flex;gap:10px;align-items:center;font-size:14px;margin-bottom:5px;flex-wrap:wrap}
+.src-head a{color:#2563eb;text-decoration:none;font-weight:600;padding:3px 0;display:inline-block;min-height:24px;line-height:18px}
+.tier{font-size:12px;background:#eef2ff;color:#3730a3;padding:2px 8px;border-radius:999px;line-height:20px}
+.time{color:#6b7280;font-size:12px}
+.zh{margin:5px 0;font-size:15px;max-width:43em;overflow-wrap:anywhere;word-break:break-word}
+.sum{margin:3px 0;color:#4b5563;font-size:14px;max-width:44em;overflow-wrap:anywhere}
+.imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:10px 0}
+.imgs img{width:100%;height:170px;object-fit:cover;border-radius:10px;border:1px solid #e5e7eb;display:block;transition:transform .15s}
+.lb{cursor:zoom-in;display:block;line-height:0}
+.lb:hover img{transform:scale(1.03)}
+/* 站内灯箱：点图片原地放大，不跳新页面 */
+#lb{position:fixed;inset:0;background:rgba(10,12,16,.93);display:none;align-items:center;justify-content:center;z-index:999;padding:24px}
+#lb.on{display:flex}
+#lb img{max-width:94vw;max-height:88vh;object-fit:contain;border-radius:8px;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+#lb .close{position:absolute;top:14px;right:22px;color:#fff;font-size:36px;line-height:1;cursor:pointer;opacity:.85}
+#lb .close:hover{opacity:1}
+#lb .nav{position:absolute;top:50%;transform:translateY(-50%);color:#fff;font-size:46px;cursor:pointer;padding:8px 18px;opacity:.55;user-select:none}
+#lb .nav:hover{opacity:1}
+#lb .prev{left:6px} #lb .next{right:6px}
+#lb .cnt{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:#cbd5e1;font-size:13px}
+.vids a{display:inline-block;margin:6px 8px 0 0;font-size:13px;color:#2563eb;padding:5px 10px;border:1px solid #dbeafe;border-radius:8px;min-height:30px;line-height:20px}
+.meta{color:#6b7280;font-size:12px;margin-top:6px}
+footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
+.backtop{position:fixed;right:24px;bottom:24px;width:42px;height:42px;border-radius:50%;background:#111827;color:#fff;display:grid;place-items:center;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18);font-size:18px;z-index:60}
+/* 移动端：目录折叠 */
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr;padding-top:16px}
+  .toc{position:static;max-height:none;order:-1}
+  .toc-body{display:none}
+  .toc.open .toc-body{display:block}
+  .toc-title{cursor:pointer;margin:0}
+  .imgs img{height:150px}
+}
+</style>
+<div class="topbar"><div class="topbar-in">
+  <div class="brand">AI 日报 · <span>2026-12-04</span></div>
+  <div class="stats">14 个事件 · 1476 条推文 · <span class="tk">本次 19,802 tokens</span></div>
+  <div class="chips"><button class="chip" data-cat="发布">发布 <span>3</span></button><button class="chip" data-cat="研究">研究 <span>3</span></button><button class="chip" data-cat="产品">产品 <span>4</span></button><button class="chip" data-cat="生态">生态 <span>2</span></button><button class="chip" data-cat="观点">观点 <span>1</span></button><button class="chip" data-cat="__all">全部</button></div>
+</div></div>
+
+<div class="layout">
+  <aside class="toc" id="toc">
+    <div class="toc-title" onclick="document.getElementById('toc').classList.toggle('open')">
+      <span>目录</span><a href="#" onclick="event.stopPropagation();window.scrollTo({top:0});return false">↑ 顶部</a>
+    </div>
+    <div class="toc-body"><div class="toc-group" data-cat="发布"><div class="toc-head">发布 <span>3</span></div><a class="toc-item" href="#e1" data-cat="发布"><b>1</b>阿里发布开源模型Qwen4-35B-A3B，原生多模态MoE架构，1M上下文，单卡可跑，增强Agent能力。</a><a class="toc-item" href="#e3" data-cat="发布"><b>3</b>OpenBMB发布MiniCPM5-15B-A2.5B支持本地Agent</a><a class="toc-item" href="#e8" data-cat="发布"><b>8</b>Google 发布基于 Gemma 4 的开源多模态医疗模型 MedGemma 2。</a></div><div class="toc-group" data-cat="研究"><div class="toc-head">研究 <span>3</span></div><a class="toc-item" href="#e2" data-cat="研究"><b>2</b>腾讯发布 Hy4 及 HyProver 开源，解决 64 个开放数学难题并公开推理轨迹。</a><a class="toc-item" href="#e5" data-cat="研究"><b>5</b>Step 5构建落地页成本仅为Opus 5.5的1/20</a><a class="toc-item" href="#e12" data-cat="研究"><b>12</b>OpenAI 阐述其衡量模型对齐的方法，包括固定评估、监控和对角审计，以评估风险。</a></div><div class="toc-group" data-cat="产品"><div class="toc-head">产品 <span>4</span></div><a class="toc-item" href="#e4" data-cat="产品"><b>4</b>Hy3D 3.6 在 8 模型盲测中总分第一，已在腾讯云 API 上线</a><a class="toc-item" href="#e9" data-cat="产品"><b>9</b>Claude 宣布其个人理财功能在美国全量推送至 Pro/Max/Ultra 用户，处于 beta 阶段。</a><a class="toc-item" href="#e10" data-cat="产品"><b>10</b>Perplexity 宣布其 Teammates 功能支持 CarPlay，允许用户驾驶时通过语音操作 AI 助手。</a><a class="toc-item" href="#e11" data-cat="产品"><b>11</b>NVIDIA Nemotron 在 Harvey 与 Trajectory 法律场景应用微调</a></div><div class="toc-group" data-cat="生态"><div class="toc-head">生态 <span>2</span></div><a class="toc-item" href="#e6" data-cat="生态"><b>6</b>腾讯云宣布与 Maxim&#39;s Group 合作，推动其 AI 转型及效率提升。</a><a class="toc-item" href="#e7" data-cat="生态"><b>7</b>OpenAI 基金会宣布向“Frontier for All”计划投资 1 亿美元，支持非营利组织部署 AI。</a></div><div class="toc-group" data-cat="观点"><div class="toc-head">观点 <span>1</span></div><a class="toc-item" href="#e13" data-cat="观点"><b>13</b>DeepMind 专家在播客中探讨 AI 对经济增长、生产力及劳动力市场的潜在影响。</a></div></div>
+  </aside>
+  <main>
+    <h1>AI 日报 · 2026-12-04</h1>
+    <div class="sub">采集窗口 2026-12-03T16:00:00.000Z → 2026-12-04T16:00:00.000Z（UTC+8）<br>
+    入库 1476 条推文 · 初筛保留 53 条 · 剔除噪音 13 个 · 收录 14 个事件</div>
+    <div class="digest"><div class="digest-h">今日摘要</div>今日 AI 行业呈现开源大模型能力跃升与垂直场景落地的双重趋势。国内方面，<b>阿里</b>发布原生多模态 MoE 架构的 <b>Qwen4-35B-A3B</b>，凭借单卡运行优势强化 Agent 能力；<b>腾讯</b>则开源 <b>Hy4</b> 及 <b>HyProver</b>，通过解决 64 个开放数学难题并公开推理轨迹，进一步巩固其在数学推理领域的技术壁垒。国际层面，<b>OpenAI 基金会</b>宣布向“Frontier for All”计划注资 1 亿美元，推动非营利组织部署 AI，标志巨头开始系统性拓展公益生态；<b>Google</b> 发布基于 <b>Gemma 4</b> 的医疗模型 <b>MedGemma 2</b>，深化垂直领域应用。与此同时，<b>Claude</b> 在美国全量推送个人理财功能，显示生成式 AI 正加速渗透高价值生活服务，行业竞争焦点已从单纯参数规模转向实用性与生态拓展。</div>
+    <article class="card" id="e1" data-cat="发布" data-imp="5">
+        <header><span class="rank">1</span>
+          <h2><a class="anchor" href="#e1">阿里发布开源模型Qwen4-35B-A3B，原生多模态MoE架构，1M上下文，单卡可跑，增强Agent能力。</a></h2></header>
+        <div class="tags"><span class="cat">发布</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/Alibaba_Qwen/status/2128672205282435077" target="_blank">@alibaba_qwen</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-04 02:06</span></div>
+            <p class="zh">Qwen4-35B-A3B以Apache 2.0开源，是原生多模态MoE模型（总参数35B，激活3B），支持1M token原生上下文。性能超越稠密Qwen3.8-27B，量化后可在单卡运行，擅长长文档分析、企业知识库等实际任务。</p>
+            <p class="sum">阿里发布开源模型Qwen4-35B-A3B，原生多模态MoE架构，1M上下文，单卡可跑，增强Agent能力。</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128672205282435077/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128672205282435077/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128672205282435077/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 45 · 转 14 · 评 7 · 阅 1370</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/AlibabaGroup/status/2128699767522001142" target="_blank">@alibabagroup</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-04 03:55</span></div>
+            <p class="zh">Qwen4-35B-A3B 现已在 Apache 2.0 协议下开源！
+
+这款先进的多模态模型兼具效率与性能，为长文档分析和企业知识管理等真实专业任务提供增强的 agentic 能力。
+
+#AlibabaAI #Qwen</p>
+            <p class="sum">阿里Qwen4-35B-A3B以Apache 2.0协议开源</p>
+            
+            <div class="meta">赞 2 · 转 1 · 评 1 · 阅 357</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/Alibaba_Qwen/status/2128675557479256090" target="_blank">@alibaba_qwen</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-04 02:19</span></div>
+            <p class="zh">API 现已在 @qwen_cloud 上线，试试：链接</p>
+            <p class="sum">Qwen4 API 在 qwen_cloud 平台正式上线</p>
+            
+            <div class="meta">赞 5 · 转 0 · 评 0 · 阅 381</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/QwenDevs/status/2128676358192857276" target="_blank">@qwendevs</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-04 02:22</span></div>
+            <p class="zh">你要求 Qwen4-35B，这就是它。仅 3B 激活参数，原生多模态，量化后可在单 GPU 上运行。</p>
+            <p class="sum">Qwen4-35B 发布：3B 激活参数、原生多模态、单 GPU 可量化运行</p>
+            
+            <div class="meta">赞 1 · 转 0 · 评 0 · 阅 71</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/Alibaba_Qwen/status/2128679987595399413" target="_blank">@alibaba_qwen</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-04 02:37</span></div>
+            <p class="zh">感谢 @UnslothAI 的无缝支持。今天就可以试用 Qwen4-35B-A3B。</p>
+            <p class="sum">Qwen 团队感谢 Unsloth 支持，称模型可通过其工具本地运行</p>
+            
+            <div class="meta">赞 19 · 转 3 · 评 1 · 阅 1400</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/Alibaba_Qwen/status/2128689014370918506" target="_blank">@alibaba_qwen</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-04 03:13</span></div>
+            <p class="zh">感谢 @ArtificialAnlys 的详细分析。很高兴看到 Qwen4-35B-A3B 是 150B 参数以下最智能的模型。</p>
+            <p class="sum">Qwen 团队回应分析，确认 Qwen4-35B-A3B 为 150B 以下最智能模型</p>
+            
+            <div class="meta">赞 52 · 转 7 · 评 1 · 阅 3384</div>
+          </div>
+      </article>
+<article class="card" id="e2" data-cat="研究" data-imp="5">
+        <header><span class="rank">2</span>
+          <h2><a class="anchor" href="#e2">腾讯发布 Hy4 及 HyProver 开源，解决 64 个开放数学难题并公开推理轨迹。</a></h2></header>
+        <div class="tags"><span class="cat">研究</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/TencentHunyuan/status/2128698884457402507" target="_blank">@tencenthunyuan</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-04 03:52</span></div>
+            <p class="zh">开源模型解决开放数学问题的效果如何？这是我们最新发布的成果。
+🧮 Hy4 解决了 52 个开放问题
+🚀 HyProver + Hy4 额外解决了 12 个（包括凸几何和偏微分方程中的长期未解难题）
+🔍 发布所有原始思维链轨迹以实现完全透明
+🤖 Agent swarm HyProver 现已开源
+更多详情见博客：https://hy.tencent.ai/research/hymath?langVersion=en)
+解决方案和原始模型轨迹：https://github.com/Tencent-Hunyuan/Hyra-results/tree/main/AI4Science/</p>
+            <p class="sum">腾讯发布 Hy4 及 HyProver 开源，解决 64 个开放数学难题并公开推理轨迹。</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128698884457402507/image_0.png" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128698884457402507/image_0.png"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128698884457402507/image_0.png" alt=""></a></div>
+            <div class="meta">赞 1 · 转 0 · 评 0 · 阅 190</div>
+          </div>
+      </article>
+<article class="card" id="e3" data-cat="发布" data-imp="4">
+        <header><span class="rank">3</span>
+          <h2><a class="anchor" href="#e3">OpenBMB发布MiniCPM5-15B-A2.5B支持本地Agent</a></h2></header>
+        <div class="tags"><span class="cat">发布</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/OpenBMB/status/2128733521506345213" target="_blank">@openbmb</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-04 06:09</span></div>
+            <p class="zh">感谢 ModelScope 团队的支持！ 🙌 @ModelScope2022 
+MiniCPM5-15B-A2.5B 为本地 agent 带来强大的工具调用、多步编码和长上下文能力，仅激活 2.5B 参数。
+
+探索 MiniCPM5 👇</p>
+            <p class="sum">OpenBMB发布MiniCPM5-15B-A2.5B支持本地Agent</p>
+            
+            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 -</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/OpenBMB/status/2128696332697378936" target="_blank">@openbmb</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-04 03:42</span></div>
+            <p class="zh">感谢分享 @victormustar！该模型旨在让 AI 对每个人更加可及🔥</p>
+            <p class="sum">OpenBMB 回复称 MiniCPM5-15B-A2.5B 旨在让 AI 更普及。</p>
+            
+            <div class="meta">赞 1 · 转 0 · 评 0 · 阅 57</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/OpenBMB/status/2128667156342886479" target="_blank">@openbmb</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-04 01:46</span></div>
+            <p class="zh">OpenBMB感谢社区测试MiniCPM5-15B-A2.5B，该模型在2019年显卡RX 5700 XT上达到37.8 tok/s，并在Agon榜单上获得编程最高分，期待更多多轮和长上下文评估。</p>
+            <p class="sum">OpenBMB确认MiniCPM5在2019年显卡上37.8 tok/s运行，并在Agon编程榜获最高分。</p>
+            
+            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 35</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/OpenBMB/status/2128667369673560196" target="_blank">@openbmb</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-04 01:47</span></div>
+            <p class="zh">OpenBMB分享MiniCPM5-15B-A2.5B在10GB RTX 3080上的实测数据：146 tok/s，工具调用成功率90/90，感谢早期API访问者转向本地部署的反馈。</p>
+            <p class="sum">OpenBMB展示MiniCPM5在10GB显存3080上的实测性能：146 tok/s，90/90工具调用成功率。</p>
+            
+            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 -</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/OpenBMB/status/2128671371026952196" target="_blank">@openbmb</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-04 02:02</span></div>
+            <p class="zh">OpenBMB感谢社区对本地AI MoE模型的性能解析，强调其能在日常设备上运行强大推理和Agent能力且无需巨大内存，正是其研发方向。</p>
+            <p class="sum">OpenBMB回应社区对其15B本地MoE模型在iPhone上30 tps低显存运行的报道，强调端侧推理价值。</p>
+            
+            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 1</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/OpenBMB/status/2128673165702512733" target="_blank">@openbmb</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-04 02:10</span></div>
+            <p class="zh">OpenBMB感谢社区对MiniCPM5-15B-A2.5B的深入分析，强调正致力于将强大AI智能体从云端带到笔记本电脑甚至口袋中，期待社区的创新应用。</p>
+            <p class="sum">OpenBMB回应社区对MiniCPM5端侧Agent模型的分析，强调将AI智能体带入移动终端的目标。</p>
+            
+            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 50</div>
+          </div>
+      </article>
+<article class="card" id="e4" data-cat="产品" data-imp="3">
+        <header><span class="rank">4</span>
+          <h2><a class="anchor" href="#e4">Hy3D 3.6 在 8 模型盲测中总分第一，已在腾讯云 API 上线</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/tencentcloud/status/2128689081026756640" target="_blank">@tencentcloud</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-04 03:13</span></div>
+            <p class="zh">Hy3D 3.6 在跨 8 个模型的盲测中总分排名第一（7.3/10），在几何、纹理和背面质量方面领先。现可通过腾讯云 TokenHub API、ADP、Miora、LAP 和 WorkRally 测试，新 API 用户享有 100 次免费试用额度。</p>
+            <p class="sum">Hy3D 3.6 在 8 模型盲测中总分第一，已在腾讯云 API 上线</p>
+            
+            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 12</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/TencentHunyuan/status/2128779526352355784" target="_blank">@tencenthunyuan</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-04 09:12</span></div>
+            <p class="zh">Hy3D V3.6 排名第1 🏅，感谢 @ComfyUI @ComfyDevs</p>
+            <p class="sum">腾讯Hy3D V3.6在ComfyUI相关评测中排名第1</p>
+            
+            <div class="meta">赞 1 · 转 0 · 评 0 · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e5" data-cat="研究" data-imp="3">
+        <header><span class="rank">5</span>
+          <h2><a class="anchor" href="#e5">Step 5构建落地页成本仅为Opus 5.5的1/20</a></h2></header>
+        <div class="tags"><span class="cat">研究</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/StepFun_ai/status/2128761175626461200" target="_blank">@stepfun_ai</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-04 07:59</span></div>
+            <p class="zh">0.05美元就能做一个落地页！
+@togethercompute 的朋友 @nutlope 测试显示，Step 5 以 Opus 5.5 1/20 的成本构建了一个艺术展览网站，使用的 token 量约为其三分之一。
+
+这留下了大量空间用于持续迭代。</p>
+            <p class="sum">Step 5构建落地页成本仅为Opus 5.5的1/20</p>
+            
+            <div class="meta">赞 2 · 转 0 · 评 0 · 阅 79</div>
+          </div>
+      </article>
+<article class="card" id="e6" data-cat="生态" data-imp="3">
+        <header><span class="rank">6</span>
+          <h2><a class="anchor" href="#e6">腾讯云宣布与 Maxim&#39;s Group 合作，推动其 AI 转型及效率提升。</a></h2></header>
+        <div class="tags"><span class="cat">生态</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/tencentcloud/status/2128697649041952961" target="_blank">@tencentcloud</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-04 03:47</span></div>
+            <p class="zh">在 2026 年腾讯 #GlobalDigitalEcosystemSummit (#GDES) 上，我们宣布与 Maxim’s Group 建立战略合作伙伴关系，以推进其“One Maxim’s”愿景和“From Bricks to Clicks”转型议程。
+通过实现组织内更集中化的 AI 方法，Maxim’s Group 旨在利用腾讯的消费者生态系统和企业 #AI 工具（如 Tencent #WorkBuddy 和 #ADP）来提高运营效率、增强员工生产力并通过提供更好的客户体验——建</p>
+            <p class="sum">腾讯云宣布与 Maxim&#39;s Group 合作，推动其 AI 转型及效率提升。</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128697649041952961/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128697649041952961/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128697649041952961/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 15</div>
+          </div>
+      </article>
+<article class="card" id="e7" data-cat="生态" data-imp="5">
+        <header><span class="rank">7</span>
+          <h2><a class="anchor" href="#e7">OpenAI 基金会宣布向“Frontier for All”计划投资 1 亿美元，支持非营利组织部署 AI。</a></h2></header>
+        <div class="tags"><span class="cat">生态</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/OpenAI/status/2128580034936087028" target="_blank">@openai</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-03 20:00</span></div>
+            <p class="zh">OpenAI Foundation 承诺投入 1 亿美元用于 Frontier for All，帮助非营利组织实施 AI 以造福其社区。
+
+非营利组织可以选择最适合其工作的 AI 工具。OpenAI 专家和工程师将与他们合作，支持这些选择，并帮助将 AI 的潜力转化为对人员和社区的实际益处。</p>
+            <p class="sum">OpenAI 基金会宣布向“Frontier for All”计划投资 1 亿美元，支持非营利组织部署 AI。</p>
+            
+            <div class="meta">赞 3 · 转 1 · 评 0 · 阅 290</div>
+          </div>
+      </article>
+<article class="card" id="e8" data-cat="发布" data-imp="4">
+        <header><span class="rank">8</span>
+          <h2><a class="anchor" href="#e8">Google 发布基于 Gemma 4 的开源多模态医疗模型 MedGemma 2。</a></h2></header>
+        <div class="tags"><span class="cat">发布</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/GoogleDeepMind/status/2128536778009108496" target="_blank">@googledeepmind</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-03 17:08</span></div>
+            <p class="zh">MedGemma 2 是我们最先进的多模态开源模型，面向健康 AI 开发者。
+
+基于 Gemma 4 构建，它帮助团队创建具有临床监督的应用程序，允许医疗专业人员调用授权的病历并引用可验证的护理指南。</p>
+            <p class="sum">Google 发布基于 Gemma 4 的开源多模态医疗模型 MedGemma 2。</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128536778009108496/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128536778009108496/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128536778009108496/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 10 · 转 2 · 评 1 · 阅 2672</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/GoogleDeepMind/status/2128536780571836786" target="_blank">@googledeepmind</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-03 17:08</span></div>
+            <p class="zh">组织可以在现有的安全环境中运行它，敏感数据就在其中。两种尺寸适应不同环境：
+
+🔵 26B：激活 4B 参数，用于快速、经济高效的服务器托管。
+🔵 E4B：紧凑型，专为手机、平板电脑和笔记本电脑上的完全离线使用而设计。
+
+可在 @huggingface、Google AI Edge Gallery 和 Gemini 平台上获取——准备好在本地自定义和验证。
+
+了解更多 → https://goo.gle/4jStsqL</p>
+            <p class="sum">Google DeepMind 公布 Gemma 4 医疗版 26B 和 E4B 规格及部署渠道。</p>
+            
+            <div class="meta">赞 1 · 转 0 · 评 0 · 阅 7</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/GoogleDeepMind/status/2128537845342130452" target="_blank">@googledeepmind</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-03 17:12</span></div>
+            <p class="zh">组织可以在现有的安全环境中运行它，敏感数据就在其中。两种尺寸适应不同环境：
+
+🔵 26B：激活 4B 参数，用于快速、经济高效的服务器托管。
+🔵 E4B：紧凑型，专为手机、平板电脑和笔记本电脑上的完全离线使用而设计。
+
+可在 @huggingface、Google AI Edge Gallery 和 Gemini 平台上获取——准备好在本地自定义和验证。
+
+了解更多 ↓ https://goo.gle/4jStsqL</p>
+            <p class="sum">Google DeepMind 公布 Gemma 4 医疗版 26B 和 E4B 规格及部署渠道。</p>
+            
+            <div class="meta">赞 1 · 转 0 · 评 0 · 阅 404</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/GoogleResearch/status/2128589957921206527" target="_blank">@googleresearch</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-03 20:39</span></div>
+            <p class="zh">如果我们能在疾病造成损害之前预防和治疗疾病呢？今天，我们介绍基于 Gemma 4 的 MedGemma 2 以及开源的 HAI-DEF Cookbook。它为开发临床应用的开发者提供了一个起点，使其能够调用工具、读取电子病历并提供基于医疗指南的回复。提供 26B MoE (4B 激活) 和离线就绪的 E4B 版本。</p>
+            <p class="sum">Google 发布医疗模型 MedGemma 2 及工具包</p>
+            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128589957921206527/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="meta">赞 201 · 转 16 · 评 7 · 阅 7022</div>
+          </div>
+      </article>
+<article class="card" id="e9" data-cat="产品" data-imp="4">
+        <header><span class="rank">9</span>
+          <h2><a class="anchor" href="#e9">Claude 宣布其个人理财功能在美国全量推送至 Pro/Max/Ultra 用户，处于 beta 阶段。</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/claudeai/status/2128554320027066723" target="_blank">@claudeai</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-03 18:17</span></div>
+            <p class="zh">Claude 中的个人理财功能现已在美国向 100% 的 Pro、Max 和 Ultra 用户进行 beta 测试。</p>
+            <p class="sum">Claude 宣布其个人理财功能在美国全量推送至 Pro/Max/Ultra 用户，处于 beta 阶段。</p>
+            
+            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 16</div>
+          </div>
+      </article>
+<article class="card" id="e10" data-cat="产品" data-imp="3">
+        <header><span class="rank">10</span>
+          <h2><a class="anchor" href="#e10">Perplexity 宣布其 Teammates 功能支持 CarPlay，允许用户驾驶时通过语音操作 AI 助手。</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/perplexity_ai/status/2128580620104475061" target="_blank">@perplexity_ai</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-03 20:02</span></div>
+            <p class="zh">Perplexity Teammates 现支持 CarPlay。
+
+驾驶时拨打他们，以在你的计算机会话、项目和连接的应用中运行工作。
+
+在 iOS 上更新 Perplexity，连接 CarPlay，并在 Teammates 标签中拨打任何 Teammate。</p>
+            <p class="sum">Perplexity 宣布其 Teammates 功能支持 CarPlay，允许用户驾驶时通过语音操作 AI 助手。</p>
+            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128580620104475061/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="meta">赞 154 · 转 12 · 评 24 · 阅 21581</div>
+          </div>
+      </article>
+<article class="card" id="e11" data-cat="产品" data-imp="3">
+        <header><span class="rank">11</span>
+          <h2><a class="anchor" href="#e11">NVIDIA Nemotron 在 Harvey 与 Trajectory 法律场景应用微调</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/NVIDIAAI/status/2128601326158336161" target="_blank">@nvidiaai</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-03 21:24</span></div>
+            <p class="zh">很高兴看到 @Harvey 和 @Trajectorylabs 正在根据处理案例法的需求微调 NVIDIA Nemotron。🙌</p>
+            <p class="sum">NVIDIA Nemotron 在 Harvey 与 Trajectory 法律场景应用微调</p>
+            
+            <div class="meta">赞 96 · 转 9 · 评 4 · 阅 6222</div>
+          </div>
+      </article>
+<article class="card" id="e12" data-cat="研究" data-imp="3">
+        <header><span class="rank">12</span>
+          <h2><a class="anchor" href="#e12">OpenAI 阐述其衡量模型对齐的方法，包括固定评估、监控和对角审计，以评估风险。</a></h2></header>
+        <div class="tags"><span class="cat">研究</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/OpenAI/status/2128551052429635794" target="_blank">@openai</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-03 18:04</span></div>
+            <p class="zh">衡量对齐（alignment）是困难的。我们想了解模型在远多于我们能测试的情况中是否会按预期行为。
+
+在 OpenAI，我们结合固定任务上的评估、训练和内部部署期间的监控，以及对角审计以引出失败。每种方法都有局限性，但结合起来为评估误对齐风险和决定何时以及如何发布新模型提供了更强的证据。
+
+随着模型能力的发展，来自的...</p>
+            <p class="sum">OpenAI 阐述其衡量模型对齐的方法，包括固定评估、监控和对角审计，以评估风险。</p>
+            
+            <div class="meta">赞 42 · 转 6 · 评 2 · 阅 11540</div>
+          </div>
+      </article>
+<article class="card" id="e13" data-cat="观点" data-imp="3">
+        <header><span class="rank">13</span>
+          <h2><a class="anchor" href="#e13">DeepMind 专家在播客中探讨 AI 对经济增长、生产力及劳动力市场的潜在影响。</a></h2></header>
+        <div class="tags"><span class="cat">观点</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/GoogleDeepMind/status/2128562410038399436" target="_blank">@googledeepmind</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-03 18:49</span></div>
+            <p class="zh">AI 有潜力加速经济增长，但其对 GDP 的广泛影响仍不确定。
+
+在我们的播客中，AGI 经济学主任兼 DeepMind Institute 作者 @alexolegimas 探讨了新技术开始渗透经济时会发生什么——以及我们如何为可能的未来做准备。
+
+时间码：
+
+00:00 介绍
+00:35 代理式 AI 的兴起和经济渗透
+04:04 生产力、增长和索洛悖论
+05:52 对入门级工作和劳动力市场的影响
+11:03</p>
+            <p class="sum">DeepMind 专家在播客中探讨 AI 对经济增长、生产力及劳动力市场的潜在影响。</p>
+            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128562410038399436/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="meta">赞 17 · 转 1 · 评 2 · 阅 4455</div>
+          </div>
+      </article>
+    <footer>由 ai-daily-xmon 自动生成 · 图片来源 X，已归档至 Cloudflare R2</footer>
+  </main>
+</div>
+<a class="backtop" href="#" title="回到顶部">↑</a>
+<div id="lb"><span class="close" title="关闭 (Esc)">×</span><span class="nav prev" title="上一张 (←)">‹</span><img id="lbimg" alt=""><span class="nav next" title="下一张 (→)">›</span><div class="cnt" id="lbcnt"></div></div>
+<script>
+(function(){
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('.card');
+  var tocItems = document.querySelectorAll('.toc-item');
+  var tocGroups = document.querySelectorAll('.toc-group');
+  function apply(cat){
+    cards.forEach(function(c){ c.classList.toggle('hide', cat!=='__all' && c.dataset.cat!==cat); });
+    tocItems.forEach(function(t){ t.style.display = (cat==='__all'||t.dataset.cat===cat)?'':'none'; });
+    tocGroups.forEach(function(g){ g.style.display = (cat==='__all'||g.dataset.cat===cat)?'':'none'; });
+    chips.forEach(function(b){ b.classList.toggle('on', b.dataset.cat===cat); });
+  }
+  chips.forEach(function(b){ b.addEventListener('click', function(){ apply(b.dataset.cat); }); });
+
+  var obs = new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if(en.isIntersecting){
+        tocItems.forEach(function(t){ t.classList.toggle('on', t.getAttribute('href')==='#'+en.target.id); });
+      }
+    });
+  }, {rootMargin:'-80px 0px -70% 0px'});
+  cards.forEach(function(c){ obs.observe(c); });
+
+  // ---- 站内灯箱 ----
+  var links = Array.prototype.slice.call(document.querySelectorAll('a.lb'));
+  var lb = document.getElementById('lb');
+  var lbimg = document.getElementById('lbimg');
+  var lbcnt = document.getElementById('lbcnt');
+  var cur = 0;
+  function show(i){
+    if(!links.length) return;
+    cur = (i + links.length) % links.length;
+    lbimg.src = links[cur].getAttribute('data-src') || links[cur].href;
+    lbcnt.textContent = (cur+1) + ' / ' + links.length;
+    lb.classList.add('on');
+    document.body.style.overflow = 'hidden';
+  }
+  function hide(){
+    lb.classList.remove('on');
+    lbimg.src = '';
+    document.body.style.overflow = '';
+  }
+  links.forEach(function(a, i){
+    a.addEventListener('click', function(e){ e.preventDefault(); show(i); });
+  });
+  lb.querySelector('.close').addEventListener('click', hide);
+  lb.querySelector('.prev').addEventListener('click', function(e){ e.stopPropagation(); show(cur-1); });
+  lb.querySelector('.next').addEventListener('click', function(e){ e.stopPropagation(); show(cur+1); });
+  lb.addEventListener('click', function(e){ if(e.target === lb) hide(); });
+  document.addEventListener('keydown', function(e){
+    if(!lb.classList.contains('on')) return;
+    if(e.key === 'Escape') hide();
+    else if(e.key === 'ArrowLeft') show(cur-1);
+    else if(e.key === 'ArrowRight') show(cur+1);
+  });
+})();
+</script>
+</html>
