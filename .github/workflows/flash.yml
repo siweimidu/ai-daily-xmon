@@ -1,0 +1,49 @@
+name: flash
+
+# 官方账号新发布的即时快讯。
+# 由 Cloudflare Worker 在检测到新推文后立刻 repository_dispatch 触发（通常 < 1 分钟）。
+# 关键：issue 由 github-actions[bot] 创建，GitHub 才会给仓库关注者发通知；
+# 如果直接用用户的 PAT 建 issue，作者就是用户自己，GitHub 不会推送通知。
+
+on:
+  repository_dispatch:
+    types: [flash]
+
+permissions:
+  issues: write
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 建快讯 issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node - <<'EOF'
+          const fs = require("fs");
+          const p = process.env.GITHUB_EVENT_PATH;
+          const ev = JSON.parse(fs.readFileSync(p, "utf8"));
+          const t = (ev.client_payload && ev.client_payload.tweet) || {};
+          const when = new Date((t.created_at || 0) * 1000).toISOString().replace("T", " ").slice(0, 16) + " UTC";
+          const imgs = Array.isArray(t.images) ? t.images.slice(0, 4) : [];
+          const body = [
+            `**@${t.handle}** · ${when}`,
+            "",
+            t.text || "",
+            "",
+            ...imgs.map((u) => `![image](${u})`),
+            imgs.length ? "" : "",
+            `原文：${t.url || ""}`,
+            "",
+            `> 由 ai-xmon 自动推送 · 发现延迟 ${t.lag_seconds ?? "?"} 秒`,
+          ].join("\n");
+          const title = `[快讯] @${t.handle}: ${String(t.text || "").replace(/\s+/g, " ").slice(0, 60)}`;
+          fs.writeFileSync("/tmp/title.txt", title.slice(0, 240));
+          fs.writeFileSync("/tmp/body.md", body);
+          EOF
+          gh issue create \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "$(cat /tmp/title.txt)" \
+            --body-file /tmp/body.md \
+            --label flash

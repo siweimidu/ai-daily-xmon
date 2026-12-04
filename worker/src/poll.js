@@ -1,6 +1,7 @@
-// 分片轮询编排：不碰 env / D1 / R2，只依赖注入进来的 store / sources，方便本地干跑验证。
+﻿// 分片轮询编排：不碰 env / D1 / R2，只依赖注入进来的 store / sources，方便本地干跑验证。
 
 import { normalizeStatus, matchKeywords } from "./normalize.js";
+import { shouldAlert, dispatchFlash } from "./alerts.js";
 
 /** 分级轮询间隔（分钟）。355 账号按这个配比算出约 105 次/分钟，5 分片 × 24 预算 = 120，余量 1.14x。 */
 export const TIER_INTERVAL_MIN = { S: 1, A: 3, B: 6, C: 15 };
@@ -61,6 +62,7 @@ export async function runShard({
   keywords = [],
   coldStartMin = 30,
   force = false,
+  envRef = null,
   log = () => {},
 }) {
   const minuteNum = Math.floor(nowSec / 60);
@@ -128,6 +130,22 @@ export async function runShard({
 
     const inserted = await store.saveTweets(rows);
     if (mediaRows.length) await store.enqueueMedia(mediaRows);
+
+    // 即时快讯：官方号发布 → 建 GitHub Issue（GitHub 负责推送通知）
+    const alertIds = rows.filter((r) => shouldAlert(r)).map((r) => r.id);
+    if (alertIds.length && envRef?.GH_DISPATCH_TOKEN) {
+      const unpushed = await store.getUnpushedAlerts(alertIds, 3);
+      for (const t of unpushed) {
+        const r = await dispatchFlash(envRef, t, { nowSec });
+        if (r.ok) {
+          await store.markAlerted(t.id);
+          log(`flash dispatched @${t.handle}`);
+        } else {
+          log(`flash failed @${t.handle}: ${r.error}`);
+        }
+      }
+    }
+
     const newest = fresh.reduce((mx, it) => Math.max(mx, Number(it.created_timestamp)), since);
     log(`+${fresh.length} @${acct.handle} via ${result.source}`);
     return {

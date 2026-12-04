@@ -1,4 +1,4 @@
-// Worker 入口。同一份代码部署 5 次：
+﻿// Worker 入口。同一份代码部署 5 次：
 //   ai-xmon-0..3  ROLE=discover SHARD=0..3
 //   ai-xmon-media ROLE=media
 // 5 个 cron 正好是 Cloudflare 免费版的上限。
@@ -6,6 +6,7 @@
 import { createSources } from "./sources.js";
 import { D1Store } from "./d1-store.js";
 import { fetchToBucket, enforceStorageCap } from "./archive.js";
+import { dispatchFlash } from "./alerts.js";
 import { runShard, runMediaDrain } from "./poll.js";
 
 const SHARDS = 4;
@@ -42,6 +43,7 @@ async function runOnce(env, startedAt, overrides = {}) {
         keywords,
         coldStartMin: Number(overrides.coldStartMin ?? env.COLD_START_MIN ?? 30),
         force: !!overrides.force,
+        envRef: env,
         log,
       });
     }
@@ -182,6 +184,28 @@ export default {
       const target = Number(env.R2_TARGET_GB || 8.5) * 1024 ** 3;
       const r = await enforceStorageCap(env.BUCKET, { capBytes: cap, targetBytes: target, dryRun });
       return new Response(JSON.stringify({ ...r, capGB: cap / 1024 ** 3, targetGB: target / 1024 ** 3 }, null, 2), {
+        headers: { "content-type": "application/json; charset=utf-8" },
+      });
+    }
+
+    if (url.pathname === "/alert-test") {
+      if (env.RUN_TOKEN && url.searchParams.get("token") !== env.RUN_TOKEN) {
+        return new Response("forbidden\n", { status: 403 });
+      }
+      const store = new D1Store(env.DB);
+      const id = url.searchParams.get("id");
+      if (!id) {
+        // 不给 id 就列出最近的候选，方便挑一个测试
+        const cands = await store.recentAlertCandidates(10);
+        return new Response(JSON.stringify(cands.map((c) => ({ id: c.id, handle: c.handle, text: String(c.text).slice(0, 60) })), null, 2), {
+          headers: { "content-type": "application/json; charset=utf-8" },
+        });
+      }
+      const row = await store.getTweet(id);
+      if (!row) return new Response("tweet not found\n", { status: 404 });
+      const r = await dispatchFlash(env, row);
+      if (r.ok) await store.markAlerted(id);
+      return new Response(JSON.stringify({ ...r, handle: row.handle }, null, 2), {
         headers: { "content-type": "application/json; charset=utf-8" },
       });
     }

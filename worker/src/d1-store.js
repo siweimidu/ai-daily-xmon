@@ -193,6 +193,35 @@ export class D1Store {
       .run();
   }
 
+  /** 取还没推送过快讯的推文（inserted 后 alerted 仍为 0 的才是真正新的） */
+  async getUnpushedAlerts(ids, limit = 3) {
+    if (!ids.length) return [];
+    const placeholders = ids.map(() => "?").join(",");
+    const { results } = await this.db
+      .prepare(`SELECT * FROM tweets WHERE id IN (${placeholders}) AND alerted = 0 LIMIT ?`)
+      .bind(...ids, limit)
+      .all();
+    return results ?? [];
+  }
+
+  async markAlerted(id) {
+    await this.db.prepare(`UPDATE tweets SET alerted = 1 WHERE id = ?`).bind(id).run();
+  }
+
+  async getTweet(id) {
+    const { results } = await this.db.prepare(`SELECT * FROM tweets WHERE id = ?`).bind(id).all();
+    return results?.[0] ?? null;
+  }
+
+  /** 查最近符合快讯条件但还没推过的推文（用于补推 / 验证） */
+  async recentAlertCandidates(limit = 5) {
+    const { results } = await this.db
+      .prepare(`SELECT * FROM tweets WHERE alerted = 0 AND has_media >= 0 ORDER BY created_at DESC LIMIT ?`)
+      .bind(limit)
+      .all();
+    return results ?? [];
+  }
+
   /** 删除 N 秒前的运行记录（走 idx_runs_started，成本低） */
   async pruneRuns(beforeTs) {
     await this.db.prepare(`DELETE FROM runs WHERE started_at < ?`).bind(beforeTs).run();
