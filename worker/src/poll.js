@@ -82,7 +82,9 @@ export async function runShard({
         handle: acct.handle,
         error: e.message,
         status: e.status ?? 0,
-        update: { handle: acct.handle, pollTs: nowSec, error: e.message },
+        // 只在「首次失败」时落库。之前每次失败都 UPDATE，80 个抖动账号每分钟写一次，
+        // D1 每日 10 万行写额度直接被吃掉一大半。失败计数不再累加，改为看 last_error 判断。
+        update: { handle: acct.handle, pollTs: nowSec, error: e.message, prevFail: acct.fail_count },
       };
     }
 
@@ -142,13 +144,13 @@ export async function runShard({
     };
   });
 
-  // 只写"有变化"的账号（发现新帖 / 报错 / 有历史失败要清零）。
-  // D1 的 batch 里每条语句都算子请求，全量写会把预算吃光。
+  // 只写"有变化"的账号：发现新帖 / 首次失败 / 有历史失败要清零。
+  // 失败账号不再每次重写（见上面的注释），否则写额度会被抖动账号吃光。
   await store.applyAccountUpdates(
     outcomes
       .filter(Boolean)
       .map((o) => o.update)
-      .filter((u) => u.seenTs || u.error || u.prevFail > 0)
+      .filter((u) => u.seenTs || (u.error && !u.prevFail) || u.prevFail > 0)
   );
 
   for (const o of outcomes) {

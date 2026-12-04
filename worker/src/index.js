@@ -80,16 +80,22 @@ async function runOnce(env, startedAt, overrides = {}) {
     }
   }
 
-  await store.recordRun({
-    role,
-    shard: role === "media" ? null : Number(env.SHARD || 0),
-    started_at: startedAt,
-    dur_ms: Date.now() - t0,
-    polled: stats.polled ?? 0,
-    found: stats.found ?? 0,
-    code: stats.code ?? "ok",
-    detail: logs.slice(0, 20).join(" | ").slice(0, 900),
-  });
+  // runs 记录降频：每 2 分钟写一次（健康检查只需要知道"最近有没有跑"）。
+  // 每分钟 5 个分片各写一条，加上索引大约 4 倍写入放大，是 D1 写额度的大头之一。
+  const minute = Math.floor(startedAt / 60);
+  const shouldRecord = role === "media" || minute % 2 === 0 || stats.code !== "ok";
+  if (shouldRecord) {
+    await store.recordRun({
+      role,
+      shard: role === "media" ? null : Number(env.SHARD || 0),
+      started_at: startedAt,
+      dur_ms: Date.now() - t0,
+      polled: stats.polled ?? 0,
+      found: stats.found ?? 0,
+      code: stats.code ?? "ok",
+      detail: logs.slice(0, 20).join(" | ").slice(0, 900),
+    });
+  }
 
   return { ...stats, role, shard: env.SHARD ?? null, ms: Date.now() - t0, log: logs.slice(0, 30) };
 }

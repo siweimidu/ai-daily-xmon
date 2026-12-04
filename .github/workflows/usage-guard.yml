@@ -1,0 +1,60 @@
+name: usage-guard
+
+on:
+  schedule:
+    # 每 3 小时检查一次免费额度，超阈值自动降级采集
+    - cron: "15 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: 检查额度并自动降级
+        env:
+          CF_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CF_D1_DATABASE_ID: ${{ secrets.CF_D1_DATABASE_ID }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: node scripts/usage-guard.mjs
+
+      - name: 超阈值开 issue 提醒
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ ! -f usage-report.json ]; then exit 0; fi
+          ALERT=$(node -e "console.log(require('./usage-report.json').alert)")
+          if [ "$ALERT" != "true" ]; then echo "无告警"; exit 0; fi
+          OPEN=$(gh issue list --label quota --state open --search "免费额度 in:title" --json number --jq 'length')
+          if [ "$OPEN" -gt 0 ]; then echo "已有未关闭的额度告警"; exit 0; fi
+          {
+            echo "Cloudflare 免费额度接近上限，已按策略自动降级采集。"
+            echo ""
+            echo '```'
+            node -e "
+              const r=require('./usage-report.json');
+              console.log('D1 今日读取: '+r.reads.toLocaleString());
+              console.log('推算全天: '+r.projected.toLocaleString()+' ('+(r.projPct*100).toFixed(1)+'%)');
+              console.log('D1 今日写入: '+r.writes.toLocaleString());
+              console.log('R2 存储: '+(r.r2GB===null?'未知':r.r2GB.toFixed(2)+' GB'));
+              console.log('采集模式: '+r.lastMode+' -> '+r.mode);
+              console.log('原因: '+(r.reason||'-'));
+            "
+            echo '```'
+            echo ""
+            echo "降级策略：>80% 停 C 档；>95% 只留 S 档。额度每日 00:00 UTC 重置后自动恢复。"
+          } > /tmp/body.md
+          gh issue create --title "免费额度告警 $(date -u +%F' '%H:%M)" --label quota --body-file /tmp/body.md

@@ -1,4 +1,4 @@
-// 每日 AI 日报生成：D1 取当日推文 → 规则初筛 → LLM 翻译/摘要/评分/聚类 → 跨期去重 → JSON + Markdown
+﻿// 每日 AI 日报生成：D1 取当日推文 → 规则初筛 → LLM 翻译/摘要/评分/聚类 → 跨期去重 → JSON + Markdown
 // 用法：
 //   node report/src/generate.mjs --date 2026-12-03
 //   node report/src/generate.mjs --local --no-llm     # 用本地 .local-run/state.json，不调模型
@@ -713,7 +713,12 @@ function renderHtml(report) {
           const imgs = (s.media || []).filter((m) => m.kind === "image");
           const vids = (s.media || []).filter((m) => m.kind === "video");
           const mediaHtml = imgs.length
-            ? `<div class="imgs">${imgs.map((m) => `<a href="${mediaUrl(s, m)}" target="_blank"><img loading="lazy" src="${mediaUrl(s, m)}" alt=""></a>`).join("")}</div>`
+            ? `<div class="imgs">${imgs
+                .map((m) => {
+                  const u = mediaUrl(s, m);
+                  return `<a class="lb" href="${u}" data-src="${u}"><img loading="lazy" src="${u}" alt=""></a>`;
+                })
+                .join("")}</div>`
             : "";
           const vidHtml = vids.length
             ? `<div class="vids">${vids.map((v) => `<a href="${mediaUrl(s, v)}" target="_blank">▶ 视频</a>`).join("")}</div>`
@@ -775,32 +780,32 @@ a{color:inherit}
 .chip{border:1px solid #e5e7eb;background:#fff;border-radius:999px;padding:3px 10px;font-size:12px;color:#374151;cursor:pointer;transition:.15s}
 .chip:hover{border-color:#93c5fd}
 .chip.on{background:#2563eb;border-color:#2563eb;color:#fff}
-.chip span{opacity:.65;font-size:11px}
+.chip span{opacity:1;font-size:12px;color:#4b5563}
 /* 布局 */
 .layout{max-width:1180px;margin:0 auto;padding:24px 20px 80px;display:grid;grid-template-columns:268px 1fr;gap:28px;align-items:start}
 /* 目录 */
 .toc{position:sticky;top:72px;max-height:calc(100vh - 100px);overflow:auto;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 14px;font-size:13px}
 .toc-title{font-weight:700;font-size:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
-.toc-title a{font-size:11px;color:#9ca3af;text-decoration:none;font-weight:400}
+.toc-title a{font-size:12px;color:#6b7280;text-decoration:none;font-weight:400;padding:6px 8px;display:inline-block;min-height:24px}
 .toc-group{margin-bottom:14px}
-.toc-head{font-size:11px;color:#9ca3af;letter-spacing:.06em;margin-bottom:6px;display:flex;justify-content:space-between}
+.toc-head{font-size:12px;color:#6b7280;letter-spacing:.04em;margin-bottom:6px;display:flex;justify-content:space-between}
 .toc-item{display:block;padding:5px 6px;border-radius:7px;color:#374151;text-decoration:none;line-height:1.45;margin-bottom:1px}
 .toc-item:hover{background:#eff6ff;color:#1d4ed8}
-.toc-item b{display:inline-block;min-width:20px;color:#9ca3af;font-weight:600}
+.toc-item b{display:inline-block;min-width:20px;color:#6b7280;font-weight:600}
 .toc-item.on{background:#eff6ff;color:#1d4ed8}
 .toc-item.on b{color:#2563eb}
 /* 正文 */
 main{min-width:0}
 h1{font-size:28px;margin:0 0 6px}
 .sub{color:#6b7280;font-size:13px;margin-bottom:22px}
-.digest{background:linear-gradient(135deg,#eff6ff,#f5f3ff);border:1px solid #dbeafe;border-radius:14px;padding:18px 22px;margin:0 0 22px;font-size:15px;line-height:1.8;color:#1f2937}
+.digest{background:linear-gradient(135deg,#eff6ff,#f5f3ff);border:1px solid #dbeafe;border-radius:14px;padding:18px 22px;margin:0 0 22px;font-size:15px;line-height:1.85;color:#1f2937;max-width:46em;overflow-wrap:anywhere}
 .digest-h{font-size:12px;font-weight:700;letter-spacing:.08em;color:#2563eb;margin-bottom:8px}
 .digest b{color:#111827}
 .card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:22px 24px;margin:0 0 18px;scroll-margin-top:80px}
 .card.hide{display:none}
 .card header{display:flex;gap:12px;align-items:flex-start}
 .rank{flex:0 0 30px;height:30px;border-radius:8px;background:#111827;color:#fff;display:grid;place-items:center;font-size:14px;font-weight:600}
-h2{font-size:19px;line-height:1.45;margin:0}
+h2{font-size:18px;line-height:1.45;margin:0}
 .anchor{text-decoration:none;color:inherit}
 .anchor:hover{color:#2563eb}
 .tags{margin:10px 0 14px;display:flex;gap:8px;flex-wrap:wrap}
@@ -811,16 +816,28 @@ h2{font-size:19px;line-height:1.45;margin:0}
 .src{border-top:1px solid #f0f1f3;padding:13px 0 5px}
 .src:first-of-type{border-top:none}
 .src-head{display:flex;gap:10px;align-items:center;font-size:14px;margin-bottom:5px;flex-wrap:wrap}
-.src-head a{color:#2563eb;text-decoration:none;font-weight:600}
-.tier{font-size:11px;background:#eef2ff;color:#3730a3;padding:1px 7px;border-radius:999px}
-.time{color:#9ca3af;font-size:12px}
-.zh{margin:5px 0;font-size:15px}
-.sum{margin:3px 0;color:#4b5563;font-size:14px}
+.src-head a{color:#2563eb;text-decoration:none;font-weight:600;padding:3px 0;display:inline-block;min-height:24px;line-height:18px}
+.tier{font-size:12px;background:#eef2ff;color:#3730a3;padding:2px 8px;border-radius:999px;line-height:20px}
+.time{color:#6b7280;font-size:12px}
+.zh{margin:5px 0;font-size:15px;max-width:43em;overflow-wrap:anywhere;word-break:break-word}
+.sum{margin:3px 0;color:#4b5563;font-size:14px;max-width:44em;overflow-wrap:anywhere}
 .imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:10px 0}
-.imgs img{width:100%;height:170px;object-fit:cover;border-radius:10px;border:1px solid #e5e7eb;display:block}
-.vids a{display:inline-block;margin:6px 8px 0 0;font-size:13px;color:#2563eb}
-.meta{color:#9ca3af;font-size:12px;margin-top:6px}
-footer{color:#9ca3af;font-size:12px;text-align:center;margin-top:28px}
+.imgs img{width:100%;height:170px;object-fit:cover;border-radius:10px;border:1px solid #e5e7eb;display:block;transition:transform .15s}
+.lb{cursor:zoom-in;display:block;line-height:0}
+.lb:hover img{transform:scale(1.03)}
+/* 站内灯箱：点图片原地放大，不跳新页面 */
+#lb{position:fixed;inset:0;background:rgba(10,12,16,.93);display:none;align-items:center;justify-content:center;z-index:999;padding:24px}
+#lb.on{display:flex}
+#lb img{max-width:94vw;max-height:88vh;object-fit:contain;border-radius:8px;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+#lb .close{position:absolute;top:14px;right:22px;color:#fff;font-size:36px;line-height:1;cursor:pointer;opacity:.85}
+#lb .close:hover{opacity:1}
+#lb .nav{position:absolute;top:50%;transform:translateY(-50%);color:#fff;font-size:46px;cursor:pointer;padding:8px 18px;opacity:.55;user-select:none}
+#lb .nav:hover{opacity:1}
+#lb .prev{left:6px} #lb .next{right:6px}
+#lb .cnt{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:#cbd5e1;font-size:13px}
+.vids a{display:inline-block;margin:6px 8px 0 0;font-size:13px;color:#2563eb;padding:5px 10px;border:1px solid #dbeafe;border-radius:8px;min-height:30px;line-height:20px}
+.meta{color:#6b7280;font-size:12px;margin-top:6px}
+footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
 .backtop{position:fixed;right:24px;bottom:24px;width:42px;height:42px;border-radius:50%;background:#111827;color:#fff;display:grid;place-items:center;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18);font-size:18px;z-index:60}
 /* 移动端：目录折叠 */
 @media(max-width:900px){
@@ -855,6 +872,7 @@ footer{color:#9ca3af;font-size:12px;text-align:center;margin-top:28px}
   </main>
 </div>
 <a class="backtop" href="#" title="回到顶部">↑</a>
+<div id="lb"><span class="close" title="关闭 (Esc)">×</span><span class="nav prev" title="上一张 (←)">‹</span><img id="lbimg" alt=""><span class="nav next" title="下一张 (→)">›</span><div class="cnt" id="lbcnt"></div></div>
 <script>
 (function(){
   var chips = document.querySelectorAll('.chip');
@@ -868,7 +886,7 @@ footer{color:#9ca3af;font-size:12px;text-align:center;margin-top:28px}
     chips.forEach(function(b){ b.classList.toggle('on', b.dataset.cat===cat); });
   }
   chips.forEach(function(b){ b.addEventListener('click', function(){ apply(b.dataset.cat); }); });
-  // 滚动高亮当前条目
+
   var obs = new IntersectionObserver(function(es){
     es.forEach(function(en){
       if(en.isIntersecting){
@@ -877,12 +895,59 @@ footer{color:#9ca3af;font-size:12px;text-align:center;margin-top:28px}
     });
   }, {rootMargin:'-80px 0px -70% 0px'});
   cards.forEach(function(c){ obs.observe(c); });
+
+  // ---- 站内灯箱 ----
+  var links = Array.prototype.slice.call(document.querySelectorAll('a.lb'));
+  var lb = document.getElementById('lb');
+  var lbimg = document.getElementById('lbimg');
+  var lbcnt = document.getElementById('lbcnt');
+  var cur = 0;
+  function show(i){
+    if(!links.length) return;
+    cur = (i + links.length) % links.length;
+    lbimg.src = links[cur].getAttribute('data-src') || links[cur].href;
+    lbcnt.textContent = (cur+1) + ' / ' + links.length;
+    lb.classList.add('on');
+    document.body.style.overflow = 'hidden';
+  }
+  function hide(){
+    lb.classList.remove('on');
+    lbimg.src = '';
+    document.body.style.overflow = '';
+  }
+  links.forEach(function(a, i){
+    a.addEventListener('click', function(e){ e.preventDefault(); show(i); });
+  });
+  lb.querySelector('.close').addEventListener('click', hide);
+  lb.querySelector('.prev').addEventListener('click', function(e){ e.stopPropagation(); show(cur-1); });
+  lb.querySelector('.next').addEventListener('click', function(e){ e.stopPropagation(); show(cur+1); });
+  lb.addEventListener('click', function(e){ if(e.target === lb) hide(); });
+  document.addEventListener('keydown', function(e){
+    if(!lb.classList.contains('on')) return;
+    if(e.key === 'Escape') hide();
+    else if(e.key === 'ArrowLeft') show(cur-1);
+    else if(e.key === 'ArrowRight') show(cur+1);
+  });
 })();
 </script>
 </html>`;
 }
 
 // ---------- main ----------
+// --render-only：不跑采集和模型，直接用已有的 YYYY-MM-DD.json 重新渲染 html/md/xml。
+// 调样式时用这个，几十毫秒出结果。
+if (has("render-only")) {
+  const jf = path.join(OUT_DIR, `${DAY}.json`);
+  if (!fs.existsSync(jf)) { console.error(`找不到 ${jf}`); process.exit(1); }
+  const rpt = JSON.parse(fs.readFileSync(jf, "utf8"));
+  fs.mkdirSync(OUT_DIR, { recursive: true });
+  fs.writeFileSync(path.join(OUT_DIR, `${DAY}.md`), renderMarkdown(rpt));
+  fs.writeFileSync(path.join(OUT_DIR, `${DAY}.html`), renderHtml(rpt));
+  fs.writeFileSync(path.join(OUT_DIR, `${DAY}.xml`), renderRss(rpt, `https://siweimidu.github.io/ai-daily-xmon/${DAY}.html`));
+  console.log(`已重渲染 ${DAY}（${rpt.events.length} 个事件）`);
+  process.exit(0);
+}
+
 const range = dayRange(DAY);
 console.log(`日报日期 ${DAY}（UTC+${TZ_OFFSET}），窗口 ${range[0]} → ${range[1]}`);
 

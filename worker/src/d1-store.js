@@ -48,8 +48,7 @@ export class D1Store {
               last_source = COALESCE(?, last_source),
               fail_count = CASE WHEN ? = 1 THEN fail_count + 1 ELSE 0 END,
               last_error = ?,
-              updated_at = ?,
-              enabled = CASE WHEN ? = 1 AND fail_count + 1 >= 20 THEN 0 ELSE enabled END
+              updated_at = ?
         WHERE handle = ?`
     );
     const batch = updates.map((u) =>
@@ -60,7 +59,6 @@ export class D1Store {
         u.error ? 1 : 0,
         u.error ? String(u.error).slice(0, 300) : null,
         u.pollTs,
-        u.error ? 1 : 0,
         u.handle
       )
     );
