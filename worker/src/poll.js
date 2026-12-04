@@ -77,15 +77,10 @@ export async function runShard({
     try {
       result = await sources.statusesWithFallback(acct.handle, since);
     } catch (e) {
-      return {
-        ok: false,
-        handle: acct.handle,
-        error: e.message,
-        status: e.status ?? 0,
-        // 只在「首次失败」时落库。之前每次失败都 UPDATE，80 个抖动账号每分钟写一次，
-        // D1 每日 10 万行写额度直接被吃掉一大半。失败计数不再累加，改为看 last_error 判断。
-        update: { handle: acct.handle, pollTs: nowSec, error: e.message, prevFail: acct.fail_count },
-      };
+      // 失败不写 accounts 表：FxTwitter 偶发 404 会让 80 个账号反复"失败→恢复"，
+      // 每次都要 UPDATE 一次，D1 每日 10 万行写额度一半耗在这上面。
+      // 失败信息记在 runs.detail 里，需要时查 runs 表即可。
+      return { ok: false, handle: acct.handle, error: e.message, status: e.status ?? 0, update: null };
     }
 
     const fresh = (result.items || []).filter((it) => Number(it?.created_timestamp ?? 0) > since && it?.id);
@@ -144,16 +139,12 @@ export async function runShard({
     };
   });
 
-  // 只写真正需要落库的账号：
-  //   1) 有新推文（seenTs）
-  //   2) 首次失败（error 且之前 fail_count=0）
-  //   3) 成功且之前有失败（要清零）
-  // 注意不能用 u.prevFail > 0 单独判断——那样"一直失败的账号"每次轮询都会被重写。
+  // 只写「有新推文」和「有历史失败要清零」的账号。失败本身不落库（见上）。
   await store.applyAccountUpdates(
     outcomes
       .filter(Boolean)
       .map((o) => o.update)
-      .filter((u) => u.seenTs || (u.error && !u.prevFail) || (!u.error && u.prevFail > 0))
+      .filter((u) => u && (u.seenTs || (!u.error && u.prevFail > 0)))
   );
 
   for (const o of outcomes) {
