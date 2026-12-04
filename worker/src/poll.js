@@ -144,13 +144,16 @@ export async function runShard({
     };
   });
 
-  // 只写"有变化"的账号：发现新帖 / 首次失败 / 有历史失败要清零。
-  // 失败账号不再每次重写（见上面的注释），否则写额度会被抖动账号吃光。
+  // 只写真正需要落库的账号：
+  //   1) 有新推文（seenTs）
+  //   2) 首次失败（error 且之前 fail_count=0）
+  //   3) 成功且之前有失败（要清零）
+  // 注意不能用 u.prevFail > 0 单独判断——那样"一直失败的账号"每次轮询都会被重写。
   await store.applyAccountUpdates(
     outcomes
       .filter(Boolean)
       .map((o) => o.update)
-      .filter((u) => u.seenTs || (u.error && !u.prevFail) || u.prevFail > 0)
+      .filter((u) => u.seenTs || (u.error && !u.prevFail) || (!u.error && u.prevFail > 0))
   );
 
   for (const o of outcomes) {
