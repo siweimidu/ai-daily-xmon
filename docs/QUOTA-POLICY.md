@@ -1,0 +1,59 @@
+# 免费额度护栏（防扣费）
+
+## 各服务的免费额度与超限行为
+
+| 服务 | 免费额度 | 超限后果 | 是否扣费 |
+|---|---|---|---|
+| Cloudflare D1 | 500 万行读/天、10 万行写/天、5GB 存储 | 查询报错（如 12-03 那次） | **不扣费**，只是不可用 |
+| Cloudflare Workers | 10 万请求/天、10ms CPU/次 | 请求被拒 | **不扣费** |
+| Cloudflare R2 | 10GB 存储、100 万 A 类、1000 万 B 类/月 | 按量计费 | **会扣费**（唯一有扣费风险的一项） |
+| GitHub Actions | 私有库 2000 分钟/月 | 停跑 | 不扣费（超额会拒绝） |
+
+所以真正要把关的是 **R2 存储** 和 **D1 每日读写**（D1 虽不扣费，但超了会中断采集）。
+
+## 自动化护栏：`usage-guard`
+
+`.github/workflows/usage-guard.yml`，每 3 小时跑一次，逻辑在 `scripts/usage-guard.mjs`。
+
+### D1 分级降级策略
+
+| 推算全天读取 | 动作 |
+|---|---|
+| < 60% | normal —— 全档位采集（S 1分钟 / A 3分钟 / B 6分钟 / C 15分钟） |
+| 60% ~ 80% | warn —— 开 issue 提醒，不降级 |
+| ≥ 80% | no_c —— 停 C 档，省约 5 次/分钟 |
+| ≥ 95% | s_only —— 只保留 S 档，省约 50 次/分钟 |
+
+额度每天 00:00 UTC 重置后，下一次检查会自动恢复 normal。
+
+模式记录在 D1 的 `system_flags` 表（key=`guard_mode`），只在模式切换时才执行 UPDATE，平时零写入。
+
+### R2 监控
+
+超过 8GB 开 issue 提醒（10GB 是免费上限）。
+> 注：如果 R2 的 S3 密钥被轮换，脚本会跳过 R2 检查并继续跑 D1 部分，不会中断。
+
+## 已经做的减量改动
+
+| 改动 | 省了多少 |
+|---|---|
+| 移除种子 SQL 里的 `DELETE ... NOT IN` 全表扫描 | 每次部署从 87 万行读降到 355 行 |
+| `health()` 去掉 `COUNT(*)`，改 `MAX(created_at)` | 每次健康检查从 1900 行降到 1 行 |
+| 补 `idx_media_state2(state,priority,id)` | 媒体队列查询从全表扫描降到 40 行 |
+| 补 `idx_runs_role_started` | 健康检查的 runs 统计不再全表扫 |
+| 失败账号不再每次重写 `fail_count` | 80 个抖动账号每分钟的 UPDATE 取消 |
+| runs 记录降频到每 2 分钟一条 | 从 7 条/分钟降到 3.5 条/分钟 |
+| runs 表每天清理（保留 3 天） | 防止表无限增长 |
+
+## 手动检查
+
+```bash
+export CF_ACCOUNT_ID=99d7594da735bc3680854faad74c47c9
+export CF_API_TOKEN=<同 GitHub Secret>
+node scripts/d1-analytics.mjs      # 看每天读/写行数
+node scripts/usage-guard.mjs       # 跑一次护栏逻辑（会按需降级）
+```
+
+## 如果不想用自动降级
+
+把 `.github/workflows/usage-guard.yml` 里的 schedule 删掉即可，其他不受影响。
