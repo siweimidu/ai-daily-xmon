@@ -54,13 +54,27 @@ const sql = `-- 由 scripts/gen-seed-sql.mjs 生成，勿手改
 
 ${lines.join("\n")}
 
--- 不在本表里的账号一律停用（换名单时不用手动清理）
-${lowerList.length ? `UPDATE accounts SET enabled = 0 WHERE LOWER(handle) NOT IN (${lowerList.map((h) => `'${h}'`).join(",")});` : ""}
-
--- 清掉已停用账号采到的推文，避免污染日报
-DELETE FROM tweets WHERE LOWER(handle) NOT IN (SELECT LOWER(handle) FROM accounts WHERE enabled = 1);
+-- 注意：这里只做 UPSERT（按主键更新，成本极低）。
+-- 早期版本这里还有两条全表扫描语句（UPDATE ... NOT IN / DELETE ... NOT IN），
+-- 实测每次执行要读 87 万行，Deploy 工作流一天跑十几次直接把 D1 免费额度（500万行/天）打爆。
+-- 换名单后的清理已挪到 worker/cleanup-accounts.sql，只在需要时手动执行一次。
 `;
 fs.writeFileSync("worker/seed-accounts.sql", sql);
+
+// 一次性清理脚本（不参与自动部署）
+fs.writeFileSync(
+  "worker/cleanup-accounts.sql",
+  `-- 手动执行：换名单后清理已移除账号的推文
+-- npx wrangler d1 execute ai_xmon --remote --file=cleanup-accounts.sql
+-- 注意：全表扫描，执行一次约读 80 万行。不要放进 CI。
+
+UPDATE accounts SET enabled = 0 WHERE LOWER(handle) NOT IN (${lowerList.map((h) => `'${h}'`).join(",")});
+
+DELETE FROM tweets WHERE LOWER(handle) NOT IN (SELECT LOWER(handle) FROM accounts WHERE enabled = 1);
+
+DELETE FROM media_pending WHERE tweet_id NOT IN (SELECT id FROM tweets);
+`
+);
 
 const byShard = {};
 const tierByShard = {};

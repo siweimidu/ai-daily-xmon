@@ -195,21 +195,30 @@ export class D1Store {
       .run();
   }
 
-  /** 健康快照：给 /health 和 health.yml 用。账号新鲜度以 runs 为准（不再每分钟刷 accounts.last_poll_ts） */
+  /** 删除 N 秒前的运行记录（走 idx_runs_started，成本低） */
+  async pruneRuns(beforeTs) {
+    await this.db.prepare(`DELETE FROM runs WHERE started_at < ?`).bind(beforeTs).run();
+  }
+
+  /** 健康快照：给 /health 和 health.yml 用。
+   *  注意别在这里做 COUNT(*)：tweets 表 2000+ 行、runs 表 5000+ 行，
+   *  每次 /health 都全表扫一遍会把 D1 每日 500 万行读额度吃光。
+   *  这里只取「最后一条」和「计数走索引的 pending」。 */
   async health() {
     const nowSec = Math.floor(Date.now() / 1000);
-    const [acct, tweets24, mediaPending, lastRun, recentRuns] = await this.db.batch([
+    const [acct, latestTweet, mediaPending, lastRun, recentRuns] = await this.db.batch([
       this.db.prepare(`SELECT COUNT(*) AS n FROM accounts WHERE enabled = 1`),
-      this.db.prepare(`SELECT COUNT(*) AS n FROM tweets WHERE created_at > ?`).bind(nowSec - 86400),
+      this.db.prepare(`SELECT MAX(created_at) AS created_at FROM tweets`),
       this.db.prepare(`SELECT COUNT(*) AS n FROM media_pending WHERE state = 'pending'`),
       this.db.prepare(`SELECT started_at, code FROM runs ORDER BY id DESC LIMIT 1`),
       this.db.prepare(`SELECT COUNT(*) AS n FROM runs WHERE role='discover' AND started_at > ?`).bind(nowSec - 300),
     ]);
+    const lastTweetAt = latestTweet.results?.[0]?.created_at ?? 0;
     return {
       accounts: acct.results?.[0]?.n ?? 0,
-      // 近 5 分钟有跑过分片就算健康；stale_accounts 改为"近 5 分钟无成功分片轮次则为账号数"
       stale_accounts: (recentRuns.results?.[0]?.n ?? 0) > 0 ? 0 : acct.results?.[0]?.n ?? 0,
-      tweets_24h: tweets24.results?.[0]?.n ?? 0,
+      latest_tweet_at: lastTweetAt,
+      latest_tweet_age_s: lastTweetAt ? nowSec - lastTweetAt : null,
       media_pending: mediaPending.results?.[0]?.n ?? 0,
       last_run: lastRun.results?.[0] ?? null,
       now: nowSec,

@@ -65,7 +65,7 @@ CREATE TABLE IF NOT EXISTS media_pending (
   UNIQUE(tweet_id, kind, idx)
 );
 
-CREATE INDEX IF NOT EXISTS idx_media_state ON media_pending(state, priority);
+CREATE INDEX IF NOT EXISTS idx_media_state ON media_pending(state, priority, id);
 
 CREATE TABLE IF NOT EXISTS runs (
   id         INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -80,3 +80,4 @@ CREATE TABLE IF NOT EXISTS runs (
 );
 
 CREATE INDEX IF NOT EXISTS idx_runs_started ON runs(started_at DESC);
+CREATE INDEX IF NOT EXISTS idx_runs_role_started ON runs(role, started_at);

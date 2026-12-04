@@ -69,6 +69,17 @@ async function runOnce(env, startedAt, overrides = {}) {
     await fire(env.SHARD4, "shard4");
   }
 
+  // 每天 UTC 03:00 清一次 runs 表（只保留 3 天），避免无限增长拖慢查询
+  const d = new Date(startedAt * 1000);
+  if (role !== "media" && Number(env.SHARD || 0) === 0 && d.getUTCHours() === 3) {
+    try {
+      await store.pruneRuns(startedAt - 3 * 86400);
+      logs.push("runs pruned");
+    } catch (e) {
+      logs.push(`prune failed: ${e.message}`);
+    }
+  }
+
   await store.recordRun({
     role,
     shard: role === "media" ? null : Number(env.SHARD || 0),
