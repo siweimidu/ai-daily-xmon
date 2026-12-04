@@ -14,6 +14,7 @@ CREATE TABLE IF NOT EXISTS accounts (
   fail_count    INTEGER NOT NULL DEFAULT 0,
   last_error    TEXT,
   last_source   TEXT,
+  guard_disabled INTEGER NOT NULL DEFAULT 0, -- 1 = 被额度护栏停掉的，恢复时只动这些
   updated_at    INTEGER NOT NULL DEFAULT 0
 );
 

@@ -1,4 +1,4 @@
-// 免费额度护栏：每天检查 D1 / R2 用量，超阈值自动降级采集，避免打满额度。
+﻿// 免费额度护栏：每天检查 D1 / R2 用量，超阈值自动降级采集，避免打满额度。
 // 策略：
 //   D1 读 < 60%   → normal（全档采集）
 //   D1 读 60-80%  → warn（开 issue 提醒，不降级）
@@ -102,10 +102,32 @@ const usage = await d1Usage();
 const readPct = usage.reads / D1_READ_LIMIT;
 const writePct = usage.writes / D1_WRITE_LIMIT;
 
-// 按已过去的时间推算全天
-const now = new Date();
-const minutesElapsed = now.getUTCHours() * 60 + now.getUTCMinutes();
-const projected = minutesElapsed > 30 ? (usage.reads / minutesElapsed) * 1440 : usage.reads * 2;
+// 用「距离上次检查的增量」推算全天，而不是「累计 ÷ 已过分钟」。
+// 后者会被当天早期的高消耗时段长期拉高，导致误判（实测把 24% 的当前速率算成 118%）。
+const nowSec = Math.floor(Date.now() / 1000);
+let prevReads = 0;
+let prevAt = 0;
+try {
+  const rows = await d1Query("SELECT value FROM system_flags WHERE key='guard_reads'");
+  if (rows[0]?.value) {
+    const p = JSON.parse(rows[0].value);
+    prevReads = Number(p.reads) || 0;
+    prevAt = Number(p.at) || 0;
+  }
+} catch {}
+
+let projected;
+let rateBasis;
+const windowMin = (nowSec - prevAt) / 60;
+if (prevAt > 0 && windowMin >= 5 && usage.reads >= prevReads) {
+  const ratePerMin = (usage.reads - prevReads) / windowMin;
+  projected = ratePerMin * 1440;
+  rateBasis = `近 ${windowMin.toFixed(0)} 分钟增量`;
+} else {
+  const minutesElapsed = new Date().getUTCHours() * 60 + new Date().getUTCMinutes();
+  projected = minutesElapsed > 30 ? (usage.reads / minutesElapsed) * 1440 : usage.reads * 2;
+  rateBasis = "累计平均（首次运行）";
+}
 const projPct = projected / D1_READ_LIMIT;
 
 let r2 = null;
@@ -115,7 +137,7 @@ const r2GB = r2 ? r2 / 1024 / 1024 / 1024 : null;
 console.log("=== 免费额度使用情况 ===");
 console.log(`D1 今日已读: ${usage.reads.toLocaleString()} 行 (${(readPct * 100).toFixed(1)}%)`);
 console.log(`D1 今日已写: ${usage.writes.toLocaleString()} 行 (${(writePct * 100).toFixed(1)}%)`);
-console.log(`按当前速率推算全天读取: ${Math.round(projected).toLocaleString()} 行 (${(projPct * 100).toFixed(1)}%)`);
+console.log(`按当前速率推算全天读取: ${Math.round(projected).toLocaleString()} 行 (${(projPct * 100).toFixed(1)}%)  [${rateBasis}]`);
 if (r2GB !== null) console.log(`R2 存储: ${r2GB.toFixed(2)} GB / 10 GB (${((r2GB / R2_LIMIT_GB) * 100).toFixed(1)}%)`);
 
 // 决定目标模式
@@ -138,7 +160,14 @@ console.log(`\n上次模式: ${lastMode}   本次目标: ${mode}${reason ? "  ("
 
 async function setEnabled(tiers, enabled) {
   const list = tiers.map((t) => `'${t}'`).join(",");
-  await d1Query(`UPDATE accounts SET enabled=${enabled ? 1 : 0} WHERE tier IN (${list})`);
+  if (enabled) {
+    // 只恢复「之前被护栏停掉的」，绝不碰本来就被停用的旧账号
+    await d1Query(`UPDATE accounts SET enabled=1, guard_disabled=0 WHERE guard_disabled=1`);
+  } else {
+    await d1Query(
+      `UPDATE accounts SET enabled=0, guard_disabled=1 WHERE tier IN (${list}) AND enabled=1 AND guard_disabled=0`
+    );
+  }
 }
 
 if (mode !== lastMode) {
@@ -162,6 +191,12 @@ if (mode !== lastMode) {
 } else {
   console.log("模式未变，不做调整");
 }
+
+// 记录本次读数，供下次算增量速率
+await d1Query(
+  `INSERT INTO system_flags (key,value,updated_at) VALUES ('guard_reads','${JSON.stringify({ reads: usage.reads, at: nowSec }).replace(/'/g, "''")}',${nowSec})
+   ON CONFLICT(key) DO UPDATE SET value=excluded.value, updated_at=excluded.updated_at`
+).catch((e) => console.error("保存 guard_reads 失败:", e.message));
 
 // 输出给 workflow 判断是否要开 issue
 const alert = projPct >= 0.60 || (r2GB !== null && r2GB >= 8) || writePct >= 0.80;
