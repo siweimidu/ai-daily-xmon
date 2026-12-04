@@ -1,4 +1,4 @@
-﻿// 每日 AI 日报生成：D1 取当日推文 → 规则初筛 → LLM 翻译/摘要/评分/聚类 → 跨期去重 → JSON + Markdown
+// 每日 AI 日报生成：D1 取当日推文 → 规则初筛 → LLM 翻译/摘要/评分/聚类 → 跨期去重 → JSON + Markdown
 // 用法：
 //   node report/src/generate.mjs --date 2026-12-03
 //   node report/src/generate.mjs --local --no-llm     # 用本地 .local-run/state.json，不调模型
@@ -161,6 +161,9 @@ let POOL = [];
 let poolCursor = 0;
 const deadProviders = new Set();
 
+// 累计本次运行消耗的 token（所有 provider 调用加总）
+const TOKEN_USAGE = { calls: 0, prompt: 0, completion: 0, total: 0 };
+
 async function chat(messages, { maxTokens = 4000 } = {}) {
   if (!POOL.length) throw new Error("没有可用的 LLM 配置");
 
@@ -186,6 +189,12 @@ async function chat(messages, { maxTokens = 4000 } = {}) {
         continue;
       }
       const j = await res.json();
+      if (j.usage) {
+        TOKEN_USAGE.calls += 1;
+        TOKEN_USAGE.prompt += j.usage.prompt_tokens ?? 0;
+        TOKEN_USAGE.completion += j.usage.completion_tokens ?? 0;
+        TOKEN_USAGE.total += j.usage.total_tokens ?? 0;
+      }
       const c = j.choices?.[0]?.message?.content ?? "";
       if (!c) {
         console.error(`  ! ${p.name} 返回空内容`);
@@ -509,6 +518,11 @@ function renderMarkdown(report) {
   lines.push("");
   lines.push(`> 采集窗口 ${report.window.start_iso} → ${report.window.end_iso}（UTC+${TZ_OFFSET}）`);
   lines.push(`> 入库推文 ${report.stats.rows} 条，初筛保留 ${report.stats.prefiltered} 条，剔除噪音/低价值 ${report.stats.noise_dropped || 0} 个，收录 ${report.stats.events} 个事件，跨期去重丢弃 ${report.stats.deduped} 个`);
+  if (report.stats.tokens?.total) {
+    lines.push(
+      `> 本次模型调用 ${report.stats.tokens.calls} 次，消耗 ${report.stats.tokens.total.toLocaleString()} tokens（输入 ${report.stats.tokens.prompt.toLocaleString()} / 输出 ${report.stats.tokens.completion.toLocaleString()}）`
+    );
+  }
   lines.push("");
   if (report.digest) {
     lines.push("## 今日摘要");
@@ -776,6 +790,7 @@ a{color:inherit}
 .brand{font-weight:700;font-size:17px;white-space:nowrap}
 .brand span{color:#2563eb}
 .stats{color:#6b7280;font-size:13px}
+.tk{background:#f0fdf4;color:#166534;border:1px solid #bbf7d0;border-radius:999px;padding:1px 8px;font-size:12px;white-space:nowrap}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
 .chip{border:1px solid #e5e7eb;background:#fff;border-radius:999px;padding:3px 10px;font-size:12px;color:#374151;cursor:pointer;transition:.15s}
 .chip:hover{border-color:#93c5fd}
@@ -851,7 +866,7 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
 </style>
 <div class="topbar"><div class="topbar-in">
   <div class="brand">AI 日报 · <span>${esc(report.date)}</span></div>
-  <div class="stats">${report.stats.events} 个事件 · ${report.stats.rows} 条推文</div>
+  <div class="stats">${report.stats.events} 个事件 · ${report.stats.rows} 条推文 · <span class="tk">本次 ${(report.stats.tokens?.total ?? 0).toLocaleString()} tokens</span></div>
   <div class="chips">${chips}<button class="chip" data-cat="__all">全部</button></div>
 </div></div>
 
@@ -1015,6 +1030,7 @@ const report = {
     events: events.length,
     deduped: dropped.length,
     llm_enriched: enriched.filter((x) => x.enriched).length,
+    tokens: { ...TOKEN_USAGE },
   },
   events: fresh,
   dropped,

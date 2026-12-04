@@ -5,7 +5,7 @@
 
 import { createSources } from "./sources.js";
 import { D1Store } from "./d1-store.js";
-import { fetchToBucket } from "./archive.js";
+import { fetchToBucket, enforceStorageCap } from "./archive.js";
 import { runShard, runMediaDrain } from "./poll.js";
 
 const SHARDS = 4;
@@ -48,6 +48,28 @@ async function runOnce(env, startedAt, overrides = {}) {
   } catch (e) {
     stats.code = "fatal";
     logs.push(`fatal: ${e.message}`);
+  }
+
+  // R2 存储上限保护：每小时整点检查一次，超过 9GB 就从最早上传的对象开始删到 8.5GB。
+  // R2 生命周期只能按时间删、不能按容量删，所以这部分必须用代码做。
+  if (role === "media" && new Date(startedAt * 1000).getUTCMinutes() === 0) {
+    try {
+      const cap = Number(env.R2_CAP_GB || 9) * 1024 ** 3;
+      const target = Number(env.R2_TARGET_GB || 8.5) * 1024 ** 3;
+      const r = await enforceStorageCap(env.BUCKET, { capBytes: cap, targetBytes: target, log });
+      logs.push(`storage: ${r.action} ${(r.total / 1024 ** 3).toFixed(2)}GB (${r.deleted} 个已删)`);
+      await store.recordRun({
+        role: "storage",
+        started_at: startedAt,
+        dur_ms: Date.now() - t0,
+        polled: r.objects,
+        found: r.deleted,
+        code: r.action,
+        detail: `total=${(r.total / 1024 ** 3).toFixed(2)}GB before=${(r.before / 1024 ** 3).toFixed(2)}GB freed=${(r.freed / 1024 ** 2).toFixed(0)}MB`,
+      });
+    } catch (e) {
+      logs.push(`storage guard failed: ${e.message}`);
+    }
   }
 
   // 媒体排水兜底 + 第 5 分片兜底：ai-xmon-media 与 ai-xmon-4 都有各自的触发器/绑定，
@@ -123,6 +145,19 @@ export default {
         force: url.searchParams.get("force") === "1",
       });
       return new Response(JSON.stringify(out, null, 2), {
+        headers: { "content-type": "application/json; charset=utf-8" },
+      });
+    }
+
+    if (url.pathname === "/storage") {
+      if (env.RUN_TOKEN && url.searchParams.get("token") !== env.RUN_TOKEN) {
+        return new Response("forbidden\n", { status: 403 });
+      }
+      const dryRun = url.searchParams.get("dry") === "1";
+      const cap = Number(env.R2_CAP_GB || 9) * 1024 ** 3;
+      const target = Number(env.R2_TARGET_GB || 8.5) * 1024 ** 3;
+      const r = await enforceStorageCap(env.BUCKET, { capBytes: cap, targetBytes: target, dryRun });
+      return new Response(JSON.stringify({ ...r, capGB: cap / 1024 ** 3, targetGB: target / 1024 ** 3 }, null, 2), {
         headers: { "content-type": "application/json; charset=utf-8" },
       });
     }
