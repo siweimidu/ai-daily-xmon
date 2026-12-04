@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import { shardOf, inThisMinute, TIER_INTERVAL_MIN } from "../worker/src/poll.js";
 import { bestVideoVariant, atSize, pickMedia, normalizeStatus } from "../worker/src/normalize.js";
+import { shouldAlert, ALERT_HANDLES, imageUrls } from "../worker/src/alerts.js";
 
 let pass = 0;
 const t = (name, fn) => {
@@ -125,6 +126,48 @@ t("normalizeStatus 识别转发/引用/回复", () => {
   assert.equal(row.is_reply, 1);
   assert.equal(row.quoted_id, "8");
   assert.equal(JSON.parse(row.quoted_json).author, "Carol");
+});
+
+t("shouldAlert：官方号发模型 → 推送", () => {
+  assert.equal(
+    shouldAlert({
+      handle: "minimax_ai",
+      text: "Introducing MiniMax M4: 2.74T parameters, 1M context",
+      is_retweet: 0,
+    }),
+    true
+  );
+  assert.equal(
+    shouldAlert({ handle: "alibaba_qwen", text: "Qwen4 开源发布，支持原生多模态", is_retweet: 0 }),
+    true
+  );
+});
+
+t("shouldAlert：非官方号 / 转发 / 会议通知 → 不推送", () => {
+  // 不在 ALERT_HANDLES
+  assert.equal(shouldAlert({ handle: "some_random_user", text: "Introducing our new model", is_retweet: 0 }), false);
+  // 转发
+  assert.equal(shouldAlert({ handle: "openai", text: "Introducing GPT-6 model", is_retweet: 1 }), false);
+  // 会议通知
+  assert.equal(shouldAlert({ handle: "qwendevs", text: "We will attend DevCon and announce our model", is_retweet: 0 }), false);
+  // 闲聊（没有产品名词）
+  assert.equal(shouldAlert({ handle: "openai", text: "Great launch party last night", is_retweet: 0 }), false);
+});
+
+t("ALERT_HANDLES 覆盖中国主要模型公司", () => {
+  for (const h of ["deepseek_ai", "alibaba_qwen", "kimi_moonshot", "zai_org", "minimax_ai", "stepfun_ai", "baidu_inc", "openbmb", "tencenthunyuan"]) {
+    assert.ok(ALERT_HANDLES.has(h), `缺少 ${h}`);
+  }
+});
+
+t("imageUrls 从 media_json 提取图片", () => {
+  const mj = JSON.stringify([
+    { kind: "image", src_url: "https://a.jpg" },
+    { kind: "thumb", src_url: "https://b.jpg" },
+    { kind: "image", src_url: "https://c.jpg" },
+  ]);
+  assert.deepEqual(imageUrls(mj), ["https://a.jpg", "https://c.jpg"]);
+  assert.deepEqual(imageUrls("bad json"), []);
 });
 
 console.log(`\n${pass} 项全过`);
