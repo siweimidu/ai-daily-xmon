@@ -17,6 +17,8 @@
 
 ### D1 分级降级策略
 
+推算方式用**两次检查之间的增量速率**（不是「累计 ÷ 已过时间」——后者会被当天早期的高消耗时段长期拉高，实测把 24% 的当前速率误判成 118%）。
+
 | 推算全天读取 | 动作 |
 |---|---|
 | < 60% | normal —— 全档位采集（S 1分钟 / A 3分钟 / B 6分钟 / C 15分钟） |
@@ -26,14 +28,16 @@
 
 额度每天 00:00 UTC 重置后，下一次检查会自动恢复 normal。
 
-模式记录在 D1 的 `system_flags` 表（key=`guard_mode`），只在模式切换时才执行 UPDATE，平时零写入。
+**恢复时只恢复护栏自己停掉的账号**：accounts 表有 `guard_disabled` 标记，护栏只改 `guard_disabled=1` 的行。这样不会把「换名单后本来就要停用」的旧账号错误地重新启用（这个 bug 实际发生过一次，账号数从 355 变成 448）。
+
+模式记录在 D1 的 `system_flags` 表（key=`guard_mode`），读数基线在 key=`guard_reads`，只在模式切换时写库，平时几乎零写入。
 
 ### R2 监控
 
 超过 8GB 开 issue 提醒（10GB 是免费上限）。
 > 注：如果 R2 的 S3 密钥被轮换，脚本会跳过 R2 检查并继续跑 D1 部分，不会中断。
 
-## 已经做的减量改动
+## 已做的减量改动
 
 | 改动 | 省了多少 |
 |---|---|
@@ -41,9 +45,27 @@
 | `health()` 去掉 `COUNT(*)`，改 `MAX(created_at)` | 每次健康检查从 1900 行降到 1 行 |
 | 补 `idx_media_state2(state,priority,id)` | 媒体队列查询从全表扫描降到 40 行 |
 | 补 `idx_runs_role_started` | 健康检查的 runs 统计不再全表扫 |
-| 失败账号不再每次重写 `fail_count` | 80 个抖动账号每分钟的 UPDATE 取消 |
+| **失败账号不再写 accounts 表** | 80 个抖动账号的反复 UPDATE 全部消除 |
 | runs 记录降频到每 2 分钟一条 | 从 7 条/分钟降到 3.5 条/分钟 |
 | runs 表每天清理（保留 3 天） | 防止表无限增长 |
+
+## R2 存储 9GB 上限（自动清理）
+
+R2 的 lifecycle 只能按时间删，不能按总容量删，所以用代码实现：
+
+- 位置：`worker/src/archive.js` 的 `enforceStorageCap()`
+- 触发：`ai-xmon-media` Worker 每小时整点（`getUTCMinutes() === 0`）
+- 逻辑：列举全部对象 → 按 `uploaded` 从旧到新排序 → 总量超过 **9GB** 就逐个删除，直到降到 **8.5GB**
+- 配置：环境变量 `R2_CAP_GB` / `R2_TARGET_GB`（默认 9 / 8.5）
+- 手动检查：`curl "https://ai-xmon-media.<sub>.workers.dev/storage?token=<RUN_TOKEN>&dry=1"`（dry=1 只统计不删）
+
+留 0.5GB 缓冲是为了避免每小时都触发清理。
+
+## 页面 token 显示
+
+每次生成日报时累计所有模型调用的 `usage.total_tokens`，显示在页头绿色徽标里（`本次 21,415 tokens`），Markdown 版本也会写一行明细（含输入/输出拆分）。
+
+数据在 `report/out/YYYY-MM-DD.json` 的 `stats.tokens`：`{ calls, prompt, completion, total }`。
 
 ## 手动检查
 
