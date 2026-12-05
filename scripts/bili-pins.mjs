@@ -267,6 +267,34 @@ async function main() {
     }
   }
   console.log(`加特征词匹配后：${assign.size}/${items.length} 条`);
+
+  // 第三道：人工确认过的映射（config/bili-overrides.json），优先级最高
+  try {
+    const ovPath = "config/bili-overrides.json";
+    if (fs.existsSync(ovPath)) {
+      const ov = JSON.parse(fs.readFileSync(ovPath, "utf8")).overrides || [];
+      let applied = 0;
+      for (let i = 0; i < items.length; i++) {
+        const hit = ov.find((o) => String(items[i].text).includes(o.match));
+        if (!hit) continue;
+        // 找对应推文；找不到就造一个最小对象（至少有链接和 handle）
+        const t = tweets.find((x) => x.url === hit.url) || {
+          id: hit.url.split("/status/")[1] || hit.url,
+          handle: hit.handle,
+          text: hit.note || "",
+          url: hit.url,
+          created_at: Math.floor(Date.now() / 1000),
+          media_json: "[]",
+          zh: null,
+        };
+        assign.set(i, { k: tweets.indexOf(t) >= 0 ? tweets.indexOf(t) : -1, s: 2, manual: t });
+        applied++;
+      }
+      console.log(`人工映射命中 ${applied} 条`);
+    }
+  } catch (e) {
+    console.warn("读取人工映射失败:", e.message);
+  }
   // ── 文本去重：同一件事换个说法只留一条 ──────────────────────────
   function bigrams(s) {
     const t = String(s).replace(/[^\u4e00-\u9fa5a-zA-Z0-9]/g, "");
@@ -307,7 +335,8 @@ async function main() {
     const { it, p } = scored[i];
     let tweet = null;
     if (p) {
-      const t = tweetTok[p.k].t;
+      const t = p.manual || (p.k >= 0 ? tweetTok[p.k].t : null);
+      if (!t) { out.push({ company: it.company, text: it.text, matched: false, match_score: 0, tweet: null, search_url: null }); continue; }
       let images = [];
       try {
         images = JSON.parse(t.media_json || "[]")
