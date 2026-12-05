@@ -27,6 +27,7 @@ export class D1Store {
       prepare(sql) {
         const stmt = db.prepare(sql);
         const wrap = (s) => ({
+          __raw: s, // batch() 需要原始 D1PreparedStatement
           all: async () => {
             const r = await s.all();
             noteReads(r.meta?.rows_read ?? 0);
@@ -40,7 +41,8 @@ export class D1Store {
           bind: (...args) => wrap(stmt.bind(...args)),
         };
       },
-      batch: (stmts) => db.batch(stmts),
+      // batch 里传进来的是包装对象，要还原成原始语句
+      batch: (stmts) => db.batch(stmts.map((s) => s?.__raw ?? s)),
       exec: (sql) => db.exec(sql),
     };
   }

@@ -1,4 +1,4 @@
-﻿// Worker 入口。同一份代码部署 5 次：
+// Worker 入口。同一份代码部署 5 次：
 //   ai-xmon-0..3  ROLE=discover SHARD=0..3
 //   ai-xmon-media ROLE=media
 // 5 个 cron 正好是 Cloudflare 免费版的上限。
@@ -392,12 +392,26 @@ export default {
 
     if (url.pathname !== "/health") return new Response("ai-xmon\n", { status: 200 });
 
-    const store = new D1Store(env.DB);
-    const h = await store.health();
-    const stale = h.last_run ? h.now - h.last_run.started_at > 300 : true;
-    return new Response(JSON.stringify({ ok: !stale, stale, ...h }, null, 2), {
-      status: stale ? 503 : 200,
-      headers: { "content-type": "application/json; charset=utf-8" },
-    });
+    try {
+      const store = new D1Store(env.DB);
+      const h = await store.health();
+      const stale = h.last_run ? h.now - h.last_run.started_at > 300 : true;
+      let meter = null;
+      try { meter = await getMeter(env.DB); } catch {}
+      return new Response(
+        JSON.stringify({ ok: !stale, stale, ...h, d1: meter ? { rows: meter.rows, pct: Number((meter.pct * 100).toFixed(1)), soft: meter.soft, hard: meter.hard } : null }, null, 2),
+        {
+          status: stale ? 503 : 200,
+          headers: { "content-type": "application/json; charset=utf-8" },
+        }
+      );
+    } catch (e) {
+      // D1 额度打满时不要让 /health 崩成 1101，要如实报告
+      const quota = /free tier daily row read limit|exceeded/i.test(String(e.message));
+      return new Response(
+        JSON.stringify({ ok: false, stale: true, error: e.message, d1_quota_exceeded: quota }, null, 2),
+        { status: 503, headers: { "content-type": "application/json; charset=utf-8" } }
+      );
+    }
   },
 };
