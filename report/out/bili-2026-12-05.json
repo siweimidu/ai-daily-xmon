@@ -1,49 +1,37 @@
 {
   "date": "2026-12-05",
-  "generated_at": "2026-12-05T12:29:01.362Z",
-  "count": 120,
+  "generated_at": "2026-12-05T12:38:36.872Z",
+  "count": 96,
   "raw_count": 173,
-  "matched": 58,
+  "matched": 20,
   "items": [
     {
-      "company": "NVIDIA",
-      "text": "NVIDIA 开放 nemotron-3.5-bolt-e2b 模型权重",
+      "company": "阿里",
+      "text": "阿里 Qwen4-35B-A3B 实测成本直降 94%，性能追平上代 Max，联合 Wan 开源 PrevisWorld",
       "matched": true,
-      "match_score": 0.75,
+      "match_score": 1,
       "tweet": {
-        "id": "2129137708715131285",
-        "handle": "koltregaskes",
-        "url": "https://x.com/koltregaskes/status/2129137708715131285",
+        "id": "2129163610538827891",
+        "handle": "theturingpost",
+        "url": "https://x.com/TheTuringPost/status/2129163610538827891",
+        "text": "The first open Qwen4 model is a 35B MoE that turns on only 3B parameters per token.\n\n@Alibaba_Qwen released Qwen4-35B-A3B: text, image and video in, text out, 1M context, Apache 2.0. Same hybrid design as Qwen3.8-Flash-Next, in a size you can run locally.\n\nWhat's new in the architecture:\n\n▪️ 40 layers: Gated DeltaNet in 30, Qwen Sparse Attention (QSA) in 10. Each QSA query attends to about 2,048 positions, not the full 1M\n▪️ 256 routed experts, 8 plus 1 shared active\n▪️ A ~20B n-gram table in layer 2. Each token reads 16 rows for its last 2 and 3 tokens. Better quality without extra compute, more memory unless you offload it\n▪️ A 2B MTP module for speculative decoding, 22% faster on an M5 per Hugging Face\n\nResults:\n\n▪️ It beats dense Qwen3.8-27B on most agent and coding suites (61.8 vs 42.2 on DeepSWE). Flash-Next still leads on GPQA and FrontierCode-AA\n▪️ @ArtificialAnlys scores it 25 on the Intelligence Index, the top score under 150B, at $0.55 per task vs $3.53 for the 27B\n▪️ 1,095 on Arena's Task Outcome Index, on the cost frontier at $0.10 per task\n▪️ 55 tokens/s on a DGX Spark (Q4) vs 11.5 for the 27B, per Sebastian Raschka, at 32.5 GiB RAM vs 20.2\n\n@rasbt tested Qwen4-35B-A3B on a DGX Spark: it generated 55 tokens/s vs. 11.5 for Qwen3.8-27B, using 32.5 GiB vs. 20.2 GiB of unified memory above idle. Keeping Qwen4’s n-gram table on SSD saved 10.9 GiB, with generation 3.5–5% slower.\n\nDay-0 support in llama.cpp, vLLM, SGLang and MLX.",
         "zh": null,
         "images": [
-          "https://pbs.twimg.com/media/HYw3dm9bcAAzIh-.jpg?name=large"
+          "https://pbs.twimg.com/media/HYxPBOMaAAAPOAv.jpg?name=large"
         ],
-        "created_at": 1796460961
+        "created_at": 1796467137
       }
     },
     {
       "company": "阿里",
-      "text": "Arena：Qwen4-35B-A3B 登 Agent Arena 开源第 11（1087 分），与 Qwen3.8-Max 同分",
-      "matched": true,
-      "match_score": 0.8,
-      "tweet": {
-        "id": "2129006551189049395",
-        "handle": "arena",
-        "url": "https://x.com/arena/status/2129006551189049395",
-        "zh": null,
-        "images": [],
-        "created_at": 1796429691
-      }
-    },
-    {
-      "company": "阿里",
-      "text": "据爆料：疑似阿里万相 Wan 4.0 以 Black Falcon 匿名登顶 Higgsfield 视频竞技场（阿里未确认）",
+      "text": "据爆料：疑似阿里万相 Wan 4.0 以 Black Falcon 匿名登顶 Higgsfield 视频竞技场",
       "matched": true,
       "match_score": 1,
       "tweet": {
         "id": "2129001323773178073",
         "handle": "testingcatalog",
         "url": "https://x.com/testingcatalog/status/2129001323773178073",
+        "text": "ALIBABA 🔥: Wan 4.0 is being stealth-tested on Higgsfield Arena as \"Black Falcon.\" \n\nThis video model reportedly outperforms Seedance 2.5 at 1173 Elo, with a 61.7% win rate.\n\nSoon 👀",
         "zh": "阿里巴巴🔥：Wan 4.0 正在 Higgsfield Arena 上以“Black Falcon”的名义进行秘密测试。据称该视频模型在 1173 Elo 评级下表现优于 Seedance 2.5，胜率为 61.7%。",
         "images": [
           "https://pbs.twimg.com/media/HYu7XS5XAAAQxqh.jpg?name=large",
@@ -53,82 +41,99 @@
       }
     },
     {
-      "company": "Amazon",
-      "text": "Amazon 发布并开源 Chronos-3，可用自然语言引导预测",
-      "matched": true,
-      "match_score": 0.67,
-      "tweet": {
-        "id": "2129117543579492758",
-        "handle": "techmeme",
-        "url": "https://x.com/Techmeme/status/2129117543579492758",
-        "zh": "深入探讨亚马逊Re:Invent 2026硬件发布会，包括Trainium4、Trn3SR和Graviton5，随着亚马逊准备对外销售其芯片 (SemiAnalysis)\n\n(访问 Techmeme dot com 获取链接和完整上下文！)",
-        "images": [],
-        "created_at": 1796456154
-      }
-    },
-    {
-      "company": "Amazon",
-      "text": "Arena：亚马逊 Ergo 成美国开源权重模型第一（1108 比 1104 险胜 Inkling 2 Small）",
-      "matched": true,
-      "match_score": 0.71,
-      "tweet": {
-        "id": "2128982411157577853",
-        "handle": "arena",
-        "url": "https://x.com/arena/status/2128982411157577853",
-        "zh": null,
-        "images": [
-          "https://pbs.twimg.com/media/HYuo6VJaIAAVvnh.jpg?name=large"
-        ],
-        "created_at": 1796423936
-      }
-    },
-    {
-      "company": "DeepSeek",
-      "text": "补报：DeepSeek 12 月 3 日发布 AI 系统性风险管理政策，L1～L3 三档，最高档不能证明安全余量则不公开权重",
+      "company": "智谱",
+      "text": "智谱 GLM-5.4 上线 AWS Bedrock，Arena 涨 36 分将开源",
       "matched": true,
       "match_score": 1,
       "tweet": {
-        "id": "2129075394095767744",
-        "handle": "brianroemmele",
-        "url": "https://x.com/BrianRoemmele/status/2129075394095767744",
-        "zh": "通过在车库改装废旧硬件，作者声称成功制造出一块NVIDIA A100。通过修改CMP 170HX（基于GA100硅片的矿卡）的熔丝，解锁了原本被NVIDIA锁定的72GB VRAM，节省了10,000美元。",
+        "id": "2129100589313503407",
+        "handle": "nft_chen",
+        "url": "https://x.com/NFT_Chen/status/2129100589313503407",
+        "text": "🔥国模出海！智谱GLM-5.4正式登陆Amazon Bedrock，美国及全球用户即日起可用！杀到lnkling 2 Small的主场了！\n\n中国模型正在深度嵌入全球云基础设施：\n🔹美国/全球开发者与企业可直接通过AWS调用，无需自建算力、无需担心合规门槛\n\n🔹首款Loop Transformer架构模型上架主流美国云，参数量不变却实现更深推理，智能对标2-3T\n\n🔹Coding+视觉双升级，长程Agent工作流直接开挂（视频制作、游戏、3D/机械设计等泛Coding场景）\n\n🔹融入AWS安全合规与计费体系，打开稳定美元收入通道，同时降低全球使用门槛\n\n从国内Coding Plan到Amazon Bedrock，智谱正在努力把“国模”变成世界开发者的生产力工具。\n\n#国模出海 #智谱AI #GLM54 #亚马逊 #AmazonBedrock #AWS #AI #大模型",
+        "zh": "🔥国模出海！智谱GLM-5.4正式登陆Amazon Bedrock，美国及全球用户即日起可用！杀到lnkling 2 Small的主场了！\n\n中国模型正在深度嵌入全球云基础设施：\n🔹美国/全球开发者与企业可直接通过AWS调用，无需自建算力、无需担心合规门槛\n\n🔹首款Loop Transformer架构模型上架主流美国云，参数量不变却实现更深推理，智能对标2-3T\n\n🔹Coding+视觉双升级，长程Agent工作流直接开挂（视频制作、游戏、3D/机械设计等泛Coding场景）\n\n🔹融入AWS安全合规与计费体系，打开稳定美元收入通道，同时降低全球使用门槛\n\n从国内Coding Plan到Amazon Bedrock，智谱正在努力把“国模”变成世界开发者的生产力工具。\n\n#国模出海 #智谱AI #GLM54 #亚马逊 #AmazonBedrock #AWS #AI #大模型",
         "images": [
-          "https://pbs.twimg.com/media/HYv-yaPbMAEFGiX.jpg?name=large"
+          "https://pbs.twimg.com/media/HYwVso2asAAdOwW.jpg?name=orig"
         ],
-        "created_at": 1796446104
+        "created_at": 1796452111
       }
     },
     {
+      "company": "亚马逊",
+      "text": "Amazon 发布并开源 Chronos-3，可用自然语言引导预测",
+      "matched": true,
+      "match_score": 1,
+      "tweet": {
+        "id": "2128980182312599838",
+        "handle": "amazonscience",
+        "url": "https://x.com/AmazonScience/status/2128980182312599838",
+        "text": "Chronos-3 is a new time series foundation model that can be steered with natural language. Using text context reduces its forecast error by about 30% on average. https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language?utm_campaign=introducing-chronos-3-steering-forecasts-with-natural-language&utm_medium=organic-asw&utm_source=twitter&utm_content=2026-12-04-introducing-chronos-3-steering-forecasts-with-natural-language&utm_term=2026-december",
+        "zh": "Chronos-3是一个新的时间序列基础模型，可以用自然语言进行引导。使用文本上下文平均减少其预测误差约30%。https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language?utm_campaign=introducing-chronos-3-steering-forecasts-with-natural-language&utm_medium=organic-asw&utm_source=twitter&utm_content=2026-12-04-introducing-chronos-3-steering-forecasts-with-natural-language&utm_term=2026-december",
+        "images": [],
+        "created_at": 1796423404
+      }
+    },
+    {
+      "company": "Black Forest Labs",
+      "text": "Black Forest Labs 开源并行语言流模型 Flung 8B，FLUX 3.1 Image 上线 OpenRouter",
+      "matched": true,
+      "match_score": 1,
+      "tweet": {
+        "id": "2128947194044748260",
+        "handle": "recraftai",
+        "url": "https://x.com/recraftai/status/2128947194044748260",
+        "text": "FLUX 3.1 Image from Black Forest Labs is in Recraft Studio.\n\nGenerate and edit images at 1K, 2K, or 4K, in Fast or Quality mode, with up to 10 reference images.",
+        "zh": null,
+        "images": [
+          "https://pbs.twimg.com/media/HYuKFcIXMAAgu8h.jpg?name=large"
+        ],
+        "created_at": 1796415539
+      }
+    },
+    {
+      "company": "NVIDIA",
+      "text": "NVIDIA 开放 nemotron-3.5-bolt-e2b 模型权重",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null
+    },
+    {
+      "company": "腾讯",
+      "text": "腾讯发布 WeGen2：61B 像素空间模型，11 项基准达顶尖水平",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null
+    },
+    {
+      "company": "腾讯",
+      "text": "腾讯混元 HY-3D-3.6 登顶 ComfyDevs 3D 评测总榜第一",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null
+    },
+    {
       "company": "Anthropic",
-      "text": "Claude Code 更新现 Sonnet 5.6 发布线索",
+      "text": "Claude Code 更新，提供 Sonnet 5.6 发布线索",
       "matched": false,
       "match_score": 0,
       "tweet": null
     },
     {
-      "company": "腾讯",
-      "text": "腾讯发布 WeGen2：61B 像素空间模型，11 项基准达顶尖",
+      "company": "DeepSeek",
+      "text": "DeepSeek 12 月 3 日发布 AI 系统性风险管理政策，L1～L3 三档管理",
       "matched": false,
       "match_score": 0,
       "tweet": null
     },
     {
-      "company": "腾讯",
-      "text": "腾讯联合开源分层具身架构 Apexio-1.0",
+      "company": "Baidu",
+      "text": "百度推 AI 模型交易平台引入信用账，PaddleOCR-VL-1.8 登顶文档榜",
       "matched": false,
       "match_score": 0,
       "tweet": null
     },
     {
-      "company": "腾讯",
-      "text": "Tencent · 混元 HY-3D-3.6 登顶 ComfyDevs 3D 评测总榜第一",
-      "matched": false,
-      "match_score": 0,
-      "tweet": null
-    },
-    {
-      "company": "Amazon",
-      "text": "Amazon 自研芯片与模型双突破：Trainium3 十天提速 1.8 倍，Ergo 登美国开源用量第一",
+      "company": "Ai2",
+      "text": "Ai2 发布 4B 开源深度研究模型 DR Tulu 2",
       "matched": false,
       "match_score": 0,
       "tweet": null
@@ -141,43 +146,6 @@
       "tweet": null
     },
     {
-      "company": "智谱",
-      "text": "第三方评测：智谱 GLM-5.4 智能指数 42，比 GLM-5.3 涨 10 分，新增图片输入；权重仍未开源",
-      "matched": false,
-      "match_score": 0,
-      "tweet": null
-    },
-    {
-      "company": "Artificial Analysis",
-      "text": "第三方评测：Artificial Analysis 给 MiniMax M4 智能指数 47，与 Kimi K3.1 Pro 并列中国实验室最高，单任务成本 1.74 美元，不到 Kimi 一半；权重尚未开放",
-      "matched": true,
-      "match_score": 1,
-      "tweet": {
-        "id": "2128949346867843393",
-        "handle": "artificialanlys",
-        "url": "https://x.com/ArtificialAnlys/status/2128949346867843393",
-        "zh": "MiniMax M4 在 Artificial Analysis Intelligence Index 上得分为 47，匹配 Kimi K3.1 Pro 的智能，但每任务成本不到一半。@MiniMax_AI 最新的旗舰模型是一个混合专家模型，总参数 2.74T，每个 token 激活 66B，比 M3 的 428B 总参数和 23B 激活参数有所提升。MiniMax M4 在所有 68 个注意力层中使用了 MiniMax 新的稀疏注意力机制。MiniMax M4 在发布时权重是封闭的。MiniMax 计划在内部和第三方安全评估后发布权重",
-        "images": [
-          "https://pbs.twimg.com/media/HYuL5_3a4AAczyj.jpg?name=large"
-        ],
-        "created_at": 1796416052
-      }
-    },
-    {
-      "company": "其他",
-      "text": "Ai2发布4B开源深度研究模型DR Tulu 2",
-      "matched": false,
-      "match_score": 0,
-      "tweet": null
-    },
-    {
-      "company": "百度",
-      "text": "Baidu · 推 AI 模型交易平台引入信用账；PaddleOCR-VL-1.8 登顶文档榜",
-      "matched": false,
-      "match_score": 0,
-      "tweet": null
-    },
-    {
       "company": "腾讯",
       "text": "腾讯混元宣布Hy3D V3.6登顶榜首并致谢ComfyUI：截图未注明具体榜单",
       "matched": false,
@@ -185,28 +153,59 @@
       "tweet": null
     },
     {
+      "company": "腾讯",
+      "text": "腾讯联合开源分层具身架构 Apexio-1.0",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null
+    },
+    {
+      "company": "亚马逊",
+      "text": "Amazon 自研芯片与模型双突破：Trainium3 十天提速 1.8 倍，Ergo 登美国开源用量第一",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null
+    },
+    {
       "company": "Google",
-      "text": "谷歌 Gemini 4 Krypton 疑似现身，生成效果被评电影级",
+      "text": "Gemini 4 Krypton 疑似现身，鹈鹕骑车图被评电影级",
       "matched": true,
       "match_score": 1,
       "tweet": {
         "id": "2129171386253942932",
         "handle": "mr_salio",
         "url": "https://x.com/Mr_Salio/status/2129171386253942932",
+        "text": "Gemini 4 Krypton also appeared in the same repo",
         "zh": null,
         "images": [],
         "created_at": 1796468991
       }
     },
     {
-      "company": "Anthropic",
-      "text": "Anthropic 公开 Claude 预训练 loss 曲线，透露 Sonnet-Next 内部模型",
+      "company": "智谱",
+      "text": "GLM 5.4 在 AA 得 42 分，介于 Qwen4 与 Step 5 之间",
       "matched": true,
-      "match_score": 0.75,
+      "match_score": 1,
+      "tweet": {
+        "id": "2129006551189049395",
+        "handle": "arena",
+        "url": "https://x.com/arena/status/2129006551189049395",
+        "text": "This Week in the Arena: Open-weight models gain towards closing the gap.\n\n- The Agent Arena Index has a new #1 open model: MiniMax-M4 by @MiniMax_AI with 1194 pts (#17 overall).\n\n- Ergo by @amazon debuted at #4 among open models (#32 overall) with 1108 pts in the Agent Arena Index. \n\n- Qwen4-35B-A3B by @Alibaba_Qwen landed #46 overall in the Agent Arena Index with 1087 pts, placing it #11 among open models.\n\n- GLM-5.4 (Max) by @Zai_org gained 36 pts over GLM-5.3 (Max), reaching 1134 pts and #26 overall in the Agent Arena Index. Open weights coming soon.\n\n- More news for open-weight models, we launched a Safety Leaderboard preview, measuring AI agent safety through real-world use on Arena. See scores in thread!\n\nhttps://www.youtube.com/live/CNVhp6lQpPc",
+        "zh": null,
+        "images": [],
+        "created_at": 1796429691
+      }
+    },
+    {
+      "company": "Anthropic",
+      "text": "Anthropic 下代模型 ECI 分数疑流出：Sonnet-Next 176",
+      "matched": true,
+      "match_score": 1,
       "tweet": {
         "id": "2129057244797178027",
         "handle": "nft_chen",
         "url": "https://x.com/NFT_Chen/status/2129057244797178027",
+        "text": "🚨重磅披露！Anthropic 悄悄透露了自己3款内部模型的实力，比现在公开能用的强很多！\n\nSonnet-Next早已追平GPT-6.2 Astra，Opus-Next和Fable-Next更是远超当前所有公开模型。\n\n综合能力评分（越高越强）：\n🔹Sonnet-Next：176 几乎比肩GPT-6.2 Astra，略高于Fable 5.1（175）\n\n🔹Opus-Next：182 大幅领先Opus 5.5（177）和Fable 5.2（179）\n\n🔹Fable-Next：186（最高） 从Fable 5.2的179直接跳到186，涨幅相当于之前整代提升\n\n内部领先幅度非常明显，OpenAI目前差距不小。\n\n#Anthropic #Claude #AI进展 #内部模型 #OpenAI #Dario #SamAltman",
         "zh": "🚨重磅披露！Anthropic 悄悄透露了自己3款内部模型的实力，比现在公开能用的强很多！\n\nSonnet-Next早已追平GPT-6.2 Astra，Opus-Next和Fable-Next更是远超当前所有公开模型。\n\n综合能力评分（越高越强）：\n🔹Sonnet-Next：176 几乎比肩GPT-6.2 Astra，略高于Fable 5.1（175）\n\n🔹Opus-Next：182 大幅领先Opus 5.5（177）和Fable 5.2（179）\n\n🔹Fable-Next：186（最高） 从Fable 5.2的179直接跳到186，涨幅相当于之前整代提升\n\n内部领先幅度非常明显，OpenAI目前差距不小。\n\n#Anthropic #Claude #AI进展 #内部模型 #OpenAI #Dario #SamAltman",
         "images": [
           "https://pbs.twimg.com/media/HYvtr6sbwAA7mYj.jpg?name=orig"
@@ -215,196 +214,44 @@
       }
     },
     {
-      "company": "Anthropic",
-      "text": "Claude 网页版和桌面版将推出新版侧边栏",
+      "company": "MiniMax",
+      "text": "Artificial Analysis 给 MiniMax M4 智能指数 47 分，单任务成本 1.74 美元",
       "matched": true,
       "match_score": 1,
       "tweet": {
-        "id": "2129184929766621459",
-        "handle": "sakanaailabs",
-        "url": "https://x.com/SakanaAILabs/status/2129184929766621459",
+        "id": "2129177715613806921",
+        "handle": "miora_design",
+        "url": "https://x.com/Miora_Design/status/2129177715613806921",
+        "text": "MiniMax M4 by @MiniMax_AI is now on Miora.\nCoding, 3D modeling, and multimodal capabilities, powered by:\n2.74T total parameters\n66B active per token\n1M context window\nSee what M4 can bring to your next creative project.",
         "zh": null,
         "images": [],
-        "created_at": 1796472220
-      }
-    },
-    {
-      "company": "Anthropic",
-      "text": "Claude桌面端更新，支持实时干预子智能体",
-      "matched": true,
-      "match_score": 1,
-      "tweet": {
-        "id": "2129184559254397357",
-        "handle": "maiyangai",
-        "url": "https://x.com/MaiYangAI/status/2129184559254397357",
-        "zh": null,
-        "images": [],
-        "created_at": 1796472131
+        "created_at": 1796470500
       }
     },
     {
       "company": "Google",
-      "text": "Gemini API 配额等级升级可立即生效，缓存命中率提升",
-      "matched": true,
-      "match_score": 1,
-      "tweet": {
-        "id": "2129011456029122582",
-        "handle": "officiallogank",
-        "url": "https://x.com/OfficialLoganK/status/2129011456029122582",
-        "zh": "100,000,000,000,000 个 Neon 令牌在 Gemini API 中，哇！",
-        "images": [],
-        "created_at": 1796430860
-      }
-    },
-    {
-      "company": "Google",
-      "text": "Antigravity 上线论文数据整理与引文核查",
-      "matched": true,
-      "match_score": 1,
-      "tweet": {
-        "id": "2129094255935361216",
-        "handle": "nft_chen",
-        "url": "https://x.com/NFT_Chen/status/2129094255935361216",
-        "zh": "🔥太猛了！一次性解决 Antigravity 每次都要重新喂材料的痛点，实现 100% 本地化持久记忆！一条命令搞定全部 10 个 Skills + 3D 图谱侧边栏！\n\n以前用 AI 编程助手，扔进去上百页的 PPT/PDF 立马爆上下文上限，表格图表的细节瞬间丢失，花了几小时得出的结论新开对话就全没了……现在 Google 开源的 Knowledge Compiler 直接终结这个问题。\n\n核心亮点：\n🔹专为 Antigravity 优化，一条命令安装所有 10 个 Skills + 3D 图谱侧边栏\n\n🔹把幻灯片、PDF、Office 文档、网页和长对话“编译”成一套本地优先的 OKF v0.3 Markdown 笔记库\n\n🔹Agent 先读大约 500 token 的根索引 index.md，然后沿着 1-2 跳的链接按需获取信息，彻底告别重复上传\n\n🔹内置 60 FPS 的 3D WebGL 关系图谱浏览器（本地 127.0.0.1:8765，支持 WASD 飞行 + Mermaid/表格阅读）\n\n🔹100% 本地优先，零云端后端，零账号，数据永远不离开你的机器\n\n60 秒快速上手（Antigravity 用户优先）：\n1️⃣一条命令安装：agy plugin install https://github.com/GoogleCloudPlatform/knowledge-compiler\n\n2️⃣直接使用 /ingest 导入文档、/distill-session 沉淀结论、/vault-query 检索、/vault-lint 校验\n\n3️⃣打开 Vault WebGL Graph 侧边栏，直接查看 3D 关系图谱\n\n4️⃣其他 Agent / 独立使用：git clone https://github.com/GoogleCloudPlatform/knowledge-compiler.git && cd knowledge-compiler && python3 -m pip install -e \".[extract]\"\n\nLive 3D 演示：https://googlecloudplatform.github.io/knowledge-compiler/\nGitHub：https://github.com/GoogleCloudPlatform/knowledge-compiler\n\n#Antigravity #KnowledgeCompiler #AIAgent #本地优先 #开源 #AI编程助手 #GoogleOpenSource",
-        "images": [
-          "https://pbs.twimg.com/media/HYwP77Wa4AA5PaQ.jpg?name=orig",
-          "https://pbs.twimg.com/media/HYwP77VbEAA7zDa.jpg?name=orig",
-          "https://pbs.twimg.com/media/HYwP77ca8AAwXtG.jpg?name=orig"
-        ],
-        "created_at": 1796450601
-      }
-    },
-    {
-      "company": "Google",
-      "text": "谷歌Gemini API上线即时额度等级升级",
-      "matched": true,
-      "match_score": 1,
-      "tweet": {
-        "id": "2128986098135392687",
-        "handle": "officiallogank",
-        "url": "https://x.com/OfficialLoganK/status/2128986098135392687",
-        "zh": "Google正在紧急为符合条件的Gemini API客户增加亚10分钟级别的速率限制提升，以便在使用Neon等模型时能持续扩展而不用担心触及限制。预计下周上线。",
-        "images": [],
-        "created_at": 1796424815
-      }
-    },
-    {
-      "company": "DeepSeek",
-      "text": "DeepSeek 或因安全顾虑限制开源发布",
-      "matched": true,
-      "match_score": 1,
-      "tweet": {
-        "id": "2129120872703152466",
-        "handle": "teortaxestex",
-        "url": "https://x.com/teortaxesTex/status/2129120872703152466",
-        "zh": null,
-        "images": [
-          "https://pbs.twimg.com/media/HYwoAsMWYAA9lQZ.jpg?name=large"
-        ],
-        "created_at": 1796456947
-      }
-    },
-    {
-      "company": "xAI",
-      "text": "SpaceXSI 面向开发者推出 Grok for Builders 计划",
-      "matched": true,
-      "match_score": 0.67,
-      "tweet": {
-        "id": "2129038009681203314",
-        "handle": "maiyangai",
-        "url": "https://x.com/MaiYangAI/status/2129038009681203314",
-        "zh": "Grok for Builders\n\n面向 Builder、Developer 和开源项目维护者的福利计划，旨在利用 Grok 构建项目。\n\n申请通过后可获得 Grok 额度、抢先体验机会及与开发团队沟通渠道。\n\nGrok 4.8 应该快发布了！我也要去申请！",
-        "images": [],
-        "created_at": 1796437191
-      }
-    },
-    {
-      "company": "xAI",
-      "text": "Grok Bot 1.0 演示:入会接手工作、两个 bot 接力派单",
-      "matched": true,
-      "match_score": 0.67,
-      "tweet": {
-        "id": "2129175664268128738",
-        "handle": "brianroemmele",
-        "url": "https://x.com/BrianRoemmele/status/2129175664268128738",
-        "zh": null,
-        "images": [
-          "https://pbs.twimg.com/media/HYxZ-3-awAEJm-u.jpg?name=large",
-          "https://pbs.twimg.com/media/HYxZ-4AacAEMHNi.jpg?name=large",
-          "https://pbs.twimg.com/media/HYxZ-4AaMAEJkJj.jpg?name=large"
-        ],
-        "created_at": 1796470011
-      }
-    },
-    {
-      "company": "台积电",
-      "text": "芯片荒砸穿天花板！台积电再投千亿美元扩建美厂、黄仁勋缺席！微软Copilot登顶编程榜省67%，OpenAI营收停滞，抖音推三大CLI",
-      "matched": true,
-      "match_score": 0.75,
-      "tweet": {
-        "id": "2128983523398709405",
-        "handle": "testingcatalog",
-        "url": "https://x.com/testingcatalog/status/2128983523398709405",
-        "zh": "微软🔥：Github Copilot 凭借 Copilot Fusion 在 Artificial Analysis 编码代理榜单中占据领先位置。其得分为 60，比使用 Gemini 4 Neon 的 Antigravity CLI 高出 1 分，采用混合 OpenAI 和 Anthropic 模型。",
-        "images": [
-          "https://pbs.twimg.com/media/HYurBxkXcAADCbp.jpg?name=large",
-          "https://pbs.twimg.com/media/HYurBxjW8AArrN-.jpg?name=large"
-        ],
-        "created_at": 1796424201
-      }
-    },
-    {
-      "company": "阶跃星辰",
-      "text": "阶跃星辰发起 StepThesis 科研助力计划，面向科研人员开放申请",
-      "matched": true,
-      "match_score": 1,
-      "tweet": {
-        "id": "2129157896059638214",
-        "handle": "sheriyuo",
-        "url": "https://x.com/sheriyuo/status/2129157896059638214",
-        "zh": null,
-        "images": [],
-        "created_at": 1796465774
-      }
-    },
-    {
-      "company": "NVIDIA",
-      "text": "Hugging Face 发布 containers，镜像与模型同库",
-      "matched": true,
-      "match_score": 0.67,
-      "tweet": {
-        "id": "2129126056313368701",
-        "handle": "huggingpapers",
-        "url": "https://x.com/HuggingPapers/status/2129126056313368701",
-        "zh": "MarrBench 的数据和代码已在 Hugging Face 开源。Gemini 4 Argon 是最佳模型，得分 65.2/100。所有模型在粗略识别上的得分都比像素级描绘高 14-36 分。",
-        "images": [],
-        "created_at": 1796458183
-      }
-    },
-    {
-      "company": "Meta",
-      "text": "Meta 发布最先进视觉编码器 Perception Encoder",
+      "text": "Gemini API 上线即时配额档位升级，缓存命中率提升超 10%",
       "matched": false,
       "match_score": 0,
       "tweet": null
     },
     {
-      "company": "智谱",
-      "text": "GLM 5.4 在 AA 得 42 分，介于 Qwen4 与 Step 5 之间",
+      "company": "Google",
+      "text": "Google Antigravity 统一本地远程代理体验，上线 80 余插件与 swarm 等 9 项能力",
       "matched": false,
       "match_score": 0,
       "tweet": null
     },
     {
-      "company": "阿里",
-      "text": "阿里巴巴开放「百慕大」科研大模型，服务全球科学家",
+      "company": "Google",
+      "text": "社区爆料 Antigravity 周配额疑缩水 40%，Ultra 20x 由 2200 降至 1300",
       "matched": false,
       "match_score": 0,
       "tweet": null
     },
     {
-      "company": "腾讯",
-      "text": "腾讯公开 Hy4 的 416 次数学推理轨迹并开源 HyProver",
+      "company": "Google",
+      "text": "Google Labs 推出游戏创作画布 Pillowfort 预览",
       "matched": false,
       "match_score": 0,
       "tweet": null
@@ -417,22 +264,116 @@
       "tweet": null
     },
     {
-      "company": "微软",
-      "text": "Microsoft · Win11 预览“基于 USB4 的 RDMA”，多台电脑一线串联共享 GPU 跑大模型",
+      "company": "OpenAI",
+      "text": "ChatGPT Dots 面向全球 Plus 与 Pro 用户开放",
       "matched": false,
       "match_score": 0,
       "tweet": null
+    },
+    {
+      "company": "Anthropic",
+      "text": "Anthropic 公开 pretraining loss，含两款未发布模型数据",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null
+    },
+    {
+      "company": "Anthropic",
+      "text": "Claude 桌面端更新，支持实时干预子智能体",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null
+    },
+    {
+      "company": "Anthropic",
+      "text": "Anthropic 公开三代预训练 Loss 曲线，多数算力低于 10²⁶ FLOPs",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null
+    },
+    {
+      "company": "Anthropic",
+      "text": "Anthropic 公开两款内部模型的预训练数据",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null
+    },
+    {
+      "company": "NVIDIA",
+      "text": "英伟达开源 USDCraft v2 生成仿真资产",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null
+    },
+    {
+      "company": "NVIDIA",
+      "text": "Hugging Face 发布 containers，镜像与模型同库管理",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null
+    },
+    {
+      "company": "字节跳动",
+      "text": "豆包工作 AI 同事向飞书企业客户全量开放",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null
+    },
+    {
+      "company": "xAI",
+      "text": "xAI 面向开发者推出 Grok for Builders 计划",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null
+    },
+    {
+      "company": "腾讯",
+      "text": "腾讯公开 Hy4 的 416 次数学推理轨迹并开源 HyProver",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null
+    },
+    {
+      "company": "Meta",
+      "text": "Meta 发布最先进视觉编码器 Perception Encoder",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null
+    },
+    {
+      "company": "亚马逊",
+      "text": "亚马逊 Ergo 成美国开源权重模型第一，险胜 Inkling 2 Small",
+      "matched": true,
+      "match_score": 1,
+      "tweet": {
+        "id": "2128982411157577853",
+        "handle": "arena",
+        "url": "https://x.com/arena/status/2128982411157577853",
+        "text": "To sum up, here is where each leading US open-weight model wins.\n\nErgo:\n\n- Index performance: Overall, Alignment, Work and Coding\n- Model behaviors: Steering\n- Efficiency: time per task (2.1 vs 11.5 min)\n\nInkling 2 Small:\n\n- Index performance: Chat\n- Model behaviors: Tool Use, and Task Outcome by a hair (1,102 vs 1,096)\n- Efficiency: cost per task ($0.26 vs $0.32)\n\nThe verdict: Ergo is the stronger all-rounder. It is faster, better aligned and ahead on professional work, for a modestly higher cost. However, Inkling 2 Small remains the better choice if you are looking for a reliable everyday assistant, and cost plays an important role for you.",
+        "zh": null,
+        "images": [
+          "https://pbs.twimg.com/media/HYuo6VJaIAAVvnh.jpg?name=large"
+        ],
+        "created_at": 1796423936
+      }
     },
     {
       "company": "Mistral",
-      "text": "Mistral发布多模态嵌入模型Clipstral：支持Forge微调与航拍变化检索",
+      "text": "Mistral 发布多模态嵌入模型 Clipstral，支持 Forge 微调",
       "matched": false,
       "match_score": 0,
       "tweet": null
     },
     {
-      "company": "OpenAI",
-      "text": "ChatGPT Dots 面向全球 Plus 与 Pro 开放",
+      "company": "阶跃星辰",
+      "text": "阶跃星辰发起 StepThesis 科研助力计划，面向科研人员开放申请",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null
+    },
+    {
+      "company": "Hugging Face",
+      "text": "HuggingFace 推出原生 Containers 容器托管，Xet 按块去重加速分发",
       "matched": false,
       "match_score": 0,
       "tweet": null
@@ -446,59 +387,10 @@
     },
     {
       "company": "Google",
-      "text": "爆料称Code Arena捕获Gemini 4 Neon新检查点：官方尚未确认身份",
-      "matched": false,
-      "match_score": 0,
-      "tweet": null
-    },
-    {
-      "company": "Google",
       "text": "Antigravity App v2.38 发布：上下文配额便捷显示",
       "matched": false,
       "match_score": 0,
       "tweet": null
-    },
-    {
-      "company": "Google",
-      "text": "Google Antigravity统一本地远程代理体验：上线80余插件与swarm等9项能力",
-      "matched": false,
-      "match_score": 0,
-      "tweet": null
-    },
-    {
-      "company": "Google",
-      "text": "社区爆料Antigravity周配额疑缩水40%：Ultra 20x由2200降至1300",
-      "matched": false,
-      "match_score": 0,
-      "tweet": null
-    },
-    {
-      "company": "Google",
-      "text": "Google Labs 推出游戏创作画布 Pillowfort 预览",
-      "matched": false,
-      "match_score": 0,
-      "tweet": null
-    },
-    {
-      "company": "字节跳动",
-      "text": "豆包工作AI同事向飞书企业客户全量开放",
-      "matched": false,
-      "match_score": 0,
-      "tweet": null
-    },
-    {
-      "company": "其他",
-      "text": "Molmo 3 上线 Transformers，面向 3D 理解与定位",
-      "matched": true,
-      "match_score": 0.67,
-      "tweet": {
-        "id": "2129166248227610829",
-        "handle": "teortaxestex",
-        "url": "https://x.com/teortaxesTex/status/2129166248227610829",
-        "zh": null,
-        "images": [],
-        "created_at": 1796467766
-      }
     },
     {
       "company": "微软",
@@ -508,246 +400,46 @@
       "tweet": null
     },
     {
-      "company": "微软",
-      "text": "AA 榜单：GitHub Copilot Fusion 以 60 分登顶编程智能体指数，成本约为 Claude Code 跑 Opus 5.5 的三分之一",
-      "matched": true,
-      "match_score": 1,
-      "tweet": {
-        "id": "2129002834486002088",
-        "handle": "theturingpost",
-        "url": "https://x.com/TheTuringPost/status/2129002834486002088",
-        "zh": null,
-        "images": [
-          "https://pbs.twimg.com/media/HYu8pqEW0AAXI3T.jpg?name=large"
-        ],
-        "created_at": 1796428805
-      }
+      "company": "SGLang",
+      "text": "SGLang 1.0 发布及端侧开源新品",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null
     },
     {
-      "company": "OpenAI",
-      "text": "OpenAI 广告业务年化收入达 30 亿美元，三个月前为 10 亿美元",
-      "matched": true,
-      "match_score": 0.67,
-      "tweet": {
-        "id": "2128957518655180985",
-        "handle": "jsnnsa",
-        "url": "https://x.com/jsnnsa/status/2128957518655180985",
-        "zh": null,
-        "images": [],
-        "created_at": 1796418001
-      }
+      "company": "Juice",
+      "text": "Juice-1“设计审美”模型发布，公司自测超过多款前沿模型",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null
     },
     {
-      "company": "OpenAI",
-      "text": "OpenAI 与加州签全州协议 ChatGPT Enterprise 免平台费",
-      "matched": true,
-      "match_score": 0.67,
-      "tweet": {
-        "id": "2129028145051492481",
-        "handle": "0x0sojalsec",
-        "url": "https://x.com/0x0SojalSec/status/2129028145051492481",
-        "zh": null,
-        "images": [],
-        "created_at": 1796434839
-      }
+      "company": "Molmo",
+      "text": "Molmo 3 上线 Transformers，面向 3D 理解与定位",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null
     },
     {
-      "company": "OpenAI",
-      "text": "OpenAI 首席研究官 Mark Chen 回应安全评估权限争议",
-      "matched": true,
-      "match_score": 0.67,
-      "tweet": {
-        "id": "2129135446513074540",
-        "handle": "nft_chen",
-        "url": "https://x.com/NFT_Chen/status/2129135446513074540",
-        "zh": null,
-        "images": [
-          "https://pbs.twimg.com/media/HYw1Zdkb0AE-v_h.jpg?name=orig"
-        ],
-        "created_at": 1796460422
-      }
+      "company": "Goedel-Prover-V3",
+      "text": "Goedel-Prover-V3 开源，单卡可运行",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null
     },
     {
-      "company": "OpenAI",
-      "text": "OpenAI被质疑未兑现独立安全评估承诺",
-      "matched": true,
-      "match_score": 1,
-      "tweet": {
-        "id": "2129182184841863248",
-        "handle": "kimmonismus",
-        "url": "https://x.com/kimmonismus/status/2129182184841863248",
-        "zh": null,
-        "images": [],
-        "created_at": 1796471565
-      }
-    },
-    {
-      "company": "OpenAI",
-      "text": "马丁·什克雷利称 OpenAI 已解决 P=BQP 问题",
-      "matched": true,
-      "match_score": 1,
-      "tweet": {
-        "id": "2128997109915611634",
-        "handle": "andrewcurran_",
-        "url": "https://x.com/AndrewCurran_/status/2128997109915611634",
-        "zh": null,
-        "images": [],
-        "created_at": 1796427440
-      }
-    },
-    {
-      "company": "OpenAI",
-      "text": "欧盟拟调查OpenAI和Anthropic智能体越权问题",
-      "matched": true,
-      "match_score": 1,
-      "tweet": {
-        "id": "2129160095712112776",
-        "handle": "koltregaskes",
-        "url": "https://x.com/koltregaskes/status/2129160095712112776",
-        "zh": null,
-        "images": [
-          "https://pbs.twimg.com/media/HYxL0tHaYAADBfa.jpg?name=large"
-        ],
-        "created_at": 1796466299
-      }
-    },
-    {
-      "company": "OpenAI",
-      "text": "曝OpenAI密报：普通电脑有望追平量子计算，现有加密恐难扛住",
-      "matched": true,
-      "match_score": 1,
-      "tweet": {
-        "id": "2129159548313468989",
-        "handle": "nft_chen",
-        "url": "https://x.com/NFT_Chen/status/2129159548313468989",
-        "zh": null,
-        "images": [
-          "https://pbs.twimg.com/media/HYxLUh_bYAASGt3.jpg?name=orig",
-          "https://pbs.twimg.com/media/HYxLUk-a8AAUexc.jpg?name=orig"
-        ],
-        "created_at": 1796466168
-      }
-    },
-    {
-      "company": "Anthropic",
-      "text": "Claude 新增 /goal 原因卡片",
-      "matched": true,
-      "match_score": 1,
-      "tweet": {
-        "id": "2128978584278819285",
-        "handle": "testingcatalog",
-        "url": "https://x.com/testingcatalog/status/2128978584278819285",
-        "zh": "Claude 桌面应用获得大量更新👀：付费用户可让 Claude 为本地文件夹编写并编辑 CLAUDE.md；/goal 卡片现在解释未满足原因；用户可中途引导子代理；Cmd+Shift+J 为新快捷方式；Claude 可展示图像差异；支持拖放文件；多窗口视图优化。",
-        "images": [],
-        "created_at": 1796423023
-      }
-    },
-    {
-      "company": "Anthropic",
-      "text": "Claude Code 新增终端插件安装",
-      "matched": true,
-      "match_score": 1,
-      "tweet": {
-        "id": "2129105717168898321",
-        "handle": "ai_for_success",
-        "url": "https://x.com/ai_for_success/status/2129105717168898321",
-        "zh": null,
-        "images": [],
-        "created_at": 1796453334
-      }
-    },
-    {
-      "company": "Anthropic",
-      "text": "Claude 网页版测试全新界面",
-      "matched": true,
-      "match_score": 1,
-      "tweet": {
-        "id": "2129080325691064802",
-        "handle": "dotey",
-        "url": "https://x.com/dotey/status/2129080325691064802",
-        "zh": null,
-        "images": [],
-        "created_at": 1796447280
-      }
+      "company": "台积电",
+      "text": "芯片荒砸穿天花板！台积电再投千亿美元扩建美厂、黄仁勋缺席！微软Copilot登顶编程榜省67%，OpenAI营收停滞，抖音推三大CLI。【AI早报】",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null
     },
     {
       "company": "Google",
-      "text": "谷歌 Chrome 明年三月加密证书迁移计划",
-      "matched": true,
-      "match_score": 1,
-      "tweet": {
-        "id": "2129148774966599980",
-        "handle": "marionawfal",
-        "url": "https://x.com/MarioNawfal/status/2129148774966599980",
-        "zh": null,
-        "images": [
-          "https://pbs.twimg.com/media/HYw64gcXYAE8Ljs.jpg?name=large"
-        ],
-        "created_at": 1796463600
-      }
-    },
-    {
-      "company": "xAI",
-      "text": "Grok Bot新增Apple Health",
-      "matched": true,
-      "match_score": 1,
-      "tweet": {
-        "id": "2129066043775803619",
-        "handle": "brianroemmele",
-        "url": "https://x.com/BrianRoemmele/status/2129066043775803619",
-        "zh": null,
-        "images": [],
-        "created_at": 1796443875
-      }
-    },
-    {
-      "company": "Stripe",
-      "text": "BlackForestLabs · 开源并行语言流模型 Flung 8B，FLUX 3.1 Image 五折上线 OpenRouter",
+      "text": "谷歌 TPU 首席架构师称 Token 成本主要来自内存租金",
       "matched": false,
       "match_score": 0,
       "tweet": null
-    },
-    {
-      "company": "MiniMax",
-      "text": "MiniMax同步训练两款模型",
-      "matched": true,
-      "match_score": 1,
-      "tweet": {
-        "id": "2129182503173025903",
-        "handle": "tencentcloud",
-        "url": "https://x.com/tencentcloud/status/2129182503173025903",
-        "zh": null,
-        "images": [],
-        "created_at": 1796471641
-      }
-    },
-    {
-      "company": "SGLang",
-      "text": "SGLang 1.0与端侧开源新品",
-      "matched": false,
-      "match_score": 0,
-      "tweet": null
-    },
-    {
-      "company": "其他",
-      "text": "Goedel-Prover-V3开源 单卡可运行",
-      "matched": false,
-      "match_score": 0,
-      "tweet": null
-    },
-    {
-      "company": "NVIDIA",
-      "text": "黄仁勋参议院听证会三小时：被指天真且傲慢，首次确认与 Alice Huang 关系",
-      "matched": true,
-      "match_score": 1,
-      "tweet": {
-        "id": "2129101173013807341",
-        "handle": "techmeme",
-        "url": "https://x.com/Techmeme/status/2129101173013807341",
-        "zh": null,
-        "images": [],
-        "created_at": 1796452251
-      }
     },
     {
       "company": "OpenAI",
@@ -757,59 +449,107 @@
       "tweet": null
     },
     {
-      "company": "NVIDIA",
-      "text": "英伟达提交 12b-25 推迟季报并自曝重大缺陷：董事会独立调查黄仁勋，12 月 10 日再赴国会",
+      "company": "OpenAI",
+      "text": "OpenAI 广告业务年化收入达 30 亿美元，三个月前为 10 亿美元",
       "matched": false,
       "match_score": 0,
       "tweet": null
     },
     {
-      "company": "阿里",
-      "text": "千问 4 有了本地量化版本",
-      "matched": true,
-      "match_score": 1,
-      "tweet": {
-        "id": "2129185235606831472",
-        "handle": "nft_chen",
-        "url": "https://x.com/NFT_Chen/status/2129185235606831472",
-        "zh": null,
-        "images": [
-          "https://pbs.twimg.com/media/HYxg3vPaMAA6B_N.jpg?name=orig"
-        ],
-        "created_at": 1796472293
-      }
+      "company": "OpenAI",
+      "text": "OpenAI 与加州签全州协议，ChatGPT Enterprise 免平台费",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null
+    },
+    {
+      "company": "OpenAI",
+      "text": "Codex CLI 支持从终端开启云端会话",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null
+    },
+    {
+      "company": "OpenAI",
+      "text": "OpenAI 黑客松奖金提高到百万美元",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null
+    },
+    {
+      "company": "Anthropic",
+      "text": "Claude Code 新增终端插件安装功能",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null
+    },
+    {
+      "company": "Anthropic",
+      "text": "Claude 网页版测试全新界面",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null
+    },
+    {
+      "company": "NVIDIA",
+      "text": "英伟达提交 12b-25 推迟季报并自曝重大缺陷，董事会独立调查黄仁勋",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null
+    },
+    {
+      "company": "字节跳动",
+      "text": "字节 Seed 首次系统披露 AGI 路线：明确不蒸馏、不投外部通用大模型公司",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null
+    },
+    {
+      "company": "xAI",
+      "text": "Grok Bot 新增 Apple Health 功能",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null
+    },
+    {
+      "company": "腾讯",
+      "text": "腾讯致歉并取消外部模型额度限制，12 月 7 日起生效",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null
     },
     {
       "company": "Mistral",
-      "text": "Mistral · 携手欧盟及 ASML、西门子、SAP 等八大巨头启动工业 AI 与芯片计划",
+      "text": "Mistral 携手欧盟及 ASML、西门子、SAP 等启动工业 AI 与芯片计划",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null
+    },
+    {
+      "company": "",
+      "text": "网友实测：MiniCPM5-15B-A2.5B 在单张 RTX 3080、5.1 万上下文下跑到 146 token/秒（单个用户测试）",
+      "matched": true,
+      "match_score": 1,
+      "tweet": {
+        "id": "2128985197307957452",
+        "handle": "paulgug",
+        "url": "https://x.com/PaulGug/status/2128985197307957452",
+        "text": "MiniCPM5 15B A2.5B on my M2 MacBook Air.\n\n33 tok/s. So much LLM 'IQ' for an old laptop. Nice job @OpenBMB 👏\n\n(thanks @atomic_chat_hq for the IQ3 quant)",
+        "zh": "MiniCPM5 15B A2.5B 跑在我的 M2 MacBook Air 上。\n\n速度 33 tok/s。这么老的本子能跑出这么多 LLM“智商”，太牛了。@OpenBMB 干得漂亮 👏\n\n（感谢 @atomic_chat_hq 提供的 IQ3 量化版）",
+        "images": [],
+        "created_at": 1796424600
+      }
+    },
+    {
+      "company": "NVIDIA",
+      "text": "黄仁勋参议院听证会三小时：被指天真且傲慢，首次确认与 Alice Huang 关系",
       "matched": false,
       "match_score": 0,
       "tweet": null
     },
     {
       "company": "OpenAI",
-      "text": "Codex CLI 可以从终端开云端会话",
-      "matched": false,
-      "match_score": 0,
-      "tweet": null
-    },
-    {
-      "company": "OpenAI",
-      "text": "Tibo:OpenAI 黑客松奖金提高到百万美元",
-      "matched": false,
-      "match_score": 0,
-      "tweet": null
-    },
-    {
-      "company": "OpenAI",
-      "text": "奥特曼称自复制数据中心已在掌握之中",
-      "matched": false,
-      "match_score": 0,
-      "tweet": null
-    },
-    {
-      "company": "OpenAI",
-      "text": "OpenAI数学手稿与MiniMax首秀47分",
+      "text": "OpenAI 首席研究官 Mark Chen 回应安全评估权限争议",
       "matched": false,
       "match_score": 0,
       "tweet": null
@@ -817,20 +557,6 @@
     {
       "company": "Google",
       "text": "谷歌AI Pro家庭组在Antigravity降为入门配额：仅剩Hydrogen可用",
-      "matched": false,
-      "match_score": 0,
-      "tweet": null
-    },
-    {
-      "company": "Google",
-      "text": "据称 Google Antigravity 测试 Computer Use",
-      "matched": false,
-      "match_score": 0,
-      "tweet": null
-    },
-    {
-      "company": "Google",
-      "text": "Google Antigravity 筹备 Banked Reset 重置额度功能",
       "matched": false,
       "match_score": 0,
       "tweet": null
@@ -858,41 +584,21 @@
     },
     {
       "company": "Google",
-      "text": "Google TPU首席架构师称Token成本主要来自内存租金",
+      "text": "谷歌 Chrome 明年三月加密证书迁移计划",
       "matched": false,
       "match_score": 0,
       "tweet": null
     },
     {
-      "company": "Google",
-      "text": "Arena 估算：200 美元订阅里谷歌能完成的任务最多",
-      "matched": false,
-      "match_score": 0,
-      "tweet": null
-    },
-    {
-      "company": "字节跳动",
-      "text": "字节 Seed 首次系统披露 AGI 路线：明确不蒸馏、不投外部通用大模型公司",
-      "matched": false,
-      "match_score": 0,
-      "tweet": null
-    },
-    {
-      "company": "腾讯",
-      "text": "腾讯致歉并取消外部模型额度限制，12 月 7 日起生效",
-      "matched": false,
-      "match_score": 0,
-      "tweet": null
-    },
-    {
-      "company": "苹果",
-      "text": "AA 实测：iPhone 18 Pro 本地跑小模型比 iPhone 17 Pro 快约 50%",
+      "company": "",
+      "text": "苹果：AA 实测：iPhone 18 Pro 本地跑小模型比 iPhone 17 Pro 快约 50%",
       "matched": true,
       "match_score": 1,
       "tweet": {
         "id": "2129013124951118239",
         "handle": "artificialanlys",
         "url": "https://x.com/ArtificialAnlys/status/2129013124951118239",
+        "text": "Local LLM performance on phones is improving quickly\n\nThe iPhone 18 Pro generates output tokens a median ~50% faster than the iPhone 17 Pro, across the 33 small models tested. The range of uplift for each model was ~30-60%\n\nBoth phones have 12 GB of RAM and ran the same llama.cpp build (b11988) on iOS 27.0.1, indicating the inference improvement came largely from the newer A20 Pro chip, compared with the previous A19 Pro",
         "zh": "手机本地LLM性能提升，iPhone 18 Pro生成输出令牌的中位速度比iPhone 17 Pro快约50%。测试涵盖33个小模型，提升主要来自A20 Pro芯片，而非两者相同的12GB RAM。",
         "images": [
           "https://pbs.twimg.com/media/HYvE5fuagAA-6b9.png?name=large"
@@ -901,259 +607,120 @@
       }
     },
     {
-      "company": "其他",
-      "text": "Ideogram 推出 CLI：Agent 可操控生成图片与视频",
-      "matched": true,
-      "match_score": 0.67,
-      "tweet": {
-        "id": "2129073337582354760",
-        "handle": "op7418",
-        "url": "https://x.com/op7418/status/2129073337582354760",
-        "zh": null,
-        "images": [
-          "https://pbs.twimg.com/media/HYv85dca0AENTDj.jpg?name=large"
-        ],
-        "created_at": 1796445614
-      }
+      "company": "微软",
+      "text": "GitHub Copilot Fusion 以 60 分登顶 AA 编程智能体指数",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null
     },
     {
-      "company": "其他",
-      "text": "抖音CLI仅留视频转写、公开数据与AI分身：自动化发布接口趋严",
-      "matched": true,
-      "match_score": 1,
-      "tweet": {
-        "id": "2129073450853749030",
-        "handle": "op7418",
-        "url": "https://x.com/op7418/status/2129073450853749030",
-        "zh": null,
-        "images": [],
-        "created_at": 1796445641
-      }
-    },
-    {
-      "company": "其他",
-      "text": "神秘视频模型Black Falcon曝光，支持45秒生成",
-      "matched": true,
-      "match_score": 0.67,
-      "tweet": {
-        "id": "2128996455482573138",
-        "handle": "koltregaskes",
-        "url": "https://x.com/koltregaskes/status/2128996455482573138",
-        "zh": null,
-        "images": [],
-        "created_at": 1796427284
-      }
-    },
-    {
-      "company": "其他",
-      "text": "OpenCode Zen 上线免费隐身模型",
-      "matched": true,
-      "match_score": 1,
-      "tweet": {
-        "id": "2129005299918946669",
-        "handle": "mr_salio",
-        "url": "https://x.com/Mr_Salio/status/2129005299918946669",
-        "zh": null,
-        "images": [
-          "https://pbs.twimg.com/media/HYu_CDZWEAA8qyr.jpg?name=large"
-        ],
-        "created_at": 1796429393
-      }
-    },
-    {
-      "company": "其他",
-      "text": "OpenCode上线Tinsel Alpha",
-      "matched": true,
-      "match_score": 0.67,
-      "tweet": {
-        "id": "2129142381698236843",
-        "handle": "nft_chen",
-        "url": "https://x.com/NFT_Chen/status/2129142381698236843",
-        "zh": "🚨重磅！匿名模型 tinsel-alpha 极大概率为 Meta 全新模型！已登陆OpenRouter免费使用！\n\n关键证据：‒ Meta 独家 reasoning ID + encrypted_content 头，与 Muse Ember/Wonder 字节级匹配 ‒ 全新高压缩 Tokenizer：代码少 37.5%、URL/base64 少 47%、数字少 20% ‒ 1M context / 524K output，5模态全支持，锁定 max reasoning ‒ 知识截止 2026-02-28，条款与 Crouton Alpha（Muse Ember 前身）一致\n\n来源：@aitrackerbot \n\nAPI：https://openrouter.ai/stealth/tinsel-alpha\n\n#Meta #Muse #TinselAlpha #OpenCode #OpenRouter #AI",
-        "images": [
-          "https://pbs.twimg.com/media/HYw7tQga0AAdIbT.jpg?name=orig",
-          "https://pbs.twimg.com/media/HYw7tQjbQAA3F_s.jpg?name=orig"
-        ],
-        "created_at": 1796462076
-      }
+      "company": "微软",
+      "text": "Win11 预览“基于 USB4 的 RDMA”，多台电脑一线串联共享 GPU",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null
     },
     {
       "company": "Vercel",
-      "text": "Vercel 沙箱开始支持 Arm64",
+      "text": "Vercel 沙箱开始支持 Arm64 架构",
       "matched": false,
       "match_score": 0,
       "tweet": null
     },
     {
-      "company": "其他",
-      "text": "扣子宣布 12 月 11 日起升级为 TRAE 轻量版",
+      "company": "OpenCode",
+      "text": "OpenCode 上线 Tinsel Alpha 及免费隐身模型",
       "matched": false,
       "match_score": 0,
       "tweet": null
     },
     {
-      "company": "其他",
-      "text": "新模型：Juice-1“设计审美”模型（公司自测超过多款前沿模型）",
-      "matched": false,
-      "match_score": 0,
-      "tweet": null
-    },
-    {
-      "company": "其他",
-      "text": "Qoder 发布 Forge 模式：从需求推进到可验收交付",
-      "matched": false,
-      "match_score": 0,
-      "tweet": null
-    },
-    {
-      "company": "其他",
+      "company": "HigurashiAI",
       "text": "HigurashiAI 发布 122B 全双工语音对话模型 Haru",
       "matched": false,
       "match_score": 0,
       "tweet": null
     },
     {
-      "company": "其他",
-      "text": "日本开发者开源从零自研模型 Meguru，CPU 上可对话",
-      "matched": false,
-      "match_score": 0,
-      "tweet": null
-    },
-    {
-      "company": "其他",
+      "company": "Kyutai",
       "text": "Kyutai 开源 Pocket TTS：任意 CPU 实时文本转语音",
       "matched": false,
       "match_score": 0,
       "tweet": null
     },
     {
-      "company": "其他",
-      "text": "日本开发者从零训练出大模型 PHOTON 35B A3B",
-      "matched": false,
-      "match_score": 0,
-      "tweet": null
-    },
-    {
-      "company": "其他",
-      "text": "网友实测：MiniCPM5-15B-A2.5B 在单张 RTX 3080、5.1 万上下文下跑到 146 token/秒（单个用户测试）",
-      "matched": false,
-      "match_score": 0,
-      "tweet": null
-    },
-    {
-      "company": "其他",
-      "text": "ARC-AGI-2 冠军拿下 91.25%",
-      "matched": false,
-      "match_score": 0,
-      "tweet": null
-    },
-    {
-      "company": "其他",
-      "text": "Salesforce插件升级",
-      "matched": true,
-      "match_score": 1,
-      "tweet": {
-        "id": "2128945306309988731",
-        "handle": "salesforce",
-        "url": "https://x.com/salesforce/status/2128945306309988731",
-        "zh": "语音正成为人们与 AI 互动的方式。对话杂乱无章，模型需从语音中实时理解并行动。我们发布了 SOV-Omni-1-Mini，一个开源的语音理解和推理模型，兼具识别与实时推理能力。",
-        "images": [],
-        "created_at": 1796415089
-      }
-    },
-    {
-      "company": "其他",
+      "company": "Multiverse",
       "text": "Multiverse 发布边缘机器人模型 Ash",
       "matched": false,
       "match_score": 0,
       "tweet": null
     },
     {
-      "company": "其他",
+      "company": "扣子",
+      "text": "扣子宣布 12 月 11 日起升级为 TRAE 轻量版",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null
+    },
+    {
+      "company": "Black Falcon",
+      "text": "神秘视频模型 Black Falcon 曝光，支持 45 秒生成",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null
+    },
+    {
+      "company": "Meguru",
+      "text": "日本开发者开源从零自研模型 Meguru，CPU 上可对话",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null
+    },
+    {
+      "company": "PHOTON",
+      "text": "日本开发者从零训练出大模型 PHOTON 35B A3B",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null
+    },
+    {
+      "company": "Ideogram",
+      "text": "Ideogram 推出 CLI：Agent 可操控生成图片与视频",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null
+    },
+    {
+      "company": "Qoder",
+      "text": "Qoder 发布 Forge 模式：从需求推进到可验收交付",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null
+    },
+    {
+      "company": "ARC-AGI",
+      "text": "ARC-AGI-2 冠军拿下 91.25% 得分",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null
+    },
+    {
+      "company": "",
       "text": "Datasette GraphQL 插件更新",
       "matched": false,
       "match_score": 0,
       "tweet": null
     },
     {
-      "company": "HuggingFace",
-      "text": "HuggingFace · 推出原生 Containers 容器托管，Xet 按块去重加速大模型镜像分发",
-      "matched": false,
-      "match_score": 0,
-      "tweet": null
-    },
-    {
-      "company": "其他",
+      "company": "",
       "text": "开源：AAAWorld 用 1001 款 Steam 游戏做参照，评测“一句话做 3A 游戏”",
       "matched": false,
       "match_score": 0,
       "tweet": null
     },
     {
-      "company": "台积电",
-      "text": "川普称台积电亚利桑那第五厂将生产1.4纳米芯片",
-      "matched": true,
-      "match_score": 1,
-      "tweet": {
-        "id": "2129005673010901041",
-        "handle": "karminski3",
-        "url": "https://x.com/karminski3/status/2129005673010901041",
-        "zh": "字少事大，Strata 支持 Qwen4-35B-A3B 了！Strata 4 小时前发布了 0.2.27 版本，支持 Qwen4-35B-A3B。测试环境为单张 32GB 显卡，跑 Unsloth 量化后解码速度达 181.5 tok/s，长上下文解码稳定。",
-        "images": [
-          "https://pbs.twimg.com/media/HYu_XNUaoAELhsw.png?name=large",
-          "https://pbs.twimg.com/media/HYu_XNNbMAAJ8Ai.jpg?name=large",
-          "https://pbs.twimg.com/media/HYu_XNObMAA0bGd.jpg?name=large"
-        ],
-        "created_at": 1796429482
-      }
-    },
-    {
-      "company": "Artificial Analysis",
-      "text": "Artificial Analysis AI 模型能力排行榜",
-      "matched": true,
-      "match_score": 1,
-      "tweet": {
-        "id": "2129163623352394155",
-        "handle": "theturingpost",
-        "url": "https://x.com/TheTuringPost/status/2129163623352394155",
-        "zh": null,
-        "images": [],
-        "created_at": 1796467140
-      }
-    },
-    {
-      "company": "其他",
-      "text": "Ergo与Inkling分项对比：Ergo编程办公领先，Inkling对话反超67分",
-      "matched": true,
-      "match_score": 1,
-      "tweet": {
-        "id": "2128982392966881671",
-        "handle": "arena",
-        "url": "https://x.com/arena/status/2128982392966881671",
-        "zh": null,
-        "images": [
-          "https://pbs.twimg.com/media/HYuoe4CbQAEWO-S.jpg?name=large"
-        ],
-        "created_at": 1796423931
-      }
-    },
-    {
       "company": "",
-      "text": "Tesla：特斯拉辅助驾驶据称向",
-      "matched": true,
-      "match_score": 1,
-      "tweet": {
-        "id": "2129108516535251157",
-        "handle": "marionawfal",
-        "url": "https://x.com/MarioNawfal/status/2129108516535251157",
-        "zh": null,
-        "images": [],
-        "created_at": 1796454001
-      }
-    },
-    {
-      "company": "Stripe",
-      "text": "OpenRouter 按真实用量给编码智能体排名：Claude Code 居首，换模型比换智能体省钱 55 倍",
+      "text": "Salesforce插件升级",
       "matched": false,
       "match_score": 0,
       "tweet": null
@@ -1166,96 +733,57 @@
       "tweet": null
     },
     {
-      "company": "其他",
-      "text": "火山引擎整治 Seedance API 转售：有群众被骗 700 余万元",
+      "company": "抖音",
+      "text": "抖音官方 CLI 强升至 v1.0.11，站内搜索、自动发文与本人回评下线",
       "matched": false,
       "match_score": 0,
       "tweet": null
     },
     {
-      "company": "其他",
-      "text": "抖音官方CLI强升至v1.0.11：站内搜索、自动发文与本人回评下线",
-      "matched": false,
-      "match_score": 0,
-      "tweet": null
-    },
-    {
-      "company": "其他",
+      "company": "ComfyUI",
       "text": "Comfy Agent 登陆桌面画布",
       "matched": false,
       "match_score": 0,
       "tweet": null
     },
     {
-      "company": "其他",
+      "company": "",
+      "text": "Tesla：特斯拉辅助驾驶据称向",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null
+    },
+    {
+      "company": "",
+      "text": "火山引擎整治 Seedance API 转售：有群众被骗 700 余万元",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null
+    },
+    {
+      "company": "",
       "text": "粗制 Blender 动画可引导动作生成",
       "matched": false,
       "match_score": 0,
       "tweet": null
     },
     {
-      "company": "其他",
-      "text": "Pipedream 被黑停服",
-      "matched": true,
-      "match_score": 1,
-      "tweet": {
-        "id": "2128980766218747996",
-        "handle": "andrewcurran_",
-        "url": "https://x.com/AndrewCurran_/status/2128980766218747996",
-        "zh": null,
-        "images": [
-          "https://pbs.twimg.com/media/HYuouV3a4AAl8dc.jpg?name=large"
-        ],
-        "created_at": 1796423543
-      }
-    },
-    {
-      "company": "其他",
-      "text": "神秘1M免费编程与算力羊毛",
-      "matched": true,
-      "match_score": 1,
-      "tweet": {
-        "id": "2129189040880554267",
-        "handle": "marionawfal",
-        "url": "https://x.com/MarioNawfal/status/2129189040880554267",
-        "zh": null,
-        "images": [],
-        "created_at": 1796473200
-      }
-    },
-    {
-      "company": "其他",
-      "text": "6万刀账单与缓存暴泄真相",
-      "matched": true,
-      "match_score": 1,
-      "tweet": {
-        "id": "2129186523681890527",
-        "handle": "marionawfal",
-        "url": "https://x.com/MarioNawfal/status/2129186523681890527",
-        "zh": null,
-        "images": [
-          "https://pbs.twimg.com/media/HYxgEYDXUAAnRBe.jpg?name=large"
-        ],
-        "created_at": 1796472600
-      }
-    },
-    {
-      "company": "其他",
-      "text": "700万API诈骗与评测机构拆台",
-      "matched": false,
-      "match_score": 0,
-      "tweet": null
-    },
-    {
-      "company": "其他",
+      "company": "",
       "text": "DoorDash 遭自动化 AI 工具攻击",
       "matched": false,
       "match_score": 0,
       "tweet": null
     },
     {
-      "company": "其他",
-      "text": "AI 视频开始改写真实镜头视角",
+      "company": "",
+      "text": "Ars 直播讨论 AI 社会收益",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null
+    },
+    {
+      "company": "",
+      "text": "Pipedream 被黑停服",
       "matched": false,
       "match_score": 0,
       "tweet": null

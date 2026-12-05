@@ -992,7 +992,8 @@ https://x.com/benln/status/2128849872316981465
   lb.querySelector('.close').addEventListener('click', hide);
   lb.querySelector('.prev').addEventListener('click', function(e){ e.stopPropagation(); show(cur-1); });
   lb.querySelector('.next').addEventListener('click', function(e){ e.stopPropagation(); show(cur+1); });
-  lb.addEventListener('click', function(e){ if(e.target === lb) hide(); });
+  // 点灯箱任意位置都关闭（上一张/下一张按钮已 stopPropagation）。之前只判 e.target===lb，图一大就没有空白可点。
+  lb.addEventListener('click', function(){ hide(); });
   document.addEventListener('keydown', function(e){
     if(!lb.classList.contains('on')) return;
     if(e.key === 'Escape') hide();

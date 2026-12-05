@@ -745,7 +745,13 @@ function renderBiliHtml(report, items) {
             ? `<div class="imgs">${imgs.map((m) => `<a class="lb" href="${proxyImg(m.src_url)}" data-src="${proxyImg(m.src_url)}"><img loading="lazy" src="${proxyImg(m.src_url)}" alt=""></a>`).join("")}</div>`
             : "";
           const link = s.url ? `<a class="src" href="${esc(s.url)}" target="_blank">@${esc(s.handle)} ↗</a>` : `<span class="src">B站置顶评论</span>`;
-          return `<li class="item"><div class="tx">${esc(e.title_zh)}</div>${thumb}<div class="meta">${link}</div></li>`;
+          // 匹配到的推文：把原文和中文译文都放出来（用户要求"有具体贴文的，肯定要放上贴文"）
+          const quote = s.tweet_text
+            ? `<div class="quote"><div class="qhead">原文 · @${esc(s.handle)}</div><div class="qbody">${esc(s.tweet_text)}</div>${
+                s.tweet_zh && s.tweet_zh !== e.title_zh ? `<div class="qzh">${esc(s.tweet_zh)}</div>` : ""
+              }</div>`
+            : "";
+          return `<li class="item"><div class="tx">${esc(e.title_zh)}</div>${quote}${thumb}<div class="meta">${link}</div></li>`;
         })
         .join("");
       return `<section class="grp"><h2>${esc(company)}</h2><ul>${rows}</ul></section>`;
@@ -777,6 +783,10 @@ h1{font-size:24px;margin:0 0 6px}
 .imgs img{width:110px;height:110px;object-fit:cover;border-radius:8px;border:1px solid #e5e7eb;cursor:zoom-in}
 .meta{margin-top:6px;font-size:12px}
 .src{color:#6b7280}
+.quote{margin:9px 0 0;padding:9px 12px;background:#f8fafc;border-left:3px solid #cbd5e1;border-radius:6px}
+.qhead{font-size:11.5px;color:#94a3b8;margin-bottom:4px}
+.qbody{font-size:13.5px;color:#475569;white-space:pre-wrap;word-break:break-word}
+.qzh{font-size:13.5px;color:#1f2937;margin-top:6px;padding-top:6px;border-top:1px dashed #e2e8f0;white-space:pre-wrap;word-break:break-word}
 #lb{position:fixed;inset:0;background:rgba(10,12,16,.93);display:none;align-items:center;justify-content:center;z-index:999;padding:24px}
 #lb.on{display:flex}#lb img{max-width:94vw;max-height:88vh;object-fit:contain;border-radius:8px}
 #lb .close{position:absolute;top:14px;right:22px;color:#fff;font-size:36px;cursor:pointer}
@@ -798,7 +808,7 @@ h1{font-size:24px;margin:0 0 6px}
 <script>
 document.addEventListener("click",function(e){
   if(e.target.tagName==="IMG"&&e.target.dataset.src){document.getElementById("lbimg").src=e.target.dataset.src;document.getElementById("lb").classList.add("on");}
-  if(e.target.id==="lb"||e.target.className==="close"){document.getElementById("lb").classList.remove("on");}
+  if(e.target.closest && e.target.closest("#lb")){document.getElementById("lb").classList.remove("on");document.getElementById("lbimg").src="";}
 });
 </script></html>`;
 }
@@ -1135,7 +1145,8 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
   lb.querySelector('.close').addEventListener('click', hide);
   lb.querySelector('.prev').addEventListener('click', function(e){ e.stopPropagation(); show(cur-1); });
   lb.querySelector('.next').addEventListener('click', function(e){ e.stopPropagation(); show(cur+1); });
-  lb.addEventListener('click', function(e){ if(e.target === lb) hide(); });
+  // 点灯箱任意位置都关闭（上一张/下一张按钮已 stopPropagation）。之前只判 e.target===lb，图一大就没有空白可点。
+  lb.addEventListener('click', function(){ hide(); });
   document.addEventListener('keydown', function(e){
     if(!lb.classList.contains('on')) return;
     if(e.key === 'Escape') hide();
@@ -1319,6 +1330,8 @@ let biliEvents = [];
               created_at: t?.created_at || Math.floor(Date.now() / 1000),
               zh: it.text,
               summary: it.text,
+              tweet_text: t?.text || "",
+              tweet_zh: t?.zh || "",
               metrics: {},
               media,
               quoted: null,

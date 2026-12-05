@@ -33,12 +33,15 @@ function parseLatestMd(md) {
 }
 
 const STOP = new Set(["the","and","for","with","from","that","this","are","was","has","have","new","ai","a","an","of","to","in","on","by","is","it","as","at","be","or","launch","release","introducing","announced","update"]);
+// 公司通用名不算"区分度"：一条讲 NVIDIA 历史的推文和"英伟达开放某模型权重"都含 nvidia，
+// 只靠这个词匹配会配出一堆无关内容。真正有区分度的是型号名/具体数字/专有名词。
+const GENERIC = new Set(["nvidia","openai","google","meta","anthropic","microsoft","amazon","apple","tesla","xai","mistral","tencent","alibaba","baidu","bytedance","deepmind","huggingface","github","claude","gemini","chatgpt","gpt","ai","llm"]);
 function tokens(text) {
   const t = String(text || "");
   const out = new Set();
   for (const w of t.match(/[A-Za-z][A-Za-z0-9.+-]{2,}/g) || []) {
     const lw = w.toLowerCase().replace(/[.+-]+$/, "");
-    if (!STOP.has(lw)) out.add(lw);
+    if (!STOP.has(lw) && !GENERIC.has(lw)) out.add(lw);
   }
   for (const n of t.match(/\d+(?:\.\d+)?/g) || []) out.add(n);
   return out;
@@ -187,30 +190,46 @@ async function main() {
 
   const tweetTok = tweets.map((t) => ({ t, tok: tokens(`${t.text} ${t.handle}`) }));
 
-  // ── 匹配：贪心一对一 ────────────────────────────────────────────
-  // 之前的 bug：每个条目独立找"最像"的推文，导致一条推文被 6 个不相干条目共用，
-  // 页面上就出现 6 张一模一样的图。现在改成：先算所有候选对，按分数从高到低分配，
-  // 一条推文只能配给一个条目（高分先占）。
-  const pairs = [];
-  for (let i = 0; i < items.length; i++) {
-    const itTok = tokens(items[i].text);
-    if (!itTok.size) continue;
-    for (let k = 0; k < tweetTok.length; k++) {
-      const s = score(itTok, tweetTok[k].tok);
-      if (s >= 0.62) pairs.push({ i, k, s });
+  // 型号名/产品名（跨语言都能对上）：Qwen4-35B-A3B、GLM-5.4、MiniCPM5-15B…
+  function modelKeysOf(text) {
+    const keys = new Set();
+    const re = /\b[A-Za-z][A-Za-z0-9]{1,}[- ]?(?:\d+(?:\.\d+)?|[A-Z]\d+)(?:[- ][A-Za-z0-9.]+)*/g;
+    for (const m of String(text).match(re) || []) {
+      const k = m.toLowerCase().replace(/[^a-z0-9]/g, "");
+      if (k.length >= 4) keys.add(k);
     }
-  }
-  pairs.sort((a, b) => b.s - a.s);
-  const usedItem = new Set();
-  const usedTweet = new Set();
-  const assign = new Map();
-  for (const p of pairs) {
-    if (usedItem.has(p.i) || usedTweet.has(p.k)) continue;
-    usedItem.add(p.i);
-    usedTweet.add(p.k);
-    assign.set(p.i, p);
+    return keys;
   }
 
+  // ── 匹配：按型号名精确搜索（用户要求"调用搜索接口找对应贴文"）──────────
+  // 之前的模糊打分会把"讲 NVIDIA 历史的推文"配给"NVIDIA 开放某模型权重"，
+  // 因为两边都含 nvidia。现在改成：只认型号名/产品名的精确子串，
+  // 在推文正文里搜得到才算匹配，搜不到就不配（宁可不配，也不能配错）。
+  const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  const tweetNorm = tweets.map((t) => ({ t, n: norm(`${t.text} ${t.author_handle || t.handle}`) }));
+
+  const usedTweet = new Set();
+  const assign = new Map();
+  for (let i = 0; i < items.length; i++) {
+    const keys = [...modelKeysOf(items[i].text)].sort((a, b) => b.length - a.length);
+    const itTok = tokens(items[i].text);
+    for (const key of keys) {
+      if (key.length < 5) continue; // 太短的型号名容易误命中
+      const cands = tweetNorm.filter((x) => !usedTweet.has(x.t.id) && x.n.includes(key));
+      for (const hit of cands) {
+        // 除了型号名，还要求至少 2 个共同特征词，避免"都提到 Qwen4"就算同一件事
+        const tt = tokens(`${hit.t.text} ${hit.t.author_handle || hit.t.handle}`);
+        let shared = 0;
+        for (const t of itTok) if (tt.has(t)) shared++;
+        if (shared < 2) continue;
+        usedTweet.add(hit.t.id);
+        assign.set(i, { k: tweets.indexOf(hit.t), s: 1 });
+        break;
+      }
+      if (assign.has(i)) break;
+    }
+  }
+  console.log(`型号名精确匹配：${assign.size}/${items.length} 条找到对应推文`);
   // ── 文本去重：同一件事换个说法只留一条 ──────────────────────────
   function bigrams(s) {
     const t = String(s).replace(/[^\u4e00-\u9fa5a-zA-Z0-9]/g, "");
@@ -259,7 +278,7 @@ async function main() {
           .map((m) => m.src_url)
           .slice(0, 3);
       } catch {}
-      tweet = { id: t.id, handle: t.author_handle || t.handle, url: t.url, zh: t.zh || null, images, created_at: t.created_at };
+      tweet = { id: t.id, handle: t.author_handle || t.handle, url: t.url, text: t.text, zh: t.zh || null, images, created_at: t.created_at };
       matched++;
     }
     out.push({

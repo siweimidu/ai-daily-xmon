@@ -26,6 +26,39 @@ const report = JSON.parse(fs.readFileSync(REPORT, "utf8"));
 const bj = JSON.parse(fs.readFileSync(BILI, "utf8"));
 const list = (bj.items || []).filter((x) => x.text && x.text.length >= 8);
 
+// 补齐推文原文：老版本 bili-*.json 里 tweet 只存了 id/url/图片，没有正文。
+// 直接从 D1 按 id 查回来（免费、不调 LLM），这样页面才能显示"贴文"。
+async function enrichTweetText() {
+  const env = process.env;
+  const need = [...new Set(list.filter((x) => x.tweet?.id && !x.tweet.text).map((x) => String(x.tweet.id)))];
+  if (!need.length) return;
+  const acc = env.CF_ACCOUNT_ID, db = env.CF_D1_DATABASE_ID, tk = env.CF_API_TOKEN;
+  if (!acc || !db || !tk) { console.log("没配 CF 凭证，跳过原文补齐"); return; }
+  const map = new Map();
+  for (let i = 0; i < need.length; i += 50) {
+    const chunk = need.slice(i, i + 50);
+    const ph = chunk.map(() => "?").join(",");
+    try {
+      const res = await fetch(`https://api.cloudflare.com/client/v4/accounts/${acc}/d1/database/${db}/query`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${tk}`, "content-type": "application/json" },
+        body: JSON.stringify({ sql: `SELECT id, text, zh FROM tweets WHERE id IN (${ph})`, params: chunk }),
+      });
+      const j = await res.json();
+      for (const r of j.result?.[0]?.results ?? []) map.set(String(r.id), r);
+    } catch (e) {
+      console.warn("查原文失败:", e.message);
+    }
+  }
+  let n = 0;
+  for (const x of list) {
+    const r = map.get(String(x.tweet?.id));
+    if (r) { x.tweet.text = r.text || ""; if (!x.tweet.zh) x.tweet.zh = r.zh || ""; n++; }
+  }
+  console.log(`补齐推文原文 ${n}/${need.length} 条`);
+}
+await enrichTweetText();
+
 // 按公司首次出现顺序给重要度（与 generate.mjs 保持一致）
 const order = new Map();
 for (const it of list) {
@@ -62,6 +95,8 @@ const biliEvents = list.map((it, n) => {
         created_at: t?.created_at || Math.floor(Date.now() / 1000),
         zh: it.text,
         summary: it.text,
+        tweet_text: t?.text || "",
+        tweet_zh: t?.zh || "",
         metrics: {},
         media,
         quoted: null,
