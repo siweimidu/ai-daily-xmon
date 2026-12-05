@@ -253,6 +253,7 @@ export class D1Store {
     if (filter === "orig") cond += " AND is_retweet = 0 AND is_reply = 0";
     else if (filter === "media") cond += " AND has_media = 1";
     else if (filter === "kw") cond += " AND keyword_hit = 1";
+    else if (filter === "zh") cond += " AND zh IS NOT NULL";
 
     const cnt = await this.db
       .prepare(`SELECT COUNT(*) AS n FROM tweets WHERE ${cond}`)

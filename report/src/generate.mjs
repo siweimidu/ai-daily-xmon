@@ -1034,6 +1034,31 @@ const enriched = NO_LLM
   : await enrich(filtered);
 if (NO_LLM) console.log("（--no-llm 或未配 LLM_API_KEY：跳过模型加工）");
 
+// 把模型翻好的中文写回 D1 的 tweets.zh，这样 /raw 和 /live 也能看到中文，
+// 不用为同一条推文重复付费翻译。失败不影响出报。
+if (!NO_LLM) {
+  const pairs = enriched.filter((x) => x.zh && x.id).map((x) => [String(x.id), x.zh]);
+  if (pairs.length) {
+    const esc = (s) => String(s).replace(/'/g, "''");
+    const cases = pairs.map(([id, zh]) => `WHEN '${esc(id)}' THEN '${esc(zh)}'`).join(" ");
+    const ids = pairs.map(([id]) => `'${esc(id)}'`).join(",");
+    try {
+      const r = await fetch(
+        `https://api.cloudflare.com/client/v4/accounts/${process.env.CF_ACCOUNT_ID}/d1/database/${process.env.CF_D1_DATABASE_ID}/query`,
+        {
+          method: "POST",
+          headers: { Authorization: `Bearer ${process.env.CF_API_TOKEN}`, "content-type": "application/json" },
+          body: JSON.stringify({ sql: `UPDATE tweets SET zh = CASE id ${cases} END WHERE id IN (${ids}) AND zh IS NULL` }),
+        }
+      );
+      const j = await r.json();
+      console.log(`译文写回 D1：${pairs.length} 条 ${j.success ? "成功" : "失败 " + JSON.stringify(j.errors).slice(0, 120)}`);
+    } catch (e) {
+      console.log(`译文写回 D1 失败：${e.message}`);
+    }
+  }
+}
+
 // 第三层：成稿过滤。
 // 模型会把个人动态判成 ai_related=false / importance 1-2（实测能到 37%），
 // 这些不进日报；再按重要度和来源数截断，保证日报长度可控。

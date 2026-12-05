@@ -93,10 +93,10 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:20px}
 </style>
 <div class="top"><div class="top-in">
   <div class="brand">原始推文 · <em>${esc(date)}</em></div>
-  <div class="meta">共 <b>${total}</b> 条 · 未做任何筛选 · 北京时间</div>
+  <div class="meta">共 <b>${total}</b> 条 · 未做任何筛选 · 北京时间<br><span style="font-size:11.5px">此页是原始视图，只有官方号与日报候选带译文；日常阅读请用 <a href="/live">实时快讯</a></span></div>
   <div class="tabs">
     <a class="tab" href="/live">← 实时快讯</a>
-    ${tab("all", "全部")}${tab("orig", "原创")}${tab("media", "有图")}${tab("kw", "命中关键词")}
+    ${tab("all", "全部")}${tab("zh", "有译文")}${tab("orig", "原创")}${tab("media", "有图")}${tab("kw", "命中关键词")}
   </div>
 </div></div>
 <div class="wrap">
