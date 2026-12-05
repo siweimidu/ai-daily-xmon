@@ -7,7 +7,13 @@ html{scroll-behavior:smooth}
 body{margin:0;background:#f6f7f9;color:#16181d;font:16px/1.65 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
 a{color:inherit}
 /* 顶栏 */
-.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid #e5e7eb}
+.nav4{position:sticky;top:0;z-index:60;background:#fff;border-bottom:1px solid #e5e7eb}
+.nav4-in{max-width:1200px;margin:0 auto;padding:0 20px;display:flex;gap:4px;align-items:center;overflow-x:auto}
+.nav4 .n{padding:11px 14px;font-size:14px;color:#4b5563;text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent}
+.nav4 .n:hover{color:#111827}
+.nav4 .n.on{color:#2563eb;border-bottom-color:#2563eb;font-weight:600}
+.nav4 .arc{margin-left:auto;font-size:12.5px;color:#9ca3af;padding:11px 6px;text-decoration:none;white-space:nowrap}
+.topbar{position:sticky;top:44px;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid #e5e7eb}
 .topbar-in{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .brand{font-weight:700;font-size:17px;white-space:nowrap}
 .brand span{color:#2563eb}
@@ -35,6 +41,7 @@ a{color:inherit}
 main{min-width:0}
 h1{font-size:28px;margin:0 0 6px}
 .sub{color:#6b7280;font-size:13px;margin-bottom:22px}
+.rawlink{display:inline-block;margin-top:6px;font-size:12.5px;color:#1d4ed8;background:#eff6ff;border:1px solid #bfdbfe;border-radius:999px;padding:2px 10px}
 .digest{background:linear-gradient(135deg,#eff6ff,#f5f3ff);border:1px solid #dbeafe;border-radius:14px;padding:18px 22px;margin:0 0 22px;font-size:15px;line-height:1.85;color:#1f2937;max-width:46em;overflow-wrap:anywhere}
 .digest-h{font-size:12px;font-weight:700;letter-spacing:.08em;color:#2563eb;margin-bottom:8px}
 .digest b{color:#111827}
@@ -86,6 +93,13 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
   .imgs img{height:150px}
 }
 </style>
+<nav class="nav4"><div class="nav4-in">
+  <a class="n on" href="./">今天的日报</a>
+  <a class="n" href="./live.html">实时快讯</a>
+  <a class="n" href="./raw.html">原始推文</a>
+  <a class="n" href="./zh.html">只看中文</a>
+  <a class="arc" href="./archive.html">历史日报 →</a>
+</div></nav>
 <div class="topbar"><div class="topbar-in">
   <div class="brand">AI 日报 · <span>2026-12-03</span></div>
   <div class="stats">24 个事件 · 789 条推文 · <span class="tk">本次 21,710 tokens</span></div>
@@ -102,7 +116,7 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
   <main>
     <h1>AI 日报 · 2026-12-03</h1>
     <div class="sub">采集窗口 2026-12-02T16:00:00.000Z → 2026-12-03T16:00:00.000Z（UTC+8）<br>
-    入库 789 条推文 · 初筛保留 60 条 · 剔除噪音 12 个 · 收录 24 个事件</div>
+    入库 789 条推文 · 初筛保留 60 条 · 剔除噪音 12 个 · 收录 24 个事件<br><a class="rawlink" href="https://ai-xmon-0.352388732.workers.dev/raw?date=2026-12-03" target="_blank">查看全部 789 条原始推文（未筛选）→</a></div>
     <div class="digest"><div class="digest-h">今日摘要</div>谷歌发布 <b>Gemini 4 Live</b> 及原生音频翻译模型，确立多模态交互新标准；<b>OpenAI</b> 密集推进生态整合，不仅将模型接入 <b>Salesforce</b> 和代码编辑工具，还升级开发者插件以适配 Responses API，强化在企业级工作流中的渗透力。<b>Claude</b> 则通过支持 <b>AWS</b> 本地部署及登陆 Apple Watch，巩固其私有化安全优势与终端入口。国内方面，<b>MiniMax</b> 开源 M4 模型以降低对高端 HBM 依赖，<b>StepFun</b> 联合 Together AI 上线 600B 旗舰模型，显示头部厂商正通过轻量化与算力协作破局。此外，<b>Mistral</b> 推出物理基础模型 Crashtral，拓展了 AI 在实时安全预测的应用边界，行业竞争焦点已从单纯模型能力转向跨硬件生态兼容性与垂直场景落地效率。</div>
     <article class="card" id="e1" data-cat="发布" data-imp="5">
         <header><span class="rank">1</span>

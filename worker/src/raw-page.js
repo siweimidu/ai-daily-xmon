@@ -1,4 +1,4 @@
-// 原始推文列表页：把当天抓到的**全部**推文原样列出来，不做任何筛选。
+﻿// 原始推文列表页：把当天抓到的**全部**推文原样列出来，不做任何筛选。
 // 用途：核对采集量、看被过滤掉的到底是什么、排查漏抓。
 
 const esc = (s) =>
@@ -10,7 +10,7 @@ function cst(ts, withSec = false) {
   return withSec ? s.slice(0, 19) : s.slice(0, 16);
 }
 
-export function renderRawPage({ date, page, pageSize, total, rows, filter, baseUrl, officialSet }) {
+export function renderRawPage({ date, page, pageSize, total, rows, filter, baseUrl, officialSet, embed = false }) {
   const flags = (r) => {
     const f = [];
     if (r.is_retweet) f.push('<span class="f rt">转</span>');
@@ -91,7 +91,7 @@ a{color:#2563eb;text-decoration:none}a:hover{text-decoration:underline}
 .pn{color:#6b7280}
 footer{color:#6b7280;font-size:12px;text-align:center;margin-top:20px}
 </style>
-<div class="top"><div class="top-in">
+${embed ? "<style>.top{display:none}</style>" : ""}\n<div class="top"><div class="top-in">
   <div class="brand">原始推文 · <em>${esc(date)}</em></div>
   <div class="meta">共 <b>${total}</b> 条 · 未做任何筛选 · 北京时间<br><span style="font-size:11.5px">此页是原始视图，只有官方号与日报候选带译文；日常阅读请用 <a href="/live">实时快讯</a></span></div>
   <div class="tabs">

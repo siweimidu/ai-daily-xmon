@@ -1,4 +1,4 @@
-// 服务端渲染的实时快讯页（Worker 直接返回 HTML，不依赖前端 fetch / 跨域）
+﻿// 服务端渲染的实时快讯页（Worker 直接返回 HTML，不依赖前端 fetch / 跨域）
 // 用 <meta http-equiv="refresh" content="60"> 每分钟自刷新，任何浏览器都能用。
 
 const esc = (s) =>
@@ -9,7 +9,7 @@ function cst(ts) {
   return d.toISOString().replace("T", " ").slice(0, 16).replace(/-/g, "/");
 }
 
-export function renderLivePage(items, { now = Math.floor(Date.now() / 1000), officialOnly = false } = {}) {
+export function renderLivePage(items, { now = Math.floor(Date.now() / 1000), officialOnly = false, embed = false } = {}) {
   const cards = items
     .map((it) => {
       const imgs = (it.images || [])
@@ -63,7 +63,7 @@ a{color:#2563eb;text-decoration:none}a:hover{text-decoration:underline}
 .empty{text-align:center;color:#6b7280;padding:60px 20px;font-size:14px}
 footer{color:#6b7280;font-size:12px;text-align:center;margin-top:24px}
 </style>
-<div class="top"><div class="top-in">
+${embed ? "<style>.top{display:none}</style>" : ""}\n<div class="top"><div class="top-in">
   <div class="brand">AI <em>实时快讯</em></div>
   <div class="state"><span class="dot"></span>服务端渲染 · 每 60 秒自动刷新</div>
   <div class="tabs">

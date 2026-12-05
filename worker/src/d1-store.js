@@ -225,7 +225,7 @@ export class D1Store {
   /** 查最近符合快讯条件但还没推过的推文（用于补推 / 验证） */
   async recentAlertCandidates(limit = 5) {
     const { results } = await this.db
-      .prepare(`SELECT * FROM tweets WHERE alerted = 0 AND has_media >= 0 ORDER BY created_at DESC LIMIT ?`)
+      .prepare(`SELECT * FROM tweets WHERE alerted = 0 ORDER BY created_at DESC LIMIT ?`)
       .bind(limit)
       .all();
     return results ?? [];
@@ -288,6 +288,75 @@ export class D1Store {
 
   async setZh(id, zh) {
     await this.db.prepare(`UPDATE tweets SET zh = ? WHERE id = ?`).bind(zh, id).run();
+  }
+
+  /** MCP：全文搜索（限时间窗口，走 created_at 索引后再 LIKE） */
+  async searchTweets(query, since, limit) {
+    const like = `%${String(query).replace(/[%_]/g, (c) => "\\" + c)}%`;
+    const { results } = await this.db
+      .prepare(
+        `SELECT id, handle, author_handle, text, zh, created_at, url, media_json
+           FROM tweets
+          WHERE created_at > ? AND (text LIKE ? ESCAPE '\\' OR zh LIKE ? ESCAPE '\\')
+          ORDER BY created_at DESC LIMIT ?`
+      )
+      .bind(since, like, like, limit)
+      .all();
+    return results ?? [];
+  }
+
+  /** MCP：某账号最近推文 */
+  async timeline(handle, limit) {
+    const { results } = await this.db
+      .prepare(
+        `SELECT id, handle, author_handle, text, zh, created_at, url, media_json
+           FROM tweets WHERE handle = ?
+          ORDER BY created_at DESC LIMIT ?`
+      )
+      .bind(handle, limit)
+      .all();
+    return results ?? [];
+  }
+
+  /** MCP：账号列表 */
+  async listAccounts(tier) {
+    const sql = tier
+      ? `SELECT handle, tier, shard, enabled FROM accounts WHERE enabled=1 AND tier=? ORDER BY handle`
+      : `SELECT handle, tier, shard, enabled FROM accounts WHERE enabled=1 ORDER BY CASE tier WHEN 'S' THEN 0 WHEN 'A' THEN 1 WHEN 'B' THEN 2 ELSE 3 END, handle`;
+    const stmt = this.db.prepare(sql);
+    const { results } = tier ? await stmt.bind(tier).all() : await stmt.all();
+    return results ?? [];
+  }
+
+  /** MCP：某天的采集统计 */
+  async collectionStats(start, end) {
+    const a = await this.db
+      .prepare(
+        `SELECT COUNT(*) total,
+                SUM(is_retweet) retweets, SUM(is_reply) replies, SUM(is_quote) quotes,
+                SUM(has_media) with_media, SUM(keyword_hit) keyword_hits,
+                SUM(CASE WHEN zh IS NOT NULL THEN 1 ELSE 0 END) translated
+           FROM tweets WHERE created_at >= ? AND created_at < ?`
+      )
+      .bind(start, end)
+      .all();
+    const b = await this.db
+      .prepare(
+        `SELECT a.tier tier, COUNT(*) n FROM tweets t
+           LEFT JOIN accounts a ON a.handle = t.handle
+          WHERE t.created_at >= ? AND t.created_at < ?
+          GROUP BY a.tier ORDER BY n DESC`
+      )
+      .bind(start, end)
+      .all();
+    const c = await this.db
+      .prepare(
+        `SELECT handle, COUNT(*) n FROM tweets WHERE created_at >= ? AND created_at < ?
+          GROUP BY handle ORDER BY n DESC LIMIT 10`
+      )
+      .bind(start, end)
+      .all();
+    return { ...(a.results?.[0] ?? {}), by_tier: b.results ?? [], top_handles: c.results ?? [] };
   }
 
   /** 删除 N 秒前的运行记录（走 idx_runs_started，成本低） */

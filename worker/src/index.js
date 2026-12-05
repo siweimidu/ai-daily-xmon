@@ -1,4 +1,4 @@
-﻿// Worker 入口。同一份代码部署 5 次：
+// Worker 入口。同一份代码部署 5 次：
 //   ai-xmon-0..3  ROLE=discover SHARD=0..3
 //   ai-xmon-media ROLE=media
 // 5 个 cron 正好是 Cloudflare 免费版的上限。
@@ -10,7 +10,36 @@ import { dispatchFlash } from "./alerts.js";
 import { ALERT_HANDLES, LEAK_HANDLES } from "./alerts.js";
 import { renderLivePage } from "./live-page.js";
 import { renderRawPage } from "./raw-page.js";
+import { handleMcp } from "./mcp.js";
 import { runShard, runMediaDrain } from "./poll.js";
+
+/** D1 不可用时的兜底页：说清楚原因，不让用户看到一坨报错 */
+function errorPage(title, e) {
+  const msg = String(e?.message || e || "").slice(0, 300);
+  const quota = /free tier daily row read limit|exceeded/i.test(msg);
+  return `<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${title} · 暂不可用</title>
+<style>
+body{margin:0;background:#f6f7f9;color:#16181d;font:16px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+     display:flex;align-items:center;justify-content:center;min-height:90vh;padding:24px}
+.box{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:28px 30px;max-width:560px}
+h1{font-size:20px;margin:0 0 10px}
+p{color:#4b5563;font-size:14.5px;margin:8px 0}
+code{background:#f3f4f6;padding:2px 6px;border-radius:5px;font-size:12.5px;color:#6b7280;word-break:break-all}
+a{color:#2563eb}
+</style>
+<div class="box"><h1>${title} 暂时取不到数据</h1>
+<p>${quota
+    ? "Cloudflare D1 今天的免费读取额度（500 万行）已经用完，<b>每天 UTC 00:00（北京时间 08:00）自动重置</b>。重置后自动恢复，不需要你做任何操作。"
+    : "数据查询出错，稍后会自动恢复。"}</p>
+<p>详细的日报不受影响，可以直接看 <a href="https://siweimidu.github.io/ai-daily-xmon/">今天的日报</a>。</p>
+<details style="margin-top:14px"><summary style="color:#9ca3af;font-size:12px;cursor:pointer">技术细节</summary>
+<p><code>${escHtml(msg)}</code></p></details></div></html>`;
+}
+function escHtml(s) {
+  return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
 
 const SHARDS = 4;
 
@@ -234,6 +263,11 @@ export default {
       });
     }
 
+    // MCP 服务端：AI 智能体通过 JSON-RPC 读取本站全部内容
+    if (url.pathname === "/mcp") {
+      return handleMcp(request, env, { D1Store, ALERT_HANDLES, LEAK_HANDLES });
+    }
+
     // 原始推文列表（不筛选，用于核对采集量）
     if (url.pathname === "/raw") {
       const dateStr = url.searchParams.get("date") || new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
@@ -243,35 +277,50 @@ export default {
       // 北京时间 date 00:00 → 次日 00:00 对应的 UTC 秒
       const start = Math.floor(new Date(`${dateStr}T00:00:00+08:00`).getTime() / 1000);
       const end = start + 86400;
-      const store = new D1Store(env.DB);
-      const { total, rows } = await store.rawTweets({
-        start,
-        end,
-        filter,
-        limit: PAGE_SIZE,
-        offset: (page - 1) * PAGE_SIZE,
-      });
-      return new Response(
-        renderRawPage({ date: dateStr, page, pageSize: PAGE_SIZE, total, rows, filter, baseUrl: "/raw", officialSet: ALERT_HANDLES }),
-        { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } }
-      );
+      try {
+        const store = new D1Store(env.DB);
+        const { total, rows } = await store.rawTweets({
+          start,
+          end,
+          filter,
+          limit: PAGE_SIZE,
+          offset: (page - 1) * PAGE_SIZE,
+        });
+        return new Response(
+          renderRawPage({ date: dateStr, page, pageSize: PAGE_SIZE, total, rows, filter, baseUrl: "/raw", officialSet: ALERT_HANDLES, embed: url.searchParams.get("embed") === "1" }),
+          { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } }
+        );
+      } catch (e) {
+        return new Response(errorPage("原始推文", e), {
+          status: 200,
+          headers: { "content-type": "text/html; charset=utf-8" },
+        });
+      }
     }
 
     // 服务端渲染的实时页：不依赖前端 fetch / 跨域，任何浏览器都能开
     if (url.pathname === "/live") {
       const officialOnly = url.searchParams.get("official") === "1";
-      const store = new D1Store(env.DB);
-      let rows = await store.recentForLive({ since: 0, limit: 400 });
-      const isOfficial = (r) => {
-        const h = String(r.handle).toLowerCase();
-        return ALERT_HANDLES.has(h) || LEAK_HANDLES.has(h);
-      };
-      rows = officialOnly ? rows.filter(isOfficial) : rows.filter((r) => isOfficial(r) || r.keyword_hit === 1);
-      rows = rows.slice(0, 40);
-      const items = rows.map((r) => toLiveItem(r, isOfficial(r)));
-      return new Response(renderLivePage(items, { officialOnly }), {
-        headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" },
-      });
+      const embed = url.searchParams.get("embed") === "1";
+      try {
+        const store = new D1Store(env.DB);
+        let rows = await store.recentForLive({ since: 0, limit: 150 });
+        const isOfficial = (r) => {
+          const h = String(r.handle).toLowerCase();
+          return ALERT_HANDLES.has(h) || LEAK_HANDLES.has(h);
+        };
+        rows = officialOnly ? rows.filter(isOfficial) : rows.filter((r) => isOfficial(r) || r.keyword_hit === 1);
+        rows = rows.slice(0, 40);
+        const items = rows.map((r) => toLiveItem(r, isOfficial(r)));
+        return new Response(renderLivePage(items, { officialOnly, embed }), {
+          headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" },
+        });
+      } catch (e) {
+        return new Response(errorPage("实时快讯", e), {
+          status: 200,
+          headers: { "content-type": "text/html; charset=utf-8" },
+        });
+      }
     }
 
     // 实时流 API：给 GitHub Pages 上的 live.html 轮询用

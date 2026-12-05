@@ -693,29 +693,71 @@ ${list}`;
 
 // ---------- RSS ----------
 function renderRss(report, baseUrl) {
+  // RSS 要能带图文：description 放纯文本，content:encoded 放 HTML（含 <img>），
+  // 再补 enclosure / media:content 兼容各类阅读器（Feedly、Inoreader、Reeder、FreshRSS…）。
+  const pickImages = (e) => {
+    const out = [];
+    for (const s of e.sources || []) {
+      for (const m of s.media || []) {
+        if (!m.src_url) continue;
+        if (m.kind === "image" || m.kind === "thumb") out.push(m.src_url);
+        if (out.length >= 3) return out;
+      }
+    }
+    return out;
+  };
+
   const items = report.events
     .map((e) => {
       const lead = e.sources[0] || {};
+      const imgs = pickImages(e);
+      const pub = lead.created_at ? new Date(lead.created_at * 1000).toUTCString() : new Date().toUTCString();
+
       const desc = [
         e.title_zh,
         "",
         ...e.sources.slice(0, 3).map((s) => `@${s.handle}：${s.summary || ""}`),
         lead.url ? `\n原文：${lead.url}` : "",
       ].join("\n");
+
+      const html = [
+        `<h2>${esc(e.title_zh)}</h2>`,
+        ...imgs.map((u) => `<p><img src="${esc(u)}" alt="" style="max-width:100%"></p>`),
+        ...e.sources.slice(0, 4).map(
+          (s) =>
+            `<p><strong>@${esc(s.handle)}</strong>${s.zh ? `<br>${esc(s.zh)}` : ""}${
+              s.url ? `<br><a href="${esc(s.url)}">原文</a>` : ""
+            }</p>`
+        ),
+      ].join("\n");
+
+      const enc = imgs[0]
+        ? `\n      <enclosure url="${esc(imgs[0])}" type="image/jpeg" length="0"/>` +
+          imgs.map((u) => `\n      <media:content url="${esc(u)}" medium="image"/>`).join("")
+        : "";
+
       return `    <item>
       <title>${esc(e.title_zh)}</title>
       <link>${esc(lead.url || baseUrl)}</link>
       <guid isPermaLink="false">${esc(report.date)}-${esc(e.event_key)}</guid>
+      <pubDate>${pub}</pubDate>
       <category>${esc(e.category)}</category>
       <description>${esc(desc)}</description>
+      <content:encoded><![CDATA[${html}]]></content:encoded>${enc}
     </item>`;
     })
     .join("\n");
+
   return `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0"><channel>
-  <title>AI 日报 · ${esc(report.date)}</title>
+<rss version="2.0"
+     xmlns:content="http://purl.org/rss/1.0/modules/content/"
+     xmlns:media="http://search.yahoo.com/mrss/"
+     xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>AI 日报 · X 实时监控</title>
   <link>${esc(baseUrl)}</link>
-  <description>AI 日报 X 实时监控采集 · ${esc(report.date)}</description>
+  <atom:link href="${esc(baseUrl)}feed.xml" rel="self" type="application/rss+xml"/>
+  <description>AI 日报 X 实时监控采集 · ${esc(report.date)} · ${report.events.length} 个事件</description>
   <language>zh-cn</language>
   <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
 ${items}
@@ -805,7 +847,13 @@ html{scroll-behavior:smooth}
 body{margin:0;background:#f6f7f9;color:#16181d;font:16px/1.65 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
 a{color:inherit}
 /* 顶栏 */
-.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid #e5e7eb}
+.nav4{position:sticky;top:0;z-index:60;background:#fff;border-bottom:1px solid #e5e7eb}
+.nav4-in{max-width:1200px;margin:0 auto;padding:0 20px;display:flex;gap:4px;align-items:center;overflow-x:auto}
+.nav4 .n{padding:11px 14px;font-size:14px;color:#4b5563;text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent}
+.nav4 .n:hover{color:#111827}
+.nav4 .n.on{color:#2563eb;border-bottom-color:#2563eb;font-weight:600}
+.nav4 .arc{margin-left:auto;font-size:12.5px;color:#9ca3af;padding:11px 6px;text-decoration:none;white-space:nowrap}
+.topbar{position:sticky;top:44px;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid #e5e7eb}
 .topbar-in{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .brand{font-weight:700;font-size:17px;white-space:nowrap}
 .brand span{color:#2563eb}
@@ -885,6 +933,13 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
   .imgs img{height:150px}
 }
 </style>
+<nav class="nav4"><div class="nav4-in">
+  <a class="n on" href="./">今天的日报</a>
+  <a class="n" href="./live.html">实时快讯</a>
+  <a class="n" href="./raw.html">原始推文</a>
+  <a class="n" href="./zh.html">只看中文</a>
+  <a class="arc" href="./archive.html">历史日报 →</a>
+</div></nav>
 <div class="topbar"><div class="topbar-in">
   <div class="brand">AI 日报 · <span>${esc(report.date)}</span></div>
   <div class="stats">${report.stats.events} 个事件 · ${report.stats.rows} 条推文 · <span class="tk">本次 ${(report.stats.tokens?.total ?? 0).toLocaleString()} tokens</span></div>

@@ -20,6 +20,57 @@ const files = fs
   .sort()
   .reverse();
 
+// 顶部四个切换按钮（静态页共用一套）
+const navHtml = (active) => `<nav class="nav4"><div class="nav4-in">
+  <a class="n${active === "" ? " on" : ""}" href="./">今天的日报</a>
+  <a class="n${active === "live.html" ? " on" : ""}" href="./live.html">实时快讯</a>
+  <a class="n${active === "raw.html" ? " on" : ""}" href="./raw.html">原始推文</a>
+  <a class="n${active === "zh.html" ? " on" : ""}" href="./zh.html">只看中文</a>
+  <a class="arc" href="./archive.html">历史日报 →</a>
+</div></nav>`;
+
+const NAV_CSS = `
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7f9;color:#16181d;font:16px/1.7 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+a{color:#2563eb;text-decoration:none}a:hover{text-decoration:underline}
+.nav4{position:sticky;top:0;z-index:60;background:#fff;border-bottom:1px solid #e5e7eb}
+.nav4-in{max-width:1200px;margin:0 auto;padding:0 20px;display:flex;gap:4px;align-items:center;overflow-x:auto}
+.nav4 .n{padding:11px 14px;font-size:14px;color:#4b5563;white-space:nowrap;border-bottom:2px solid transparent;text-decoration:none}
+.nav4 .n.on{color:#2563eb;border-bottom-color:#2563eb;font-weight:600}
+.nav4 .arc{margin-left:auto;font-size:12.5px;color:#9ca3af;padding:11px 6px;text-decoration:none;white-space:nowrap}
+`;
+
+const wrap = (title, active, body, extraCss = "") => `<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${title}</title>
+<link rel="alternate" type="application/rss+xml" title="AI 日报 RSS" href="./feed.xml">
+<style>${NAV_CSS}${extraCss}</style>
+${navHtml(active)}
+${body}</html>`;
+
+// 1) 默认主页 = 今天的日报（最新一期，直接就是完整日报页，已自带同款导航）
+const latest = files[0];
+if (latest) {
+  fs.copyFileSync(`report/out/${latest}`, `${OUT}/index.html`);
+  console.log(`主页 = ${latest}`);
+}
+
+// 2) 三个 iframe 包装页
+const frameCss = `html,body{height:100%}iframe{width:100%;height:calc(100vh - 45px);border:0;display:block;background:#f6f7f9}`;
+const frames = [
+  ["live.html", "实时快讯", "live", "https://ai-xmon-0.352388732.workers.dev/live?embed=1"],
+  ["raw.html", "原始推文", "raw", "https://ai-xmon-0.352388732.workers.dev/raw?embed=1"],
+  ["zh.html", "只看中文", "zh", "https://ai-xmon-0.352388732.workers.dev/raw?f=zh&embed=1"],
+];
+for (const [file, title, active, src] of frames) {
+  fs.writeFileSync(
+    `${OUT}/${file}`,
+    wrap(title + " · AI 日报", active, `<iframe src="${src}" title="${title}" loading="eager"></iframe>`, frameCss)
+  );
+}
+console.log("已生成 live/raw/zh 三个切换页");
+
+// 3) 历史日报列表
 const rows = files
   .map((f) => {
     const d = f.replace(".html", "");
@@ -39,43 +90,65 @@ const rows = files
   .join("\n");
 
 fs.writeFileSync(
-  `${OUT}/index.html`,
-  `<!doctype html><html lang="zh-CN"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI 日报 · X 实时监控</title>
-<link rel="alternate" type="application/rss+xml" title="AI 日报 RSS" href="./feed.xml">
-<style>
-body{font:16px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:760px;margin:56px auto;padding:0 20px;color:#16181d;background:#fff}
-h1{font-size:28px;margin:0 0 6px}
-p.sub{color:#6b7280;font-size:14px;margin:0 0 28px}
+  `${OUT}/archive.html`,
+  wrap(
+    "历史日报 · AI 日报",
+    "archive.html",
+    `<div class="wrap">
+  <h1>历史日报</h1>
+  <p class="sub">355 个 AI 相关 X 账号 · 每分钟采集 · 每天 06:30 自动生成 · <a href="./feed.xml">RSS 订阅</a></p>
+  <ul>${rows}</ul>
+</div>`,
+    `.wrap{max-width:820px;margin:0 auto;padding:36px 20px 80px}
+h1{font-size:26px;margin:0 0 4px}
+p.sub{color:#6b7280;font-size:13.5px;margin:0 0 24px}
 ul{list-style:none;padding:0}
-li{padding:18px 0;border-bottom:1px solid #f0f1f3}
-li a{color:#2563eb;text-decoration:none;font-weight:600;font-size:17px}
-li a:hover{text-decoration:underline}
+li{padding:16px 0;border-bottom:1px solid #e5e7eb}
+li a{font-weight:600;font-size:17px}
 li span{color:#9ca3af;font-size:13px;margin-left:10px}
-li p{margin:8px 0 0;color:#6b7280;font-size:13px;line-height:1.65}
-.rss{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#c2410c;text-decoration:none;border:1px solid #fed7aa;background:#fff7ed;padding:3px 10px;border-radius:999px}
-</style>
-<h1>AI 日报 · X 实时监控</h1>
-<p class="sub">355 个 AI 相关 X 账号 · 每分钟采集 · 每天 06:30 自动生成 ·
-  <a class="rss" href="./live.html" style="background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8">🔴 实时快讯</a>
-  <a class="rss" href="./feed.xml">RSS 订阅</a></p>
-<ul>${rows}</ul>
-</html>`
+li p{margin:7px 0 0;color:#6b7280;font-size:13px;line-height:1.65}`
+  )
 );
-console.log(`索引页已生成，${files.length} 期`);
+console.log(`历史页已生成，${files.length} 期`);
 
 // 汇总 RSS：取最近 10 期，合成一个可订阅的 feed.xml
 const escXml = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" }[c]));
 
 const items = [];
+const pickImgs = (e) => {
+  const out = [];
+  for (const s of e.sources || []) {
+    for (const m of s.media || []) {
+      if (!m.src_url) continue;
+      if (m.kind === "image" || m.kind === "thumb") out.push(m.src_url);
+      if (out.length >= 3) return out;
+    }
+  }
+  return out;
+};
+
 for (const f of files.slice(0, 10)) {
   const d = f.replace(".html", "");
   try {
     const j = JSON.parse(fs.readFileSync(`report/out/${d}.json`, "utf8"));
     for (const e of (j.events || []).slice(0, 20)) {
       const lead = (e.sources && e.sources[0]) || {};
+      const imgs = pickImgs(e);
+      const html = [
+        `<h2>${escXml(e.title_zh)}</h2>`,
+        ...imgs.map((u) => `<p><img src="${escXml(u)}" alt="" style="max-width:100%"></p>`),
+        ...(e.sources || []).slice(0, 4).map(
+          (s) =>
+            `<p><strong>@${escXml(s.handle)}</strong>${s.zh ? `<br>${escXml(s.zh)}` : ""}${
+              s.url ? `<br><a href="${escXml(s.url)}">原文</a>` : ""
+            }</p>`
+        ),
+      ].join("\n");
+      const enc = imgs.length
+        ? `\n      <enclosure url="${escXml(imgs[0])}" type="image/jpeg" length="0"/>` +
+          imgs.map((u) => `\n      <media:content url="${escXml(u)}" medium="image"/>`).join("")
+        : "";
       items.push(`    <item>
       <title>${escXml(e.title_zh)}</title>
       <link>${escXml(lead.url || `https://siweimidu.github.io/ai-daily-xmon/${f}`)}</link>
@@ -83,6 +156,7 @@ for (const f of files.slice(0, 10)) {
       <pubDate>${new Date((lead.created_at || 0) * 1000 || Date.now()).toUTCString()}</pubDate>
       <category>${escXml(e.category)}</category>
       <description>${escXml((e.sources || []).slice(0, 3).map((s) => `@${s.handle}：${s.summary || ""}`).join(" / "))}</description>
+      <content:encoded><![CDATA[${html}]]></content:encoded>${enc}
     </item>`);
     }
   } catch {}
@@ -90,14 +164,19 @@ for (const f of files.slice(0, 10)) {
 fs.writeFileSync(
   `${OUT}/feed.xml`,
   `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0"><channel>
+<rss version="2.0"
+     xmlns:content="http://purl.org/rss/1.0/modules/content/"
+     xmlns:media="http://search.yahoo.com/mrss/"
+     xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
   <title>AI 日报 · X 实时监控</title>
   <link>https://siweimidu.github.io/ai-daily-xmon/</link>
-  <description>355 个 AI 相关 X 账号，每分钟采集，每天自动生成的中文 AI 日报</description>
+  <atom:link href="https://siweimidu.github.io/ai-daily-xmon/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>355 个 AI 相关 X 账号，每分钟采集，每天自动生成的中文 AI 日报（含图文）</description>
   <language>zh-cn</language>
   <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
 ${items.join("\n")}
 </channel></rss>`
 );
-console.log(`RSS 已生成，${items.length} 条`);
+console.log(`RSS 已生成，${items.length} 条（含图文）`);
 

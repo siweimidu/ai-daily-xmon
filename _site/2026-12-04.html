@@ -1,0 +1,938 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 日报 · 2026-12-04</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f6f7f9;color:#16181d;font:16px/1.65 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+a{color:inherit}
+/* 顶栏 */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid #e5e7eb}
+.topbar-in{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:17px;white-space:nowrap}
+.brand span{color:#2563eb}
+.stats{color:#6b7280;font-size:13px}
+.tk{background:#f0fdf4;color:#166534;border:1px solid #bbf7d0;border-radius:999px;padding:1px 8px;font-size:12px;white-space:nowrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.chip{border:1px solid #e5e7eb;background:#fff;border-radius:999px;padding:3px 10px;font-size:12px;color:#374151;cursor:pointer;transition:.15s}
+.chip:hover{border-color:#93c5fd}
+.chip.on{background:#2563eb;border-color:#2563eb;color:#fff}
+.chip span{opacity:1;font-size:12px;color:#4b5563}
+/* 布局 */
+.layout{max-width:1180px;margin:0 auto;padding:24px 20px 80px;display:grid;grid-template-columns:268px 1fr;gap:28px;align-items:start}
+/* 目录 */
+.toc{position:sticky;top:72px;max-height:calc(100vh - 100px);overflow:auto;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 14px;font-size:13px}
+.toc-title{font-weight:700;font-size:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.toc-title a{font-size:12px;color:#6b7280;text-decoration:none;font-weight:400;padding:6px 8px;display:inline-block;min-height:24px}
+.toc-group{margin-bottom:14px}
+.toc-head{font-size:12px;color:#6b7280;letter-spacing:.04em;margin-bottom:6px;display:flex;justify-content:space-between}
+.toc-item{display:block;padding:5px 6px;border-radius:7px;color:#374151;text-decoration:none;line-height:1.45;margin-bottom:1px}
+.toc-item:hover{background:#eff6ff;color:#1d4ed8}
+.toc-item b{display:inline-block;min-width:20px;color:#6b7280;font-weight:600}
+.toc-item.on{background:#eff6ff;color:#1d4ed8}
+.toc-item.on b{color:#2563eb}
+/* 正文 */
+main{min-width:0}
+h1{font-size:28px;margin:0 0 6px}
+.sub{color:#6b7280;font-size:13px;margin-bottom:22px}
+.rawlink{display:inline-block;margin-top:6px;font-size:12.5px;color:#1d4ed8;background:#eff6ff;border:1px solid #bfdbfe;border-radius:999px;padding:2px 10px}
+.digest{background:linear-gradient(135deg,#eff6ff,#f5f3ff);border:1px solid #dbeafe;border-radius:14px;padding:18px 22px;margin:0 0 22px;font-size:15px;line-height:1.85;color:#1f2937;max-width:46em;overflow-wrap:anywhere}
+.digest-h{font-size:12px;font-weight:700;letter-spacing:.08em;color:#2563eb;margin-bottom:8px}
+.digest b{color:#111827}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:22px 24px;margin:0 0 18px;scroll-margin-top:80px}
+.card.hide{display:none}
+.card header{display:flex;gap:12px;align-items:flex-start}
+.rank{flex:0 0 30px;height:30px;border-radius:8px;background:#111827;color:#fff;display:grid;place-items:center;font-size:14px;font-weight:600}
+h2{font-size:18px;line-height:1.45;margin:0}
+.anchor{text-decoration:none;color:inherit}
+.anchor:hover{color:#2563eb}
+.tags{margin:10px 0 14px;display:flex;gap:8px;flex-wrap:wrap}
+.tags span{font-size:12px;padding:2px 9px;border-radius:999px;background:#f3f4f6;color:#374151}
+.imp-5{background:#fee2e2!important;color:#991b1b!important}
+.imp-4{background:#ffedd5!important;color:#9a3412!important}
+.rumor{background:#fef3c7!important;color:#92400e!important}
+.src{border-top:1px solid #f0f1f3;padding:13px 0 5px}
+.src:first-of-type{border-top:none}
+.src-head{display:flex;gap:10px;align-items:center;font-size:14px;margin-bottom:5px;flex-wrap:wrap}
+.src-head a{color:#2563eb;text-decoration:none;font-weight:600;padding:3px 0;display:inline-block;min-height:24px;line-height:18px}
+.tier{font-size:12px;background:#eef2ff;color:#3730a3;padding:2px 8px;border-radius:999px;line-height:20px}
+.time{color:#6b7280;font-size:12px}
+.zh{margin:5px 0;font-size:15px;max-width:43em;overflow-wrap:anywhere;word-break:break-word}
+.sum{margin:3px 0;color:#4b5563;font-size:14px;max-width:44em;overflow-wrap:anywhere}
+.imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:10px 0}
+.imgs img{width:100%;height:170px;object-fit:cover;border-radius:10px;border:1px solid #e5e7eb;display:block;transition:transform .15s}
+.lb{cursor:zoom-in;display:block;line-height:0}
+.lb:hover img{transform:scale(1.03)}
+/* 站内灯箱：点图片原地放大，不跳新页面 */
+#lb{position:fixed;inset:0;background:rgba(10,12,16,.93);display:none;align-items:center;justify-content:center;z-index:999;padding:24px}
+#lb.on{display:flex}
+#lb img{max-width:94vw;max-height:88vh;object-fit:contain;border-radius:8px;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+#lb .close{position:absolute;top:14px;right:22px;color:#fff;font-size:36px;line-height:1;cursor:pointer;opacity:.85}
+#lb .close:hover{opacity:1}
+#lb .nav{position:absolute;top:50%;transform:translateY(-50%);color:#fff;font-size:46px;cursor:pointer;padding:8px 18px;opacity:.55;user-select:none}
+#lb .nav:hover{opacity:1}
+#lb .prev{left:6px} #lb .next{right:6px}
+#lb .cnt{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:#cbd5e1;font-size:13px}
+.vids a{display:inline-block;margin:6px 8px 0 0;font-size:13px;color:#2563eb;padding:5px 10px;border:1px solid #dbeafe;border-radius:8px;min-height:30px;line-height:20px}
+.meta{color:#6b7280;font-size:12px;margin-top:6px}
+footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
+.backtop{position:fixed;right:24px;bottom:24px;width:42px;height:42px;border-radius:50%;background:#111827;color:#fff;display:grid;place-items:center;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18);font-size:18px;z-index:60}
+/* 移动端：目录折叠 */
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr;padding-top:16px}
+  .toc{position:static;max-height:none;order:-1}
+  .toc-body{display:none}
+  .toc.open .toc-body{display:block}
+  .toc-title{cursor:pointer;margin:0}
+  .imgs img{height:150px}
+}
+</style>
+<div class="topbar"><div class="topbar-in">
+  <div class="brand">AI 日报 · <span>2026-12-04</span></div>
+  <div class="stats">31 个事件 · 1816 条推文 · <span class="tk">本次 41,738 tokens</span></div>
+  <div class="chips"><button class="chip" data-cat="发布">发布 <span>7</span></button><button class="chip" data-cat="融资">融资 <span>1</span></button><button class="chip" data-cat="研究">研究 <span>5</span></button><button class="chip" data-cat="产品">产品 <span>14</span></button><button class="chip" data-cat="生态">生态 <span>1</span></button><button class="chip" data-cat="观点">观点 <span>3</span></button><button class="chip" data-cat="__all">全部</button></div>
+</div></div>
+
+<div class="layout">
+  <aside class="toc" id="toc">
+    <div class="toc-title" onclick="document.getElementById('toc').classList.toggle('open')">
+      <span>目录</span><a href="#" onclick="event.stopPropagation();window.scrollTo({top:0});return false">↑ 顶部</a>
+    </div>
+    <div class="toc-body"><div class="toc-group" data-cat="发布"><div class="toc-head">发布 <span>7</span></div><a class="toc-item" href="#e1" data-cat="发布"><b>1</b>MiniMax M4 模型上线 OpenCode Go 平台</a><a class="toc-item" href="#e6" data-cat="发布"><b>6</b>MiniCPM5-15B 发布，9GB内存运行，性能对标 Qwen3.6-35B。</a><a class="toc-item" href="#e9" data-cat="发布"><b>9</b>Google 发布医疗领域开源模型 MedGemma 2，下载量超千万</a><a class="toc-item" href="#e10" data-cat="发布"><b>10</b>fal 平台上线 FLUX 3.1 Image 模型，支持多分辨率生成和布局控制</a><a class="toc-item" href="#e11" data-cat="发布"><b>11</b>magicX 发布 Intent-1 意图模型，根据上下文预判用户输入以提升 Agent 效率</a><a class="toc-item" href="#e12" data-cat="发布"><b>12</b>Salesforce 发布开源语音模型 SOV-Omni-1-Mini，在 𝜏-Voice 2.0 基准中表现优异。</a><a class="toc-item" href="#e31" data-cat="发布"><b>31</b>Artificial Analysis 开源 Tokedex 路由网关，支持多模型统一接口调用。</a></div><div class="toc-group" data-cat="融资"><div class="toc-head">融资 <span>1</span></div><a class="toc-item" href="#e13" data-cat="融资"><b>13</b>OpenAI 基金会投资1亿美元支持非营利组织AI落地</a></div><div class="toc-group" data-cat="研究"><div class="toc-head">研究 <span>5</span></div><a class="toc-item" href="#e3" data-cat="研究"><b>3</b>腾讯开源HyProver智能体群，展示其解决开放数学问题的能力</a><a class="toc-item" href="#e4" data-cat="研究"><b>4</b>发布工具PrevisWorld，利用Blender代理生成3D动画引导视频生成模型</a><a class="toc-item" href="#e21" data-cat="研究"><b>21</b>ToRL 研究表明在数学任务中仅奖励最终答案优于惩罚失败的工具调用。</a><a class="toc-item" href="#e23" data-cat="研究"><b>23</b>AA 发布 PersonalityBench 结果，揭示不同厂商模型存在相似性格特征。</a><a class="toc-item" href="#e27" data-cat="研究"><b>27</b>AA-Video-Editing 基准更新至v1.2，Wan 3.0 以40 Elo 领先。</a></div><div class="toc-group" data-cat="产品"><div class="toc-head">产品 <span>14</span></div><a class="toc-item" href="#e2" data-cat="产品"><b>2</b>Qwen4-35B-A3B模型API在云平台正式上线</a><a class="toc-item" href="#e5" data-cat="产品"><b>5</b>Qwen-Audio-3.1-TTS-Plus 在 AA 文本转语音排行榜中保持第一。</a><a class="toc-item" href="#e7" data-cat="产品"><b>7</b>Step 5模型构建网站成本仅为Opus 5.5的1/20</a><a class="toc-item" href="#e14" data-cat="产品"><b>14</b>Hugging Face 发布容器功能，将 OCI 和 Docker 镜像集成到模型和数据集旁边。</a><a class="toc-item" href="#e15" data-cat="产品"><b>15</b>Anthropic Terraform provider 进入公开测试版，支持以代码管理 Claude 代理等基础设施。</a><a class="toc-item" href="#e16" data-cat="产品"><b>16</b>NVIDIA OpenShell 沙箱插件支持 Hermes Agent，实现本地 AI 应用的安全隔离运行</a><a class="toc-item" href="#e18" data-cat="产品"><b>18</b>Perplexity 宣布 Teammates 功能支持 CarPlay，用户可在车内通过语音调用 AI 助手</a><a class="toc-item" href="#e19" data-cat="产品"><b>19</b>Ideogram 推出 CLI，支持通过代码工具生成图像视频并按量付费。</a><a class="toc-item" href="#e22" data-cat="产品"><b>22</b>ShellBench 新增 7 模型，GPT-6 Astra 以 62.5% 领先 Claude Fable 5.2。</a><a class="toc-item" href="#e24" data-cat="产品"><b>24</b>ElevenLabs 发布语音 Agent 路由架构，按复杂度动态分配模型以优化成本</a><a class="toc-item" href="#e26" data-cat="产品"><b>26</b>Octen Search 在 AA 搜索基准测试中以 86 分位居榜首。</a><a class="toc-item" href="#e28" data-cat="产品"><b>28</b>Mistral 展示 Vibe 模型在 Crashtral 碰撞测试工作流中的 3D 分析与优化应用</a><a class="toc-item" href="#e29" data-cat="产品"><b>29</b>Claude 个人理财功能向全美 Pro/Max/Ultra 订阅用户全面推出 Beta 版</a><a class="toc-item" href="#e30" data-cat="产品"><b>30</b>OpenAI 宣布 12 月 10 日在旧金山举办 ChatGPT 插件黑客马拉松，提供 10 万美元 API 额度奖励</a></div><div class="toc-group" data-cat="生态"><div class="toc-head">生态 <span>1</span></div><a class="toc-item" href="#e8" data-cat="生态"><b>8</b>腾讯云宣布与 Maxim&#39;s Group 合作，利用其 AI 工具推进组织数字化转型。</a></div><div class="toc-group" data-cat="观点"><div class="toc-head">观点 <span>3</span></div><a class="toc-item" href="#e17" data-cat="观点"><b>17</b>Gary Marcus 讨论 RSA-2048 加密安全性及 Cloudflare CEO 在知识产权方面的立场。</a><a class="toc-item" href="#e20" data-cat="观点"><b>20</b>OpenAI介绍其组合式的模型对齐评估与风险测试方法论</a><a class="toc-item" href="#e25" data-cat="观点"><b>25</b>DeepMind 发布播客，探讨 AGI 经济扩散对经济增长和劳动力市场的影响。</a></div></div>
+  </aside>
+  <main>
+    <h1>AI 日报 · 2026-12-04</h1>
+    <div class="sub">采集窗口 2026-12-03T16:00:00.000Z → 2026-12-04T16:00:00.000Z（UTC+8）<br>
+    入库 1816 条推文 · 初筛保留 100 条 · 剔除噪音 20 个 · 收录 31 个事件<br><a class="rawlink" href="https://ai-xmon-0.352388732.workers.dev/raw?date=2026-12-04" target="_blank">查看全部 1816 条原始推文（未筛选）→</a></div>
+    <div class="digest"><div class="digest-h">今日摘要</div>今日 AI 领域呈现模型轻量化与垂直深化并进的态势。<b>腾讯</b>开源 <b>HyProver</b> 智能体群，展示其在开放数学问题求解上的能力，同时 <b>Google</b> 发布医疗开源模型 <b>MedGemma 2</b>，下载量破千万，标志开源生态正向高壁垒垂直领域加速渗透。在模型架构创新方面，<b>MiniCPM5-15B</b> 仅耗 9GB 内存即对标 <b>Qwen3.6-35B</b>，凸显端侧部署的效率竞赛；而 <b>Step 5</b> 模型构建成本低至 <b>Opus 5.5</b> 的二十分之一，进一步加剧低成本推理层的竞争。此外，<b>OpenAI</b> 向非营利组织注资 1 亿美元，试图通过支持社会机构落地来重塑其公共责任形象，为行业合规与普惠应用确立新标杆。</div>
+    <article class="card" id="e1" data-cat="发布" data-imp="5">
+        <header><span class="rank">1</span>
+          <h2><a class="anchor" href="#e1">MiniMax M4 模型上线 OpenCode Go 平台</a></h2></header>
+        <div class="tags"><span class="cat">发布</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/MiniMax_AI/status/2128580311869214983" target="_blank">@minimax_ai</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-04 04:01</span></div>
+            <p class="zh">M4 现已在 OpenCode Go 中上线。在你的最雄心勃勃的项目中试用它。</p>
+            <p class="sum">MiniMax M4 模型上线 OpenCode Go 平台</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128580311869214983/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128580311869214983/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128580311869214983/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 470 · 转 11 · 评 19 · 阅 11207</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/MiniMax_AI/status/2128626443060166691" target="_blank">@minimax_ai</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-04 07:04</span></div>
+            <p class="zh">RadixArk 通过 @sgl_project 助力 M4 发布。M4 的稀疏注意力和存储布局共同设计：8 位 KV 缓存中每个 16-token 块恰好适应一个 4 KiB SSD 页面，因此获取一个块只需一次页面读取。</p>
+            <p class="sum">RadixArk 披露 M4 模型与推理系统协同设计的存储优化细节</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128626443060166691/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128626443060166691/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128626443060166691/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 43 · 转 4 · 评 4 · 阅 3069</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/MiniMax_AI/status/2128604508033069261" target="_blank">@minimax_ai</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-04 05:37</span></div>
+            <p class="zh">M4 在 Command Code GOAT 上已上线。训练期间，Tree-MSA 每个打包序列仅计算一次共享子代理前缀，产生与单独训练每次调用相同的损失和梯度。</p>
+            <p class="sum">MiniMax M4 上线 Command Code GOAT，并披露 Tree-MSA 训练优化细节</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128604508033069261/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128604508033069261/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128604508033069261/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 94 · 转 7 · 评 4 · 阅 4742</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/MiniMax_AI/status/2128623493071958154" target="_blank">@minimax_ai</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-04 06:52</span></div>
+            <p class="zh">感谢 @openclaw 维护者从 M2.5 到 M4 与我们的共同建设。你可以使用 M4 配合已为智能体设置的工具和技能。</p>
+            <p class="sum">MiniMax 确认 M4 模型支持 OpenClaw 生态的工具与技能集成</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128623493071958154/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128623493071958154/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128623493071958154/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 40 · 转 2 · 评 0 · 阅 2650</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/tencentcloud/status/2128796695085679101" target="_blank">@tencentcloud</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-04 18:20</span></div>
+            <p class="zh">MiniMax M4 现已在腾讯云全面上线。TokenHub — 通过 API 将 M4 直接集成到您的技术栈中；WorkBuddy — 在工作区直接生成代码、3D 资产和游戏原型。100 TPS 和 100 万上下文，即刻测试。👇</p>
+            <p class="sum">腾讯云发布 MiniMax M4，支持高吞吐量和大上下文，可用于代码及 3D 资产生成。</p>
+            
+            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 -</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/tencentcloud/status/2128796871972061682" target="_blank">@tencentcloud</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-04 18:21</span></div>
+            <p class="zh">在此开始使用 MiniMax M4：TokenHub (API) 和 WorkBuddy (工作区)。#TencentCloud #WorkBuddy #TencentCloudTokenHub #AI #MiniMaxM4 #gamedev</p>
+            <p class="sum">腾讯云宣布 MiniMax M4 模型上线，提供 API 和工作区支持。</p>
+            
+            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 1</div>
+          </div>
+      </article>
+<article class="card" id="e2" data-cat="产品" data-imp="5">
+        <header><span class="rank">2</span>
+          <h2><a class="anchor" href="#e2">Qwen4-35B-A3B模型API在云平台正式上线</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/Alibaba_Qwen/status/2128675557479256090" target="_blank">@alibaba_qwen</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-04 10:19</span></div>
+            <p class="zh">Qwen4-35B-A3B的API已在qwen_cloud上线，可供用户访问和尝试。</p>
+            <p class="sum">Qwen4-35B-A3B模型API在云平台正式上线</p>
+            
+            <div class="meta">赞 5 · 转 0 · 评 0 · 阅 381</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/Alibaba_Qwen/status/2128672205282435077" target="_blank">@alibaba_qwen</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-04 10:06</span></div>
+            <p class="zh">Qwen4-35B-A3B以Apache 2.0协议开源。该模型为原生多模态MoE架构，总参35B，激活3B，支持1M上下文，量化后单GPU可运行，在代理任务上表现优于Qwen3.8-27B。</p>
+            <p class="sum">开源Qwen4-35B-A3B多模态MoE模型，支持1M上下文及单GPU部署</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128672205282435077/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128672205282435077/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128672205282435077/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 45 · 转 14 · 评 7 · 阅 1370</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/QwenDevs/status/2128676358192857276" target="_blank">@qwendevs</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-04 10:22</span></div>
+            <p class="zh">Qwen团队回应社区请求，正式发布Qwen4-35B模型，该模型仅激活3B参数且具备原生多模态能力，量化后可在单张GPU上运行。</p>
+            <p class="sum">Qwen正式发布满足用户需求的Qwen4-35B轻量多模态模型</p>
+            
+            <div class="meta">赞 1 · 转 0 · 评 0 · 阅 71</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/AlibabaGroup/status/2128699767522001142" target="_blank">@alibabagroup</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-04 11:55</span></div>
+            <p class="zh">阿里巴巴宣布Qwen4-35B-A3B以Apache 2.0协议开源，强调该多模态模型在长文档分析和企业知识管理等专业任务中具备增强的代理能力。</p>
+            <p class="sum">阿里官方宣布开源Qwen4-35B-A3B模型，聚焦企业级代理任务</p>
+            
+            <div class="meta">赞 2 · 转 1 · 评 1 · 阅 357</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/alibaba_cloud/status/2128675474897338766" target="_blank">@alibaba_cloud</a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-04 10:19</span></div>
+            <p class="zh">Qwen4-35B-A3B 采用 Apache 2.0 开放权重，随时准备解决现实任务！🎉⚡ Qwen4-35B-A3B：- 原生多模态 MoE 模型（总参 35B，激活 3B），100 万 token 原生上下文。- 性能超越稠密 Qwen3.8-27B，在约 1/3 的大小下与 Qwen3.8-Flash-Next 表现相当。- 增强了处理专业任务的智能体能力，在长文档分析、企业知识库和边缘部署等实际场景中表现出色。量化后可在单张 GPU 上运行。尝试该模型并开启</p>
+            <p class="sum">Alibaba 官方发布 Qwen4-35B-A3B 多模态 MoE 开源模型，支持 1M 上下文。</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128675474897338766/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128675474897338766/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128675474897338766/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 6 · 转 3 · 评 1 · 阅 586</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/ArtificialAnlys/status/2128682939198374000" target="_blank">@artificialanlys</a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-04 10:48</span></div>
+            <p class="zh">Qwen4 35B A3B 是 150B 参数以内最智能的模型，在相似任务成本下，其智能指数比 Inkling 2 Mini 高 5 分。@Alibaba_Qwen 发布了 Qwen4 35B A3B，这是 Qwen4 系列中第一个小尺寸开放权重模型，采用 Apache 2.0 许可证。它是一款混合专家模型，总参数 35B，激活参数 3B，另加 20B n-gram 嵌入和 2B 多令牌预测（MTP）模块，总参数达 57B。在高推理 effort 下的关键发现：➤</p>
+            <p class="sum">Alibaba 发布 Qwen4-35B-A3B 开源小模型，AA 评测显示其为 150B 内最强。</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128682939198374000/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128682939198374000/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128682939198374000/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 8 · 转 0 · 评 3 · 阅 1421</div>
+          </div>
+      </article>
+<article class="card" id="e3" data-cat="研究" data-imp="5">
+        <header><span class="rank">3</span>
+          <h2><a class="anchor" href="#e3">腾讯开源HyProver智能体群，展示其解决开放数学问题的能力</a></h2></header>
+        <div class="tags"><span class="cat">研究</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/TencentHunyuan/status/2128698884457402507" target="_blank">@tencenthunyuan</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-04 11:52</span></div>
+            <p class="zh">腾讯混元团队发布最新成果：开源模型Hy4解决了52个开放数学问题，HyProver与Hy4协同解决了包括凸几何和偏微分方程在内的12个难题，并开放了HyProver智能体群源码及完整思维链记录。</p>
+            <p class="sum">腾讯开源HyProver智能体群，展示其解决开放数学问题的能力</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128698884457402507/image_0.png" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128698884457402507/image_0.png"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128698884457402507/image_0.png" alt=""></a></div>
+            <div class="meta">赞 1 · 转 0 · 评 0 · 阅 190</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/tencentcloud/status/2128689081026756640" target="_blank">@tencentcloud</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-04 11:13</span></div>
+            <p class="zh">在 8 个模型和 Hy3D 3.6 的盲测中，Hy3D 3.6 总体排名第一（7.3/10）——在几何（8.0）、纹理（7.1）和背面质量（7.2）方面领先，后者通常是图像转 3D 的薄弱环节。如果您想在自己的流水线中测试，它已在腾讯云 TokenHub API（新用户 100 免费试用积分）以及 ADP、Miora、LAP 和 WorkRally 上线。👇</p>
+            <p class="sum">腾讯云表示 Hy3D 3.6 在图像转 3D 盲测中表现最佳，已上线多个平台。</p>
+            
+            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 12</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/TencentHunyuan/status/2128779526352355784" target="_blank">@tencenthunyuan</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-04 17:12</span></div>
+            <p class="zh">HY-3D-3.6 排名第一 🏅，感谢 @ComfyUI @ComfyDevs</p>
+            <p class="sum">腾讯HY-3D-3.6模型在3D生成基准测试中排名第一</p>
+            
+            <div class="meta">赞 1 · 转 0 · 评 0 · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e4" data-cat="研究" data-imp="5">
+        <header><span class="rank">4</span>
+          <h2><a class="anchor" href="#e4">发布工具PrevisWorld，利用Blender代理生成3D动画引导视频生成模型</a></h2></header>
+        <div class="tags"><span class="cat">研究</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/QwenDevs/status/2128814249040568633" target="_blank">@qwendevs</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-04 19:30</span></div>
+            <p class="zh">Qwen团队与HappyWanAI合作开发了PrevisWorld，探索在Blender中通过MCP让8个编码代理创建不同详细程度的3D动画，用于引导视频生成模型，测试了205个案例。</p>
+            <p class="sum">发布工具PrevisWorld，利用Blender代理生成3D动画引导视频生成模型</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128814249040568633/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128814249040568633/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128814249040568633/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 0 · 转 0 · 评 1 · 阅 91</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/QwenDevs/status/2128814256590295122" target="_blank">@qwendevs</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-04 19:30</span></div>
+            <p class="zh">数据集：https://www.modelscope.ai/datasets/PrevisWorld/PrevisWorld
+
+GitHub：https://github.com/PrevisWorld/PrevisWorld</p>
+            <p class="sum">Qwen 开发者发布 PrevisWorld 数据集及 GitHub 代码库。</p>
+            
+            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 2</div>
+          </div>
+      </article>
+<article class="card" id="e5" data-cat="产品" data-imp="5">
+        <header><span class="rank">5</span>
+          <h2><a class="anchor" href="#e5">Qwen-Audio-3.1-TTS-Plus 在 AA 文本转语音排行榜中保持第一。</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/alibaba_cloud/status/2128694765386375326" target="_blank">@alibaba_cloud</a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-04 11:35</span></div>
+            <p class="zh">🏆Qwen-Audio-3.1-TTS-Plus 继续在 ArtificialAnlys 文本转语音排行榜（提供商语音）中排名第一，展示了 8 种原生语音中卓越的语音合成质量。
+
+领先的语音合成质量，兼具竞争力价格⚡：
+Qwen-Audio-3.1-TTS-Flash：$0.3 / 10 万字符
+Qwen-Audio-3.1-TTS-Plus：$3 / 10 万字符
+（价格比较基于标准 API 列表价格，归一化为每 10 万字符的美元价格。）两款模型现已通过 API 可用。开始构建</p>
+            <p class="sum">Qwen-Audio-3.1-TTS-Plus 在 AA 文本转语音排行榜中保持第一。</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128694765386375326/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128694765386375326/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128694765386375326/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 473</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/alibaba_cloud/status/2128695233127039394" target="_blank">@alibaba_cloud</a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-04 11:37</span></div>
+            <p class="zh">🏆Qwen-Audio-3.1-TTS-Plus 继续在 @ArtificialAnlys 文本转语音排行榜（提供商语音）中排名第一，展示了 8 种原生语音中卓越的语音合成质量。
+
+领先的语音合成质量，兼具竞争力价格⚡：
+Qwen-Audio-3.1-TTS-Flash：$0.3 / 10 万字符
+Qwen-Audio-3.1-TTS-Plus：$3 / 10 万字符
+（价格比较基于标准 API 列表价格，归一化为每 10 万字符的美元价格。）
+两款模型现已通过 API 可用。开始构</p>
+            <p class="sum">Qwen-Audio-3.1-TTS-Plus 在 AA 文本转语音排行榜中保持第一。</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128695233127039394/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128695233127039394/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128695233127039394/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 452</div>
+          </div>
+      </article>
+<article class="card" id="e6" data-cat="发布" data-imp="4">
+        <header><span class="rank">6</span>
+          <h2><a class="anchor" href="#e6">MiniCPM5-15B 发布，9GB内存运行，性能对标 Qwen3.6-35B。</a></h2></header>
+        <div class="tags"><span class="cat">发布</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/OpenBMB/status/2128696332697378936" target="_blank">@openbmb</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-04 11:42</span></div>
+            <p class="zh">感谢分享 @victormustar！该模型旨在让 AI 对每个人更加可访问🔥
+引用：🚨（新发布）MiniCPM5-15B-A2.5B 在 Hugging Face 上，本地 AI 面向所有人，大多数 PC 内存 ≤16GB，该 15B 模型仅需 9GB，表现与 Qwen3.6-35B-A3B 相当</p>
+            <p class="sum">MiniCPM5-15B 发布，9GB内存运行，性能对标 Qwen3.6-35B。</p>
+            
+            <div class="meta">赞 1 · 转 0 · 评 0 · 阅 57</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/OpenBMB/status/2128733521506345213" target="_blank">@openbmb</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-04 14:09</span></div>
+            <p class="zh">感谢ModelScope团队的支持！MiniCPM5-15B-A2.5B 仅使用 2.5B 激活参数，为本地智能体带来了强大的工具使用、多步骤编码和长上下文功能。</p>
+            <p class="sum">OpenBMB 在 ModelScope 发布 MiniCPM5-15B-A2.5B 模型，支持本地智能体运行。</p>
+            
+            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 -</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/OpenBMB/status/2128836791625277932" target="_blank">@openbmb</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-04 21:00</span></div>
+            <p class="zh">📂 “在续约合同前检查 Northwind。” 这是 Marco Franzon @mfranz_on 在 Local Office（一个使用 MiniCPM-V、MiniCPM-OCR 和 MiniCPM 文本模型构建的 Mac 原生应用）中输入的请求。在 M5 Mac 上，该应用打开 Northwind 的维基页面并检查合同、采购订单和两张发票。发票总额为 6,500 欧元。除非在 11 月 30 日前发出书面通知，合同将自动续约。🔎 然后它标记了一个容易忽略的细节。Northwind’</p>
+            <p class="sum">Local Office 应用利用 MiniCPM 系列模型在 Mac 上自动化合同审查。</p>
+            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128836791625277932/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 44</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/OpenBMB/status/2128667156342886479" target="_blank">@openbmb</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-04 09:46</span></div>
+            <p class="zh">在 2019 年发布的 GPU 上达到 37.8 tok/s，并在你们的排行榜上获得最高编码分数——太棒了！💙 非常感谢严谨的测试和透明的方法论。我们期待看到进一步的多轮和长上下文评估！</p>
+            <p class="sum">OpenBMB 团队确认 MiniCPM5 在旧款显卡上表现优异，编码分数居首。</p>
+            
+            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 35</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/OpenBMB/status/2128667369673560196" target="_blank">@openbmb</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-04 09:47</span></div>
+            <p class="zh">在 10GB RTX 3080 上达到 146 tok/s 和 90/90 工具调用成功率！🚀 感谢测试通过早期 API 到本地部署的 MiniCPM5-15B-A2.5B。期待完整的智能体多轮结果！💙</p>
+            <p class="sum">OpenBMB 团队展示 MiniCPM5 模型在消费级显卡上的高性能本地部署结果。</p>
+            
+            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 -</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/OpenBMB/status/2128671371026952196" target="_blank">@openbmb</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-04 10:02</span></div>
+            <p class="zh">感谢精彩的解析！💙 在日常设备上提供强大的推理和智能体能力而无需大量内存，正是我们的目标。🚀</p>
+            <p class="sum">OpenBMB 团队回应关于其本地 AI MoE 模型在 iPhone 上高效运行的技术解析。</p>
+            
+            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 1</div>
+          </div>
+      </article>
+<article class="card" id="e7" data-cat="产品" data-imp="3">
+        <header><span class="rank">7</span>
+          <h2><a class="anchor" href="#e7">Step 5模型构建网站成本仅为Opus 5.5的1/20</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/StepFun_ai/status/2128761175626461200" target="_blank">@stepfun_ai</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-04 15:59</span></div>
+            <p class="zh">0.05 美元的落地页！ 在我们的朋友 @nutlope 来自 @togethercompute 的测试中，Step 5 以 Opus 5.5 1/20 的成本构建了一个艺术展览网站，使用的 token 数量约为其三分之一。这为持续迭代留下了很大空间。</p>
+            <p class="sum">Step 5模型构建网站成本仅为Opus 5.5的1/20</p>
+            
+            <div class="meta">赞 2 · 转 0 · 评 0 · 阅 79</div>
+          </div>
+      </article>
+<article class="card" id="e8" data-cat="生态" data-imp="3">
+        <header><span class="rank">8</span>
+          <h2><a class="anchor" href="#e8">腾讯云宣布与 Maxim&#39;s Group 合作，利用其 AI 工具推进组织数字化转型。</a></h2></header>
+        <div class="tags"><span class="cat">生态</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/tencentcloud/status/2128697649041952961" target="_blank">@tencentcloud</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-04 11:47</span></div>
+            <p class="zh">在 2026 年腾讯全球数字生态峰会（GDES）上，我们宣布与 Maxim’s Group 达成战略合作，推进其“One Maxim’s”愿景和“从砖块到点击”的转型议程。</p>
+            <p class="sum">腾讯云宣布与 Maxim&#39;s Group 合作，利用其 AI 工具推进组织数字化转型。</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128697649041952961/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128697649041952961/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128697649041952961/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 15</div>
+          </div>
+      </article>
+<article class="card" id="e9" data-cat="发布" data-imp="5">
+        <header><span class="rank">9</span>
+          <h2><a class="anchor" href="#e9">Google 发布医疗领域开源模型 MedGemma 2，下载量超千万</a></h2></header>
+        <div class="tags"><span class="cat">发布</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/Google/status/2128538250834772238" target="_blank">@google</a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-04 01:13</span></div>
+            <p class="zh">MedGemma 2，我们最先进的医疗开源模型，现已可用。医疗在不同地方并不相同。每个诊所和医院都需应对当地语言、护理指南、隐私规则及连接限制。借助 MedGemma，医疗组织、研究人员和开发者可以拥有一个开源起点，构建适应性工具以支持临床医生在现实中的护理。🌍 弥合现实护理差距：自 2025 年以来，医疗团队已下载 MedGemma 模型超过 1000 万次...</p>
+            <p class="sum">Google 发布医疗领域开源模型 MedGemma 2，下载量超千万</p>
+            
+            <div class="meta">赞 24 · 转 2 · 评 5 · 阅 15527</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/GoogleDeepMind/status/2128536778009108496" target="_blank">@googledeepmind</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-04 01:08</span></div>
+            <p class="zh">MedGemma 2 是我们最先进的用于健康 AI 开发者的多模态开放模型。</p>
+            <p class="sum">Google DeepMind 发布 MedGemma 2，这是其最先进的面向健康 AI 开发者的开放模型。</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128536778009108496/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128536778009108496/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128536778009108496/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 10 · 转 2 · 评 1 · 阅 2672</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/GoogleResearch/status/2128589957921206527" target="_blank">@googleresearch</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-04 04:39</span></div>
+            <p class="zh">如果我们能在疾病造成损害之前预防和治疗疾病会怎样？今天，我们介绍 MedGemma 2 + 开源 HAI-DEF 菜谱。</p>
+            <p class="sum">Google Research 发布 MedGemma 2 和开源 HAI-DEF 菜谱，用于开发临床应用。</p>
+            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128589957921206527/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="meta">赞 201 · 转 16 · 评 7 · 阅 7022</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/GoogleAI/status/2128874428620505359" target="_blank">@googleai</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-04 23:29</span></div>
+            <p class="zh">看看本周回顾⬇️ — CellGemma 是我们的新开放模型，基于 @GoogleGemma 4 构建，预测人类细胞对药物的反应。</p>
+            <p class="sum">Google AI 发布 CellGemma、MedGemma 2、Gemini 4 Live 和 Gemini 4 Neon 等模型。</p>
+            
+            <div class="meta">赞 7 · 转 0 · 评 0 · 阅 2315</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/FireworksAI_HQ/status/2128537579322769698" target="_blank">@fireworksai_hq</a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-04 01:11</span></div>
+            <p class="zh">@taktile_org 对一个小开源模型 (Qwen3.5-4B) 进行了微调，以标记银行交易：97.2% 的准确率，而 Gemini 4 Argon 为 95.6%，成本低约 96%。 选择你的行业，看看开源和闭源模型之间的差距如何变化。</p>
+            <p class="sum">微调 Qwen3.5-4B 在银行交易标记任务中优于 Gemini 4，成本降低 96%。</p>
+            
+            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 23</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/GoogleDeepMind/status/2128536780571836786" target="_blank">@googledeepmind</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-04 01:08</span></div>
+            <p class="zh">组织可在其现有安全环境中运行，敏感数据已在此处。两种规格适应不同场景：🔵 26B：激活 4B 参数用于快速、高性价比服务器托管。🔵 E4B：紧凑，为手机、平板和笔记本完全离线使用设计。在 @huggingface、Google AI Edge Gallery 和 Gemini 平台可用，可本地定制和验证。了解更多 → https://goo.gle/4jStsqL</p>
+            <p class="sum">Google 发布 26B 和 E4B 模型，支持本地离线运行，多平台可用。</p>
+            
+            <div class="meta">赞 1 · 转 0 · 评 0 · 阅 7</div>
+          </div>
+      </article>
+<article class="card" id="e10" data-cat="发布" data-imp="4">
+        <header><span class="rank">10</span>
+          <h2><a class="anchor" href="#e10">fal 平台上线 FLUX 3.1 Image 模型，支持多分辨率生成和布局控制</a></h2></header>
+        <div class="tags"><span class="cat">发布</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/fal/status/2128575363265482952" target="_blank">@fal</a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-04 03:41</span></div>
+            <p class="zh">FLUX 3.1 Image 现已在 fal 上可用。这是 @bfl_ai 最新的图像生成和编辑模型。提供 Quality 和 Fast 模式，支持 1K、2K 和 4K 输出。最多支持 10 张参考图像和 32 个布局框用于物体定位</p>
+            <p class="sum">fal 平台上线 FLUX 3.1 Image 模型，支持多分辨率生成和布局控制</p>
+            
+            <div class="meta">赞 90 · 转 12 · 评 6 · 阅 3884</div>
+          </div>
+      </article>
+<article class="card" id="e11" data-cat="发布" data-imp="4">
+        <header><span class="rank">11</span>
+          <h2><a class="anchor" href="#e11">magicX 发布 Intent-1 意图模型，根据上下文预判用户输入以提升 Agent 效率</a></h2></header>
+        <div class="tags"><span class="cat">发布</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/omarsar0/status/2128547067543101644" target="_blank">@omarsar0</a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-04 01:49</span></div>
+            <p class="zh">意图建模真正推动了 AI 体验的边界。@magicX_ai 刚刚发布了 Intent-1，一类新模型，它能在用户打字时预测用户接下来要说什么。它基于应用真实数据，因此只建议应用实际能做的事情。这很重要，因为每次澄清都消耗延迟和 token。如果在按下回车前请求已完整，agent 就可以直接执行。</p>
+            <p class="sum">magicX 发布 Intent-1 意图模型，根据上下文预判用户输入以提升 Agent 效率</p>
+            
+            <div class="meta">赞 19 · 转 1 · 评 9 · 阅 4040</div>
+          </div>
+      </article>
+<article class="card" id="e12" data-cat="发布" data-imp="4">
+        <header><span class="rank">12</span>
+          <h2><a class="anchor" href="#e12">Salesforce 发布开源语音模型 SOV-Omni-1-Mini，在 𝜏-Voice 2.0 基准中表现优异。</a></h2></header>
+        <div class="tags"><span class="cat">发布</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/ArtificialAnlys/status/2128527554554605873" target="_blank">@artificialanlys</a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-04 00:31</span></div>
+            <p class="zh">Salesforce 刚刚发布了 SOV-Omni-1-Mini：𝜏-Voice 2.0 上唯一的开放权重语音到语音模型，解决了 44.9% 的智能体客服通话➤ 𝜏-Voice 2.0：第 12 名，领先于 GPT-Realtime-2.1 High (35.8%) 和 Gemini 3.8 Live (35.6%)➤ 按领域：航空 57.3%，电信 40.7%，零售 36.7%➤ 𝜏-Voice 1.0：47.1%，第 10 名，与 Eleven Realtime v1 Max (47.6%) 持平➤ Big Bench Audio：97.0%，在开放权重模型中排名第 2。祝贺 @salesforce 和 Missionforce Sovereign AI 团队</p>
+            <p class="sum">Salesforce 发布开源语音模型 SOV-Omni-1-Mini，在 𝜏-Voice 2.0 基准中表现优异。</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128527554554605873/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128527554554605873/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128527554554605873/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 5 · 转 1 · 评 1 · 阅 1160</div>
+          </div>
+      </article>
+<article class="card" id="e13" data-cat="融资" data-imp="4">
+        <header><span class="rank">13</span>
+          <h2><a class="anchor" href="#e13">OpenAI 基金会投资1亿美元支持非营利组织AI落地</a></h2></header>
+        <div class="tags"><span class="cat">融资</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/OpenAI/status/2128580034936087028" target="_blank">@openai</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-04 04:00</span></div>
+            <p class="zh">OpenAI 基金会承诺投入 1 亿美元用于“Frontier for All”项目，帮助非营利组织实施 AI 以造福其社区。非营利组织可以选择最有利于其工作的 AI 工具。OpenAI 的专家和工程师将与他们并肩工作，支持这些选择，并帮助将 AI 的潜力转化为惠及人们和社区的实质性利益。</p>
+            <p class="sum">OpenAI 基金会投资1亿美元支持非营利组织AI落地</p>
+            
+            <div class="meta">赞 3 · 转 1 · 评 0 · 阅 290</div>
+          </div>
+      </article>
+<article class="card" id="e14" data-cat="产品" data-imp="4">
+        <header><span class="rank">14</span>
+          <h2><a class="anchor" href="#e14">Hugging Face 发布容器功能，将 OCI 和 Docker 镜像集成到模型和数据集旁边。</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/huggingface/status/2128879369602867696" target="_blank">@huggingface</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-04 23:49</span></div>
+            <p class="zh">今天我们要发布容器📦。将OCI和Docker镜像放在模型、数据集和Spaces旁边，使用相同的组织权限、令牌和存储，且无需单独的注册表。</p>
+            <p class="sum">Hugging Face 发布容器功能，将 OCI 和 Docker 镜像集成到模型和数据集旁边。</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128879369602867696/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128879369602867696/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128879369602867696/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e15" data-cat="产品" data-imp="3">
+        <header><span class="rank">15</span>
+          <h2><a class="anchor" href="#e15">Anthropic Terraform provider 进入公开测试版，支持以代码管理 Claude 代理等基础设施。</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/ClaudeDevs/status/2128621163396088106" target="_blank">@claudedevs</a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-04 06:43</span></div>
+            <p class="zh">Anthropic 的 Terraform provider 现已进入公开测试版。你可以以代码形式定义 Claude 托管代理、工作区和成员，并将其与其他基础设施一起进行版本控制，并使用 terraform plan 审查每项更改。设置 `anthropics/anthropic` 作为 provider 即可尝试。</p>
+            <p class="sum">Anthropic Terraform provider 进入公开测试版，支持以代码管理 Claude 代理等基础设施。</p>
+            
+            <div class="meta">赞 1803 · 转 101 · 评 62 · 阅 128955</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/ClaudeDevs/status/2128621165103186256" target="_blank">@claudedevs</a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-04 06:43</span></div>
+            <p class="zh">该提供商还管理：Claude Managed Agents - 环境和库 - 技能和记忆存储 - 部署。管理 API - 服务账户和工作负载身份联合 - 客户管理的加密密钥。文档：https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform</p>
+            <p class="sum">Claude 提供 Terraform 支持，用于管理 Agents、部署及加密密钥</p>
+            
+            <div class="meta">赞 51 · 转 3 · 评 0 · 阅 16106</div>
+          </div>
+      </article>
+<article class="card" id="e16" data-cat="产品" data-imp="3">
+        <header><span class="rank">16</span>
+          <h2><a class="anchor" href="#e16">NVIDIA OpenShell 沙箱插件支持 Hermes Agent，实现本地 AI 应用的安全隔离运行</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/NousResearch/status/2128613249595699212" target="_blank">@nousresearch</a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-04 06:12</span></div>
+            <p class="zh">新的 OpenShell 插件现在在 @NVIDIAAI OpenShell 沙箱内运行 Hermes Agent，在 Windows 11、macOS 和 Linux 上处于测试版。OpenShell 是 @CloudNativeFdn 下的开源项目。从 Hermes Desktop 的沙箱页面为配置文件开启沙箱，该配置文件内的聊天、工具和终端将在其中运行。沙箱化配置文件只能访问你允许访问的文件夹和网站。你的 API 密钥保留在沙箱外部。在它内部，Hermes 获得占位符，OpenShell 添加...</p>
+            <p class="sum">NVIDIA OpenShell 沙箱插件支持 Hermes Agent，实现本地 AI 应用的安全隔离运行</p>
+            
+            <div class="meta">赞 259 · 转 17 · 评 30 · 阅 22244</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/NVIDIAAI/status/2128601326158336161" target="_blank">@nvidiaai</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-04 05:24</span></div>
+            <p class="zh">很高兴看到 @Harvey 和 @Trajectorylabs 正在将 NVIDIA Nemotron 适配于处理案例法的需求。🙌</p>
+            <p class="sum">NVIDIA 展示 Harvey 和 Trajectory Labs 将 Nemotron 嵌入模型微调用于法律案例检索的应用案例</p>
+            
+            <div class="meta">赞 96 · 转 9 · 评 4 · 阅 6222</div>
+          </div>
+      </article>
+<article class="card" id="e17" data-cat="观点" data-imp="3">
+        <header><span class="rank">17</span>
+          <h2><a class="anchor" href="#e17">Gary Marcus 讨论 RSA-2048 加密安全性及 Cloudflare CEO 在知识产权方面的立场。</a></h2></header>
+        <div class="tags"><span class="cat">观点</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/GaryMarcus/status/2128595637231108178" target="_blank">@garymarcus</a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-04 05:02</span></div>
+            <p class="zh">⚠️加密方面的好消息是 RSA-2048 尚未被破解，据 @ft 的突发新闻报道，但我会不同意 @edzitron 和这里其他一些人的观点。我认为如果不加以解决，确实存在造成实际损害的可能性 ⚠️。我认识 Cloudflare 的 Matthew Prince（@eastdakota），认为他是一位（少有的）具有正直品格的 CEO。并且是少数保护作家和其他人的知识产权的人之一。如果 Matthew 有些担忧（而不是恐慌），我也会有些担忧（而不是恐慌）。我不认为 Matthew 或 Cloudfl</p>
+            <p class="sum">Gary Marcus 讨论 RSA-2048 加密安全性及 Cloudflare CEO 在知识产权方面的立场。</p>
+            
+            <div class="meta">赞 168 · 转 19 · 评 25 · 阅 23381</div>
+          </div>
+      </article>
+<article class="card" id="e18" data-cat="产品" data-imp="3">
+        <header><span class="rank">18</span>
+          <h2><a class="anchor" href="#e18">Perplexity 宣布 Teammates 功能支持 CarPlay，用户可在车内通过语音调用 AI 助手</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/perplexity_ai/status/2128580620104475061" target="_blank">@perplexity_ai</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-04 04:02</span></div>
+            <p class="zh">Perplexity Teammates 支持 CarPlay。在开车时调用它们，以跨你的计算机会话、项目以及连接的应用程序运行工作。 更新 iOS 上的 Perplexity，连接 CarPlay，并在 Teammates 标签页中调用任何 Teammate。</p>
+            <p class="sum">Perplexity 宣布 Teammates 功能支持 CarPlay，用户可在车内通过语音调用 AI 助手</p>
+            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128580620104475061/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="meta">赞 154 · 转 12 · 评 24 · 阅 21581</div>
+          </div>
+      </article>
+<article class="card" id="e19" data-cat="产品" data-imp="3">
+        <header><span class="rank">19</span>
+          <h2><a class="anchor" href="#e19">Ideogram 推出 CLI，支持通过代码工具生成图像视频并按量付费。</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/ideogram_ai/status/2128561126254555246" target="_blank">@ideogram_ai</a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-04 02:44</span></div>
+            <p class="zh">创意工作正在变得智能体化。Ideogram 也是如此。 介绍 Ideogram CLI：从 Claude Code、Codex、Cursor 或终端生成图像、视频和矢量，并进行精确编辑。 按量付费。无需订阅 https://required.ideogram.ai/features/cli</p>
+            <p class="sum">Ideogram 推出 CLI，支持通过代码工具生成图像视频并按量付费。</p>
+            
+            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 194</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/ideogram_ai/status/2128564756680229170" target="_blank">@ideogram_ai</a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-04 02:59</span></div>
+            <p class="zh">创意工作正在走向 agentic。Ideogram 也是如此。
+
+推出 Ideogram CLI：从 Claude Code、Codex、Cursor 或您的终端生成图像、视频和矢量图，并进行精确编辑。
+
+按量付费。无需订阅
+
+https://ideogram.ai/features/cli</p>
+            <p class="sum">Ideogram 推出 CLI，支持在终端及编码工具中生成多模态内容。</p>
+            
+            <div class="meta">赞 116 · 转 28 · 评 15 · 阅 5469</div>
+          </div>
+      </article>
+<article class="card" id="e20" data-cat="观点" data-imp="3">
+        <header><span class="rank">20</span>
+          <h2><a class="anchor" href="#e20">OpenAI介绍其组合式的模型对齐评估与风险测试方法论</a></h2></header>
+        <div class="tags"><span class="cat">观点</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/OpenAI/status/2128551052429635794" target="_blank">@openai</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-04 02:04</span></div>
+            <p class="zh">OpenAI阐述其对齐测量方法，指出对齐测量具有挑战性。他们通过固定任务评估、训练及内部部署监控、对抗性审计相结合，以综合评估错位风险并决定模型发布时机。</p>
+            <p class="sum">OpenAI介绍其组合式的模型对齐评估与风险测试方法论</p>
+            
+            <div class="meta">赞 42 · 转 6 · 评 2 · 阅 11540</div>
+          </div>
+      </article>
+<article class="card" id="e21" data-cat="研究" data-imp="3">
+        <header><span class="rank">21</span>
+          <h2><a class="anchor" href="#e21">ToRL 研究表明在数学任务中仅奖励最终答案优于惩罚失败的工具调用。</a></h2></header>
+        <div class="tags"><span class="cat">研究</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/cwolferesearch/status/2128546566302531897" target="_blank">@cwolferesearch</a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-04 01:47</span></div>
+            <p class="zh">训练 LLM 使用工具时，是否应该对失败的工具调用进行惩罚？这是一个易于验证的信号，但使用它可能会导致反直觉的结果…… TL;DR：在 ToRL 的数学实验中，仅关注结果奖励就足够了。对不可执行代码进行惩罚并未提高相对于仅奖励最终答案准确性的精度。</p>
+            <p class="sum">ToRL 研究表明在数学任务中仅奖励最终答案优于惩罚失败的工具调用。</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128546566302531897/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128546566302531897/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128546566302531897/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 47 · 转 6 · 评 7 · 阅 2390</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/cwolferesearch/status/2128546863267897762" target="_blank">@cwolferesearch</a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-04 01:48</span></div>
+            <p class="zh">相关博客：https://cameronrwolfe.substack.com/p/agentic-rl ToRL 论文：https://arxiv.org/abs/2503.23383</p>
+            <p class="sum">分享 ToRL 论文及其相关博客链接。</p>
+            
+            <div class="meta">赞 2 · 转 1 · 评 0 · 阅 400</div>
+          </div>
+      </article>
+<article class="card" id="e22" data-cat="产品" data-imp="3">
+        <header><span class="rank">22</span>
+          <h2><a class="anchor" href="#e22">ShellBench 新增 7 模型，GPT-6 Astra 以 62.5% 领先 Claude Fable 5.2。</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/omarsar0/status/2128545228244005236" target="_blank">@omarsar0</a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-04 01:41</span></div>
+            <p class="zh">关注 ShellBench 很好。他们刚增加了 7 个模型，排名看起来非常接近。 GPT-6 Astra 处于 62.5%，Claude Fable 5.2 和 GPT-6.1 Sol 都在 1% 以内。这些日常任务测试揭示了智能体的差距。@parsewaveai、@openclaw 和 @kaggle 的出色工作。</p>
+            <p class="sum">ShellBench 新增 7 模型，GPT-6 Astra 以 62.5% 领先 Claude Fable 5.2。</p>
+            
+            <div class="meta">赞 27 · 转 3 · 评 13 · 阅 5263</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/openclaw/status/2128539116946276458" target="_blank">@openclaw</a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-04 01:17</span></div>
+            <p class="zh">继上周发布 ShellBench 后，我们新增了 7 个模型：目前涵盖 5 个 agent harness 共 19 个模型，累计 84,600 次尝试。
+
+日常任务依然具有挑战性。GPT-6 Astra 以 62.5% 的领先优势位居榜首，Claude Fable 5.2 和 GPT-6.1 Sol 紧随其后，差距在 1 个百分点以内，Gemini 的 Carbon 也表现接近。🧵</p>
+            <p class="sum">ShellBench 新增7个模型，GPT-6 Astra 以62.5%准确率领先。</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128539116946276458/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128539116946276458/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128539116946276458/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 0 · 转 1 · 评 1 · 阅 2244</div>
+          </div>
+      </article>
+<article class="card" id="e23" data-cat="研究" data-imp="3">
+        <header><span class="rank">23</span>
+          <h2><a class="anchor" href="#e23">AA 发布 PersonalityBench 结果，揭示不同厂商模型存在相似性格特征。</a></h2></header>
+        <div class="tags"><span class="cat">研究</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/ArtificialAnlys/status/2128637238359511222" target="_blank">@artificialanlys</a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-04 07:47</span></div>
+            <p class="zh">AI 模型也有性格双胞胎。来自不同实验室的一些模型在 AA-PersonalityBench 的所有 30 个性格特征上得分非常接近。最接近的组合是 Claude Opus 5 和 Qwen4 Max（平均分差 4 分）、Llama 4 Maverick 和 GPT-4o（6 分）以及 GLM-5.3-Flash 和 Kimi K3（7 分）。</p>
+            <p class="sum">AA 发布 PersonalityBench 结果，揭示不同厂商模型存在相似性格特征。</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128637238359511222/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128637238359511222/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128637238359511222/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 23 · 转 3 · 评 5 · 阅 2898</div>
+          </div>
+      </article>
+<article class="card" id="e24" data-cat="产品" data-imp="3">
+        <header><span class="rank">24</span>
+          <h2><a class="anchor" href="#e24">ElevenLabs 发布语音 Agent 路由架构，按复杂度动态分配模型以优化成本</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/omarsar0/status/2128607206891241945" target="_blank">@omarsar0</a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-04 05:48</span></div>
+            <p class="zh">来自 @ElevenLabs 的令人兴奋的公告。在语音 agent 的实际经验中，有三个主要问题：信任、记忆和成本。@mati 做了很好的演讲，介绍他们如何解决这些问题。另一个令人兴奋的细节是，该引擎将简单请求路由到廉价模型，将复杂请求（如退款）路由到前沿模型。</p>
+            <p class="sum">ElevenLabs 发布语音 Agent 路由架构，按复杂度动态分配模型以优化成本</p>
+            
+            <div class="meta">赞 17 · 转 1 · 评 10 · 阅 5098</div>
+          </div>
+      </article>
+<article class="card" id="e25" data-cat="观点" data-imp="3">
+        <header><span class="rank">25</span>
+          <h2><a class="anchor" href="#e25">DeepMind 发布播客，探讨 AGI 经济扩散对经济增长和劳动力市场的影响。</a></h2></header>
+        <div class="tags"><span class="cat">观点</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/GoogleDeepMind/status/2128562410038399436" target="_blank">@googledeepmind</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-04 02:49</span></div>
+            <p class="zh">AI 有潜力加速经济增长，但其对 GDP 的广泛影响仍不确定。在我们的播客中，AGI 经济学主管和 DeepMind 研究所作者 @alexolegimas 探讨了新技术开始在经济体中扩散时会发生什么。</p>
+            <p class="sum">DeepMind 发布播客，探讨 AGI 经济扩散对经济增长和劳动力市场的影响。</p>
+            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128562410038399436/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="meta">赞 17 · 转 1 · 评 2 · 阅 4455</div>
+          </div>
+      </article>
+<article class="card" id="e26" data-cat="产品" data-imp="3">
+        <header><span class="rank">26</span>
+          <h2><a class="anchor" href="#e26">Octen Search 在 AA 搜索基准测试中以 86 分位居榜首。</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/ArtificialAnlys/status/2128667649391611940" target="_blank">@artificialanlys</a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-04 09:48</span></div>
+            <p class="zh">Octen Search (premier, dynamic) 在 Artificial Analysis 搜索指数上以 86 分位列第一
+
+我们在 Stirrup agent 测试框架中测试了 @OctenAI 的新 Search Premier 端点，使用 Octen Search 作为其 web_search 工具完成了 1700 个搜索任务。
+
+Octen Search (premier, dynamic) 得分 86，每次搜索耗时约 0.58 秒；Octen Search (fast, dynamic) 得分 82，每次搜索耗时约 0.17 秒。
+
+Octen Search (premier, dynamic) 的关键基准测试结</p>
+            <p class="sum">Octen Search 在 AA 搜索基准测试中以 86 分位居榜首。</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128667649391611940/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128667649391611940/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128667649391611940/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 6 · 转 0 · 评 2 · 阅 1708</div>
+          </div>
+      </article>
+<article class="card" id="e27" data-cat="研究" data-imp="3">
+        <header><span class="rank">27</span>
+          <h2><a class="anchor" href="#e27">AA-Video-Editing 基准更新至v1.2，Wan 3.0 以40 Elo 领先。</a></h2></header>
+        <div class="tags"><span class="cat">研究</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/ArtificialAnlys/status/2128653360329093465" target="_blank">@artificialanlys</a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-04 08:51</span></div>
+            <p class="zh">我们已更新 AA-Video-Editing（带音频的视频编辑模型基准测试）至 v1.2。此次更新新增了 89 个更难的编辑提示，旨在区分当前前沿模型的表现。
+
+该基准测试基于 217 个源片段上来自私密评估员的超过 129,000 次人类偏好投票。仅有 5% 的提示在公开竞技场可用，确保评估对公开数据集污染具有抵抗力。
+
+Wan 3.0 领先 40 Elo，并且是唯一在所有能力组前三中的模型</p>
+            <p class="sum">AA-Video-Editing 基准更新至v1.2，Wan 3.0 以40 Elo 领先。</p>
+            
+            <div class="meta">赞 3 · 转 0 · 评 2 · 阅 1235</div>
+          </div>
+      </article>
+<article class="card" id="e28" data-cat="产品" data-imp="3">
+        <header><span class="rank">28</span>
+          <h2><a class="anchor" href="#e28">Mistral 展示 Vibe 模型在 Crashtral 碰撞测试工作流中的 3D 分析与优化应用</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/MistralAI/status/2128797376907206781" target="_blank">@mistralai</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-04 18:23</span></div>
+            <p class="zh">Mistral Crash Dynamics (Crashtral)，在现有工程工作流程中。原始设计在前部框架中存在缺陷。所以我们问 Vibe：“碰撞测试我的定制皮卡原型。”它运行了碰撞测试，并回答了可打开3D模型的链接。我们隔离了前部轨道并设置探针读取应力。Vibe 识别出缺陷并提出了加固建议。</p>
+            <p class="sum">Mistral 展示 Vibe 模型在 Crashtral 碰撞测试工作流中的 3D 分析与优化应用</p>
+            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128797376907206781/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="meta">赞 2 · 转 0 · 评 0 · 阅 551</div>
+          </div>
+      </article>
+<article class="card" id="e29" data-cat="产品" data-imp="3">
+        <header><span class="rank">29</span>
+          <h2><a class="anchor" href="#e29">Claude 个人理财功能向全美 Pro/Max/Ultra 订阅用户全面推出 Beta 版</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/claudeai/status/2128554320027066723" target="_blank">@claudeai</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-04 02:17</span></div>
+            <p class="zh">Claude 中的个人理财功能现已向 100% 的美国 Pro、Max 和 Ultra 用户推出 Beta 版。</p>
+            <p class="sum">Claude 个人理财功能向全美 Pro/Max/Ultra 订阅用户全面推出 Beta 版</p>
+            
+            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 16</div>
+          </div>
+      </article>
+<article class="card" id="e30" data-cat="产品" data-imp="3">
+        <header><span class="rank">30</span>
+          <h2><a class="anchor" href="#e30">OpenAI 宣布 12 月 10 日在旧金山举办 ChatGPT 插件黑客马拉松，提供 10 万美元 API 额度奖励</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/OpenAIDevs/status/2128613836022526291" target="_blank">@openaidevs</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-04 06:14</span></div>
+            <p class="zh">你会为你的社区在 ChatGPT 里构建什么？ 来参加 12 月 10 日在旧金山举行的“为 @ChatGPT 而建”黑客马拉松，与我们一起构建插件或插件扩展，并有机会竞争 10 万美元的 OpenAI API 额度。</p>
+            <p class="sum">OpenAI 宣布 12 月 10 日在旧金山举办 ChatGPT 插件黑客马拉松，提供 10 万美元 API 额度奖励</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128613836022526291/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128613836022526291/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128613836022526291/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 0 · 转 0 · 评 1 · 阅 -</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/OpenAIDevs/status/2128613848714563879" target="_blank">@openaidevs</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-04 06:14</span></div>
+            <p class="zh">@cerebral_valley 申请你的位置，加入插件团队并与 @cerebral_valley 一起参加构建活动：https://cerebralvalley.ai/e/openai-built-for-chatgpt-sf-hackathon</p>
+            <p class="sum">OpenAI 开发者推广 Cerebral Valley 举办的 ChatGPT 插件构建活动链接</p>
+            
+            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e31" data-cat="发布" data-imp="3">
+        <header><span class="rank">31</span>
+          <h2><a class="anchor" href="#e31">Artificial Analysis 开源 Tokedex 路由网关，支持多模型统一接口调用。</a></h2></header>
+        <div class="tags"><span class="cat">发布</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/ArtificialAnlys/status/2128526332221075716" target="_blank">@artificialanlys</a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-04 00:26</span></div>
+            <p class="zh">宣布推出 Tokedex：Artificial Analysis 的开源路由器和令牌管理网关。Tokedex 封装了我们在对每个模型和推理提供商进行基准测试过程中学到的经验。它是开源的，因此你的数据仍属于你。Tokedex 的差异化特性：🧩 一个接口使用任何模型在任何 agent 中：使用 ChatCompletions、Responses 或 Anthropic 的 Messages API 配合任何模型。使用你的 agent，无论是自定义 agent 还是 Claude Code，都可以配合任何模型。你现在可以使用 GPT-6.2 Astra 或 Gemini 4 Neo</p>
+            <p class="sum">Artificial Analysis 开源 Tokedex 路由网关，支持多模型统一接口调用。</p>
+            
+            <div class="meta">赞 0 · 转 0 · 评 1 · 阅 -</div>
+          </div>
+      </article>
+    <footer>由 ai-daily-xmon 自动生成 · 图片来源 X，已归档至 Cloudflare R2</footer>
+  </main>
+</div>
+<a class="backtop" href="#" title="回到顶部">↑</a>
+<div id="lb"><span class="close" title="关闭 (Esc)">×</span><span class="nav prev" title="上一张 (←)">‹</span><img id="lbimg" alt=""><span class="nav next" title="下一张 (→)">›</span><div class="cnt" id="lbcnt"></div></div>
+<script>
+(function(){
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('.card');
+  var tocItems = document.querySelectorAll('.toc-item');
+  var tocGroups = document.querySelectorAll('.toc-group');
+  function apply(cat){
+    cards.forEach(function(c){ c.classList.toggle('hide', cat!=='__all' && c.dataset.cat!==cat); });
+    tocItems.forEach(function(t){ t.style.display = (cat==='__all'||t.dataset.cat===cat)?'':'none'; });
+    tocGroups.forEach(function(g){ g.style.display = (cat==='__all'||g.dataset.cat===cat)?'':'none'; });
+    chips.forEach(function(b){ b.classList.toggle('on', b.dataset.cat===cat); });
+  }
+  chips.forEach(function(b){ b.addEventListener('click', function(){ apply(b.dataset.cat); }); });
+
+  var obs = new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if(en.isIntersecting){
+        tocItems.forEach(function(t){ t.classList.toggle('on', t.getAttribute('href')==='#'+en.target.id); });
+      }
+    });
+  }, {rootMargin:'-80px 0px -70% 0px'});
+  cards.forEach(function(c){ obs.observe(c); });
+
+  // ---- 站内灯箱 ----
+  var links = Array.prototype.slice.call(document.querySelectorAll('a.lb'));
+  var lb = document.getElementById('lb');
+  var lbimg = document.getElementById('lbimg');
+  var lbcnt = document.getElementById('lbcnt');
+  var cur = 0;
+  function show(i){
+    if(!links.length) return;
+    cur = (i + links.length) % links.length;
+    lbimg.src = links[cur].getAttribute('data-src') || links[cur].href;
+    lbcnt.textContent = (cur+1) + ' / ' + links.length;
+    lb.classList.add('on');
+    document.body.style.overflow = 'hidden';
+  }
+  function hide(){
+    lb.classList.remove('on');
+    lbimg.src = '';
+    document.body.style.overflow = '';
+  }
+  links.forEach(function(a, i){
+    a.addEventListener('click', function(e){ e.preventDefault(); show(i); });
+  });
+  lb.querySelector('.close').addEventListener('click', hide);
+  lb.querySelector('.prev').addEventListener('click', function(e){ e.stopPropagation(); show(cur-1); });
+  lb.querySelector('.next').addEventListener('click', function(e){ e.stopPropagation(); show(cur+1); });
+  lb.addEventListener('click', function(e){ if(e.target === lb) hide(); });
+  document.addEventListener('keydown', function(e){
+    if(!lb.classList.contains('on')) return;
+    if(e.key === 'Escape') hide();
+    else if(e.key === 'ArrowLeft') show(cur-1);
+    else if(e.key === 'ArrowRight') show(cur+1);
+  });
+})();
+</script>
+</html>
