@@ -1,0 +1,21 @@
+name = "ai-xmon-b"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+# 第二个 Cloudflare 账号（08b0f0e0-...），只负责 B/C 档账号（202 个），3 个分片。
+# 目的：把采集负载和 D1 读写额度分散到两个账号，总读取额度 5M → 10M 行/天。
+[triggers]
+crons = ["* * * * *"]
+
+[observability]
+enabled = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ai-xmon-b"
+database_id = "f29cb8d9-a98b-4a4d-957a-fc9ee9b333de"
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "ai-xmon-media-b"

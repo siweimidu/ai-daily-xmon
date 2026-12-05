@@ -4,6 +4,8 @@
 import fs from "node:fs";
 
 const SHARDS = Number(process.env.SHARDS || 5);
+const TIERS = (process.env.TIERS || 'S,A,B,C').split(',').map((t) => t.trim());
+const OUT = process.env.OUT || 'worker/seed-accounts.sql';
 const cfg = JSON.parse(fs.readFileSync("config/accounts.json", "utf8"));
 
 const INTERVAL = { S: 1, A: 3, B: 6, C: 15 };
@@ -15,7 +17,7 @@ let skipped = 0;
 
 for (const [tier, handles] of Object.entries(cfg)) {
   if (tier.startsWith("_")) continue;
-  if (!["S", "A", "B", "C"].includes(tier)) continue;
+  if (!TIERS.includes(tier)) continue;
   for (const raw of handles) {
     const handle = String(raw).trim();
     if (!HANDLE_RE.test(handle)) {
@@ -59,9 +61,9 @@ ${lines.join("\n")}
 -- 实测每次执行要读 87 万行，Deploy 工作流一天跑十几次直接把 D1 免费额度（500万行/天）打爆。
 -- 换名单后的清理已挪到 worker/cleanup-accounts.sql，只在需要时手动执行一次。
 `;
-fs.writeFileSync("worker/seed-accounts.sql", sql);
+fs.writeFileSync(OUT, sql);
 
-// 一次性清理脚本（不参与自动部署）
+// 一次性清理脚本（不参与自动部署，只在主库生成时写）\nif (process.env.NO_CLEANUP !== "1") {
 fs.writeFileSync(
   "worker/cleanup-accounts.sql",
   `-- 手动执行：换名单后清理已移除账号的推文
@@ -84,7 +86,7 @@ for (const a of list) {
   tierByShard[s] ??= { S: 0, A: 0, B: 0, C: 0 };
   tierByShard[s][a.tier]++;
 }
-console.log(`写入 worker/seed-accounts.sql：${lines.length} 个账号（跳过非法 ${skipped}）`);
+console.log(`写入 ${OUT}：${lines.length} 个账号（跳过非法 ${skipped}）`);
 console.log("分片账号数：" + Object.entries(byShard).map(([k, v]) => `shard${k}=${v}`).join(" "));
 console.log("分片每分钟负载：" + loads.map((l, i) => `shard${i}=${l.toFixed(1)}`).join(" "));
 console.log("分片档位分布：" + Object.entries(tierByShard).map(([k, v]) => `shard${k}[S${v.S}/A${v.A}/B${v.B}/C${v.C}]`).join(" "));

@@ -36,6 +36,10 @@ jobs:
           CF_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CF_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CF_D1_DATABASE_ID: ${{ secrets.CF_D1_DATABASE_ID }}
+          # 第二个 Cloudflare 账号（B/C 档账号的库），两个库合并出报
+          CF_API_TOKEN_B: ${{ secrets.CF_API_TOKEN_B }}
+          CF_ACCOUNT_ID_B: ${{ secrets.CF_ACCOUNT_ID_B }}
+          CF_D1_DATABASE_ID_B: ${{ secrets.CF_D1_DATABASE_ID_B }}
           LLM_POOL_JSON: ${{ secrets.LLM_POOL_JSON }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}

@@ -41,6 +41,8 @@ CREATE TABLE IF NOT EXISTS tweets (
   discovered_at INTEGER NOT NULL,
   source        TEXT NOT NULL,             -- fxtwitter / syndication
   keyword_hit   INTEGER NOT NULL DEFAULT 0,
+  zh            TEXT,                      -- 中文译文（官方号 / 日报候选才有）
+  alerted       INTEGER NOT NULL DEFAULT 0,-- 是否已推过快讯 issue
   ai_score      REAL,
   archived      INTEGER NOT NULL DEFAULT 0,-- 媒体是否已全量归档
   report_batch  TEXT                       -- 入报批次（YYYY-MM-DD），NULL=未入报
@@ -49,6 +51,7 @@ CREATE TABLE IF NOT EXISTS tweets (
 CREATE INDEX IF NOT EXISTS idx_tweets_created ON tweets(created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_tweets_batch   ON tweets(report_batch, created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_tweets_handle  ON tweets(handle, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_tweets_alerted ON tweets(alerted, created_at DESC);
 
 CREATE TABLE IF NOT EXISTS media_pending (
   id         INTEGER PRIMARY KEY AUTOINCREMENT,

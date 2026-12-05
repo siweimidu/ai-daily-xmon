@@ -65,16 +65,50 @@ async function d1Query(sql, params = []) {
   return j.result?.[0]?.results ?? [];
 }
 
+/** 第二个 Cloudflare 账号的 D1（B/C 档账号）。没配就返回 null，退回单库模式。 */
+function hasSecondary() {
+  return !!(process.env.CF_ACCOUNT_ID_B && process.env.CF_D1_DATABASE_ID_B && process.env.CF_API_TOKEN_B);
+}
+
+async function d1QueryB(sql, params = []) {
+  const { CF_API_TOKEN_B, CF_ACCOUNT_ID_B, CF_D1_DATABASE_ID_B } = process.env;
+  const url = `https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT_ID_B}/d1/database/${CF_D1_DATABASE_ID_B}/query`;
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${CF_API_TOKEN_B}`, "content-type": "application/json" },
+    body: JSON.stringify({ sql, params }),
+  });
+  const j = await res.json();
+  if (!j.success) throw new Error("D1-B 查询失败: " + JSON.stringify(j.errors ?? j));
+  return j.result?.[0]?.results ?? [];
+}
+
 async function loadRemote([start, end]) {
-  return d1Query(
-    `SELECT t.id, t.handle, t.author_handle, t.author_name, t.created_at, t.text, t.url, t.lang,
+  const SQL = `SELECT t.id, t.handle, t.author_handle, t.author_name, t.created_at, t.text, t.url, t.lang,
             t.is_retweet, t.is_quote, t.is_reply, t.quoted_json, t.media_json,
-            t.metrics_json, t.keyword_hit, a.tier
-       FROM tweets t LEFT JOIN accounts a ON LOWER(a.handle) = t.handle
+            t.metrics_json, t.keyword_hit, t.zh, a.tier
+       FROM tweets t LEFT JOIN accounts a ON a.handle = t.handle
       WHERE t.created_at >= ? AND t.created_at < ?
-      ORDER BY t.created_at DESC`,
-    [start, end]
-  );
+      ORDER BY t.created_at DESC`;
+
+  const [a, b] = await Promise.all([
+    d1Query(SQL, [start, end]),
+    hasSecondary() ? d1QueryB(SQL, [start, end]) : Promise.resolve([]),
+  ]);
+
+  if (!b.length) return a;
+
+  // 两个账号的库合并去重（同一推文可能两边都抓到）
+  const seen = new Set();
+  const merged = [];
+  for (const r of [...a, ...b]) {
+    if (seen.has(r.id)) continue;
+    seen.add(r.id);
+    merged.push(r);
+  }
+  merged.sort((x, y) => y.created_at - x.created_at);
+  console.log(`双库合并：A 库 ${a.length} 条 + B 库 ${b.length} 条 → 去重后 ${merged.length} 条`);
+  return merged;
 }
 
 async function loadLocal([start, end]) {
