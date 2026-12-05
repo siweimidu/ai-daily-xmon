@@ -1,4 +1,4 @@
-name: daily-report
+﻿name: daily-report
 
 on:
   schedule:
@@ -29,46 +29,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-
-      # B 站置顶评论：抓取 → 匹配 X 原文 → 生成 bili-<date>.json 供日报合并
-      # Cookie 失效会自动降级匿名模式；两者都失败时 continue-on-error 保证日报仍能出。
-      - name: 抓取 B 站置顶评论
-        continue-on-error: true
-        env:
-          BILI_COOKIE: ${{ secrets.BILI_COOKIE }}
-          CF_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CF_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          CF_D1_DATABASE_ID: ${{ secrets.CF_D1_DATABASE_ID }}
-          CF_API_TOKEN_B: ${{ secrets.CF_API_TOKEN_B }}
-          CF_ACCOUNT_ID_B: ${{ secrets.CF_ACCOUNT_ID_B }}
-          CF_D1_DATABASE_ID_B: ${{ secrets.CF_D1_DATABASE_ID_B }}
-          REPORT_DATE: ${{ github.event.inputs.date }}
-        run: |
-          node scripts/bili-run.mjs || echo "::warning::B站置顶评论抓取失败，继续出报"
-          node scripts/bili-pins.mjs || echo "::warning::B站清单匹配失败，继续出报"
-
-      - name: B站 Cookie 失效时开 issue
-        if: always()
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          S="skills/bili-pins/out/_status.json"
-          [ -f "$S" ] || exit 0
-          if grep -q '"action": "need_cookie_refresh"' "$S"; then
-            gh issue create --repo "$GITHUB_REPOSITORY" \
-              --title "B站 Cookie 可能已失效 $(date -u +%F)" \
-              --label incident \
-              --body "B站置顶评论抓取在 Cookie 模式和匿名模式下都没拿到内容。
-
-          **处理方式**：重新扫码登录生成新的 \`.cookie/cookies.json\`，然后更新 GitHub Secret \`BILI_COOKIE\`。
-
-          状态文件内容：
-          \`\`\`json
-          $(cat "$S")
-          \`\`\`"
-          fi
-
 
       - name: 生成日报素材
         env:

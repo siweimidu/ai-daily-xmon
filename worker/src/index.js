@@ -106,12 +106,20 @@ async function runOnce(env, startedAt, overrides = {}) {
     logs.push(`fatal: ${e.message}`);
   }
 
-  // 每天 01:00 UTC（09:00 CST）主动派发 GitHub 的日报工作流。
-  // 选 09:00 CST 是因为 Cloudflare D1 的每日额度在 UTC 00:00 重置，
-  // 早于这个点跑会读到「额度已用完」的库（实测 06:30 跑会失败）。
+  // 定时派发 GitHub 工作流（GitHub 自带 schedule 在本仓库从不触发，只能靠 Worker 的 cron）。
+  //   01:00 UTC = 09:00 CST → 日报（必须晚于 D1 额度重置）
+  //   02:00 UTC = 10:00 CST → B 站置顶评论（第一次）
+  //   08:00 UTC = 16:00 CST → B 站置顶评论（第二次）
   if (role !== "media" && Number(env.SHARD || 0) === 0 && env.GH_DISPATCH_TOKEN && env.GH_REPO) {
     const dt = new Date(startedAt * 1000);
-    if (dt.getUTCHours() === 1 && dt.getUTCMinutes() === 0) {
+    const h = dt.getUTCHours();
+    const m = dt.getUTCMinutes();
+    const jobs = [];
+    if (m === 0) {
+      if (h === 1) jobs.push("daily-report");
+      if (h === 2 || h === 8) jobs.push("bili-pins");
+    }
+    for (const ev of jobs) {
       try {
         const r = await fetch(`https://api.github.com/repos/${env.GH_REPO}/dispatches`, {
           method: "POST",
@@ -121,11 +129,11 @@ async function runOnce(env, startedAt, overrides = {}) {
             "User-Agent": "ai-xmon-worker",
             "content-type": "application/json",
           },
-          body: JSON.stringify({ event_type: "daily-report" }),
+          body: JSON.stringify({ event_type: ev }),
         });
-        logs.push(`github dispatch: ${r.status}`);
+        logs.push(`github dispatch ${ev}: ${r.status}`);
       } catch (e) {
-        logs.push(`github dispatch failed: ${e.message}`);
+        logs.push(`github dispatch ${ev} failed: ${e.message}`);
       }
     }
   }
