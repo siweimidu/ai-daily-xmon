@@ -1,0 +1,41 @@
+// 推特翻译：只翻官方账号的推文（每天十几条，token 很省），结果存 D1 复用。
+// 用的是 Agnes（实测从 Cloudflare 出去可达，且便宜）。
+
+const SYS = `你是翻译。把用户给的英文推文翻译成简体中文。
+要求：
+- 保留专有名词原文（公司名、模型名、论文名、人名、@handle 都不翻）
+- 保留换行和 emoji
+- 口语化，不要书面腔
+- 只输出译文，不要任何解释、不要加引号`;
+
+/** 单条翻译，失败返回 null（不影响采集） */
+export async function translateText(env, text, { fetchImpl = globalThis.fetch } = {}) {
+  if (!env.LLM_KEY || !env.LLM_BASE || !env.LLM_MODEL) return null;
+  const t = String(text || "").trim();
+  if (!t) return null;
+  // 已经基本是中文就不翻
+  const cn = (t.match(/[\u4e00-\u9fa5]/g) || []).length;
+  if (cn > t.length * 0.25) return t;
+
+  try {
+    const res = await fetchImpl(`${env.LLM_BASE.replace(/\/$/, "")}/chat/completions`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${env.LLM_KEY}`, "content-type": "application/json" },
+      body: JSON.stringify({
+        model: env.LLM_MODEL,
+        messages: [
+          { role: "system", content: SYS },
+          { role: "user", content: t.slice(0, 1500) },
+        ],
+        temperature: 0.3,
+        max_tokens: 800,
+      }),
+    });
+    if (!res.ok) return null;
+    const j = await res.json();
+    const out = j.choices?.[0]?.message?.content;
+    return out ? String(out).trim() : null;
+  } catch {
+    return null;
+  }
+}

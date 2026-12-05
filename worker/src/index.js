@@ -26,6 +26,7 @@ function toLiveItem(r, official) {
     monitored: r.handle,
     name: r.author_name,
     text: r.text,
+    zh: r.zh || null,
     created_at: r.created_at,
     url: r.url,
     official: !!official,

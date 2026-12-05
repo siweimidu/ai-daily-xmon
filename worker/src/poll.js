@@ -1,7 +1,8 @@
-﻿// 分片轮询编排：不碰 env / D1 / R2，只依赖注入进来的 store / sources，方便本地干跑验证。
+// 分片轮询编排：不碰 env / D1 / R2，只依赖注入进来的 store / sources，方便本地干跑验证。
 
 import { normalizeStatus, matchKeywords } from "./normalize.js";
-import { shouldAlert, dispatchFlash } from "./alerts.js";
+import { shouldAlert, dispatchFlash, ALERT_HANDLES } from "./alerts.js";
+import { translateText } from "./translate.js";
 
 /** 分级轮询间隔（分钟）。355 账号按这个配比算出约 105 次/分钟，5 分片 × 24 预算 = 120，余量 1.14x。 */
 export const TIER_INTERVAL_MIN = { S: 1, A: 3, B: 6, C: 15 };
@@ -130,6 +131,21 @@ export async function runShard({
 
     const inserted = await store.saveTweets(rows);
     if (mediaRows.length) await store.enqueueMedia(mediaRows);
+
+    // 官方号新推文顺手翻成中文（每天十几条，token 很省），存库供 /live 和 /raw 复用
+    if (envRef?.LLM_KEY) {
+      const ids = rows.filter((r) => ALERT_HANDLES.has(String(r.handle).toLowerCase())).map((r) => r.id);
+      if (ids.length) {
+        const todo = await store.getUntranslated(ids, 2);
+        for (const t of todo) {
+          const zh = await translateText(envRef, t.text);
+          if (zh) {
+            await store.setZh(t.id, zh);
+            log(`zh @${t.handle}`);
+          }
+        }
+      }
+    }
 
     // 即时快讯：官方号发布 → 建 GitHub Issue（GitHub 负责推送通知）
     const alertIds = rows.filter((r) => shouldAlert(r)).map((r) => r.id);

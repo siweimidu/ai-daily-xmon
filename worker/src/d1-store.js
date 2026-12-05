@@ -236,7 +236,7 @@ export class D1Store {
     const { results } = await this.db
       .prepare(
         `SELECT id, handle, author_handle, author_name, text, created_at, url,
-                media_json, metrics_json, has_media, is_retweet, is_quote, quoted_json, keyword_hit
+                media_json, metrics_json, has_media, is_retweet, is_quote, quoted_json, keyword_hit, zh
            FROM tweets
           WHERE created_at > ?
           ORDER BY created_at DESC
@@ -262,7 +262,7 @@ export class D1Store {
 
     const rows = await this.db
       .prepare(
-        `SELECT id, handle, author_handle, text, created_at, url, media_json, keyword_hit,
+        `SELECT id, handle, author_handle, text, created_at, url, media_json, keyword_hit, zh,
                 has_media, is_retweet, is_reply, is_quote
            FROM tweets WHERE ${cond}
           ORDER BY created_at DESC
@@ -272,6 +272,21 @@ export class D1Store {
       .all();
 
     return { total, rows: rows.results ?? [] };
+  }
+
+  /** 取本批里还没翻译的推文（只翻官方号，控制 token） */
+  async getUntranslated(ids, limit = 3) {
+    if (!ids.length) return [];
+    const ph = ids.map(() => "?").join(",");
+    const { results } = await this.db
+      .prepare(`SELECT id, handle, text FROM tweets WHERE id IN (${ph}) AND zh IS NULL LIMIT ?`)
+      .bind(...ids, limit)
+      .all();
+    return results ?? [];
+  }
+
+  async setZh(id, zh) {
+    await this.db.prepare(`UPDATE tweets SET zh = ? WHERE id = ?`).bind(zh, id).run();
   }
 
   /** 删除 N 秒前的运行记录（走 idx_runs_started，成本低） */

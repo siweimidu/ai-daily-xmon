@@ -18,6 +18,20 @@ let GH_TOKEN = process.env.GH_DISPATCH_TOKEN || "";
 if (!GH_TOKEN && fs.existsSync(".gh-token")) GH_TOKEN = fs.readFileSync(".gh-token", "utf8").trim();
 const GH_REPO = process.env.GH_REPO || "siweimidu/ai-daily-xmon";
 
+// 翻译用 LLM：从本地密钥池文件读，不写进仓库（仓库是公开的）
+let LLM_KEY = process.env.LLM_KEY || "";
+let LLM_BASE = process.env.LLM_BASE || "";
+let LLM_MODEL = process.env.LLM_MODEL || "";
+if (!LLM_KEY) {
+  try {
+    const pool = JSON.parse(fs.readFileSync(".llm-pool-final.json", "utf8"));
+    const p = pool.find((x) => x.group === "agnes") || pool[0];
+    if (p) { LLM_KEY = p.key; LLM_BASE = p.base; LLM_MODEL = p.model; }
+  } catch {}
+}
+if (LLM_KEY) console.log(`翻译模型: ${LLM_MODEL} @ ${LLM_BASE}`);
+else console.warn("⚠ 没有 LLM_KEY，Worker 不会翻译推文");
+
 // 关键词列表：从 config/rules.json 读，传给 Worker（之前漏了，导致 keyword_hit 永远是 0）
 let KEYWORDS = "";
 try {
@@ -50,6 +64,7 @@ for (let i = 0; i < SHARDS; i++) {
       ...(GH_TOKEN ? [`GH_DISPATCH_TOKEN:${GH_TOKEN}`] : []),
       `GH_REPO:${GH_REPO}`,
       ...(KEYWORDS ? [`KEYWORDS:${KEYWORDS}`] : []),
+      ...(LLM_KEY ? [`LLM_KEY:${LLM_KEY}`, `LLM_BASE:${LLM_BASE}`, `LLM_MODEL:${LLM_MODEL}`] : []),
     ],
   });
 }

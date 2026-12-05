@@ -988,7 +988,8 @@ console.log(`取回 ${rows.length} 条推文`);
 const filteredAll = prefilter(rows);
 // 按「档位 + 互动 + 关键词命中数」排序后取前 N 条喂给模型。
 // 不设上限的话热门日能到 300+ 条，token 会翻几倍；180 条足够覆盖当天重点。
-const MAX_CANDIDATES = Number(process.env.MAX_CANDIDATES || 180);
+const MAX_CANDIDATES = Number(process.env.MAX_CANDIDATES || 100);
+const MAX_PER_HANDLE = Number(process.env.MAX_PER_HANDLE || 6);
 const tierRank = { S: 0, A: 1, B: 2, C: 3 };
 const kwCount = (r) => {
   const t = String(r.text || "").toLowerCase();
@@ -1000,12 +1001,23 @@ const eng = (r) => {
     return (m.likes ?? 0) + (m.reposts ?? 0) * 3;
   } catch { return 0; }
 };
-const filtered = filteredAll
-  .slice()
-  .sort((a, b) => (tierRank[a.tier] ?? 9) - (tierRank[b.tier] ?? 9) || kwCount(b) - kwCount(a) || eng(b) - eng(a))
-  .slice(0, MAX_CANDIDATES);
 
-console.log(`规则初筛保留 ${filteredAll.length} 条 → 按价值取前 ${filtered.length} 条送模型`);
+// 每个账号最多取 6 条：@marionawfal 一天 268 条、@rainmaker1973 137 条，
+// 不限制的话它们会占满候选池，既吃 token 又把真正重要的发布挤掉。
+const perHandle = new Map();
+const filtered = [];
+for (const r of filteredAll
+  .slice()
+  .sort((a, b) => (tierRank[a.tier] ?? 9) - (tierRank[b.tier] ?? 9) || kwCount(b) - kwCount(a) || eng(b) - eng(a))) {
+  const k = String(r.handle || "").toLowerCase();
+  const n = perHandle.get(k) ?? 0;
+  if (n >= MAX_PER_HANDLE) continue;
+  perHandle.set(k, n + 1);
+  filtered.push(r);
+  if (filtered.length >= MAX_CANDIDATES) break;
+}
+
+console.log(`规则初筛保留 ${filteredAll.length} 条 → 限每账号 ${MAX_PER_HANDLE} 条后取 ${filtered.length} 条送模型`);
 
 const enriched = NO_LLM
   ? filtered.map((r) => ({

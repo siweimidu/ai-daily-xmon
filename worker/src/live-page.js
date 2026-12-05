@@ -1,4 +1,4 @@
-﻿// 服务端渲染的实时快讯页（Worker 直接返回 HTML，不依赖前端 fetch / 跨域）
+// 服务端渲染的实时快讯页（Worker 直接返回 HTML，不依赖前端 fetch / 跨域）
 // 用 <meta http-equiv="refresh" content="60"> 每分钟自刷新，任何浏览器都能用。
 
 const esc = (s) =>
@@ -19,7 +19,7 @@ export function renderLivePage(items, { now = Math.floor(Date.now() / 1000), off
         <div class="head"><span class="who">@${esc(it.handle)}</span>
           ${it.official ? '<span class="badge">官方</span>' : ""}
           <span class="time">${cst(it.created_at)}</span></div>
-        <div class="txt">${esc(it.text)}</div>
+        ${it.zh ? `<div class="txt zh">${esc(it.zh)}</div><details class="orig"><summary>原文</summary><div class="txt">${esc(it.text)}</div></details>` : `<div class="txt">${esc(it.text)}</div>`}
         ${imgs ? `<div class="imgs">${imgs}</div>` : ""}
         <div class="meta"><a href="${esc(it.url)}" target="_blank" rel="noopener">原文 ↗</a>${it.likes ? `<span>♥ ${it.likes}</span>` : ""}</div>
       </article>`;
@@ -53,6 +53,10 @@ a{color:#2563eb;text-decoration:none}a:hover{text-decoration:underline}
 .badge{font-size:11px;padding:1px 7px;border-radius:999px;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0}
 .time{color:#6b7280;font-size:12px}
 .txt{white-space:pre-wrap;word-break:break-word;font-size:15px;margin:6px 0}
+.txt.zh{font-size:15.5px;color:#111827}
+.orig{margin:4px 0 0;font-size:13px}
+.orig summary{cursor:pointer;color:#6b7280;font-size:12px;outline:none}
+.orig .txt{color:#6b7280;font-size:13.5px;margin-top:6px;padding-left:10px;border-left:2px solid #e5e7eb}
 .imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0 4px}
 .imgs img{width:100%;height:150px;object-fit:cover;border-radius:10px;border:1px solid #e5e7eb;display:block}
 .meta{font-size:12px;color:#6b7280;margin-top:6px;display:flex;gap:12px;flex-wrap:wrap}

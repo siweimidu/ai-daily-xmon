@@ -35,7 +35,7 @@ export function renderRawPage({ date, page, pageSize, total, rows, filter, baseU
           <span class="t">${cst(r.created_at, true)}</span>
           <span class="flags">${flags(r)}</span>
         </div>
-        <div class="tx">${esc(String(r.text || "").slice(0, 400))}${String(r.text || "").length > 400 ? "…" : ""}</div>
+        ${r.zh ? `<div class="tx zh">${esc(r.zh)}</div><details class="orig"><summary>原文</summary><div class="tx">${esc(String(r.text || "").slice(0, 400))}</div></details>` : `<div class="tx">${esc(String(r.text || "").slice(0, 400))}${String(r.text || "").length > 400 ? "…" : ""}</div>`}
         ${thumb}
         <div class="l2"><a href="${esc(r.url)}" target="_blank">原文 ↗</a><span>id ${esc(r.id)}</span></div>
       </article>`;
@@ -79,6 +79,10 @@ a{color:#2563eb;text-decoration:none}a:hover{text-decoration:underline}
 .f.qt{background:#fae8ff;color:#86198f}.f.md{background:#dcfce7;color:#166534}
 .f.kw{background:#dbeafe;color:#1e40af}.f.of{background:#ffedd5;color:#9a3412}
 .tx{margin:6px 0 0;white-space:pre-wrap;word-break:break-word;font-size:14.5px}
+.tx.zh{font-size:15px;color:#111827}
+.orig{margin:3px 0 0}
+.orig summary{cursor:pointer;color:#6b7280;font-size:11.5px}
+.orig .tx{color:#6b7280;font-size:13px;padding-left:9px;border-left:2px solid #e5e7eb;margin-top:5px}
 .thumbs{display:flex;gap:6px;margin-top:8px}
 .thumbs img{width:96px;height:96px;object-fit:cover;border-radius:8px;border:1px solid #e5e7eb}
 .l2{margin-top:7px;font-size:11.5px;color:#9ca3af;display:flex;gap:14px}
