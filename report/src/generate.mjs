@@ -1,4 +1,4 @@
-// 每日 AI 日报生成：D1 取当日推文 → 规则初筛 → LLM 翻译/摘要/评分/聚类 → 跨期去重 → JSON + Markdown
+﻿// 每日 AI 日报生成：D1 取当日推文 → 规则初筛 → LLM 翻译/摘要/评分/聚类 → 跨期去重 → JSON + Markdown
 // 用法：
 //   node report/src/generate.mjs --date 2026-12-03
 //   node report/src/generate.mjs --local --no-llm     # 用本地 .local-run/state.json，不调模型
@@ -727,90 +727,23 @@ ${list}`;
 
 // ---------- RSS ----------
 /** B 站置顶评论单独成页（不混进主日报） */
+/** B 站快讯页：直接复用日报的卡片渲染（同一套贴文样式），只是换个标题/导航 */
 function renderBiliHtml(report, items) {
-  const groups = new Map();
-  for (const it of items) {
-    const c = it.company || "其他";
-    if (!groups.has(c)) groups.set(c, []);
-    groups.get(c).push(it);
-  }
-
-  const sections = [...groups.entries()]
-    .map(([company, list]) => {
-      const rows = list
-        .map((e) => {
-          const s = e.sources?.[0] || {};
-          const imgs = (s.media || []).filter((m) => m.kind === "image").slice(0, 2);
-          const thumb = imgs.length
-            ? `<div class="imgs">${imgs.map((m) => `<a class="lb" href="${proxyImg(m.src_url)}" data-src="${proxyImg(m.src_url)}"><img loading="lazy" src="${proxyImg(m.src_url)}" alt=""></a>`).join("")}</div>`
-            : "";
-          const link = s.url ? `<a class="src" href="${esc(s.url)}" target="_blank">@${esc(s.handle)} ↗</a>` : `<span class="src">B站置顶评论</span>`;
-          // 匹配到的推文：把原文和中文译文都放出来（用户要求"有具体贴文的，肯定要放上贴文"）
-          const quote = s.tweet_text
-            ? `<div class="quote"><div class="qhead">原文 · @${esc(s.handle)}</div><div class="qbody">${esc(s.tweet_text)}</div>${
-                s.tweet_zh && s.tweet_zh !== e.title_zh ? `<div class="qzh">${esc(s.tweet_zh)}</div>` : ""
-              }</div>`
-            : "";
-          return `<li class="item"><div class="tx">${esc(e.title_zh)}</div>${quote}${thumb}<div class="meta">${link}</div></li>`;
-        })
-        .join("");
-      return `<section class="grp"><h2>${esc(company)}</h2><ul>${rows}</ul></section>`;
-    })
-    .join("");
-
-  return `<!doctype html><html lang="zh-CN"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>B站快讯 · ${esc(report.date)}</title>
-<link rel="alternate" type="application/rss+xml" title="AI 日报 RSS" href="./feed.xml">
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#f6f7f9;color:#16181d;font:16px/1.7 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
-a{color:#2563eb;text-decoration:none}a:hover{text-decoration:underline}
-.nav4{position:sticky;top:0;z-index:60;background:#fff;border-bottom:1px solid #e5e7eb}
-.nav4-in{max-width:900px;margin:0 auto;padding:0 20px;display:flex;gap:4px;align-items:center;overflow-x:auto}
-.nav4 .n{padding:11px 14px;font-size:14px;color:#4b5563;white-space:nowrap;border-bottom:2px solid transparent}
-.nav4 .n.on{color:#2563eb;border-bottom-color:#2563eb;font-weight:600}
-.nav4 .arc{margin-left:auto;font-size:12.5px;color:#9ca3af;padding:11px 6px}
-.wrap{max-width:900px;margin:0 auto;padding:24px 20px 90px}
-h1{font-size:24px;margin:0 0 6px}
-.sub{color:#6b7280;font-size:13.5px;margin:0 0 26px}
-.grp{margin:0 0 26px}
-.grp h2{font-size:16px;margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid #e5e7eb}
-.grp ul{list-style:none;padding:0;margin:0}
-.item{background:#fff;border:1px solid #e5e7eb;border-radius:11px;padding:12px 15px;margin:0 0 9px}
-.tx{font-size:15px;line-height:1.65}
-.imgs{display:flex;gap:7px;margin-top:8px}
-.imgs img{width:110px;height:110px;object-fit:cover;border-radius:8px;border:1px solid #e5e7eb;cursor:zoom-in}
-.meta{margin-top:6px;font-size:12px}
-.src{color:#6b7280}
-.quote{margin:9px 0 0;padding:9px 12px;background:#f8fafc;border-left:3px solid #cbd5e1;border-radius:6px}
-.qhead{font-size:11.5px;color:#94a3b8;margin-bottom:4px}
-.qbody{font-size:13.5px;color:#475569;white-space:pre-wrap;word-break:break-word}
-.qzh{font-size:13.5px;color:#1f2937;margin-top:6px;padding-top:6px;border-top:1px dashed #e2e8f0;white-space:pre-wrap;word-break:break-word}
-#lb{position:fixed;inset:0;background:rgba(10,12,16,.93);display:none;align-items:center;justify-content:center;z-index:999;padding:24px}
-#lb.on{display:flex}#lb img{max-width:94vw;max-height:88vh;object-fit:contain;border-radius:8px}
-#lb .close{position:absolute;top:14px;right:22px;color:#fff;font-size:36px;cursor:pointer}
-</style>
-<nav class="nav4"><div class="nav4-in">
-  <a class="n" href="./">今天的日报</a>
-  <a class="n" href="./live.html">实时快讯</a>
-  <a class="n" href="./raw.html">原始推文</a>
-  <a class="n" href="./zh.html">只看中文</a>
-  <a class="n on" href="./bili.html">B站快讯</a>
-  <a class="arc" href="./archive.html">历史日报 →</a>
-</div></nav>
-<div class="wrap">
-  <h1>B站快讯 · ${esc(report.date)}</h1>
-  <p class="sub">来源：${items.length} 条 B 站 AI 日报类 UP 主当天视频的置顶评论 · 已与 X 原文交叉核对 · 与日报分开呈现</p>
-  ${sections}
-</div>
-<div id="lb"><span class="close">×</span><img id="lbimg" alt=""></div>
-<script>
-document.addEventListener("click",function(e){
-  if(e.target.tagName==="IMG"&&e.target.dataset.src){document.getElementById("lbimg").src=e.target.dataset.src;document.getElementById("lb").classList.add("on");}
-  if(e.target.closest && e.target.closest("#lb")){document.getElementById("lb").classList.remove("on");document.getElementById("lbimg").src="";}
-});
-</script></html>`;
+  const biliReport = {
+    ...report,
+    events: items,
+    digest: "",
+    stats: { ...report.stats, events: items.length },
+  };
+  return renderHtml(biliReport, {
+    nav: "bili",
+    brand: "B站快讯",
+    title: `B站快讯 · ${report.date}`,
+    sub: `来源：${items.length} 条 B 站 AI 日报类 UP 主当天视频的置顶评论 · 已与 X 原文交叉核对 · 与日报同样的贴文卡片`,
+    noDigest: true,
+    noStats: true,
+    statsText: `${items.length} 条 B 站快讯 · 已核对 X 原文`,
+  });
 }
 
 function renderRss(report, baseUrl) {
@@ -907,8 +840,8 @@ function fmtCST(ts, withSeconds = false) {
 const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-function renderHtml(report) {
-  const CATS = ["发布", "融资", "研究", "产品", "生态", "观点", "其他"];
+function renderHtml(report, opts = {}) {
+  const CATS = ["快讯", "发布", "融资", "研究", "产品", "生态", "观点", "其他"];
   // 按分类统计，用于目录分组和筛选按钮
   const catCount = {};
   for (const e of report.events) catCount[e.category] = (catCount[e.category] ?? 0) + 1;
@@ -1066,16 +999,16 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
 }
 </style>
 <nav class="nav4"><div class="nav4-in">
-  <a class="n on" href="./">今天的日报</a>
+  <a class="n${opts.nav === "bili" ? "" : " on"}" href="./">今天的日报</a>
   <a class="n" href="./live.html">实时快讯</a>
   <a class="n" href="./raw.html">原始推文</a>
   <a class="n" href="./zh.html">只看中文</a>
-  <a class="n" href="./bili.html">B站快讯</a>
+  <a class="n${opts.nav === "bili" ? " on" : ""}" href="./bili.html">B站快讯</a>
   <a class="arc" href="./archive.html">历史日报 →</a>
 </div></nav>
 <div class="topbar"><div class="topbar-in">
-  <div class="brand">AI 日报 · <span>${esc(report.date)}</span></div>
-  <div class="stats">${report.stats.events} 个事件 · ${report.stats.rows} 条推文 · <span class="tk">本次 ${(report.stats.tokens?.total ?? 0).toLocaleString()} tokens</span></div>
+  <div class="brand">${opts.brand || "AI 日报"} · <span>${esc(report.date)}</span></div>
+  <div class="stats">${opts.statsText || `${report.stats.events} 个事件 · ${report.stats.rows} 条推文 · <span class="tk">本次 ${(report.stats.tokens?.total ?? 0).toLocaleString()} tokens</span>`}</div>
   <div class="chips">${chips}<button class="chip" data-cat="__all">全部</button></div>
 </div></div>
 
@@ -1087,10 +1020,10 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
     <div class="toc-body">${toc}</div>
   </aside>
   <main>
-    <h1>AI 日报 · ${esc(report.date)}</h1>
-    <div class="sub">采集窗口 ${esc(report.window.start_iso)} → ${esc(report.window.end_iso)}（UTC+${TZ_OFFSET}）<br>
-    入库 ${report.stats.rows} 条推文 · 初筛保留 ${report.stats.prefiltered} 条 · 剔除噪音 ${report.stats.noise_dropped || 0} 个 · 收录 ${report.stats.events} 个事件<br><a class="rawlink" href="https://ai-xmon-0.352388732.workers.dev/raw?date=${report.date}" target="_blank">查看全部 ${report.stats.rows} 条原始推文（未筛选）→</a></div>
-    ${report.digest ? `<div class="digest"><div class="digest-h">今日摘要</div>${report.digest.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>")}</div>` : ""}
+    <h1>${opts.title || `AI 日报 · ${esc(report.date)}`}</h1>
+    <div class="sub">${opts.sub ? opts.sub + "<br>" : `采集窗口 ${esc(report.window.start_iso)} → ${esc(report.window.end_iso)}（UTC+${TZ_OFFSET}）<br>`}
+    ${opts.noStats ? "" : `入库 ${report.stats.rows} 条推文 · 初筛保留 ${report.stats.prefiltered} 条 · 剔除噪音 ${report.stats.noise_dropped || 0} 个 · 收录 ${report.stats.events} 个事件<br>`}<a class="rawlink" href="https://ai-xmon-0.352388732.workers.dev/raw?date=${report.date}" target="_blank">查看全部 ${report.stats.rows} 条原始推文（未筛选）→</a></div>
+    ${report.digest && !opts.noDigest ? `<div class="digest"><div class="digest-h">今日摘要</div>${report.digest.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>")}</div>` : ""}
     ${cards}
     <footer>由 ai-daily-xmon 自动生成 · 图片来源 X，已归档至 Cloudflare R2</footer>
   </main>
@@ -1329,7 +1262,7 @@ let biliEvents = [];
               url: t?.url || "",
               created_at: t?.created_at || Math.floor(Date.now() / 1000),
               zh: it.text,
-              summary: it.text,
+              summary: t?.text || "",
               tweet_text: t?.text || "",
               tweet_zh: t?.zh || "",
               metrics: {},
