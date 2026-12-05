@@ -1,4 +1,4 @@
-// B站置顶评论 → 今日 AI 资讯清单 → 与 X 库匹配 → 生成 report/out/bili-YYYY-MM-DD.json
+﻿// B站置顶评论 → 今日 AI 资讯清单 → 与 X 库匹配 → 生成 report/out/bili-YYYY-MM-DD.json
 //
 // 输入：技能目录下的 out/latest.md（按公司分组的编号清单）
 // 输出：结构化条目，每条尽量配上 X 原文链接 / 中文译文 / 配图
@@ -51,14 +51,89 @@ function score(itemTok, tweetTok) {
   return hit / itemTok.size;
 }
 
+// ── 用 LLM 做「筛选 / 去重 / 排序」──────────────────────────────
+// 技能自己的去重不够干净（实测 173 条里仍有同一事件多条、以及"鲸鱼娘跳舞"这类噪音）。
+// 用户要的是像人工挑选过的那种 40~60 条纯净清单。
+const CURATE_SYS = `你是 AI 行业情报编辑。用户给你一批从B站AI日报UP主置顶评论抓来的资讯条目（可能重复、可能有噪音）。
+请严格筛选、去重、排序，输出纯净清单。
+
+筛选规则：
+1. **只要提到具体的模型名/产品名/公司名/项目名，就一律保留**（哪怕是小更新、小工具、单人项目）。
+   例如 Meguru、PHOTON 35B、Juice-1、OpenCode Zen、Black Falcon、Perception Encoder、抖音官方CLI 这类都必须保留。
+2. 只丢弃这几类：
+   - 个人日常 / 与技术无关（如"鲸鱼娘跳舞"）
+   - 没有具体主体的泛泛评论、纯情绪吐槽
+   - 完全重复的同一句话
+3. 同一事件的多条只保留信息最完整的一条（例如"OpenAI 营收未达预期"出现 3 次只留 1 条）；
+   但同一公司的不同产品/不同动作要分别保留。
+4. 不要因为"看起来不重要"就删掉有名字的条目。宁可多保留，也不要漏。
+
+排序规则：
+- 头部公司（NVIDIA/OpenAI/Anthropic/Google/微软/Meta/亚马逊/苹果/腾讯/阿里/字节/百度/DeepSeek/智谱/MiniMax/月之暗面/阶跃/xAI/Mistral/Ai2）的重大模型发布排最前
+- 其次是有名字的新模型/新产品
+- 最后是行业动态、融资、人事
+
+输出要求：只输出 JSON 数组，不要解释。每项 {"company":"公司名","text":"一句话资讯"}。
+目标 55~75 条。判断标准是"有没有具体的名字"，不是"重不重要"。`;
+
+async function curate(items) {
+  const poolRaw = process.env.LLM_POOL_JSON;
+  if (!poolRaw) { console.log("没有 LLM_POOL_JSON，跳过筛选"); return null; }
+  let pool;
+  try { pool = JSON.parse(poolRaw); } catch { console.log("LLM_POOL_JSON 解析失败"); return null; }
+
+  // 把条目编号后交给模型
+  const numbered = items.map((it, i) => `${i + 1}. [${it.company || "其他"}] ${it.text}`).join("\n");
+  const userMsg = `共 ${items.length} 条：\n\n${numbered}`;
+
+  for (const p of pool.slice(0, 6)) {
+    try {
+      const res = await fetch(`${String(p.base).replace(/\/$/, "")}/chat/completions`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${p.key}`, "content-type": "application/json" },
+        body: JSON.stringify({
+          model: p.model,
+          messages: [
+            { role: "system", content: CURATE_SYS },
+            { role: "user", content: userMsg },
+          ],
+          temperature: 0.2,
+          max_tokens: 6000,
+        }),
+      });
+      if (!res.ok) { console.warn(`  ${p.name} HTTP ${res.status}`); continue; }
+      const j = await res.json();
+      const txt = j.choices?.[0]?.message?.content || "";
+      const s = txt.indexOf("["), e = txt.lastIndexOf("]");
+      if (s < 0 || e < 0) { console.warn("  模型没返回数组"); continue; }
+      const arr = JSON.parse(txt.slice(s, e + 1));
+      const cleaned = arr
+        .filter((x) => x && x.text && String(x.text).length >= 8)
+        .map((x) => ({ company: String(x.company || "").trim(), text: String(x.text).trim() }));
+      if (cleaned.length >= 10) {
+        console.log(`筛选：${items.length} 条 → ${cleaned.length} 条（${p.name}）`);
+        return cleaned;
+      }
+      console.warn(`  只返回 ${cleaned.length} 条，换下一个 provider`);
+    } catch (err) {
+      console.warn(`  ${p.name} 失败: ${err.message}`);
+    }
+  }
+  return null;
+}
+
 async function main() {
   const mdPath = path.join(SKILL_OUT, "latest.md");
   if (!fs.existsSync(mdPath)) {
     console.error(`找不到 ${mdPath}，先跑技能：node scripts/daily.mjs`);
     process.exit(1);
   }
-  const items = parseLatestMd(fs.readFileSync(mdPath, "utf8"));
-  console.log(`解析出 ${items.length} 条（按公司分组）`);
+  const rawItems = parseLatestMd(fs.readFileSync(mdPath, "utf8"));
+  console.log(`解析出 ${rawItems.length} 条原始条目`);
+
+  // 先筛选去重，再匹配 X 原文
+  const curated = (await curate(rawItems)) || rawItems;
+  const items = curated;
 
   // 读推文（两个库），用于匹配
   let tweets = [];
@@ -111,8 +186,15 @@ async function main() {
 
   fs.mkdirSync("report/out", { recursive: true });
   const outPath = `report/out/bili-${DATE}.json`;
-  fs.writeFileSync(outPath, JSON.stringify({ date: DATE, generated_at: new Date().toISOString(), count: out.length, matched, items: out }, null, 2));
-  console.log(`写入 ${outPath}：${out.length} 条，其中 ${matched} 条匹配到 X 原文`);
+  fs.writeFileSync(
+    outPath,
+    JSON.stringify(
+      { date: DATE, generated_at: new Date().toISOString(), count: out.length, raw_count: rawItems.length, matched, items: out, raw_items: rawItems },
+      null,
+      2
+    )
+  );
+  console.log(`写入 ${outPath}：原始 ${rawItems.length} 条 → 筛选后 ${out.length} 条，其中 ${matched} 条匹配到 X 原文`);
 }
 
 main().catch((e) => { console.error(e); process.exit(1); });
