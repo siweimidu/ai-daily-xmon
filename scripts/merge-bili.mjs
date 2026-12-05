@@ -59,6 +59,14 @@ async function enrichTweetText() {
 }
 await enrichTweetText();
 
+// 没有 tweet 的补一个 X 搜索链接（老数据可能没存 search_url）
+for (const x of list) {
+  if (x.tweet || x.search_url) continue;
+  const kw = (String(x.text).match(/\b[A-Za-z][A-Za-z0-9]{1,}[- ]?(?:\d+(?:\.\d+)?|[A-Z]\d+)(?:[- ][A-Za-z0-9.]+)*/g) || []).slice(0, 2);
+  const q = kw.length ? kw.join(" OR ") : String(x.text).slice(0, 24);
+  x.search_url = `https://x.com/search?q=${encodeURIComponent(q)}&f=live`;
+}
+
 // 按公司首次出现顺序给重要度（与 generate.mjs 保持一致）
 const order = new Map();
 for (const it of list) {
@@ -88,10 +96,10 @@ const biliEvents = list.map((it, n) => {
     sources: [
       {
         id: t?.id || `bili-${n}`,
-        handle: t?.handle || "B站置顶评论",
+        handle: t?.handle || "X搜索",
         monitored: t?.handle || "",
         tier: t ? "X" : "BILI",
-        url: t?.url || "",
+        url: t?.url || it.search_url || "",
         created_at: t?.created_at || Math.floor(Date.now() / 1000),
         zh: it.text,
         summary: t?.text || "",

@@ -1256,10 +1256,10 @@ let biliEvents = [];
           sources: [
             {
               id: t?.id || `bili-${n}`,
-              handle: t?.handle || "B站置顶评论",
+              handle: t?.handle || "X搜索",
               monitored: t?.handle || "",
               tier: t ? "X" : "BILI",
-              url: t?.url || "",
+              url: t?.url || it.search_url || "",
               created_at: t?.created_at || Math.floor(Date.now() / 1000),
               zh: it.text,
               summary: t?.text || "",

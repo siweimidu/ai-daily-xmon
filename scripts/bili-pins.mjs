@@ -281,12 +281,20 @@ async function main() {
       tweet = { id: t.id, handle: t.author_handle || t.handle, url: t.url, text: t.text, zh: t.zh || null, images, created_at: t.created_at };
       matched++;
     }
+    // 没匹配到推文的：给一个 X 搜索直达链接（用型号名/关键词搜），至少能一键找到
+    let searchUrl = null;
+    if (!tweet) {
+      const kw = [...modelKeysOf(it.text)].slice(0, 2);
+      const q = kw.length ? kw.join(" OR ") : it.text.slice(0, 24);
+      searchUrl = `https://x.com/search?q=${encodeURIComponent(q)}&f=live`;
+    }
     out.push({
       company: it.company,
       text: it.text,
       matched: !!tweet,
       match_score: p ? Number(p.s.toFixed(2)) : 0,
       tweet,
+      search_url: searchUrl,
     });
   }
   console.log(`文本去重：${scored.length} → ${out.length} 条（移除 ${drop.size} 条换个说法的重复）`);
