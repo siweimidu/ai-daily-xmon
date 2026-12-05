@@ -1,4 +1,4 @@
-﻿// B站置顶评论 → 今日 AI 资讯清单 → 与 X 库匹配 → 生成 report/out/bili-YYYY-MM-DD.json
+// B站置顶评论 → 今日 AI 资讯清单 → 与 X 库匹配 → 生成 report/out/bili-YYYY-MM-DD.json
 //
 // 输入：技能目录下的 out/latest.md（按公司分组的编号清单）
 // 输出：结构化条目，每条尽量配上 X 原文链接 / 中文译文 / 配图
@@ -133,6 +133,29 @@ async function main() {
 
   // 先筛选去重，再匹配 X 原文
   const curated = (await curate(rawItems)) || rawItems;
+
+  // ── 回捞：模型可能把一些"有具体名字但看起来小"的条目合并掉了 ──
+  // 对没被覆盖、且带专有名词（Hy3D / Sonnet-Next / PHOTON / OpenCode Zen 这类）的原始条目补回来。
+  const PROPER = /\b[A-Z][A-Za-z0-9]*(?:[-\s.]?[A-Z0-9][A-Za-z0-9]*){0,3}\b|[\u4e00-\u9fa5]{2,}(?:CLI|Bot|Pro|Max|Mini|V\d)/;
+  const tok = (s) => new Set((String(s).toLowerCase().match(/[a-z][a-z0-9.+-]{2,}|\d+(?:\.\d+)?/g) || []));
+  const covered = curated.map((c) => tok(c.text));
+  const extras = [];
+  for (const raw of rawItems) {
+    const rt = tok(raw.text);
+    if (!rt.size) continue;
+    const isCovered = covered.some((ct) => {
+      let n = 0;
+      for (const t of rt) if (ct.has(t)) n++;
+      return n >= 2 || (rt.size <= 2 && n >= 1);
+    });
+    if (isCovered) continue;
+    const latin = (raw.text.match(/[A-Za-z][A-Za-z0-9.+-]{2,}/g) || []).filter((w) => !/^(the|and|for|with|from|that|this)$/i.test(w));
+    if (latin.length >= 1 && PROPER.test(raw.text)) extras.push(raw);
+  }
+  if (extras.length) {
+    console.log(`回捞 ${extras.length} 条被合并掉的有名条目`);
+    curated.push(...extras);
+  }
   const items = curated;
 
   // 读推文（两个库），用于匹配
