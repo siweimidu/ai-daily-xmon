@@ -1,4 +1,4 @@
-// Worker 入口。同一份代码部署 5 次：
+﻿// Worker 入口。同一份代码部署 5 次：
 //   ai-xmon-0..3  ROLE=discover SHARD=0..3
 //   ai-xmon-media ROLE=media
 // 5 个 cron 正好是 Cloudflare 免费版的上限。
@@ -11,6 +11,7 @@ import { ALERT_HANDLES, LEAK_HANDLES } from "./alerts.js";
 import { renderLivePage } from "./live-page.js";
 import { renderRawPage } from "./raw-page.js";
 import { handleMcp } from "./mcp.js";
+import { getMeter, flushMeter } from "./guard.js";
 import { runShard, runMediaDrain } from "./poll.js";
 
 /** D1 不可用时的兜底页：说清楚原因，不让用户看到一坨报错 */
@@ -207,12 +208,43 @@ export default {
     // 用 waitUntil 让任务跑完再结束调用；返回值供 /run 使用
     const p = runOnce(env, startedAt);
     ctx.waitUntil(p);
+    // 每分钟把本实例的读取量落盘（护栏记账）
+    if (env.DB) ctx.waitUntil(flushMeter(env.DB).catch(() => {}));
     return p;
   },
 
   /** /health 给 health.yml 与排障用；/run 手动触发一轮（带 RUN_TOKEN 保护） */
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
+
+    // ── 读额度硬护栏 ──────────────────────────────────────────
+    // 70% 软线：重查询降级（走缓存）
+    // 85% 硬线：直接停掉所有查 D1 的页面，避免把当天额度彻底打爆
+    const HEAVY = new Set(["/live", "/raw", "/api/live", "/mcp"]);
+    let meter = null;
+    if (HEAVY.has(url.pathname)) {
+      try { meter = await getMeter(env.DB); } catch {}
+      if (meter?.hard) {
+        return new Response(errorPage("数据", new Error(`今日 D1 读取已用到 ${(meter.pct * 100).toFixed(0)}%，触发 85% 硬护栏`)), {
+          status: 200,
+          headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" },
+        });
+      }
+    }
+
+    // 缓存（软线后强制走缓存，正常时也缓存 90 秒，减少重复读）
+    const cacheable = url.pathname === "/live" || url.pathname === "/raw";
+    const cacheKey = cacheable ? new Request(`https://cache.internal${url.pathname}${url.search}`, { method: "GET" }) : null;
+    if (cacheable && request.method === "GET") {
+      const hit = await caches.default.match(cacheKey);
+      if (hit) return hit;
+      if (meter?.soft) {
+        return new Response(errorPage("数据", new Error(`今日 D1 读取已用到 ${(meter.pct * 100).toFixed(0)}%，触发 70% 软护栏，暂停实时查询`)), {
+          status: 200,
+          headers: { "content-type": "text/html; charset=utf-8" },
+        });
+      }
+    }
 
     if (url.pathname === "/run") {
       if (env.RUN_TOKEN && url.searchParams.get("token") !== env.RUN_TOKEN) {
@@ -286,10 +318,12 @@ export default {
           limit: PAGE_SIZE,
           offset: (page - 1) * PAGE_SIZE,
         });
-        return new Response(
+        const res = new Response(
           renderRawPage({ date: dateStr, page, pageSize: PAGE_SIZE, total, rows, filter, baseUrl: "/raw", officialSet: ALERT_HANDLES, embed: url.searchParams.get("embed") === "1" }),
-          { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } }
+          { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=90" } }
         );
+        if (ctx) ctx.waitUntil(caches.default.put(cacheKey, res.clone()));
+        return res;
       } catch (e) {
         return new Response(errorPage("原始推文", e), {
           status: 200,
@@ -304,17 +338,19 @@ export default {
       const embed = url.searchParams.get("embed") === "1";
       try {
         const store = new D1Store(env.DB);
-        let rows = await store.recentForLive({ since: 0, limit: 150 });
+        let rows = await store.recentForLive({ since: 0, limit: 60 });
         const isOfficial = (r) => {
           const h = String(r.handle).toLowerCase();
           return ALERT_HANDLES.has(h) || LEAK_HANDLES.has(h);
         };
         rows = officialOnly ? rows.filter(isOfficial) : rows.filter((r) => isOfficial(r) || r.keyword_hit === 1);
-        rows = rows.slice(0, 40);
+        rows = rows.slice(0, 30);
         const items = rows.map((r) => toLiveItem(r, isOfficial(r)));
-        return new Response(renderLivePage(items, { officialOnly, embed }), {
-          headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" },
+        const res = new Response(renderLivePage(items, { officialOnly, embed }), {
+          headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=90" },
         });
+        if (ctx) ctx.waitUntil(caches.default.put(cacheKey, res.clone()));
+        return res;
       } catch (e) {
         return new Response(errorPage("实时快讯", e), {
           status: 200,

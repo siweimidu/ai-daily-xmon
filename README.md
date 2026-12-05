@@ -1,111 +1,259 @@
-# ai-xmon · AI 日报 X 实时监控采集
+# AI 日报 · X 实时监控
 
-监控 180 个 X 账号，**约 1 分钟内**把新推文（全文 / 引用 / 图片原图 / 视频 / 封面）写进自己的库，每天定时吐出 AI 日报素材包。
-代码在 GitHub，运行在 Cloudflare 免费额度内，月成本 ¥0。不用 n8n，不买服务器，不用 X 官方 API key。
+> 监控 **355 个 AI 相关 X（Twitter）账号**，每分钟采集，自动翻译成中文，生成每日 AI 日报。
+> 全程跑在 **Cloudflare Workers + GitHub Pages 免费额度**内，零服务器、零费用。
 
-> **当前状态：已实际部署并跑通。** 线上资源、实测数据、运维命令见 [docs/STATUS.md](docs/STATUS.md)。
+---
 
-## 为什么长这样
+## 🔗 在线地址
 
-| 平台 | 最小粒度 | 结论 |
+| 页面 | 地址 | 说明 |
 |---|---|---|
-| GitHub Actions schedule | 5 分钟，且高峰期常延迟 10–30 分钟 | **做不到 1 分钟**，只用来出日报 / 部署 / 健康检查 |
-| Cloudflare Workers Cron | **1 分钟** | 免费版每次 10ms CPU / 50 子请求 / 全账号 5 个 cron |
+| **📰 今天的日报**（主页） | **https://siweimidu.github.io/ai-daily-xmon/** | 打开就是最新一期，39 个事件、带中文译文和配图 |
+| ⚡ 实时快讯 | https://siweimidu.github.io/ai-daily-xmon/live.html | 官方发帖 1~2 分钟内可见，60 秒自动刷新 |
+| 📋 原始推文 | https://siweimidu.github.io/ai-daily-xmon/raw.html | 当天全部推文，未筛选，可翻页核对 |
+| 🀄 只看中文 | https://siweimidu.github.io/ai-daily-xmon/zh.html | 只显示有中文译文的推文 |
+| 🗂 历史日报 | https://siweimidu.github.io/ai-daily-xmon/archive.html | 往期归档 |
+| 📡 RSS 订阅 | https://siweimidu.github.io/ai-daily-xmon/feed.xml | 带图文的 RSS（Feedly / Inoreader / Reeder 可直接订阅） |
+| 🤖 MCP 接口 | https://ai-xmon-0.352388732.workers.dev/mcp | AI 智能体读取本站数据的标准协议端点 |
 
-所以：**Worker 做 1 分钟级发现，GitHub Actions 做每日日报。**
+> **主页就是今天的日报**，顶部有四个切换按钮：今天的日报 / 实时快讯 / 原始推文 / 只看中文。
 
-## 数据源
+---
 
-主通道是 FxTwitter 公共接口（无需 key、无需登录）：
+## ✨ 功能
+
+### 采集
+- **355 个账号**，分四档轮询：S 档 1 分钟、A 档 3 分钟、B 档 6 分钟、C 档 15 分钟
+- 5 个 Worker 分片并行，每片独立 cron，避开 Cloudflare 免费版 5 个 cron 槽位限制
+- 数据源：FxTwitter API（主）+ X Syndication（备），204 空响应不消耗预算
+- 图片 / 视频封面自动归档到 **Cloudflare R2**，超过 9GB 自动清理最旧对象
+
+### 处理
+- **关键词预筛**：76 个 AI 相关关键词 + 负面词表，A/B/C 档必须命中才进候选
+- **每账号限流**：单账号每天最多贡献 6 条候选，防止高频搬运号刷屏
+- **免过滤白名单**：官方号、爆料号（如 [@NFT_Chen](https://x.com/NFT_Chen)）全部收录
+- **模型加工**：批量调用 LLM 做中文翻译、摘要、类目归类、重要度打分（1-5）
+- **同类合并**：同型号 / 同产品的多条推文自动合并成一个事件
+- **中国模型加权**：国产大模型发布在排序中权重翻倍
+
+### 展示
+- 日报页：目录导航、类目筛选、事件卡片、灯箱看图、RSS
+- 实时页：服务端渲染，60 秒自刷新，不依赖 JS
+- 全文中文翻译，原文可折叠对照
+
+---
+
+## 🏗 架构
 
 ```
-GET /2/profile/{handle}/statuses?since=<unix>&count=20
-→ 有新帖 200 + results[]
-→ 无新帖 204 + 0 字节      ← 绝大多数轮询走这条，解析开销约等于 0
+┌─────────────────────────────────────────────────────────────┐
+│  Cloudflare Workers（免费版）                                │
+│                                                             │
+│  ai-xmon-0 ─┐                                               │
+│  ai-xmon-1 ─┤  每分钟 cron，各负责 1/5 账号                  │
+│  ai-xmon-2 ─┤  → FxTwitter API → 预筛 → 写 D1               │
+│  ai-xmon-3 ─┤  → 图片归档到 R2                              │
+│  ai-xmon-4 ─┘                                               │
+│                                                             │
+│  ai-xmon-media   媒体下载 / R2 9GB 上限清理                  │
+│                                                             │
+│  /live  /raw  /mcp  /api/live   服务端渲染 + 标准协议        │
+└─────────────────────────────────────────────────────────────┘
+              │                          │
+              ▼                          ▼
+      ┌───────────────┐          ┌──────────────┐
+      │  D1 数据库     │          │  R2 对象存储  │
+      │  账号/推文/队列 │          │  图片/视频    │
+      └───────────────┘          └──────────────┘
+              │
+              ▼
+┌─────────────────────────────────────────────────────────────┐
+│  GitHub Actions（公开仓库，免费不限量）                       │
+│                                                             │
+│  daily-report.yml   每天 06:30 CST 生成日报                  │
+│  pages.yml          构建并发布 GitHub Pages                  │
+│  flash.yml          官方发帖 → 建 issue 推送通知             │
+│  usage-guard.yml    额度监控与降级                           │
+│  health.yml         断流检测与补跑                           │
+└─────────────────────────────────────────────────────────────┘
 ```
 
-这条 204 语义是整个方案能塞进免费版 10ms CPU 的关键。降级链与实测结论见 `docs/ARCHITECTURE.md`。
+---
 
-## 快速开始
+## 📊 数据
+
+| 指标 | 数值 |
+|---|---|
+| 监控账号 | 355 个（S 51 / A 102 / B 114 / C 88） |
+| 日均入库推文 | 800 ~ 1800 条 |
+| 日均生成事件 | 30 ~ 40 个 |
+| 单期 token 消耗 | 约 4 万 tokens |
+| 每次采集延迟 | 官方号 20 ~ 90 秒 |
+
+---
+
+## 🤖 MCP 接口（给 AI 智能体用）
+
+标准 **Model Context Protocol**，Streamable HTTP 传输，JSON-RPC 2.0。
+
+**端点**：`https://ai-xmon-0.352388732.workers.dev/mcp`
+
+在 Claude Desktop / Cursor / Cline 等支持 MCP 的客户端里添加这个 URL 即可。
+
+### 可用工具
+
+| 工具 | 说明 |
+|---|---|
+| `get_daily_report` | 取某天的日报：事件标题、重要度、类目、中文摘要、配图、原文链接 |
+| `search_tweets` | 全文搜索推文（中英文），返回原文 + 译文 + 配图 |
+| `get_account_timeline` | 某账号最近的推文 |
+| `get_live` | 实时快讯流（官方号 + 爆料号 + 关键词命中） |
+| `list_accounts` | 355 个监控账号列表，可按 S/A/B/C 档过滤 |
+| `get_collection_stats` | 某天的采集统计：转发/回复/引用/带图数、档位分布、发帖最多账号 |
+
+### 调用示例
 
 ```bash
+curl -X POST https://ai-xmon-0.352388732.workers.dev/mcp \
+  -H "content-type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call",
+       "params":{"name":"search_tweets","arguments":{"query":"Qwen","days":3,"limit":10}}}'
+```
+
+---
+
+## 📡 RSS
+
+**https://siweimidu.github.io/ai-daily-xmon/feed.xml**
+
+每条事件包含：
+
+- `<description>` 纯文本摘要
+- `<content:encoded>` HTML 全文，含 `<img>` 标签
+- `<enclosure>` 首图（Feedly / Inoreader 显示缩略图）
+- `<media:content>` 每张配图（Media RSS）
+- `<pubDate>` 发布时间
+
+每期日报还有独立的 RSS：`https://siweimidu.github.io/ai-daily-xmon/2026-12-05.xml`
+
+---
+
+## 🛡 免费额度护栏
+
+项目严格控制在 Cloudflare 免费额度内运行：
+
+| 服务 | 免费额度 | 当前用法 | 超限后果 |
+|---|---|---|---|
+| Cloudflare D1 | 500 万行读 / 10 万行写 / 天 | 见 `/health` 的 meter | **报错，不扣费** |
+| Cloudflare Workers | 10 万请求 / 天 | ~6000 次 | 限流，不扣费 |
+| Cloudflare R2 | 10 GB 存储 | 0.9 GB | **唯一可能计费的项** |
+| GitHub Actions | 公开仓库免费不限 | — | 无 |
+
+### 三层护栏
+
+1. **实时记账**：每次 D1 查询用返回的 `meta.rows_read` 累计，每分钟落盘一次
+2. **70% 软线**：停掉所有重查询，页面走 Cache API 缓存
+3. **85% 硬线**：所有查 D1 的页面直接返回说明页，绝不打爆
+4. **额外**：`usage-guard.yml` 每 3 小时按增量速率推算全天，自动降级采集档位
+
+额度每天 **UTC 00:00（北京 08:00）** 重置，自动恢复。
+
+---
+
+## 🚀 自己部署
+
+### 前置
+- Cloudflare 账号（免费）
+- GitHub 账号
+- 一个 LLM API（任意 OpenAI 兼容接口）
+
+### 步骤
+
+```bash
+git clone https://github.com/siweimidu/ai-daily-xmon.git
+cd ai-daily-xmon
 npm install
 
-# 1) 本地先证明链路是活的（不碰 Cloudflare）
-$env:HTTPS_PROXY = "http://127.0.0.1:7897"      # Windows + Clash
-node --use-env-proxy scripts/dryrun.mjs --limit 10 --media 8 --since-mins 720
+# 1) 建 D1 和 R2
+npx wrangler d1 create ai-xmon
+npx wrangler r2 bucket create ai-xmon-media
 
-# 2) 纯函数自检
-node scripts/test-poll.mjs
+# 2) 初始化表结构
+npx wrangler d1 execute ai-xmon --file=worker/schema.sql --remote
+npx wrangler d1 execute ai-xmon --file=worker/seed-accounts.sql --remote
 
-# 3) 完整部署（建 D1/R2 → 建表 → 灌账号 → 部署 5 个 Worker）
-#    见 docs/DEPLOY.md
+# 3) 配环境变量（wrangler.toml 里的 database_id 改成你自己的）
+export CLOUDFLARE_API_TOKEN=...
+export RUN_TOKEN=...
+node scripts/deploy.mjs
+
+# 4) 配 GitHub Secrets
+#    CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID / CF_D1_DATABASE_ID
+#    RUN_TOKEN / MEDIA_URL / GH_DISPATCH_TOKEN / GH_REPO
+#    LLM_POOL_JSON（LLM 密钥池）
 ```
 
-## 目录
+### 本地跑日报
+
+```bash
+export CF_ACCOUNT_ID=... CF_D1_DATABASE_ID=... CF_API_TOKEN=...
+export LLM_POOL_JSON="$(cat .llm-pool-final.json)"
+node report/src/generate.mjs --date 2026-12-05
+node scripts/build-pages.mjs   # 输出到 _site/
+```
+
+---
+
+## 📁 目录结构
 
 ```
-worker/src/          采集器（Cloudflare Worker，纯 ESM，无构建步骤）
-  sources.js         FxTwitter 适配 + 204 增量 + 重试 + syndication 末位兜底
-  normalize.js       字段归一化、媒体挑选、尺寸/码率决策
-  poll.js            分片 + 分级闸门 + 并发轮询 + 媒体排水
-  d1-store.js        D1 读写
-  archive.js         下载并直传 R2
-  index.js           Worker 入口（scheduled / health）
-config/
-  accounts.json      176 个经真实接口校验的账号（S/A/B/C 四档）
-  rules.json         关键词与初筛规则
+worker/
+  src/
+    index.js        入口：cron、/live、/raw、/mcp、/health、/storage
+    poll.js         轮询分片逻辑、快讯派发、翻译
+    d1-store.js     D1 读写（所有查询自动计入额度护栏）
+    normalize.js    推文标准化、媒体挑选
+    sources.js      FxTwitter / Syndication 数据源
+    archive.js      R2 归档、9GB 上限清理
+    alerts.js       官方号白名单、快讯规则
+    translate.js    推文翻译
+    live-page.js    实时页服务端渲染
+    raw-page.js     原始推文列表渲染
+    mcp.js          MCP 服务端（6 个工具）
+    guard.js        读额度护栏（记账 + 双阈值拦截）
+    schema.sql      表结构
+  seed-accounts.sql 355 个账号种子数据
+
+report/src/generate.mjs   日报生成（预筛 → LLM → 聚类 → 渲染 HTML/MD/RSS）
+
 scripts/
-  dryrun.mjs         本地端到端干跑
-  validate-accounts.mjs  候选账号真实性校验
-  gen-seed-sql.mjs   accounts.json → D1 种子 SQL
-  deploy.mjs         部署 5 个 Worker
-  health-check.mjs   健康检查
-report/src/generate.mjs   日报生成（规则初筛 → LLM → 聚类 → 跨期去重）
-.github/workflows/   deploy / daily-report / health
-docs/                ARCHITECTURE / DEPLOY / COST
+  deploy.mjs          部署 6 个 Worker
+  build-pages.mjs     构建 GitHub Pages
+  usage-guard.mjs     额度监控
+  backfill-zh.mjs     补翻译
+  gen-seed-sql.mjs    生成账号种子 SQL
+  test-poll.mjs       单元测试
+
+docs/
+  ARCHITECTURE.md   架构说明
+  COST.md           成本与额度
+  QUOTA-POLICY.md   额度护栏策略
+  FLASH-ALERTS.md   即时快讯链路
+  STATUS.md         当前状态
 ```
 
-## 容量（免费版）
+---
 
-```
-4 个发现分片 × 48 子请求 = 192 次轮询/分钟
+## 🧪 测试
 
-S 30 个 @1 分钟  = 30
-A 55 个 @1 分钟  = 55
-B 49 个 @5 分钟  = 9.8
-C 46 个 @15 分钟 = 3.1
-                 ≈ 98/分钟  ≪ 192    ← 约 2 倍余量，可扩到约 350 个账号
+```bash
+node scripts/test-poll.mjs      # 15 项单元测试
+node scripts/coverage-check.mjs # 覆盖率检查
 ```
 
-发现延迟：**S/A 约 60–90 秒**，B 约 5–6 分钟，C 约 15–16 分钟。
-要求 300 个全 1 分钟：升 Cloudflare Paid（$5/月），`SHARDS=1` 重跑部署，代码不改。
+---
 
-## 验证记录（本机与线上真实跑出来的，非估算）
+## 📄 License
 
-| 项 | 结果 |
-|---|---|
-| 204 增量语义 | `since=当前时间` → HTTP 204、0 字节 ✅ |
-| 账号校验 | 195 个候选 → **180 个通过**（S30/A55/B49/C46），含重试与粉丝阈值过滤 ✅ |
-| 假号清理 | 剔除 `Anthropic`(个人号)、`PerpLEXIty`、`BaiduInc`、`Lightspeed`、重复的 `metaai`/`Runway` ✅ |
-| 真实时覆盖率 | 近 90–120 分钟 **100%**（Techmeme 11/11 等）✅ |
-| 发现延迟 | A 档平均 **87 秒** / B 档 204 秒 / C 档 523 秒 ✅ |
-| 端到端发现 | 单轮 48 账号 16–18 秒（并发 6；串行需 77s，故必须并发）✅ |
-| 媒体落盘 | R2 284 个对象、204MB、0 失败，含 7.4MB mp4 ✅ |
-| 幂等 | 连续多轮无重复入库 ✅ |
-| 日报 | 434 条 → 初筛 121 条 → 93 个事件，中文译文/分类/重要度/多源聚类 ✅ |
-| 纯函数自检 | 11 项全过 ✅ |
-
-## 已知限制
-
-- 非官方通道：FxTwitter / syndication 可能改版或限流，`health.yml` 会在断流时自动开 issue。
-- `/statuses` **区分 handle 大小写**，账号表必须存官方原始大小写（`revalidate.mjs` 会自动回填）。
-- 突发并发会**偶发 404**，已做 3 次退避重试；连续失败 6 次才停用账号。
-- 视频默认只归档 S 档或命中关键词的帖（存储预算），其余只留封面 + 链接。
-- 免费版 cron 上限 5 个，账号里已有一个旧 `ai-daily` 占位，所以媒体 Worker 不配 cron，由 shard 0 通过 **service binding** 触发。
-- R2 媒体保留 21 天自动清理（`media/` 前缀），原始 URL 永久存在 D1 的 `media_json` 里，历史素材随时可重下。
-
-## 成本
-
-详见 `docs/COST.md`。要点：Worker/D1/R2 全在免费额度内，R2 稳态约 7.5GB（靠生命周期规则压住）；
-GitHub Actions 私有库约 820 分钟/月（额度 2000），公开库则完全免费。
+MIT

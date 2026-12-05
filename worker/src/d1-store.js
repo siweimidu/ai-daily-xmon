@@ -12,15 +12,37 @@ function chunk(arr, n) {
   return out;
 }
 
-// 账号列表在 Worker 实例内存里缓存 3 分钟。
-// 之前每次 cron 都查一遍 accounts（每片 70 行 × 5 片 × 1440 次/天 ≈ 50 万行/天），
+import { noteReads } from "./guard.js";
+
+// 账号列表在 Worker 实例内存里缓存 3 分钟。// 之前每次 cron 都查一遍 accounts（每片 70 行 × 5 片 × 1440 次/天 ≈ 50 万行/天），
 // 是 D1 每日 500 万行读额度里最大的一块。
 const _acctCache = new Map(); // shard -> { at, rows }
 const ACCT_TTL_MS = 180_000;
 
 export class D1Store {
   constructor(db) {
-    this.db = db;
+    // 包一层：所有 .all() 自动把 meta.rows_read 记进额度护栏。
+    // 这样不管以后谁加了什么查询，读取量都会被统计到，不会再有"隐形巨头"。
+    this.db = {
+      prepare(sql) {
+        const stmt = db.prepare(sql);
+        const wrap = (s) => ({
+          all: async () => {
+            const r = await s.all();
+            noteReads(r.meta?.rows_read ?? 0);
+            return r;
+          },
+          run: (...a) => s.run(...a),
+          first: (...a) => s.first(...a),
+        });
+        return {
+          ...wrap(stmt),
+          bind: (...args) => wrap(stmt.bind(...args)),
+        };
+      },
+      batch: (stmts) => db.batch(stmts),
+      exec: (sql) => db.exec(sql),
+    };
   }
 
   async getAccountsForShard(shard) {
