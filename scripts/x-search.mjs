@@ -1,4 +1,4 @@
-// 直接从 X（经 FxTwitter）拉取一批账号的最新推文，作为"搜索"的实时语料。
+﻿// 直接从 X（经 FxTwitter）拉取一批账号的最新推文，作为"搜索"的实时语料。
 // 不依赖我们自己的 D1 —— 账号 A 的库锁着的时候也能搜到真实贴文。
 
 const API = "https://api.fxtwitter.com/2/profile";
@@ -115,5 +115,27 @@ export async function fetchTweetsForCompanies(companies, { perAccount = 40, fetc
     await new Promise((r) => setTimeout(r, 300));
   }
   log(`实时搜索：拿到 ${out.length} 条候选推文`);
+  return out;
+}
+
+/** 批量拉取任意账号列表的最新推文（全量监控账号用） */
+export async function fetchManyAccounts(handles, { perAccount = 20, fetchImpl = globalThis.fetch, concurrency = 6 } = {}) {
+  const out = [];
+  const seen = new Set();
+  let ok = 0, fail = 0;
+  for (let i = 0; i < handles.length; i += concurrency) {
+    const batch = handles.slice(i, i + concurrency);
+    const res = await Promise.all(batch.map((h) => fetchOne(h, perAccount, fetchImpl)));
+    for (const arr of res) {
+      if (!arr.length) fail++;
+      else ok++;
+      for (const t of arr) {
+        if (seen.has(t.id)) continue;
+        seen.add(t.id);
+        out.push(t);
+      }
+    }
+  }
+  console.log(`全量拉取：成功 ${ok} 个账号 / 失败 ${fail} 个，共 ${out.length} 条推文`);
   return out;
 }

@@ -192,7 +192,16 @@ async function main() {
   // 再从 X 实时拉一批：账号 A 的库锁着 / 我们自己没采到的，这里能补上
   const companies = [...new Set(items.map((x) => x.company).filter(Boolean))];
   try {
-    const live = await fetchTweetsForCompanies(companies, { perAccount: 40 });
+    // ① 公司相关账号 + 泛资讯号
+    const live = await fetchTweetsForCompanies(companies, { perAccount: 30 });
+    // ② 我们自己监控的全部 356 个账号（覆盖最广）
+    const fs2 = await import("node:fs");
+    const cfg = JSON.parse(fs2.readFileSync("config/accounts.json", "utf8"));
+    const allHandles = [...cfg.S, ...cfg.A, ...cfg.B, ...cfg.C];
+    console.log(`再拉全部监控账号 ${allHandles.length} 个…`);
+    const { fetchManyAccounts } = await import("./x-search.mjs");
+    const all = await fetchManyAccounts(allHandles, { perAccount: 20 });
+    live.push(...all);
     let added = 0;
     for (const t of live) {
       if (seen.has(t.id)) continue;
