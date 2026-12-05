@@ -1,4 +1,4 @@
-// 每日 AI 日报生成：D1 取当日推文 → 规则初筛 → LLM 翻译/摘要/评分/聚类 → 跨期去重 → JSON + Markdown
+﻿// 每日 AI 日报生成：D1 取当日推文 → 规则初筛 → LLM 翻译/摘要/评分/聚类 → 跨期去重 → JSON + Markdown
 // 用法：
 //   node report/src/generate.mjs --date 2026-12-03
 //   node report/src/generate.mjs --local --no-llm     # 用本地 .local-run/state.json，不调模型
@@ -544,7 +544,7 @@ function renderMarkdown(report) {
       lines.push(`**摘要**：${s.summary}`);
       lines.push("");
       lines.push(`- 链接：${s.url}`);
-      lines.push(`- 时间：${new Date(s.created_at * 1000).toISOString()}`);
+      lines.push(`- 时间：${fmtCST(s.created_at, true)}`);
       const m = s.metrics || {};
       lines.push(`- 互动：赞 ${m.likes ?? "-"} / 转 ${m.reposts ?? "-"} / 评 ${m.replies ?? "-"} / 阅 ${m.views ?? "-"}`);
       if (s.media?.length) {
@@ -710,6 +710,13 @@ ${items}
 }
 
 // ---------- 图文 HTML ----------
+/** 统一按北京时间显示（之前用 toISOString 显示的是 UTC，导致 12-04 00:00(CST) 显示成 12-03 16:00） */
+function fmtCST(ts, withSeconds = false) {
+  const d = new Date((Number(ts) || 0) * 1000 + 8 * 3600 * 1000);
+  const s = d.toISOString().replace("T", " ");
+  return withSeconds ? s.slice(0, 19) + " (UTC+8)" : s.slice(0, 16);
+}
+
 const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -741,7 +748,7 @@ function renderHtml(report) {
           return `<div class="src">
             <div class="src-head"><a href="${esc(s.url)}" target="_blank">@${esc(s.handle)}</a>
               <span class="tier">${esc(s.tier)}</span>
-              <span class="time">${new Date(s.created_at * 1000).toISOString().replace("T", " ").slice(0, 16)}</span></div>
+              <span class="time">${fmtCST(s.created_at)}</span></div>
             ${s.zh ? `<p class="zh">${esc(s.zh)}</p>` : ""}
             <p class="sum">${esc(s.summary)}</p>
             ${mediaHtml}${vidHtml}

@@ -7,6 +7,7 @@ import { createSources } from "./sources.js";
 import { D1Store } from "./d1-store.js";
 import { fetchToBucket, enforceStorageCap } from "./archive.js";
 import { dispatchFlash } from "./alerts.js";
+import { ALERT_HANDLES } from "./alerts.js";
 import { runShard, runMediaDrain } from "./poll.js";
 
 const SHARDS = 4;
@@ -208,6 +209,49 @@ export default {
       return new Response(JSON.stringify({ ...r, handle: row.handle }, null, 2), {
         headers: { "content-type": "application/json; charset=utf-8" },
       });
+    }
+
+    // 实时流 API：给 GitHub Pages 上的 live.html 轮询用
+    if (url.pathname === "/api/live") {
+      const since = Number(url.searchParams.get("since") || 0);
+      const limit = Math.min(Number(url.searchParams.get("limit") || 60), 100);
+      const officialOnly = url.searchParams.get("official") === "1";
+      const store = new D1Store(env.DB);
+      let rows = await store.recentForLive({ since, limit: 120 });
+      const isOfficial = (r) => ALERT_HANDLES.has(String(r.handle).toLowerCase());
+      if (officialOnly) {
+        rows = rows.filter(isOfficial);
+      } else {
+        // 默认只留有信息量的：官方号 / 带图 / 命中 AI 关键词。避免时间线被闲聊淹没。
+        rows = rows.filter((r) => isOfficial(r) || r.keyword_hit === 1);
+      }
+      rows = rows.slice(0, limit);
+      const items = rows.map((r) => {
+        let media = [];
+        try { media = JSON.parse(r.media_json || "[]"); } catch {}
+        return {
+          id: r.id,
+          handle: r.author_handle || r.handle,
+          monitored: r.handle,
+          name: r.author_name,
+          text: r.text,
+          created_at: r.created_at,
+          url: r.url,
+          official: ALERT_HANDLES.has(String(r.handle).toLowerCase()) || ALERT_HANDLES.has(String(r.author_handle || "").toLowerCase()),
+          images: media.filter((m) => m.kind === "image").map((m) => m.src_url).slice(0, 4),
+          likes: (() => { try { return JSON.parse(r.metrics_json || "{}").likes ?? 0; } catch { return 0; } })(),
+        };
+      });
+      return new Response(
+        JSON.stringify({ ok: true, now: Math.floor(Date.now() / 1000), count: items.length, items }, null, 0),
+        {
+          headers: {
+            "content-type": "application/json; charset=utf-8",
+            "access-control-allow-origin": "*",
+            "cache-control": "no-store",
+          },
+        }
+      );
     }
 
     if (url.pathname !== "/health") return new Response("ai-xmon\n", { status: 200 });

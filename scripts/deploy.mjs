@@ -17,6 +17,9 @@ import fs from "node:fs";
 let GH_TOKEN = process.env.GH_DISPATCH_TOKEN || "";
 if (!GH_TOKEN && fs.existsSync(".gh-token")) GH_TOKEN = fs.readFileSync(".gh-token", "utf8").trim();
 const GH_REPO = process.env.GH_REPO || "siweimidu/ai-daily-xmon";
+if (!GH_TOKEN) {
+  console.warn("⚠ 没有 GH_DISPATCH_TOKEN：Worker 将无法主动派发日报/快讯（CI 里必须配这个 Secret）");
+}
 
 // 媒体 Worker 的公网地址（workers.dev 子域 = 账号名）
 const MEDIA_URL = process.env.MEDIA_URL || "https://ai-xmon-media.352388732.workers.dev";

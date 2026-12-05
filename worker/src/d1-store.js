@@ -12,14 +12,21 @@ function chunk(arr, n) {
   return out;
 }
 
+// 账号列表在 Worker 实例内存里缓存 3 分钟。
+// 之前每次 cron 都查一遍 accounts（每片 70 行 × 5 片 × 1440 次/天 ≈ 50 万行/天），
+// 是 D1 每日 500 万行读额度里最大的一块。
+const _acctCache = new Map(); // shard -> { at, rows }
+const ACCT_TTL_MS = 180_000;
+
 export class D1Store {
   constructor(db) {
     this.db = db;
   }
 
   async getAccountsForShard(shard) {
-    // 按档位优先级取。每片每分钟"到期"的账号约 34 个，预算 40，全部能覆盖，
-    // 所以不需要按 last_poll_ts 轮转排序（那个字段现在只在有新内容时才更新）。
+    const hit = _acctCache.get(shard);
+    if (hit && Date.now() - hit.at < ACCT_TTL_MS) return hit.rows;
+
     const { results } = await this.db
       .prepare(
         `SELECT handle, tier, last_seen_ts, last_poll_ts, fail_count
@@ -30,7 +37,9 @@ export class D1Store {
       )
       .bind(shard)
       .all();
-    return results ?? [];
+    const rows = results ?? [];
+    _acctCache.set(shard, { at: Date.now(), rows });
+    return rows;
   }
 
   /**
@@ -218,6 +227,22 @@ export class D1Store {
     const { results } = await this.db
       .prepare(`SELECT * FROM tweets WHERE alerted = 0 AND has_media >= 0 ORDER BY created_at DESC LIMIT ?`)
       .bind(limit)
+      .all();
+    return results ?? [];
+  }
+
+  /** 实时流：按时间倒序取推文，供 /api/live 使用（走 idx_tweets_created，只读 limit 行） */
+  async recentForLive({ since = 0, limit = 60 } = {}) {
+    const { results } = await this.db
+      .prepare(
+        `SELECT id, handle, author_handle, author_name, text, created_at, url,
+                media_json, metrics_json, has_media, is_retweet, is_quote, quoted_json, keyword_hit
+           FROM tweets
+          WHERE created_at > ?
+          ORDER BY created_at DESC
+          LIMIT ?`
+      )
+      .bind(since, limit)
       .all();
     return results ?? [];
   }

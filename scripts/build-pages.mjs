@@ -8,6 +8,12 @@ for (const f of fs.readdirSync("report/out")) {
   if (/\.(html|md|json|xml)$/.test(f)) fs.copyFileSync(`report/out/${f}`, `${OUT}/${f}`);
 }
 
+// 实时快讯页（前端轮询 Worker 的 /api/live）
+if (fs.existsSync("web/live.html")) {
+  fs.copyFileSync("web/live.html", `${OUT}/live.html`);
+  console.log("已复制 live.html");
+}
+
 const files = fs
   .readdirSync("report/out")
   .filter((f) => /^\d{4}-\d{2}-\d{2}\.html$/.test(f))
@@ -52,6 +58,7 @@ li p{margin:8px 0 0;color:#6b7280;font-size:13px;line-height:1.65}
 </style>
 <h1>AI 日报 · X 实时监控</h1>
 <p class="sub">355 个 AI 相关 X 账号 · 每分钟采集 · 每天 06:30 自动生成 ·
+  <a class="rss" href="./live.html" style="background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8">🔴 实时快讯</a>
   <a class="rss" href="./feed.xml">RSS 订阅</a></p>
 <ul>${rows}</ul>
 </html>`
