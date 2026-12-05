@@ -1,4 +1,4 @@
-﻿// 把 B 站置顶评论清单合并进当天已有的日报，然后重渲染（不调用 LLM，零 token）
+// 把 B 站置顶评论清单合并进当天已有的日报，然后重渲染（不调用 LLM，零 token）
 // 用法: node scripts/merge-bili.mjs [YYYY-MM-DD]
 //
 // 逻辑：读 report/out/<date>.json（已有日报）→ 用 bili-<date>.json 重建「快讯」类目事件
@@ -13,13 +13,33 @@ const OUT_DIR = "report/out";
 const REPORT = path.join(OUT_DIR, `${DAY}.json`);
 const BILI = path.join(OUT_DIR, `bili-${DAY}.json`);
 
-if (!fs.existsSync(REPORT)) {
-  console.log(`没有 ${REPORT}，跳过（当天日报还没生成）`);
-  process.exit(0);
-}
 if (!fs.existsSync(BILI)) {
   console.log(`没有 ${BILI}，跳过`);
   process.exit(0);
+}
+
+// 当天日报还没生成时（比如上午 10:00 那次），造一个只含 B 站条目的骨架，
+// 保证 bili-<date>.html 照样能出，不受日报生成时间影响。
+if (!fs.existsSync(REPORT)) {
+  const start = Math.floor(new Date(`${DAY}T00:00:00+08:00`).getTime() / 1000);
+  fs.writeFileSync(
+    REPORT,
+    JSON.stringify(
+      {
+        date: DAY,
+        digest: "",
+        generated_at: new Date().toISOString(),
+        window: { start, end: start + 86400, start_iso: new Date(start * 1000).toISOString(), end_iso: new Date((start + 86400) * 1000).toISOString() },
+        stats: { rows: 0, prefiltered: 0, clustered: 0, noise_dropped: 0, events: 0, deduped: 0, llm_enriched: 0, tokens: {} },
+        events: [],
+        bili_items: [],
+        dropped: [],
+      },
+      null,
+      2
+    )
+  );
+  console.log(`当天日报还没生成，先建 ${DAY} 的骨架（只放 B 站快讯）`);
 }
 
 const report = JSON.parse(fs.readFileSync(REPORT, "utf8"));

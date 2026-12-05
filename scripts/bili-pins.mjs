@@ -189,6 +189,42 @@ async function main() {
   for (const t of [...a, ...b]) { if (!seen.has(t.id)) { seen.add(t.id); tweets.push(t); } }
   console.log(`候选推文（D1）${tweets.length} 条`);
 
+  // ① 最高优先级：今天日报里的事件来源。
+  //    用户要求"先从今天的日报里面看看有没有，有就不用再搜了"。
+  //    日报里的来源已经带中文译文和配图，质量比原始推文更高。
+  let reportPath = `report/out/${DATE}.json`;
+  if (!fs.existsSync(reportPath)) {
+    // 今天日报还没生成（凌晨/上午跑的情况）→ 用最近一期现有的
+    const cands = fs.readdirSync("report/out").filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort().reverse();
+    if (cands.length) { reportPath = `report/out/${cands[0]}`; console.log(`今天的日报还没生成，改用 ${cands[0]}`); }
+  }
+  const reportTweets = [];
+  if (fs.existsSync(reportPath)) {
+    try {
+      const rp = JSON.parse(fs.readFileSync(reportPath, "utf8"));
+      for (const e of rp.events || []) {
+        for (const s of e.sources || []) {
+          if (!s.id || !s.url) continue;
+          reportTweets.push({
+            id: String(s.id),
+            handle: s.handle,
+            text: s.zh || s.summary || "",
+            zh: s.zh || "",
+            url: s.url,
+            created_at: s.created_at || 0,
+            media_json: JSON.stringify(s.media || []),
+            _fromReport: true,
+          });
+        }
+      }
+      console.log(`今日日报来源 ${reportTweets.length} 条（优先复用）`);
+    } catch (e) {
+      console.warn("读日报失败:", e.message);
+    }
+  }
+  // 日报来源放最前面，匹配时优先命中
+  for (const t of reportTweets) if (!seen.has(t.id)) { seen.add(t.id); tweets.unshift(t); }
+
   // 再从 X 实时拉一批：账号 A 的库锁着 / 我们自己没采到的，这里能补上
   const companies = [...new Set(items.map((x) => x.company).filter(Boolean))];
   try {
@@ -268,7 +304,9 @@ async function main() {
       if (usedTweet.has(cand.t.id)) continue;
       let shared = 0;
       for (const k of itTok) if (cand.tok.has(k)) shared++;
-      if (shared > bestShared) { bestShared = shared; best = cand.t; }
+      // 同等条件下优先日报已有的（用户要求优先复用日报）
+      const bonus = cand.t._fromReport ? 1 : 0;
+      if (shared + bonus > bestShared) { bestShared = shared + bonus; best = cand.t; }
     }
     if (best && bestShared >= 3) {
       usedTweet.add(best.id);
