@@ -83,5 +83,11 @@ CREATE TABLE IF NOT EXISTS runs (
   detail     TEXT
 );
 
+CREATE TABLE IF NOT EXISTS system_flags (
+  key        TEXT PRIMARY KEY,
+  value      TEXT,
+  updated_at INTEGER NOT NULL DEFAULT 0
+);
+
 CREATE INDEX IF NOT EXISTS idx_runs_started ON runs(started_at DESC);
 CREATE INDEX IF NOT EXISTS idx_runs_role_started ON runs(role, started_at);

@@ -13,6 +13,9 @@ export async function translateText(env, text, { fetchImpl = globalThis.fetch } 
   if (!env.LLM_KEY || !env.LLM_BASE || !env.LLM_MODEL) return null;
   const t = String(text || "").trim();
   if (!t) return null;
+  // 纯链接 / 纯 emoji / 太短：没有翻译价值，直接不翻
+  const noUrl = t.replace(/https?:\/\/\S+/g, "").trim();
+  if (noUrl.length < 12) return null;
   // 已经基本是中文就不翻
   const cn = (t.match(/[\u4e00-\u9fa5]/g) || []).length;
   if (cn > t.length * 0.25) return t;
@@ -34,7 +37,11 @@ export async function translateText(env, text, { fetchImpl = globalThis.fetch } 
     if (!res.ok) return null;
     const j = await res.json();
     const out = j.choices?.[0]?.message?.content;
-    return out ? String(out).trim() : null;
+    if (!out) return null;
+    const zh = String(out).trim();
+    // 过滤模型"请提供文本"之类的无效回复
+    if (/您只提供|请提供|请粘贴|没有提供|无法翻译|cannot translate|please provide/i.test(zh)) return null;
+    return zh;
   } catch {
     return null;
   }
