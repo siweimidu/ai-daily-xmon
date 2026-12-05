@@ -26,8 +26,9 @@ export function renderLivePage(items, { now = Math.floor(Date.now() / 1000), off
     })
     .join("");
 
-  const lagList = items.slice(0, 40).map((i) => now - i.created_at).filter((x) => x > 0).sort((a, b) => a - b);
-  const medLag = lagList.length ? lagList[Math.floor(lagList.length / 2)] : null;
+  const newest = items.length ? Math.max(...items.map((i) => i.created_at)) : 0;
+  const newestAge = newest ? now - newest : null;
+  const ageText = newestAge === null ? "—" : newestAge < 60 ? `${newestAge} 秒前` : `${Math.floor(newestAge / 60)} 分钟前`;
 
   return `<!doctype html><html lang="zh-CN"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -69,7 +70,7 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:24px}
 <div class="wrap">
   <div class="item" style="background:#f0f9ff;border-color:#bae6fd">
     <div style="font-size:13px;color:#0369a1">生成时间 <b>${cst(now)}</b>（北京时间）·
-      本次 ${items.length} 条${medLag !== null ? ` · 中位延迟 <b>${medLag}s</b>` : ""} ·
+      本次 ${items.length} 条 · 最新一条 <b>${ageText}</b> ·
       下次刷新 <b>60 秒</b>后</div>
   </div>
   ${items.length ? cards : '<div class="empty">暂无数据，等待采集…</div>'}
