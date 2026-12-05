@@ -130,13 +130,24 @@ async function runOnce(env, startedAt, overrides = {}) {
     }
   }
 
-  // R2 存储上限保护：每小时整点检查一次，超过 9GB 就从最早上传的对象开始删到 8.5GB。
+  // R2 存储上限保护：每 10 分钟检查一次，超过 9GB 就从最早上传的对象开始删到 8.5GB，
+  // 并把对应的贴文正文一起从 D1 删掉（用户要求：图片和贴文一起清）。
   // R2 生命周期只能按时间删、不能按容量删，所以这部分必须用代码做。
-  if (role === "media" && new Date(startedAt * 1000).getUTCMinutes() === 0) {
+  if (role === "media" && new Date(startedAt * 1000).getUTCMinutes() % 10 === 0) {
     try {
       const cap = Number(env.R2_CAP_GB || 9) * 1024 ** 3;
       const target = Number(env.R2_TARGET_GB || 8.5) * 1024 ** 3;
       const r = await enforceStorageCap(env.BUCKET, { capBytes: cap, targetBytes: target, log });
+      // R2 删了图片，D1 里对应的贴文也一起删（用户要求：图片和贴文一起清）
+      let tweetsDeleted = 0;
+      if (r.deletedTweetIds?.length) {
+        try {
+          tweetsDeleted = await store.deleteTweetsByIds(r.deletedTweetIds);
+          logs.push(`storage: 联动删除 ${r.deletedTweetIds.length} 条贴文 / ${tweetsDeleted} 行`);
+        } catch (e) {
+          logs.push(`storage: 贴文联动删除失败 ${e.message}`);
+        }
+      }
       logs.push(`storage: ${r.action} ${(r.total / 1024 ** 3).toFixed(2)}GB (${r.deleted} 个已删)`);
       await store.recordRun({
         role: "storage",
@@ -265,8 +276,9 @@ export default {
         return new Response("forbidden\n", { status: 403 });
       }
       const dryRun = url.searchParams.get("dry") === "1";
-      const cap = Number(env.R2_CAP_GB || 9) * 1024 ** 3;
-      const target = Number(env.R2_TARGET_GB || 8.5) * 1024 ** 3;
+      // ?capGB=0.5 可以把上限临时压低，用来演练清理逻辑（配合 dry=1 只看计划不真删）
+      const cap = Number(url.searchParams.get("capGB") || env.R2_CAP_GB || 9) * 1024 ** 3;
+      const target = Number(url.searchParams.get("targetGB") || env.R2_TARGET_GB || 8.5) * 1024 ** 3;
       const r = await enforceStorageCap(env.BUCKET, { capBytes: cap, targetBytes: target, dryRun });
       return new Response(JSON.stringify({ ...r, capGB: cap / 1024 ** 3, targetGB: target / 1024 ** 3 }, null, 2), {
         headers: { "content-type": "application/json; charset=utf-8" },

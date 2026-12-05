@@ -87,19 +87,28 @@ export async function enforceStorageCap(bucket, { capBytes, targetBytes, dryRun 
 
   let deleted = 0;
   let freed = 0;
+  const deletedKeys = [];
   for (const o of objs) {
     if (total <= TARGET) break;
-    if (dryRun) { total -= o.size; freed += o.size; deleted++; continue; }
+    if (dryRun) { total -= o.size; freed += o.size; deleted++; deletedKeys.push(o.key); continue; }
     try {
       await bucket.delete(o.key);
       total -= o.size;
       freed += o.size;
       deleted++;
+      deletedKeys.push(o.key);
     } catch (e) {
       log(`delete failed ${o.key}: ${e.message}`);
     }
   }
 
-  log(`storage cap: ${(before / 1024 ** 3).toFixed(2)}GB → ${(total / 1024 ** 3).toFixed(2)}GB，删除 ${deleted} 个对象，释放 ${(freed / 1024 ** 2).toFixed(0)}MB`);
-  return { action: "pruned", total, before, deleted, freed, objects: objs.length };
+  // key 格式 media/{y}/{m}/{d}/{tweetId}/{kind}_{idx}.{ext}，第 5 段是推文 id。
+  // 图片删了，贴文正文也要跟着删，否则 D1 里留一堆指向 404 图片的记录。
+  const deletedTweetIds = [...new Set(deletedKeys.map((k) => String(k).split("/")[4]).filter(Boolean))];
+
+  log(
+    `storage cap: ${(before / 1024 ** 3).toFixed(2)}GB → ${(total / 1024 ** 3).toFixed(2)}GB，` +
+      `删除 ${deleted} 个对象 / ${deletedTweetIds.length} 条贴文，释放 ${(freed / 1024 ** 2).toFixed(0)}MB`
+  );
+  return { action: "pruned", total, before, deleted, freed, objects: objs.length, deletedTweetIds };
 }

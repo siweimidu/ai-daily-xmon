@@ -49,17 +49,24 @@
 | runs 记录降频到每 2 分钟一条 | 从 7 条/分钟降到 3.5 条/分钟 |
 | runs 表每天清理（保留 3 天） | 防止表无限增长 |
 
-## R2 存储 9GB 上限（自动清理）
+## R2 存储 9GB 上限（自动清理，图片+贴文一起删）
 
 R2 的 lifecycle 只能按时间删，不能按总容量删，所以用代码实现：
 
 - 位置：`worker/src/archive.js` 的 `enforceStorageCap()`
-- 触发：`ai-xmon-media` Worker 每小时整点（`getUTCMinutes() === 0`）
-- 逻辑：列举全部对象 → 按 `uploaded` 从旧到新排序 → 总量超过 **9GB** 就逐个删除，直到降到 **8.5GB**
+- 触发：`ai-xmon-media` Worker **每 10 分钟**检查一次
+- 逻辑：
+  1. 列举全部对象，按 `uploaded` 从旧到新排序
+  2. 总量超过 **9GB** 就逐个删除，直到降到 **8.5GB**
+  3. 从被删对象的 key（`media/{y}/{m}/{d}/{tweetId}/...`）里解析出推文 ID
+  4. **把这些推文正文和媒体队列记录也从 D1 一起删掉**（图片没了，贴文也不留）
 - 配置：环境变量 `R2_CAP_GB` / `R2_TARGET_GB`（默认 9 / 8.5）
-- 手动检查：`curl "https://ai-xmon-media.<sub>.workers.dev/storage?token=<RUN_TOKEN>&dry=1"`（dry=1 只统计不删）
+- 手动检查：`curl ".../storage?token=<RUN_TOKEN>&dry=1"`（只统计不删）
+- 演练：`curl ".../storage?token=<RUN_TOKEN>&dry=1&capGB=0.5&targetGB=0.4"`（把上限压低看清理计划）
 
-留 0.5GB 缓冲是为了避免每小时都触发清理。
+实测演练结果：当前 0.897GB，把上限压到 0.5GB 时，计划删除 **852 个对象 + 679 条贴文**，降到 0.337GB。
+
+留 0.5GB 缓冲是为了避免每次检查都触发清理。
 
 ## 页面 token 显示
 

@@ -383,6 +383,20 @@ export class D1Store {
     return { ...(a.results?.[0] ?? {}), by_tier: b.results ?? [], top_handles: c.results ?? [] };
   }
 
+  /** R2 清理联动：删掉这些推文及其媒体队列记录（分批，避免超 100 参数） */
+  async deleteTweetsByIds(ids) {
+    if (!ids?.length) return 0;
+    let total = 0;
+    for (let i = 0; i < ids.length; i += 50) {
+      const chunk = ids.slice(i, i + 50);
+      const ph = chunk.map(() => "?").join(",");
+      const r1 = await this.db.prepare(`DELETE FROM media_pending WHERE tweet_id IN (${ph})`).bind(...chunk).run();
+      const r2 = await this.db.prepare(`DELETE FROM tweets WHERE id IN (${ph})`).bind(...chunk).run();
+      total += (r2.meta?.changes ?? 0) + (r1.meta?.changes ?? 0);
+    }
+    return total;
+  }
+
   /** 删除 N 秒前的运行记录（走 idx_runs_started，成本低） */
   async pruneRuns(beforeTs) {
     await this.db.prepare(`DELETE FROM runs WHERE started_at < ?`).bind(beforeTs).run();
