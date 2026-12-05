@@ -9,7 +9,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const SKILL_OUT = process.env.SKILL_OUT || "C:/Users/35238/Documents/deepseek-harness/default-workspace/_skill_extract/AI日报置顶评论/out";
+const SKILL_OUT = process.env.SKILL_OUT || path.resolve("skills/bili-pins/out");
 const DATE = process.env.REPORT_DATE || new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
 
 function parseLatestMd(md) {
