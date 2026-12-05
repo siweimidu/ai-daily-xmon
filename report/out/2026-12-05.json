@@ -1,0 +1,751 @@
+{
+  "date": "2026-12-05",
+  "digest": "**NVIDIA** 发布 NIM 微服务新特性，内置 37 个开源模型自动调优配置，吞吐量最高提升 2 倍，进一步巩固其在 AI 基础设施层的优化主导地位。与此同时，**Google** 展示 DuoDiscover 深入研究，通过并行代理和本地评估器将代码库优化速度提升 20-50 倍，并在训练稳定性上采用 Tsallis q-entropy 调优方法，显示其在前沿算法与工程效率上的持续投入。**Anthropic** 公布预训练损失曲线并讨论其局限性，为行业提供重要的方法论反思。此外，**Mistral** 展示 Clipstral 在森林砍伐检测中的高精度视觉搜索能力，凸显其在垂直领域应用上的进展。今日动态表明，竞争焦点正从单纯的大模型参数规模转向推理效率、代码优化能力及垂直场景落地，基础设施与算法的协同创新成为关键趋势。",
+  "generated_at": "2026-12-05T05:06:04.789Z",
+  "window": {
+    "start": 1796400000,
+    "end": 1796486400,
+    "start_iso": "2026-12-04T16:00:00.000Z",
+    "end_iso": "2026-12-05T16:00:00.000Z"
+  },
+  "stats": {
+    "rows": 816,
+    "prefiltered": 27,
+    "clustered": 23,
+    "noise_dropped": 9,
+    "merge_saved": 6,
+    "events": 8,
+    "deduped": 0,
+    "llm_enriched": 27,
+    "tokens": {
+      "calls": 6,
+      "prompt": 5921,
+      "completion": 3871,
+      "total": 9792
+    }
+  },
+  "events": [
+    {
+      "event_key": "OpenBMB-RTX3080速度测试",
+      "title_zh": "OpenBMB 感谢 PaulGug 分享 RTX 3080 上的推理速度测试，MiniCPM5-15B-A2.5B 达到 146 tok/s。",
+      "category": "研究",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "sources": [
+        {
+          "id": "2129045831974264865",
+          "handle": "openbmb",
+          "monitored": "openbmb",
+          "tier": "S",
+          "url": "https://x.com/OpenBMB/status/2129045831974264865",
+          "created_at": 1796439056,
+          "zh": "非常感谢 @PaulGug 在 RTX 3080 上以 51K 上下文运行速度比赛并分享结果！🙌 很高兴看到 MiniCPM5-15B-A2.5B 达到 146 tok/s。",
+          "summary": "OpenBMB 感谢 PaulGug 分享 RTX 3080 上的推理速度测试，MiniCPM5-15B-A2.5B 达到 146 tok/s。",
+          "metrics": {
+            "replies": 0,
+            "reposts": 0,
+            "likes": 0,
+            "bookmarks": 0,
+            "quotes": 0,
+            "views": 34
+          },
+          "media": [],
+          "quoted": {
+            "id": "2128947448051569036",
+            "url": "https://x.com/PaulGug/status/2128947448051569036",
+            "text": "Output speed race on a 10GB RTX 3080, 51K context.\n\n- MiniCPM5 15B-A2.5B: 146 tok/s\n- WeMM-Ecom-9B: 102 tok/s\n- NeoHorse 1 9B: 99 tok/s\n- Gemma 4 12B IT: 72 tok/s\n- Qwen4-35B-A3B: 38 tok/s\n\nThanks @OpenBMB for the official Q4!",
+            "author": "PaulGug",
+            "author_name": "GooGZ AI",
+            "created_at": 1796415600,
+            "media": [
+              {
+                "kind": "thumb",
+                "idx": 0,
+                "src_url": "https://pbs.twimg.com/amplify_video_thumb/2128824363185311744/img/oJAMmCimriiNyIRU.jpg",
+                "ext": "jpg"
+              }
+            ]
+          }
+        },
+        {
+          "id": "2128889994047799470",
+          "handle": "openbmb",
+          "monitored": "openbmb",
+          "tier": "S",
+          "url": "https://x.com/OpenBMB/status/2128889994047799470",
+          "created_at": 1796401902,
+          "zh": "OpenBMB 官方账号发布 MiniCPM5-15B-A2.5B 演示：‘从代码调试到实时研究与工具使用，展示紧凑高效智能体能力，期待未来 CPU-only 测试。感谢大使 Josh @RightSideOfAI 的测试。’",
+          "summary": "OpenBMB MiniCPM5演示",
+          "metrics": {
+            "replies": 0,
+            "reposts": 0,
+            "likes": 0,
+            "bookmarks": 0,
+            "quotes": 0,
+            "views": 30
+          },
+          "media": [],
+          "quoted": {
+            "id": "2128679115184357548",
+            "url": "https://x.com/RightSideOfAI/status/2128679115184357548",
+            "text": "Early access to the @OpenBMB model and I ran it though some regular agentic tests - note the stats here are through OpenBMBs early API access, not on my local hardware - those tests are coming shortly, running on a pure CPU + RAM machine I currently have access to.\n\nFrom a non-technical standpoint - it's very easy to work with and communicate with - you'd be hard pressed to know your not dealing with a frontier model. Personality is warm and welcoming - my mum or girlfiend could use it happily.\n\nReport results:\n\nMiniCPM5-15B-A2.5B was served from ModelBest's OpenAI-compatible endpoint and wired into Hermes as the main loop, with a roughly 15,000-token system prompt (skills index, memory, tool schemas) and live tool calls rather than scripted fixtures. Eighteen tasks ran on the model, with nine identical prompts run against deepseek-v4.1-flash as a control. At the API level it decoded 1,386 tokens in 8.81s with reasoning enabled (1,094 of those reasoning tokens, 157 tok/s) and 352 tokens in 3.1s with thinking disabled (113 tok/s); on a 250-word writing job reasoning accounted for 79% of generated tokens. The 18-task run cost 76 API calls, 69,805 fresh prompt tokens and 631,630 cache-read tokens against 25,008 completion tokens, about 4.2 calls and 329 output tokens per task, with 90% of the prompt side served from cache. Harness-recorded reasoning tokens came back as zero on every call while the endpoint does return reasoning_tokens in usage, so completion counts understate true generation. End-to-end wall time per task ran median 27.8s, mean 39.6s, floor 16.0s on a two-constraint format prompt and ceiling 166.8s on the pricing research task that hit live pages.\n\nAgent work (5/5) completed in 21.3s to 54.6s wall each, system prompt included: file creation verified on disk at 150/26/30 bytes, a word-frequency script correct on first execution (the 13, quick 9, fox 8 over a 79-word sample), a repo summarised at 236 commits on main, and a shell deploy script repaired from two real faults to exit 0. Coding (4/4): an OrderedDict LRU cache with O(1) get/put and three assertions exiting 0, a planted even-length median bug traced to (ordered[mid-1]+ordered[mid])/2, a second defect found in my own test fixture, and a review returning seven real defects across 21 lines. The control model returned eight on the same snippet, including one cross-function hazard this model missed, though both arms fixed the planted bug without weakening the assertion set. Research (3/3) returned AUD/USD 0.66229 bid and 0.66244 ask at 23:01:28 UTC plus an ASX 200 close of 9,121.60 (+0.61%), both re-checked against the live pages, and matched the published config exactly on 28 layers, 16-of-160 expert routing and 524,288 context. Format compliance was 2 of 3 bullets under the 8-word cap (10/8/8) with the JSON schema exact; on tightly constrained prompts the control model was faster (10.0s against 16.0s), while this model led on open-ended chat prompts (19.6s against 29.3s).\n\nLooking forward to more real world use! Lets keep building.",
+            "author": "RightSideOfAI",
+            "author_name": "Josh",
+            "created_at": 1796351624,
+            "media": [
+              {
+                "kind": "image",
+                "idx": 0,
+                "src_url": "https://pbs.twimg.com/media/HYqVaaobEAAJ28T.jpg?name=large",
+                "ext": "jpg",
+                "width": 2160,
+                "height": 2160
+              },
+              {
+                "kind": "image",
+                "idx": 1,
+                "src_url": "https://pbs.twimg.com/media/HYqVacEbcAAqyT2.jpg?name=large",
+                "ext": "jpg",
+                "width": 2160,
+                "height": 2160
+              },
+              {
+                "kind": "image",
+                "idx": 2,
+                "src_url": "https://pbs.twimg.com/media/HYqVaaqbgAAeB26.jpg?name=large",
+                "ext": "jpg",
+                "width": 2160,
+                "height": 2160
+              }
+            ]
+          }
+        },
+        {
+          "id": "2128888763661357351",
+          "handle": "openbmb",
+          "monitored": "openbmb",
+          "tier": "S",
+          "url": "https://x.com/OpenBMB/status/2128888763661357351",
+          "created_at": 1796401608,
+          "zh": "OpenBMB 官方账号致谢 @JRB_AI 测试 MiniCPM5：‘感谢在 M5 Pro 和 DGX Spark 上测试，16-bit 精度下性能出色，感谢详细基准测试。’",
+          "summary": "OpenBMB致谢基准测试",
+          "metrics": {
+            "replies": 0,
+            "reposts": 0,
+            "likes": 0,
+            "bookmarks": 0,
+            "quotes": 0,
+            "views": 25
+          },
+          "media": [],
+          "quoted": {
+            "id": "2128759289972162730",
+            "url": "https://x.com/JRB_AI/status/2128759289972162730",
+            "text": "We're going to need a bigger Y axis 📈\n\nMy hardware is hard at work putting Qwen 4 through its paces. In the meantime, here's a speed profile of an extraordinary compact model: MiniCPM5-15B-A2.5B from @OpenBMB.\n\nAt full 16-bit, with no quantisation at all, it's incredibly fast:\n\nWrites code at 67 tok/s on an M5 Pro MacBook Pro and 77 on a DGX Spark.\nWrites 16 streams prose at once at 243 tok/s in total on the Spark.\n\nDrop to the standard 4-bit and it's the fastest model I’ve ever tested on both:\n\nCode at 124 tok/s on the M5 Pro and 176 on the Spark.\n16 streams at once at 559 tok/s in total.\nPrompts read at up to 7,565 tok/s.\n\nAnd all in such a compact package: a 9.1 GB file.\n\nThe speed deep dive 👇",
+            "author": "JRB_AI",
+            "author_name": "JRB",
+            "created_at": 1796370739,
+            "media": [
+              {
+                "kind": "image",
+                "idx": 0,
+                "src_url": "https://pbs.twimg.com/media/HYrfSmoa8AAh5gG.jpg?name=large",
+                "ext": "jpg",
+                "width": 874,
+                "height": 2048
+              }
+            ]
+          }
+        }
+      ],
+      "merged_from": 2
+    },
+    {
+      "event_key": "Anthropic-预训练损失",
+      "title_zh": "Anthropic公布模型预训练损失曲线并讨论其局限性",
+      "category": "研究",
+      "importance": 4,
+      "ai_related": true,
+      "rumor": false,
+      "sources": [
+        {
+          "id": "2128932614069444731",
+          "handle": "anthropicai",
+          "monitored": "anthropicai",
+          "tier": "S",
+          "url": "https://x.com/AnthropicAI/status/2128932614069444731",
+          "created_at": 1796412063,
+          "zh": "Anthropic 首席科学官 Jared Kaplan 分享了其模型的预训练损失趋势，并讨论了损失作为前沿能力衡量指标的优势与缺陷。",
+          "summary": "Anthropic公布模型预训练损失曲线并讨论其局限性",
+          "metrics": {
+            "replies": 19,
+            "reposts": 18,
+            "likes": 145,
+            "bookmarks": 22,
+            "quotes": 2,
+            "views": 13098
+          },
+          "media": [
+            {
+              "kind": "image",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/media/HYt8flGa8AAaHvI.jpg?name=orig",
+              "ext": "jpg",
+              "width": 2400,
+              "height": 1350
+            }
+          ],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "NVIDIA-NIM调优配置",
+      "title_zh": "NVIDIA 发布 NIM 微服务新特性，内置 37 个开源模型的自动调优配置，吞吐量最高提升 2 倍。",
+      "category": "发布",
+      "importance": 4,
+      "ai_related": true,
+      "rumor": false,
+      "sources": [
+        {
+          "id": "2129009645079695859",
+          "handle": "nvidiaai",
+          "monitored": "nvidiaai",
+          "tier": "S",
+          "url": "https://x.com/NVIDIAAI/status/2129009645079695859",
+          "created_at": 1796430429,
+          "zh": "NVIDIA NIM 微服务现在提供 37 个开源模型的自动调优和验证配置。在基准测试中，与默认引擎设置相比，调优将每个 GPU 的输出 token 吞吐量提高了最多 2 倍，同时使用相同的模型和硬件并满足延迟目标。查看我们调优的内容、测试方法和优化工作流 → https://nvda.ws/4jnHRuZ",
+          "summary": "NVIDIA 发布 NIM 微服务新特性，内置 37 个开源模型的自动调优配置，吞吐量最高提升 2 倍。",
+          "metrics": {
+            "replies": 1,
+            "reposts": 1,
+            "likes": 2,
+            "bookmarks": 0,
+            "quotes": 0,
+            "views": 755
+          },
+          "media": [
+            {
+              "kind": "image",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/media/HYvCc9vaAAANlEh.jpg?name=orig",
+              "ext": "jpg",
+              "width": 2048,
+              "height": 1120
+            }
+          ],
+          "quoted": null
+        },
+        {
+          "id": "2128902799194824732",
+          "handle": "nvidiaai",
+          "monitored": "nvidiaai",
+          "tier": "S",
+          "url": "https://x.com/NVIDIAAI/status/2128902799194824732",
+          "created_at": 1796404955,
+          "zh": "NVIDIA 官方账号发布 Cosmos 示例：更多训练是否带来更好视频效果？该示例显示随训练 checkpoint 运动改善但出现视觉误差。引导阅读技术博客了解步数与因果蒸馏细节。",
+          "summary": "NVIDIA Cosmos视频训练分析",
+          "metrics": {
+            "replies": 1,
+            "reposts": 1,
+            "likes": 3,
+            "bookmarks": 1,
+            "quotes": 0,
+            "views": 1021
+          },
+          "media": [
+            {
+              "kind": "thumb",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/amplify_video_thumb/2128901356140335104/img/PVbvGFxeIngstg6Z.jpg",
+              "ext": "jpg"
+            },
+            {
+              "kind": "video",
+              "idx": 0,
+              "src_url": "https://video.twimg.com/amplify_video/2128901356140335104/vid/avc1/720x900/NTg80lcnhpGJQ0Ic.mp4?tag=29",
+              "ext": "mp4",
+              "bitrate": 2176000,
+              "duration": 5,
+              "width": 1080,
+              "height": 1350
+            },
+            {
+              "kind": "thumb",
+              "idx": 1,
+              "src_url": "https://pbs.twimg.com/amplify_video_thumb/2128901369784324096/img/ChERqPrySnzYggb3.jpg",
+              "ext": "jpg"
+            },
+            {
+              "kind": "video",
+              "idx": 1,
+              "src_url": "https://video.twimg.com/amplify_video/2128901369784324096/vid/avc1/720x900/GzUexC34ute7THw5.mp4?tag=29",
+              "ext": "mp4",
+              "bitrate": 2176000,
+              "duration": 5,
+              "width": 1080,
+              "height": 1350
+            },
+            {
+              "kind": "thumb",
+              "idx": 2,
+              "src_url": "https://pbs.twimg.com/amplify_video_thumb/2128901385278132224/img/9WC52a_9TxZbOwSk.jpg",
+              "ext": "jpg"
+            },
+            {
+              "kind": "video",
+              "idx": 2,
+              "src_url": "https://video.twimg.com/amplify_video/2128901385278132224/vid/avc1/720x900/Yrv5UW2nkEGeE5zP.mp4?tag=29",
+              "ext": "mp4",
+              "bitrate": 2176000,
+              "duration": 5,
+              "width": 1080,
+              "height": 1350
+            },
+            {
+              "kind": "thumb",
+              "idx": 3,
+              "src_url": "https://pbs.twimg.com/amplify_video_thumb/2128901428752130048/img/dMzIUaidTfkOMt3c.jpg",
+              "ext": "jpg"
+            },
+            {
+              "kind": "video",
+              "idx": 3,
+              "src_url": "https://video.twimg.com/amplify_video/2128901428752130048/vid/avc1/720x900/EDM0m1ED3dT38mhY.mp4?tag=29",
+              "ext": "mp4",
+              "bitrate": 2176000,
+              "duration": 5,
+              "width": 1080,
+              "height": 1350
+            }
+          ],
+          "quoted": null
+        },
+        {
+          "id": "2128902801720029644",
+          "handle": "nvidiaai",
+          "monitored": "nvidiaai",
+          "tier": "S",
+          "url": "https://x.com/NVIDIAAI/status/2128902801720029644",
+          "created_at": 1796404955,
+          "zh": "NVIDIA 官方账号发布 Cosmos Labs 直播链接：‘通过这场 Cosmos Labs 直播深入了解步数蒸馏⬇️’并附 YouTube 链接。",
+          "summary": "NVIDIA Cosmos直播链接",
+          "metrics": {
+            "replies": 0,
+            "reposts": 0,
+            "likes": 0,
+            "bookmarks": 0,
+            "quotes": 0,
+            "views": 82
+          },
+          "media": [],
+          "quoted": null
+        },
+        {
+          "id": "2128929750450098670",
+          "handle": "nvidia",
+          "monitored": "nvidia",
+          "tier": "S",
+          "url": "https://x.com/nvidia/status/2128929750450098670",
+          "created_at": 1796411380,
+          "zh": "NVIDIA 与伙伴展示无线网络如何赋能物理世界 AI，包括减少寻找停车场时间、加快机器人交互及提升工厂机器灵活性。",
+          "summary": "NVIDIA展示无线网络技术在物理AI场景中的应用",
+          "metrics": {
+            "replies": 0,
+            "reposts": 0,
+            "likes": 1,
+            "bookmarks": 0,
+            "quotes": 0,
+            "views": 2546
+          },
+          "media": [
+            {
+              "kind": "image",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/media/HYt6MoNWoAAKyYD.jpg?name=orig",
+              "ext": "jpg",
+              "width": 1080,
+              "height": 1350
+            },
+            {
+              "kind": "image",
+              "idx": 1,
+              "src_url": "https://pbs.twimg.com/media/HYt6MoMW8AE641e.jpg?name=orig",
+              "ext": "jpg",
+              "width": 1080,
+              "height": 1350
+            },
+            {
+              "kind": "thumb",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/amplify_video_thumb/2128929606262571008/img/CuJ0UnFI1QVOu2hn.jpg",
+              "ext": "jpg"
+            },
+            {
+              "kind": "video",
+              "idx": 0,
+              "src_url": "https://video.twimg.com/amplify_video/2128929606262571008/vid/avc1/720x900/UJ0iHNuuLRl1Nkes.mp4?tag=29",
+              "ext": "mp4",
+              "bitrate": 2176000,
+              "duration": 14.933,
+              "width": 1080,
+              "height": 1350
+            },
+            {
+              "kind": "thumb",
+              "idx": 1,
+              "src_url": "https://pbs.twimg.com/amplify_video_thumb/2128929606254182400/img/6MvglY54vXa6Uwjd.jpg",
+              "ext": "jpg"
+            },
+            {
+              "kind": "video",
+              "idx": 1,
+              "src_url": "https://video.twimg.com/amplify_video/2128929606254182400/vid/avc1/720x900/IkVNKex3iSxyFNXf.mp4?tag=29",
+              "ext": "mp4",
+              "bitrate": 2176000,
+              "duration": 14.933,
+              "width": 1080,
+              "height": 1350
+            },
+            {
+              "kind": "thumb",
+              "idx": 2,
+              "src_url": "https://pbs.twimg.com/amplify_video_thumb/2128929606283456512/img/1o6cbDgsJ9VV_RyX.jpg",
+              "ext": "jpg"
+            },
+            {
+              "kind": "video",
+              "idx": 2,
+              "src_url": "https://video.twimg.com/amplify_video/2128929606283456512/vid/avc1/720x900/3_Z088tjT5fW5z24.mp4?tag=29",
+              "ext": "mp4",
+              "bitrate": 2176000,
+              "duration": 77.013,
+              "width": 1080,
+              "height": 1350
+            }
+          ],
+          "quoted": null
+        },
+        {
+          "id": "2129009648393195797",
+          "handle": "nvidiaai",
+          "monitored": "nvidiaai",
+          "tier": "S",
+          "url": "https://x.com/NVIDIAAI/status/2129009648393195797",
+          "created_at": 1796430429,
+          "zh": "https://x.com/sgl_project/status/2121302041675043040",
+          "summary": "SGLang 现作为 NVIDIA AI Enterprise 的一部分提供，基于 SGLang 构建的 NVIDIA NIM 认证微服务为企业生产推理提供经过验证的路径。",
+          "metrics": {
+            "replies": 1,
+            "reposts": 0,
+            "likes": 1,
+            "bookmarks": 0,
+            "quotes": 0,
+            "views": 3
+          },
+          "media": [],
+          "quoted": {
+            "id": "2121302041675043040",
+            "url": "https://x.com/sgl_project/status/2121302041675043040",
+            "text": "SGLang is now available as part of NVIDIA AI Enterprise.\n\nNVIDIA NIM Certified microservices built on SGLang give enterprises a validated path to production inference.\n• SGLang provides the engine: Unified Radix Cache, Breakable CUDA Graph, and broad model support\n• NVIDIA NIM adds validated containers, workload-tuned profiles, and security maintenance\n• SGLang Cookbook recipes feed NIM profile optimization, with findings contributed upstream\n\nRead the joint blog from the SGLang and NVIDIA NIM teams (@NVIDIAAIDev)👇",
+            "author": "sgl_project",
+            "author_name": "SGLang",
+            "created_at": 1794592793,
+            "media": [
+              {
+                "kind": "image",
+                "idx": 0,
+                "src_url": "https://pbs.twimg.com/media/HXBgaCVbwAEGZVx.jpg?name=large",
+                "ext": "jpg",
+                "width": 1536,
+                "height": 1024
+              }
+            ]
+          }
+        },
+        {
+          "id": "2128890677253550335",
+          "handle": "nvidiaai",
+          "monitored": "nvidiaai",
+          "tier": "S",
+          "url": "https://x.com/NVIDIAAI/status/2128890677253550335",
+          "created_at": 1796402064,
+          "zh": "NVIDIA 官方账号发表观点：‘AI 安全不止于护栏。硬件、容器、提示词和行动都参与保持自主智能体安全运行。’",
+          "summary": "NVIDIA AI安全观点",
+          "metrics": {
+            "replies": 0,
+            "reposts": 0,
+            "likes": 0,
+            "bookmarks": 0,
+            "quotes": 0,
+            "views": 503
+          },
+          "media": [
+            {
+              "kind": "thumb",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/amplify_video_thumb/2128890397959077888/img/P5DHXjnHB659N5BC.jpg",
+              "ext": "jpg"
+            },
+            {
+              "kind": "video",
+              "idx": 0,
+              "src_url": "https://video.twimg.com/amplify_video/2128890397959077888/vid/avc1/1280x720/Q3CQCkhjfY8xM_XC.mp4?tag=29",
+              "ext": "mp4",
+              "bitrate": 2176000,
+              "duration": 24.557,
+              "width": 1920,
+              "height": 1080
+            }
+          ],
+          "quoted": null
+        }
+      ],
+      "merged_from": 6
+    },
+    {
+      "event_key": "GoogleResearch-DuoDiscover",
+      "title_zh": "Google 发布 DuoDiscover 深入研究，通过并行代理和快速本地评估器优化代码库，加速 20-50 倍。",
+      "category": "研究",
+      "importance": 4,
+      "ai_related": true,
+      "rumor": false,
+      "sources": [
+        {
+          "id": "2129001684601045416",
+          "handle": "googleresearch",
+          "monitored": "googleresearch",
+          "tier": "S",
+          "url": "https://x.com/GoogleResearch/status/2129001684601045416",
+          "created_at": 1796428531,
+          "zh": "我们发布了一篇关于自主代码库优化的深入文章——基于我们的 DuoDiscover 研究——用于实际系统，其中运行完整基准测试需要几十分钟、几小时甚至一天。研究突破：不是盲目针对缓慢的基准测试进行编辑，而是并行代理共同发现具有高改进空间的代码目标，同时利用快速本地代理评估器（“标尺”）对候选项进行评分，速度快 20-50 倍。每个里程碑都由清洁室评估器验证，标尺是...",
+          "summary": "Google 发布 DuoDiscover 深入研究，通过并行代理和快速本地评估器优化代码库，加速 20-50 倍。",
+          "metrics": {
+            "replies": 1,
+            "reposts": 0,
+            "likes": 0,
+            "bookmarks": 0,
+            "quotes": 0,
+            "views": null
+          },
+          "media": [
+            {
+              "kind": "image",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/media/HYu6jggaEAAxITZ.jpg?name=orig",
+              "ext": "jpg",
+              "width": 1920,
+              "height": 1080
+            }
+          ],
+          "quoted": null
+        },
+        {
+          "id": "2129001686647943514",
+          "handle": "googleresearch",
+          "monitored": "googleresearch",
+          "tier": "S",
+          "url": "https://x.com/GoogleResearch/status/2129001686647943514",
+          "created_at": 1796428531,
+          "zh": "计算栈上的结果：DeepSeek-V4 TPU 内核：与 Pallas 参考内核相比，速度最高提升 2.69 倍——具有更快、更低成本的 Gemini Hydrogen 在可比成本下实现了更高的几何平均加速（2.10 倍 vs. 1.97 倍），通过将更便宜的 token 转化为更多搜索迭代。集群调度（Borg）：候选 C++ 调度器更改在离线回放生产集群跟踪中将 TPU 工作负载中断减少了 55.1%。CPU 架构（DPC4）：几何平均 +5.0%...",
+          "summary": "Google 公布 DuoDiscover 在各计算层的结果，包括 DeepSeek-V4 内核加速 2.69 倍及 Borg 调度器优化。",
+          "metrics": {
+            "replies": 1,
+            "reposts": 0,
+            "likes": 0,
+            "bookmarks": 0,
+            "quotes": 0,
+            "views": null
+          },
+          "media": [],
+          "quoted": null
+        },
+        {
+          "id": "2129001688367517780",
+          "handle": "googleresearch",
+          "monitored": "googleresearch",
+          "tier": "S",
+          "url": "https://x.com/GoogleResearch/status/2129001688367517780",
+          "created_at": 1796428532,
+          "zh": "阅读完整博文：https://goo.gle/4B6Udh8 阅读 DuoDiscover 论文：https://goo.gle/3XtdDy8 上个月，我们分享了 Google Research 和 Google Antigravity 如何将多智能体工作流与自动验证相结合，以解决数学、科学和系统工程中的开放问题。查看我们早前的概述：https://goo.gle/4fik7Gg (3/3)",
+          "summary": "Google Research 发布关于 DuoDiscover 的后续内容，介绍多智能体工作流结合自动验证解决开放问题。",
+          "metrics": {
+            "replies": 0,
+            "reposts": 0,
+            "likes": 0,
+            "bookmarks": 0,
+            "quotes": 0,
+            "views": null
+          },
+          "media": [],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "OpenAI-Codex",
+      "title_zh": "OpenAI员工用Codex快速构建滑雪、设计及太空游戏demo",
+      "category": "产品",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "sources": [
+        {
+          "id": "2128996835369042311",
+          "handle": "openaidevs",
+          "monitored": "openaidevs",
+          "tier": "S",
+          "url": "https://x.com/OpenAIDevs/status/2128996835369042311",
+          "created_at": 1796427375,
+          "zh": "OpenAI 创意专家 Chad Nelson 使用 Codex 展示了快速构建想法的能力，包括为滑雪游戏重现山脉、自定义广告设计工具以及可互动的太空游戏。",
+          "summary": "OpenAI员工用Codex快速构建滑雪、设计及太空游戏demo",
+          "metrics": {
+            "replies": 2,
+            "reposts": 2,
+            "likes": 9,
+            "bookmarks": 1,
+            "quotes": 0,
+            "views": 2471
+          },
+          "media": [
+            {
+              "kind": "thumb",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/media/HYu3fgkaEAAhz0w.jpg",
+              "ext": "jpg"
+            },
+            {
+              "kind": "video",
+              "idx": 0,
+              "src_url": "https://video.twimg.com/amplify_video/2128992823274000384/vid/avc1/1280x720/XRnGUYomHSur__fm.mp4?tag=29",
+              "ext": "mp4",
+              "bitrate": 2176000,
+              "duration": 434.725,
+              "width": 3840,
+              "height": 2160
+            }
+          ],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "Mistral-Clipstral模型",
+      "title_zh": "Mistral 展示 Clipstral 模型在森林砍伐检测中的视觉搜索能力，16 个结果中 13 个准确。",
+      "category": "产品",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "sources": [
+        {
+          "id": "2128882023507128820",
+          "handle": "mistralai",
+          "monitored": "mistralai",
+          "tier": "S",
+          "url": "https://x.com/MistralAI/status/2128882023507128820",
+          "created_at": 1796400001,
+          "zh": "Mistral 多模态嵌入（Mistral Multimodal Embed，又名 Clipstral）是用于视觉搜索的 Forged 模型，此处用于空中变化检测。借助 Mistral Forge，观察团队可以针对其监测的领域和追踪的变化调整模型。例如森林砍伐检测：13 个 Clipstral 前 16 结果中为 2019-2021 年森林损失地点。",
+          "summary": "Mistral 展示 Clipstral 模型在森林砍伐检测中的视觉搜索能力，16 个结果中 13 个准确。",
+          "metrics": {
+            "replies": 0,
+            "reposts": 0,
+            "likes": 4,
+            "bookmarks": 0,
+            "quotes": 0,
+            "views": 972
+          },
+          "media": [
+            {
+              "kind": "thumb",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/amplify_video_thumb/2128799182840270848/img/FAFdoGsWS7UrkJmV.jpg",
+              "ext": "jpg"
+            },
+            {
+              "kind": "video",
+              "idx": 0,
+              "src_url": "https://video.twimg.com/amplify_video/2128799182840270848/vid/avc1/1280x720/P8UgKY3GwZ_WGP9v.mp4?tag=29",
+              "ext": "mp4",
+              "bitrate": 2176000,
+              "duration": 53.48,
+              "width": 1920,
+              "height": 1080
+            }
+          ],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "Google-EarthAI",
+      "title_zh": "Google Earth AI播客",
+      "category": "发布",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "sources": [
+        {
+          "id": "2128892008974704867",
+          "handle": "googleresearch",
+          "monitored": "googleresearch",
+          "tier": "S",
+          "url": "https://x.com/GoogleResearch/status/2128892008974704867",
+          "created_at": 1796402382,
+          "zh": "Google Research 官方账号发布播客节目：‘如果你对地球提问会怎样？在最新播客中，Shravya Shetty 和 Christopher Haire 探讨 Google Earth AI——统一地理空间基础模型以解决全球挑战的智能层。’",
+          "summary": "Google Earth AI播客",
+          "metrics": {
+            "replies": 0,
+            "reposts": 0,
+            "likes": 0,
+            "bookmarks": 0,
+            "quotes": 0,
+            "views": 3
+          },
+          "media": [
+            {
+              "kind": "image",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/media/HYtX8kSbYAAm0Q_.jpg?name=orig",
+              "ext": "jpg",
+              "width": 3840,
+              "height": 2160
+            }
+          ],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "GoogleResearch-承诺调优",
+      "title_zh": "谷歌发布基于 Tsallis q-entropy 的承诺调优方法，改进推理模型训练稳定性。",
+      "category": "研究",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "sources": [
+        {
+          "id": "2128887996074054134",
+          "handle": "googleresearch",
+          "monitored": "googleresearch",
+          "tier": "S",
+          "url": "https://x.com/GoogleResearch/status/2128887996074054134",
+          "created_at": 1796401425,
+          "zh": "谷歌研究：承诺调优（Commitment tuning）是温度的训练时类比，基于 Tsallis q-entropy，动态调整梯度以协助推理模型逃离冷启动并抵抗标签噪声。",
+          "summary": "谷歌发布基于 Tsallis q-entropy 的承诺调优方法，改进推理模型训练稳定性。",
+          "metrics": {
+            "replies": 0,
+            "reposts": 0,
+            "likes": 0,
+            "bookmarks": 0,
+            "quotes": 0,
+            "views": null
+          },
+          "media": [],
+          "quoted": null
+        }
+      ]
+    }
+  ],
+  "dropped": []
+}
