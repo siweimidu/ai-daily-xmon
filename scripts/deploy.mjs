@@ -17,6 +17,16 @@ import fs from "node:fs";
 let GH_TOKEN = process.env.GH_DISPATCH_TOKEN || "";
 if (!GH_TOKEN && fs.existsSync(".gh-token")) GH_TOKEN = fs.readFileSync(".gh-token", "utf8").trim();
 const GH_REPO = process.env.GH_REPO || "siweimidu/ai-daily-xmon";
+
+// 关键词列表：从 config/rules.json 读，传给 Worker（之前漏了，导致 keyword_hit 永远是 0）
+let KEYWORDS = "";
+try {
+  const rules = JSON.parse(fs.readFileSync("config/rules.json", "utf8"));
+  KEYWORDS = (rules.keywords || []).join(",");
+  console.log(`关键词 ${(rules.keywords || []).length} 个，长度 ${KEYWORDS.length} 字符`);
+} catch (e) {
+  console.warn("读取 config/rules.json 失败:", e.message);
+}
 if (!GH_TOKEN) {
   console.warn("⚠ 没有 GH_DISPATCH_TOKEN：Worker 将无法主动派发日报/快讯（CI 里必须配这个 Secret）");
 }
@@ -39,6 +49,7 @@ for (let i = 0; i < SHARDS; i++) {
       `MEDIA_URL:${MEDIA_URL}`,
       ...(GH_TOKEN ? [`GH_DISPATCH_TOKEN:${GH_TOKEN}`] : []),
       `GH_REPO:${GH_REPO}`,
+      ...(KEYWORDS ? [`KEYWORDS:${KEYWORDS}`] : []),
     ],
   });
 }

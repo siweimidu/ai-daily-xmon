@@ -247,6 +247,33 @@ export class D1Store {
     return results ?? [];
   }
 
+  /** 原始推文分页（/raw 用）：不做任何筛选，按时间倒序 */
+  async rawTweets({ start, end, filter = "all", limit = 50, offset = 0 }) {
+    let cond = "created_at >= ? AND created_at < ?";
+    if (filter === "orig") cond += " AND is_retweet = 0 AND is_reply = 0";
+    else if (filter === "media") cond += " AND has_media = 1";
+    else if (filter === "kw") cond += " AND keyword_hit = 1";
+
+    const cnt = await this.db
+      .prepare(`SELECT COUNT(*) AS n FROM tweets WHERE ${cond}`)
+      .bind(start, end)
+      .all();
+    const total = cnt.results?.[0]?.n ?? 0;
+
+    const rows = await this.db
+      .prepare(
+        `SELECT id, handle, author_handle, text, created_at, url, media_json, keyword_hit,
+                has_media, is_retweet, is_reply, is_quote
+           FROM tweets WHERE ${cond}
+          ORDER BY created_at DESC
+          LIMIT ? OFFSET ?`
+      )
+      .bind(start, end, limit, offset)
+      .all();
+
+    return { total, rows: rows.results ?? [] };
+  }
+
   /** 删除 N 秒前的运行记录（走 idx_runs_started，成本低） */
   async pruneRuns(beforeTs) {
     await this.db.prepare(`DELETE FROM runs WHERE started_at < ?`).bind(beforeTs).run();

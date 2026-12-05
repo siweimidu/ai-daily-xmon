@@ -1,4 +1,4 @@
-﻿// Worker 入口。同一份代码部署 5 次：
+// Worker 入口。同一份代码部署 5 次：
 //   ai-xmon-0..3  ROLE=discover SHARD=0..3
 //   ai-xmon-media ROLE=media
 // 5 个 cron 正好是 Cloudflare 免费版的上限。
@@ -9,6 +9,7 @@ import { fetchToBucket, enforceStorageCap } from "./archive.js";
 import { dispatchFlash } from "./alerts.js";
 import { ALERT_HANDLES } from "./alerts.js";
 import { renderLivePage } from "./live-page.js";
+import { renderRawPage } from "./raw-page.js";
 import { runShard, runMediaDrain } from "./poll.js";
 
 const SHARDS = 4;
@@ -230,6 +231,29 @@ export default {
       return new Response(JSON.stringify({ ...r, handle: row.handle }, null, 2), {
         headers: { "content-type": "application/json; charset=utf-8" },
       });
+    }
+
+    // 原始推文列表（不筛选，用于核对采集量）
+    if (url.pathname === "/raw") {
+      const dateStr = url.searchParams.get("date") || new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
+      const page = Math.max(1, Number(url.searchParams.get("page") || 1));
+      const filter = url.searchParams.get("f") || "all";
+      const PAGE_SIZE = 50;
+      // 北京时间 date 00:00 → 次日 00:00 对应的 UTC 秒
+      const start = Math.floor(new Date(`${dateStr}T00:00:00+08:00`).getTime() / 1000);
+      const end = start + 86400;
+      const store = new D1Store(env.DB);
+      const { total, rows } = await store.rawTweets({
+        start,
+        end,
+        filter,
+        limit: PAGE_SIZE,
+        offset: (page - 1) * PAGE_SIZE,
+      });
+      return new Response(
+        renderRawPage({ date: dateStr, page, pageSize: PAGE_SIZE, total, rows, filter, baseUrl: "/raw", officialSet: ALERT_HANDLES }),
+        { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } }
+      );
     }
 
     // 服务端渲染的实时页：不依赖前端 fetch / 跨域，任何浏览器都能开

@@ -1,4 +1,4 @@
-// 服务端渲染的实时快讯页（Worker 直接返回 HTML，不依赖前端 fetch / 跨域）
+﻿// 服务端渲染的实时快讯页（Worker 直接返回 HTML，不依赖前端 fetch / 跨域）
 // 用 <meta http-equiv="refresh" content="60"> 每分钟自刷新，任何浏览器都能用。
 
 const esc = (s) =>
@@ -65,6 +65,7 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:24px}
   <div class="tabs">
     <a class="tab ${officialOnly ? "" : "on"}" href="/live">精选</a>
     <a class="tab ${officialOnly ? "on" : ""}" href="/live?official=1">官方全部</a>
+    <a class="tab" href="/raw">全部原始</a>
   </div>
 </div></div>
 <div class="wrap">

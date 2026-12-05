@@ -1,4 +1,4 @@
-﻿// 每日 AI 日报生成：D1 取当日推文 → 规则初筛 → LLM 翻译/摘要/评分/聚类 → 跨期去重 → JSON + Markdown
+// 每日 AI 日报生成：D1 取当日推文 → 规则初筛 → LLM 翻译/摘要/评分/聚类 → 跨期去重 → JSON + Markdown
 // 用法：
 //   node report/src/generate.mjs --date 2026-12-03
 //   node report/src/generate.mjs --local --no-llm     # 用本地 .local-run/state.json，不调模型
@@ -100,12 +100,20 @@ function prefilter(rows) {
     const likes = m.likes ?? 0;
     const reposts = m.reposts ?? 0;
 
+    // 关键词在报表侧也重新算一遍：Worker 端的 KEYWORDS 环境变量曾经没配上，
+    // 导致库里 keyword_hit 全是 0（历史数据也没法补）。这里用 rules.json 直接匹配，
+    // 既修历史，也不依赖 Worker 配置。
+    const kwText = String(r.text || "").toLowerCase();
+    const kwHit = r.keyword_hit === 1 || (RULES.keywords || []).some((k) => k && kwText.includes(String(k).toLowerCase()));
+    const negHit = (RULES.negative || []).some((n) => kwText.trim() === n || kwText.trim().startsWith(n + " "));
+    if (negHit) return false;
+
     // S 档是 AI 公司/实验室官方号，发什么都与 AI 相关，全收。
     if (r.tier === "S") return true;
 
-    // A/B/C 档（研究员、高管、媒体、爆料号）会发大量个人动态（Spotify Wrapped、
-    // GitHub 年度回顾、吐槽互联网生态…）。必须命中 AI 关键词才算相关，光有互动不算。
-    if (!r.keyword_hit) return false;
+    // A/B/C 档（研究员、高管、媒体、爆料号）会发大量个人动态。
+    // 必须命中 AI 关键词才算相关，光有互动不算。
+    if (!kwHit) return false;
 
     // C 档账号多、噪音大，再要求一点互动量
     if (r.tier === "C") return likes >= 100 || reposts >= 20;
@@ -820,6 +828,7 @@ a{color:inherit}
 main{min-width:0}
 h1{font-size:28px;margin:0 0 6px}
 .sub{color:#6b7280;font-size:13px;margin-bottom:22px}
+.rawlink{display:inline-block;margin-top:6px;font-size:12.5px;color:#1d4ed8;background:#eff6ff;border:1px solid #bfdbfe;border-radius:999px;padding:2px 10px}
 .digest{background:linear-gradient(135deg,#eff6ff,#f5f3ff);border:1px solid #dbeafe;border-radius:14px;padding:18px 22px;margin:0 0 22px;font-size:15px;line-height:1.85;color:#1f2937;max-width:46em;overflow-wrap:anywhere}
 .digest-h{font-size:12px;font-weight:700;letter-spacing:.08em;color:#2563eb;margin-bottom:8px}
 .digest b{color:#111827}
@@ -887,7 +896,7 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
   <main>
     <h1>AI 日报 · ${esc(report.date)}</h1>
     <div class="sub">采集窗口 ${esc(report.window.start_iso)} → ${esc(report.window.end_iso)}（UTC+${TZ_OFFSET}）<br>
-    入库 ${report.stats.rows} 条推文 · 初筛保留 ${report.stats.prefiltered} 条 · 剔除噪音 ${report.stats.noise_dropped || 0} 个 · 收录 ${report.stats.events} 个事件</div>
+    入库 ${report.stats.rows} 条推文 · 初筛保留 ${report.stats.prefiltered} 条 · 剔除噪音 ${report.stats.noise_dropped || 0} 个 · 收录 ${report.stats.events} 个事件<br><a class="rawlink" href="https://ai-xmon-0.352388732.workers.dev/raw?date=${report.date}" target="_blank">查看全部 ${report.stats.rows} 条原始推文（未筛选）→</a></div>
     ${report.digest ? `<div class="digest"><div class="digest-h">今日摘要</div>${report.digest.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>")}</div>` : ""}
     ${cards}
     <footer>由 ai-daily-xmon 自动生成 · 图片来源 X，已归档至 Cloudflare R2</footer>
@@ -976,8 +985,27 @@ console.log(`日报日期 ${DAY}（UTC+${TZ_OFFSET}），窗口 ${range[0]} → 
 const rows = USE_LOCAL ? await loadLocal(range) : await loadRemote(range);
 console.log(`取回 ${rows.length} 条推文`);
 
-const filtered = prefilter(rows);
-console.log(`规则初筛保留 ${filtered.length} 条`);
+const filteredAll = prefilter(rows);
+// 按「档位 + 互动 + 关键词命中数」排序后取前 N 条喂给模型。
+// 不设上限的话热门日能到 300+ 条，token 会翻几倍；180 条足够覆盖当天重点。
+const MAX_CANDIDATES = Number(process.env.MAX_CANDIDATES || 180);
+const tierRank = { S: 0, A: 1, B: 2, C: 3 };
+const kwCount = (r) => {
+  const t = String(r.text || "").toLowerCase();
+  return (RULES.keywords || []).reduce((n, k) => (k && t.includes(String(k).toLowerCase()) ? n + 1 : n), 0);
+};
+const eng = (r) => {
+  try {
+    const m = JSON.parse(r.metrics_json || "{}");
+    return (m.likes ?? 0) + (m.reposts ?? 0) * 3;
+  } catch { return 0; }
+};
+const filtered = filteredAll
+  .slice()
+  .sort((a, b) => (tierRank[a.tier] ?? 9) - (tierRank[b.tier] ?? 9) || kwCount(b) - kwCount(a) || eng(b) - eng(a))
+  .slice(0, MAX_CANDIDATES);
+
+console.log(`规则初筛保留 ${filteredAll.length} 条 → 按价值取前 ${filtered.length} 条送模型`);
 
 const enriched = NO_LLM
   ? filtered.map((r) => ({
