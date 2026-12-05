@@ -1,4 +1,4 @@
-// B站置顶评论 → 今日 AI 资讯清单 → 与 X 库匹配 → 生成 report/out/bili-YYYY-MM-DD.json
+﻿// B站置顶评论 → 今日 AI 资讯清单 → 与 X 库匹配 → 生成 report/out/bili-YYYY-MM-DD.json
 //
 // 输入：技能目录下的 out/latest.md（按公司分组的编号清单）
 // 输出：结构化条目，每条尽量配上 X 原文链接 / 中文译文 / 配图
@@ -132,6 +132,9 @@ async function main() {
   console.log(`解析出 ${rawItems.length} 条原始条目`);
 
   // 先筛选去重，再匹配 X 原文
+  const cleanPrefix = (s) => String(s).replace(/^#\d+[\.\s、]*/,"").trim();
+  for (const r of rawItems) r.text = cleanPrefix(r.text);
+
   const curated = (await curate(rawItems)) || rawItems;
 
   // ── 回捞：模型可能把一些"有具体名字但看起来小"的条目合并掉了 ──
@@ -184,28 +187,90 @@ async function main() {
 
   const tweetTok = tweets.map((t) => ({ t, tok: tokens(`${t.text} ${t.handle}`) }));
 
+  // ── 匹配：贪心一对一 ────────────────────────────────────────────
+  // 之前的 bug：每个条目独立找"最像"的推文，导致一条推文被 6 个不相干条目共用，
+  // 页面上就出现 6 张一模一样的图。现在改成：先算所有候选对，按分数从高到低分配，
+  // 一条推文只能配给一个条目（高分先占）。
+  const pairs = [];
+  for (let i = 0; i < items.length; i++) {
+    const itTok = tokens(items[i].text);
+    if (!itTok.size) continue;
+    for (let k = 0; k < tweetTok.length; k++) {
+      const s = score(itTok, tweetTok[k].tok);
+      if (s >= 0.62) pairs.push({ i, k, s });
+    }
+  }
+  pairs.sort((a, b) => b.s - a.s);
+  const usedItem = new Set();
+  const usedTweet = new Set();
+  const assign = new Map();
+  for (const p of pairs) {
+    if (usedItem.has(p.i) || usedTweet.has(p.k)) continue;
+    usedItem.add(p.i);
+    usedTweet.add(p.k);
+    assign.set(p.i, p);
+  }
+
+  // ── 文本去重：同一件事换个说法只留一条 ──────────────────────────
+  function bigrams(s) {
+    const t = String(s).replace(/[^\u4e00-\u9fa5a-zA-Z0-9]/g, "");
+    const g = new Set();
+    for (let i = 0; i < t.length - 1; i++) g.add(t.slice(i, i + 2));
+    return g;
+  }
+  function jaccard(a, b) {
+    let inter = 0;
+    for (const x of a) if (b.has(x)) inter++;
+    const uni = a.size + b.size - inter;
+    return uni ? inter / uni : 0;
+  }
+
+  const scored = items.map((it, i) => {
+    const p = assign.get(i);
+    return { it, i, p, grams: bigrams(it.text) };
+  });
+
+  // 相似度 > 0.38 视为同一件事（同公司或文本高度重合），保留信息更长/匹配分更高的那条
+  const drop = new Set();
+  for (let a = 0; a < scored.length; a++) {
+    if (drop.has(a)) continue;
+    for (let b = a + 1; b < scored.length; b++) {
+      if (drop.has(b)) continue;
+      const A = scored[a], B = scored[b];
+      if (jaccard(A.grams, B.grams) < 0.38) continue;
+      const keepA = (A.p?.s ?? 0) * 2 + A.it.text.length / 100 >= (B.p?.s ?? 0) * 2 + B.it.text.length / 100;
+      drop.add(keepA ? b : a);
+      if (!keepA) break;
+    }
+  }
+
   let matched = 0;
-  const out = items.map((it) => {
-    const itTok = tokens(it.text);
-    let best = null, bestScore = 0;
-    for (const { t, tok } of tweetTok) {
-      const s = score(itTok, tok);
-      if (s > bestScore) { bestScore = s; best = t; }
+  const out = [];
+  for (let i = 0; i < scored.length; i++) {
+    if (drop.has(i)) continue;
+    const { it, p } = scored[i];
+    let tweet = null;
+    if (p) {
+      const t = tweetTok[p.k].t;
+      let images = [];
+      try {
+        images = JSON.parse(t.media_json || "[]")
+          .filter((m) => m.kind === "image")
+          .map((m) => m.src_url)
+          .slice(0, 3);
+      } catch {}
+      tweet = { id: t.id, handle: t.author_handle || t.handle, url: t.url, zh: t.zh || null, images, created_at: t.created_at };
+      matched++;
     }
-    let images = [];
-    if (best) {
-      try { images = JSON.parse(best.media_json || "[]").filter((m) => m.kind === "image").map((m) => m.src_url).slice(0, 3); } catch {}
-    }
-    const ok = best && bestScore >= 0.5;
-    if (ok) matched++;
-    return {
+    out.push({
       company: it.company,
       text: it.text,
-      matched: !!ok,
-      match_score: Number(bestScore.toFixed(2)),
-      tweet: ok ? { id: best.id, handle: best.author_handle || best.handle, url: best.url, zh: best.zh || null, images, created_at: best.created_at } : null,
-    };
-  });
+      matched: !!tweet,
+      match_score: p ? Number(p.s.toFixed(2)) : 0,
+      tweet,
+    });
+  }
+  console.log(`文本去重：${scored.length} → ${out.length} 条（移除 ${drop.size} 条换个说法的重复）`);
 
   fs.mkdirSync("report/out", { recursive: true });
   const outPath = `report/out/bili-${DATE}.json`;
