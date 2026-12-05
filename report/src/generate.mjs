@@ -742,7 +742,7 @@ function renderBiliHtml(report, items) {
     sub: `来源：${items.length} 条 B 站 AI 日报类 UP 主当天视频的置顶评论 · 已与 X 原文交叉核对 · 与日报同样的贴文卡片`,
     noDigest: true,
     noStats: true,
-    statsText: `${items.length} 条 B 站快讯 · 已核对 X 原文`,
+    statsText: `${items.length} 条 B 站快讯 · ${items.filter((x) => x.sources?.[0]?.tier === "X").length} 条带贴文 · <span class="tk">本次 ${(report.stats.bili_tokens ?? 0).toLocaleString()} tokens</span>`,
   });
 }
 
@@ -1261,7 +1261,7 @@ let biliEvents = [];
               tier: t ? "X" : "BILI",
               url: t?.url || it.search_url || "",
               created_at: t?.created_at || Math.floor(Date.now() / 1000),
-              zh: it.text,
+              zh: t?.zh || it.text,
               summary: t?.text || "",
               tweet_text: t?.text || "",
               tweet_zh: t?.zh || "",

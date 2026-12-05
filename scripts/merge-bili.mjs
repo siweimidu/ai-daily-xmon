@@ -1,4 +1,4 @@
-// 把 B 站置顶评论清单合并进当天已有的日报，然后重渲染（不调用 LLM，零 token）
+﻿// 把 B 站置顶评论清单合并进当天已有的日报，然后重渲染（不调用 LLM，零 token）
 // 用法: node scripts/merge-bili.mjs [YYYY-MM-DD]
 //
 // 逻辑：读 report/out/<date>.json（已有日报）→ 用 bili-<date>.json 重建「快讯」类目事件
@@ -121,7 +121,7 @@ const biliEvents = list.map((it, n) => {
         tier: t ? "X" : "BILI",
         url: t?.url || it.search_url || "",
         created_at: t?.created_at || Math.floor(Date.now() / 1000),
-        zh: it.text,
+        zh: t?.zh || it.text,
         summary: t?.text || "",
         tweet_text: t?.text || "",
         tweet_zh: t?.zh || "",
@@ -143,7 +143,7 @@ if (mixed.length) {
 
 // B 站快讯单独存 bili_items，**不混进主日报的 events**（避免把精华淹掉）
 report.bili_items = biliEvents;
-report.stats = { ...(report.stats || {}), bili_count: biliEvents.length };
+report.stats = { ...(report.stats || {}), bili_count: biliEvents.length, bili_tokens: bj.tokens?.total ?? 0 };
 fs.writeFileSync(REPORT, JSON.stringify(report, null, 2));
 console.log(`写入 bili_items ${biliEvents.length} 条（主日报 ${(report.events || []).length} 条保持不变）`);
 

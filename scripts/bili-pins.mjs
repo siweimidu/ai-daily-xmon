@@ -1,4 +1,4 @@
-﻿// B站置顶评论 → 今日 AI 资讯清单 → 与 X 库匹配 → 生成 report/out/bili-YYYY-MM-DD.json
+// B站置顶评论 → 今日 AI 资讯清单 → 与 X 库匹配 → 生成 report/out/bili-YYYY-MM-DD.json
 //
 // 输入：技能目录下的 out/latest.md（按公司分组的编号清单）
 // 输出：结构化条目，每条尽量配上 X 原文链接 / 中文译文 / 配图
@@ -223,7 +223,23 @@ async function main() {
     }
   }
   // 日报来源放最前面，匹配时优先命中
-  for (const t of reportTweets) if (!seen.has(t.id)) { seen.add(t.id); tweets.unshift(t); }
+  // 日报来源可能已经在 D1 里了 —— 要给已有的那条打上 _fromReport 标记，
+  // 否则 matchPool 会是空的（踩过这个坑）。
+  let flagged = 0;
+  for (const t of reportTweets) {
+    const ex = tweets.find((x) => x.id === t.id);
+    if (ex) {
+      ex._fromReport = true;
+      if (!ex.zh && t.zh) ex.zh = t.zh;
+      if ((!ex.media_json || ex.media_json === "[]") && t.media_json) ex.media_json = t.media_json;
+      flagged++;
+    } else {
+      seen.add(t.id);
+      tweets.unshift(t);
+      flagged++;
+    }
+  }
+  console.log(`标记为日报来源：${flagged} 条`);
 
   // 再从 X 实时拉一批：账号 A 的库锁着 / 我们自己没采到的，这里能补上
   const companies = [...new Set(items.map((x) => x.company).filter(Boolean))];
@@ -268,7 +284,11 @@ async function main() {
   // 因为两边都含 nvidia。现在改成：只认型号名/产品名的精确子串，
   // 在推文正文里搜得到才算匹配，搜不到就不配（宁可不配，也不能配错）。
   const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
-  const tweetNorm = tweets.map((t) => ({ t, n: norm(`${t.text} ${t.author_handle || t.handle}`) }));
+  // 只用"日报里已经审核过的来源"参与匹配：日报的事件是 LLM 归并过的，准确率高。
+  // 实时拉来的推文只做兜底展示，不参与匹配（实测误配太多，比如"Sonnet 5.6"配到网友闲聊）。
+  const matchPool = tweets.filter((t) => t._fromReport);
+  console.log(`参与匹配的日报来源：${matchPool.length} 条`);
+  const tweetNorm = matchPool.map((t) => ({ t, n: norm(`${t.text} ${t.author_handle || t.handle}`) }));
 
   const usedTweet = new Set();
   const assign = new Map();
@@ -279,13 +299,14 @@ async function main() {
       if (key.length < 5) continue; // 太短的型号名容易误命中
       const cands = tweetNorm.filter((x) => !usedTweet.has(x.t.id) && x.n.includes(key));
       for (const hit of cands) {
-        // 除了型号名，还要求至少 2 个共同特征词，避免"都提到 Qwen4"就算同一件事
+        // 除了型号名，还要求至少 2 个"非型号"共同特征词，避免"都提到 MiniMax M4"就算同一条
         const tt = tokens(`${hit.t.text} ${hit.t.author_handle || hit.t.handle}`);
+        const nonModel = new Set([...itTok].filter((t) => !modelKeysOf(t).size && !/^\d+$/.test(t)));
         let shared = 0;
-        for (const t of itTok) if (tt.has(t)) shared++;
+        for (const t of nonModel) if (tt.has(t)) shared++;
         if (shared < 2) continue;
         usedTweet.add(hit.t.id);
-        assign.set(i, { k: tweets.indexOf(hit.t), s: 1 });
+        assign.set(i, { k: matchPool.indexOf(hit.t), s: 1, ref: hit.t });
         break;
       }
       if (assign.has(i)) break;
@@ -293,9 +314,11 @@ async function main() {
   }
   console.log(`型号名精确匹配：${assign.size}/${items.length} 条`);
 
-  // 第二道：没有型号名的条目，用特征词匹配（要求 ≥3 个共同词，池子大了要更严）
-  const tweetTok2 = tweets.map((t) => ({ t, tok: tokens(`${t.text} ${t.author_handle || t.handle}`) }));
-  for (let i = 0; i < items.length; i++) {
+  // 第二道特征词匹配：实测误配率高（8 条错 3 条），默认关闭，要开设 ENABLE_FUZZY_MATCH=1
+  const FUZZY = process.env.ENABLE_FUZZY_MATCH === "1";
+  if (!FUZZY) console.log(`特征词匹配已关闭（保持准确率），当前命中 ${assign.size} 条`);
+  const tweetTok2 = matchPool.map((t) => ({ t, tok: tokens(`${t.text} ${t.author_handle || t.handle}`) }));
+  for (let i = 0; process.env.ENABLE_FUZZY_MATCH === "1" && i < items.length; i++) {
     if (assign.has(i)) continue;
     const itTok = tokens(items[i].text);
     if (itTok.size < 3) continue;
@@ -382,7 +405,7 @@ async function main() {
     const { it, p } = scored[i];
     let tweet = null;
     if (p) {
-      const t = p.manual || (p.k >= 0 ? tweetTok[p.k].t : null);
+      const t = p.manual || p.ref || (p.k >= 0 ? tweetTok[p.k].t : null);
       if (!t) { out.push({ company: it.company, text: it.text, matched: false, match_score: 0, tweet: null, search_url: null }); continue; }
       let images = [];
       try {
@@ -471,12 +494,63 @@ async function main() {
   }
   for (const x of out) delete x._score;
 
+  // ── 给匹配到的推文补中文翻译（卡片要像日报：中文在前、原文在后）────────
+  const TOK = { calls: 0, total: 0 };
+  async function translateMatched() {
+    const poolRaw = process.env.LLM_POOL_JSON;
+    if (!poolRaw) { console.log("没有 LLM_POOL_JSON，跳过翻译"); return; }
+    let pool; try { pool = JSON.parse(poolRaw); } catch { return; }
+    const need = out.filter((x) => x.tweet && x.tweet.text && !x.tweet.zh && String(x.tweet.text).length > 12);
+    if (!need.length) return;
+    console.log(`需要翻译 ${need.length} 条贴文`);
+    const p0 = pool.find((x) => x.group === "agnes") || pool[0];
+    for (let i = 0; i < need.length; i += 8) {
+      const batch = need.slice(i, i + 8);
+      const prompt = batch
+        .map((x, idx) => `${idx + 1}. ${String(x.tweet.text).replace(/\s+/g, " ").slice(0, 600)}`)
+        .join("\n");
+      try {
+        const res = await fetch(`${String(p0.base).replace(/\/$/, "")}/chat/completions`, {
+          method: "POST",
+          headers: { Authorization: `Bearer ${p0.key}`, "content-type": "application/json" },
+          body: JSON.stringify({
+            model: p0.model,
+            messages: [
+              { role: "system", content: "把每条英文推文翻成简体中文。保留公司名/模型名/@handle 原文，保留数字。输出编号列表，每条一行，格式「1. 译文」。只输出译文，不要解释。" },
+              { role: "user", content: prompt },
+            ],
+            temperature: 0.2,
+            max_tokens: 3000,
+          }),
+        });
+        if (!res.ok) continue;
+        const j = await res.json();
+        TOK.calls++;
+        TOK.total += j.usage?.total_tokens ?? 0;
+        const txt = j.choices?.[0]?.message?.content || "";
+        const lines = txt.split("\n").map((l) => l.trim()).filter((l) => /^\d+[.、)]/.test(l));
+        for (const line of lines) {
+          const m = line.match(/^(\d+)[.、)]\s*(.+)$/);
+          if (!m) continue;
+          const idx = Number(m[1]) - 1;
+          if (idx >= 0 && idx < batch.length) batch[idx].tweet.zh = m[2].trim();
+        }
+      } catch (e) {
+        console.warn("翻译批次失败:", e.message);
+      }
+      await new Promise((r) => setTimeout(r, 300));
+    }
+    const done = out.filter((x) => x.tweet?.zh).length;
+    console.log(`翻译完成：${done} 条有译文，消耗 ${TOK.total} tokens`);
+  }
+  await translateMatched();
+
   fs.mkdirSync("report/out", { recursive: true });
   const outPath = `report/out/bili-${DATE}.json`;
   fs.writeFileSync(
     outPath,
     JSON.stringify(
-      { date: DATE, generated_at: new Date().toISOString(), count: out.length, raw_count: rawItems.length, matched, items: out, raw_items: rawItems },
+      { date: DATE, generated_at: new Date().toISOString(), count: out.length, raw_count: rawItems.length, matched, tokens: TOK, items: out, raw_items: rawItems },
       null,
       2
     )
