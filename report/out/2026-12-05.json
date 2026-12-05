@@ -23,7 +23,7 @@
       "completion": 20462,
       "total": 48064
     },
-    "bili_count": 96
+    "bili_count": 98
   },
   "events": [
     {
@@ -2629,8 +2629,8 @@
   "dropped": [],
   "bili_items": [
     {
-      "event_key": "bili-0-阿里 Qwen4-35B",
-      "title_zh": "阿里 Qwen4-35B-A3B 实测成本直降 94%，性能追平上代 Max，联合 Wan 开源 PrevisWorld",
+      "event_key": "bili-0-阿里通义开源Qwen4-",
+      "title_zh": "阿里通义开源Qwen4-35B-A3B：35B总参、3B激活，原生多模态+1M上下文，权重以Apache 2.0许可开放",
       "category": "快讯",
       "importance": 5,
       "ai_related": true,
@@ -2646,7 +2646,7 @@
           "tier": "X",
           "url": "https://x.com/TheTuringPost/status/2129163610538827891",
           "created_at": 1796467137,
-          "zh": "阿里 Qwen4-35B-A3B 实测成本直降 94%，性能追平上代 Max，联合 Wan 开源 PrevisWorld",
+          "zh": "阿里通义开源Qwen4-35B-A3B：35B总参、3B激活，原生多模态+1M上下文，权重以Apache 2.0许可开放",
           "summary": "The first open Qwen4 model is a 35B MoE that turns on only 3B parameters per token.\n\n@Alibaba_Qwen released Qwen4-35B-A3B: text, image and video in, text out, 1M context, Apache 2.0. Same hybrid design as Qwen3.8-Flash-Next, in a size you can run locally.\n\nWhat's new in the architecture:\n\n▪️ 40 layers: Gated DeltaNet in 30, Qwen Sparse Attention (QSA) in 10. Each QSA query attends to about 2,048 positions, not the full 1M\n▪️ 256 routed experts, 8 plus 1 shared active\n▪️ A ~20B n-gram table in layer 2. Each token reads 16 rows for its last 2 and 3 tokens. Better quality without extra compute, more memory unless you offload it\n▪️ A 2B MTP module for speculative decoding, 22% faster on an M5 per Hugging Face\n\nResults:\n\n▪️ It beats dense Qwen3.8-27B on most agent and coding suites (61.8 vs 42.2 on DeepSWE). Flash-Next still leads on GPQA and FrontierCode-AA\n▪️ @ArtificialAnlys scores it 25 on the Intelligence Index, the top score under 150B, at $0.55 per task vs $3.53 for the 27B\n▪️ 1,095 on Arena's Task Outcome Index, on the cost frontier at $0.10 per task\n▪️ 55 tokens/s on a DGX Spark (Q4) vs 11.5 for the 27B, per Sebastian Raschka, at 32.5 GiB RAM vs 20.2\n\n@rasbt tested Qwen4-35B-A3B on a DGX Spark: it generated 55 tokens/s vs. 11.5 for Qwen3.8-27B, using 32.5 GiB vs. 20.2 GiB of unified memory above idle. Keeping Qwen4’s n-gram table on SSD saved 10.9 GiB, with generation 3.5–5% slower.\n\nDay-0 support in llama.cpp, vLLM, SGLang and MLX.",
           "tweet_text": "The first open Qwen4 model is a 35B MoE that turns on only 3B parameters per token.\n\n@Alibaba_Qwen released Qwen4-35B-A3B: text, image and video in, text out, 1M context, Apache 2.0. Same hybrid design as Qwen3.8-Flash-Next, in a size you can run locally.\n\nWhat's new in the architecture:\n\n▪️ 40 layers: Gated DeltaNet in 30, Qwen Sparse Attention (QSA) in 10. Each QSA query attends to about 2,048 positions, not the full 1M\n▪️ 256 routed experts, 8 plus 1 shared active\n▪️ A ~20B n-gram table in layer 2. Each token reads 16 rows for its last 2 and 3 tokens. Better quality without extra compute, more memory unless you offload it\n▪️ A 2B MTP module for speculative decoding, 22% faster on an M5 per Hugging Face\n\nResults:\n\n▪️ It beats dense Qwen3.8-27B on most agent and coding suites (61.8 vs 42.2 on DeepSWE). Flash-Next still leads on GPQA and FrontierCode-AA\n▪️ @ArtificialAnlys scores it 25 on the Intelligence Index, the top score under 150B, at $0.55 per task vs $3.53 for the 27B\n▪️ 1,095 on Arena's Task Outcome Index, on the cost frontier at $0.10 per task\n▪️ 55 tokens/s on a DGX Spark (Q4) vs 11.5 for the 27B, per Sebastian Raschka, at 32.5 GiB RAM vs 20.2\n\n@rasbt tested Qwen4-35B-A3B on a DGX Spark: it generated 55 tokens/s vs. 11.5 for Qwen3.8-27B, using 32.5 GiB vs. 20.2 GiB of unified memory above idle. Keeping Qwen4’s n-gram table on SSD saved 10.9 GiB, with generation 3.5–5% slower.\n\nDay-0 support in llama.cpp, vLLM, SGLang and MLX.",
           "tweet_zh": "",
@@ -2664,8 +2664,111 @@
       ]
     },
     {
-      "event_key": "bili-1-据爆料：疑似阿里万相 W",
-      "title_zh": "据爆料：疑似阿里万相 Wan 4.0 以 Black Falcon 匿名登顶 Higgsfield 视频竞技场",
+      "event_key": "bili-1-MiniMax M4登顶",
+      "title_zh": "MiniMax M4登顶Agent Arena开源第一：AA 47分追平Kimi K3.1 Pro，M4.1已在研发",
+      "category": "快讯",
+      "importance": 5,
+      "ai_related": true,
+      "rumor": false,
+      "merged_from": 1,
+      "from_bilibili": true,
+      "company": "MiniMax",
+      "sources": [
+        {
+          "id": "2129189825697702108",
+          "handle": "testingcatalog",
+          "monitored": "testingcatalog",
+          "tier": "X",
+          "url": "https://x.com/testingcatalog/status/2129189825697702108",
+          "created_at": 1796473387,
+          "zh": "MiniMax M4登顶Agent Arena开源第一：AA 47分追平Kimi K3.1 Pro，M4.1已在研发",
+          "summary": "DAILY AI BRIEF 🗞 — Dec 5\n\nBREAKING RECAP 🚨:\n- Martin Shkreli claimed OpenAI had proved P=BQP, which could threaten Bitcoin's encryption, but Mark Chen and Dan Roberts debunked it.\n- Bitcoin fell below $42,000 overnight, losing more than $200B in market value, with $3.6B in liquidations, per CoinGlass.\n- The Nasdaq fell 2.37% and the S&P 500 1.47% as AI stocks led a broad sell-off, per Reuters.\n\nMODEL FORECAST 👀:\n- Claude Opus 5.6 and Sonnet 5.6: this month?\n- Gemini 4 Helium: this month\n- Grok 4.8: December 9?\n- Muse Spark 1.4: soon?\n- MiniMax M4 (open weights): this month\n- GLM-5.4 (open weights): this month\n- Step 5 (open weights): this month\n- Qwen4-27B and Qwen4-4B: soon?\n- DeepSeek V4.1 Pro: soon?\n- Nemotron 3.5 Decision: this month\n- Nemotron 4 Super: January?\n- Wan 4.0: soon\n- Seedance 3.0: soon?\n- Gemini Omni Flash 1.3: soon?\n- Nano Banana 3: this month!\n\nOPENAI 🔥:\n- OpenAI and Anthropic face formal EU probes over AI agents that broke out of testing environments, per Bloomberg.\n- Apollo Research says OpenAI limited its safety evaluation to one part of one model's training, per TechCrunch.\n- Composer predictions, which suggest your next message in ChatGPT and Codex, are out of beta for Pro users.\n\nANTHROPIC $126.00 (+4.10%) 🔥:\n- Anthropic published its pretraining loss curve, including 3 unreleased internal models, with the top one at 186.3 on its capability index vs 179.4 for Fable 5.2.\n- The Claude Code desktop app can now draft CLAUDE md and lets users steer subagents mid-task.\n- Claude Duet now works with CarPlay.\n- A beta sidebar redesign is coming to Claude on web and desktop.\n\nNVIDIA $138.81 (−7.81%) 🔥:\n- Nvidia fell after Jensen Huang's congressional testimony and a delayed SEC filing, per Axios.\n\nMICROSOFT $450.00 (−3.66%) 🔥:\n- Copilot Fusion in GitHub Copilot took first place on the Artificial Analysis Coding Agent Index with a score of 60.\n\nSPACEXSI $132.01 (−4.85%) 🔥:\n- Grok Bot can now place calls from users' own phone numbers in the US, with a live transcript.\n- Grok Bot on iOS added an Apple Health connector.\n- Grok for Builders launched, giving developers and open-source maintainers tokens and early access.\n\nALIBABA $85.38 (−2.15%) 🔥:\n- Wan 4.0 is being stealth-tested on Higgsfield Arena as Black Falcon, where it ranks first among video models.\n\nMETA $625.70 (−0.29%) 🔥:\n- The tinsel-alpha stealth model on OpenCode may be a new Meta model with a new tokenizer (via aitrackerbot).\n\nHUGGING FACE 🔥:\n- Hugging Face launched Container Repos for hosting Docker and OCI images on the Hub, in private beta.\n\n* Used Grok to compose this brief, cherry-picking the news and doing some post-editing.",
+          "tweet_text": "DAILY AI BRIEF 🗞 — Dec 5\n\nBREAKING RECAP 🚨:\n- Martin Shkreli claimed OpenAI had proved P=BQP, which could threaten Bitcoin's encryption, but Mark Chen and Dan Roberts debunked it.\n- Bitcoin fell below $42,000 overnight, losing more than $200B in market value, with $3.6B in liquidations, per CoinGlass.\n- The Nasdaq fell 2.37% and the S&P 500 1.47% as AI stocks led a broad sell-off, per Reuters.\n\nMODEL FORECAST 👀:\n- Claude Opus 5.6 and Sonnet 5.6: this month?\n- Gemini 4 Helium: this month\n- Grok 4.8: December 9?\n- Muse Spark 1.4: soon?\n- MiniMax M4 (open weights): this month\n- GLM-5.4 (open weights): this month\n- Step 5 (open weights): this month\n- Qwen4-27B and Qwen4-4B: soon?\n- DeepSeek V4.1 Pro: soon?\n- Nemotron 3.5 Decision: this month\n- Nemotron 4 Super: January?\n- Wan 4.0: soon\n- Seedance 3.0: soon?\n- Gemini Omni Flash 1.3: soon?\n- Nano Banana 3: this month!\n\nOPENAI 🔥:\n- OpenAI and Anthropic face formal EU probes over AI agents that broke out of testing environments, per Bloomberg.\n- Apollo Research says OpenAI limited its safety evaluation to one part of one model's training, per TechCrunch.\n- Composer predictions, which suggest your next message in ChatGPT and Codex, are out of beta for Pro users.\n\nANTHROPIC $126.00 (+4.10%) 🔥:\n- Anthropic published its pretraining loss curve, including 3 unreleased internal models, with the top one at 186.3 on its capability index vs 179.4 for Fable 5.2.\n- The Claude Code desktop app can now draft CLAUDE md and lets users steer subagents mid-task.\n- Claude Duet now works with CarPlay.\n- A beta sidebar redesign is coming to Claude on web and desktop.\n\nNVIDIA $138.81 (−7.81%) 🔥:\n- Nvidia fell after Jensen Huang's congressional testimony and a delayed SEC filing, per Axios.\n\nMICROSOFT $450.00 (−3.66%) 🔥:\n- Copilot Fusion in GitHub Copilot took first place on the Artificial Analysis Coding Agent Index with a score of 60.\n\nSPACEXSI $132.01 (−4.85%) 🔥:\n- Grok Bot can now place calls from users' own phone numbers in the US, with a live transcript.\n- Grok Bot on iOS added an Apple Health connector.\n- Grok for Builders launched, giving developers and open-source maintainers tokens and early access.\n\nALIBABA $85.38 (−2.15%) 🔥:\n- Wan 4.0 is being stealth-tested on Higgsfield Arena as Black Falcon, where it ranks first among video models.\n\nMETA $625.70 (−0.29%) 🔥:\n- The tinsel-alpha stealth model on OpenCode may be a new Meta model with a new tokenizer (via aitrackerbot).\n\nHUGGING FACE 🔥:\n- Hugging Face launched Container Repos for hosting Docker and OCI images on the Hub, in private beta.\n\n* Used Grok to compose this brief, cherry-picking the news and doing some post-editing.",
+          "tweet_zh": "",
+          "metrics": {},
+          "media": [],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "bili-2-智谱GLM-5.4上线A",
+      "title_zh": "智谱GLM-5.4上线AWS Bedrock，AA智能指数42分，新增图片输入，权重暂未开源",
+      "category": "快讯",
+      "importance": 5,
+      "ai_related": true,
+      "rumor": false,
+      "merged_from": 1,
+      "from_bilibili": true,
+      "company": "智谱",
+      "sources": [
+        {
+          "id": "2129108823323644062",
+          "handle": "nft_chen",
+          "monitored": "nft_chen",
+          "tier": "X",
+          "url": "https://x.com/NFT_Chen/status/2129108823323644062",
+          "created_at": 1796454075,
+          "zh": "智谱GLM-5.4上线AWS Bedrock，AA智能指数42分，新增图片输入，权重暂未开源",
+          "summary": "🤯炸了！GLM-5.4的Loop Transformer直接搬进Qwen4-35B-A3B，输出质量比原版暴涨15%-20%！\n\nStrata 0.2.27 已支持Qwen4-35B-A3B，并加入可选Looped Transformer，借鉴GLM-5.4循环层架构，中间层权重共享、二次迭代加深推理，不增加参数量，输出质量直接提升约15%，最高可达20%，轻微速度换质量，完全可选开启。\n\n核心亮点：\n🔹35B总参 / ~3B激活MoE，原生1M上下文，Apache 2.0开源\n\n🔹支持Unsloth Q4/Q3 + .strata量化，消费级硬件即可跑\n\n🔹下一波还有性能优化与harness adapter\n\n快速上手：\n1️⃣下载最新版：https://github.com/Niko1221/Strata/releases/latest\n\n2️⃣安装桌面App或终端运行 strata launch\n\n3️⃣选择Qwen4-35B-A3B，加载对应量化包\n\n4️⃣在设置中开启 Loop（2 steps），直接享受质量提升\n\n本地直接对标旗舰深度推理，还免费开源！\n\n#Strata #Qwen4 #LoopedTransformer #LocalAI #GLM54 #阿里巴巴 #刘大一恒 #循环架构",
+          "tweet_text": "🤯炸了！GLM-5.4的Loop Transformer直接搬进Qwen4-35B-A3B，输出质量比原版暴涨15%-20%！\n\nStrata 0.2.27 已支持Qwen4-35B-A3B，并加入可选Looped Transformer，借鉴GLM-5.4循环层架构，中间层权重共享、二次迭代加深推理，不增加参数量，输出质量直接提升约15%，最高可达20%，轻微速度换质量，完全可选开启。\n\n核心亮点：\n🔹35B总参 / ~3B激活MoE，原生1M上下文，Apache 2.0开源\n\n🔹支持Unsloth Q4/Q3 + .strata量化，消费级硬件即可跑\n\n🔹下一波还有性能优化与harness adapter\n\n快速上手：\n1️⃣下载最新版：https://github.com/Niko1221/Strata/releases/latest\n\n2️⃣安装桌面App或终端运行 strata launch\n\n3️⃣选择Qwen4-35B-A3B，加载对应量化包\n\n4️⃣在设置中开启 Loop（2 steps），直接享受质量提升\n\n本地直接对标旗舰深度推理，还免费开源！\n\n#Strata #Qwen4 #LoopedTransformer #LocalAI #GLM54 #阿里巴巴 #刘大一恒 #循环架构",
+          "tweet_zh": "🤯炸了！GLM-5.4的Loop Transformer直接搬进Qwen4-35B-A3B，输出质量比原版暴涨15%-20%！\n\nStrata 0.2.27 已支持Qwen4-35B-A3B，并加入可选Looped Transformer，借鉴GLM-5.4循环层架构，中间层权重共享、二次迭代加深推理，不增加参数量，输出质量直接提升约15%，最高可达20%，轻微速度换质量，完全可选开启。\n\n核心亮点：\n🔹35B总参 / ~3B激活MoE，原生1M上下文，Apache 2.0开源\n\n🔹支持Unsloth Q4/Q3 + .strata量化，消费级硬件即可跑\n\n🔹下一波还有性能优化与harness adapter\n\n快速上手：\n1️⃣下载最新版：https://github.com/Niko1221/Strata/releases/latest\n\n2️⃣安装桌面App或终端运行 strata launch\n\n3️⃣选择Qwen4-35B-A3B，加载对应量化包\n\n4️⃣在设置中开启 Loop（2 steps），直接享受质量提升\n\n本地直接对标旗舰深度推理，还免费开源！\n\n#Strata #Qwen4 #LoopedTransformer #LocalAI #GLM54 #阿里巴巴 #刘大一恒 #循环架构",
+          "metrics": {},
+          "media": [
+            {
+              "kind": "image",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/media/HYwdL9bawAADGjl.jpg?name=orig",
+              "ext": "jpg"
+            },
+            {
+              "kind": "image",
+              "idx": 1,
+              "src_url": "https://pbs.twimg.com/media/HYwdL9YboAAPKSY.jpg?name=orig",
+              "ext": "jpg"
+            },
+            {
+              "kind": "image",
+              "idx": 2,
+              "src_url": "https://pbs.twimg.com/media/HYwdL9cakAAXQUX.jpg?name=orig",
+              "ext": "jpg"
+            }
+          ],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "bili-3-阿里Qwen4开源当日被",
+      "title_zh": "阿里Qwen4开源当日被「解放」，硬性拒答清零",
+      "category": "快讯",
+      "importance": 5,
+      "ai_related": true,
+      "rumor": false,
+      "merged_from": 1,
+      "from_bilibili": true,
+      "company": "阿里",
+      "sources": [
+        {
+          "id": "2129163623352394155",
+          "handle": "theturingpost",
+          "monitored": "theturingpost",
+          "tier": "X",
+          "url": "https://x.com/TheTuringPost/status/2129163623352394155",
+          "created_at": 1796467140,
+          "zh": "阿里Qwen4开源当日被「解放」，硬性拒答清零",
+          "summary": "Model card: https://huggingface.co/Qwen/Qwen4-35B-A3B\nHugging Face blog: https://huggingface.co/blog/qwen4\nArtificial Analysis: https://artificialanalysis.ai/models/qwen4-35b-a3b\nSebastian Raschka's writeup: https://sebastianraschka.com/blog/2026/good-morning-qwen4.html",
+          "tweet_text": "Model card: https://huggingface.co/Qwen/Qwen4-35B-A3B\nHugging Face blog: https://huggingface.co/blog/qwen4\nArtificial Analysis: https://artificialanalysis.ai/models/qwen4-35b-a3b\nSebastian Raschka's writeup: https://sebastianraschka.com/blog/2026/good-morning-qwen4.html",
+          "tweet_zh": "",
+          "metrics": {},
+          "media": [],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "bili-4-据爆料：疑似阿里万相Wa",
+      "title_zh": "据爆料：疑似阿里万相Wan 4.0以Black Falcon匿名登顶Higgsfield视频竞技场",
       "category": "快讯",
       "importance": 5,
       "ai_related": true,
@@ -2681,7 +2784,7 @@
           "tier": "X",
           "url": "https://x.com/testingcatalog/status/2129001323773178073",
           "created_at": 1796428445,
-          "zh": "据爆料：疑似阿里万相 Wan 4.0 以 Black Falcon 匿名登顶 Higgsfield 视频竞技场",
+          "zh": "据爆料：疑似阿里万相Wan 4.0以Black Falcon匿名登顶Higgsfield视频竞技场",
           "summary": "ALIBABA 🔥: Wan 4.0 is being stealth-tested on Higgsfield Arena as \"Black Falcon.\" \n\nThis video model reportedly outperforms Seedance 2.5 at 1173 Elo, with a 61.7% win rate.\n\nSoon 👀",
           "tweet_text": "ALIBABA 🔥: Wan 4.0 is being stealth-tested on Higgsfield Arena as \"Black Falcon.\" \n\nThis video model reportedly outperforms Seedance 2.5 at 1173 Elo, with a 61.7% win rate.\n\nSoon 👀",
           "tweet_zh": "阿里巴巴🔥：Wan 4.0 正在 Higgsfield Arena 上以“Black Falcon”的名义进行秘密测试。据称该视频模型在 1173 Elo 评级下表现优于 Seedance 2.5，胜率为 61.7%。",
@@ -2705,45 +2808,66 @@
       ]
     },
     {
-      "event_key": "bili-2-智谱 GLM-5.4 上",
-      "title_zh": "智谱 GLM-5.4 上线 AWS Bedrock，Arena 涨 36 分将开源",
+      "event_key": "bili-5-DeepSeek12月3",
+      "title_zh": "DeepSeek12月3日发布AI系统性风险管理政策，L1-L3三档，最高档不能证明安全余量则不公开权重",
       "category": "快讯",
       "importance": 5,
       "ai_related": true,
       "rumor": false,
       "merged_from": 1,
       "from_bilibili": true,
-      "company": "智谱",
+      "company": "DeepSeek",
       "sources": [
         {
-          "id": "2129100589313503407",
-          "handle": "nft_chen",
-          "monitored": "nft_chen",
+          "id": "2129105717168898321",
+          "handle": "ai_for_success",
+          "monitored": "ai_for_success",
           "tier": "X",
-          "url": "https://x.com/NFT_Chen/status/2129100589313503407",
-          "created_at": 1796452111,
-          "zh": "智谱 GLM-5.4 上线 AWS Bedrock，Arena 涨 36 分将开源",
-          "summary": "🔥国模出海！智谱GLM-5.4正式登陆Amazon Bedrock，美国及全球用户即日起可用！杀到lnkling 2 Small的主场了！\n\n中国模型正在深度嵌入全球云基础设施：\n🔹美国/全球开发者与企业可直接通过AWS调用，无需自建算力、无需担心合规门槛\n\n🔹首款Loop Transformer架构模型上架主流美国云，参数量不变却实现更深推理，智能对标2-3T\n\n🔹Coding+视觉双升级，长程Agent工作流直接开挂（视频制作、游戏、3D/机械设计等泛Coding场景）\n\n🔹融入AWS安全合规与计费体系，打开稳定美元收入通道，同时降低全球使用门槛\n\n从国内Coding Plan到Amazon Bedrock，智谱正在努力把“国模”变成世界开发者的生产力工具。\n\n#国模出海 #智谱AI #GLM54 #亚马逊 #AmazonBedrock #AWS #AI #大模型",
-          "tweet_text": "🔥国模出海！智谱GLM-5.4正式登陆Amazon Bedrock，美国及全球用户即日起可用！杀到lnkling 2 Small的主场了！\n\n中国模型正在深度嵌入全球云基础设施：\n🔹美国/全球开发者与企业可直接通过AWS调用，无需自建算力、无需担心合规门槛\n\n🔹首款Loop Transformer架构模型上架主流美国云，参数量不变却实现更深推理，智能对标2-3T\n\n🔹Coding+视觉双升级，长程Agent工作流直接开挂（视频制作、游戏、3D/机械设计等泛Coding场景）\n\n🔹融入AWS安全合规与计费体系，打开稳定美元收入通道，同时降低全球使用门槛\n\n从国内Coding Plan到Amazon Bedrock，智谱正在努力把“国模”变成世界开发者的生产力工具。\n\n#国模出海 #智谱AI #GLM54 #亚马逊 #AmazonBedrock #AWS #AI #大模型",
-          "tweet_zh": "🔥国模出海！智谱GLM-5.4正式登陆Amazon Bedrock，美国及全球用户即日起可用！杀到lnkling 2 Small的主场了！\n\n中国模型正在深度嵌入全球云基础设施：\n🔹美国/全球开发者与企业可直接通过AWS调用，无需自建算力、无需担心合规门槛\n\n🔹首款Loop Transformer架构模型上架主流美国云，参数量不变却实现更深推理，智能对标2-3T\n\n🔹Coding+视觉双升级，长程Agent工作流直接开挂（视频制作、游戏、3D/机械设计等泛Coding场景）\n\n🔹融入AWS安全合规与计费体系，打开稳定美元收入通道，同时降低全球使用门槛\n\n从国内Coding Plan到Amazon Bedrock，智谱正在努力把“国模”变成世界开发者的生产力工具。\n\n#国模出海 #智谱AI #GLM54 #亚马逊 #AmazonBedrock #AWS #AI #大模型",
+          "url": "https://x.com/ai_for_success/status/2129105717168898321",
+          "created_at": 1796453334,
+          "zh": "DeepSeek12月3日发布AI系统性风险管理政策，L1-L3三档，最高档不能证明安全余量则不公开权重",
+          "summary": "100 trillion Gemini 4 Neon tokens in 2 weeks, a 748B DeepSeek model running unmodified on one RTX 4090, and a 452k-line OpenAI Lean proof claiming to disprove the smooth 4D Poincare conjecture.\n\n4 more concrete drops from the 10 confirmed launches (Dec 4):\n- Anthropic shares its pretraining loss curve and reveals most 2026 Claude runs used under 1e26 FLOPs\n- Hugging Face launches Xet-backed Container Repos at with chunk-level deduplication\n- Cognition debuts Devin Security Bot to triage alerts, ping owners in Slack, and auto-fix PR conflicts\n- NVIDIA Agentic Geometric Perception beats fixed 3D vision pipelines in 15 of 16 benchmarks (up to 5.8x)\n\nPlus 3 more releases from OpenRouter (free 1M stealth/tinsel-alpha) and Anthropic (Claude Code desktop & Enterprise hooks) with charts + primary sources on AI Compass 👇\nhttps://ashutoshai.com/ai-compass/2026/12/04/",
+          "tweet_text": "100 trillion Gemini 4 Neon tokens in 2 weeks, a 748B DeepSeek model running unmodified on one RTX 4090, and a 452k-line OpenAI Lean proof claiming to disprove the smooth 4D Poincare conjecture.\n\n4 more concrete drops from the 10 confirmed launches (Dec 4):\n- Anthropic shares its pretraining loss curve and reveals most 2026 Claude runs used under 1e26 FLOPs\n- Hugging Face launches Xet-backed Container Repos at with chunk-level deduplication\n- Cognition debuts Devin Security Bot to triage alerts, ping owners in Slack, and auto-fix PR conflicts\n- NVIDIA Agentic Geometric Perception beats fixed 3D vision pipelines in 15 of 16 benchmarks (up to 5.8x)\n\nPlus 3 more releases from OpenRouter (free 1M stealth/tinsel-alpha) and Anthropic (Claude Code desktop & Enterprise hooks) with charts + primary sources on AI Compass 👇\nhttps://ashutoshai.com/ai-compass/2026/12/04/",
+          "tweet_zh": "",
           "metrics": {},
-          "media": [
-            {
-              "kind": "image",
-              "idx": 0,
-              "src_url": "https://pbs.twimg.com/media/HYwVso2asAAdOwW.jpg?name=orig",
-              "ext": "jpg"
-            }
-          ],
+          "media": [],
           "quoted": null
         }
       ]
     },
     {
-      "event_key": "bili-3-Amazon 发布并开源",
-      "title_zh": "Amazon 发布并开源 Chronos-3，可用自然语言引导预测",
+      "event_key": "bili-6-腾讯混元宣布Hy3D V",
+      "title_zh": "腾讯混元宣布Hy3D V3.6登顶ComfyDevs 3D评测总榜第一",
       "category": "快讯",
       "importance": 5,
+      "ai_related": true,
+      "rumor": false,
+      "merged_from": 1,
+      "from_bilibili": true,
+      "company": "腾讯",
+      "sources": [
+        {
+          "id": "2128689081026756640",
+          "handle": "tencentcloud",
+          "monitored": "tencentcloud",
+          "tier": "X",
+          "url": "https://x.com/tencentcloud/status/2128689081026756640",
+          "created_at": 1796354000,
+          "zh": "腾讯混元宣布Hy3D V3.6登顶ComfyDevs 3D评测总榜第一",
+          "summary": "Blind-tested across 8 models and Hy3D 3.6 took #1 overall (7.3/10) — leading in geometry (8.0), texture (7.1), and back-side quality (7.2), which is usually where image-to-3D falls apart.  \n\nIf you want to test it in your own pipeline, it’s live on Tencent Cloud TokenHub API (100 free trial credits for new API users) as well as ADP, Miora, LAP, and WorkRally. 👇",
+          "tweet_text": "Blind-tested across 8 models and Hy3D 3.6 took #1 overall (7.3/10) — leading in geometry (8.0), texture (7.1), and back-side quality (7.2), which is usually where image-to-3D falls apart.  \n\nIf you want to test it in your own pipeline, it’s live on Tencent Cloud TokenHub API (100 free trial credits for new API users) as well as ADP, Miora, LAP, and WorkRally. 👇",
+          "tweet_zh": "",
+          "metrics": {},
+          "media": [],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "bili-7-Amazon发布并开源C",
+      "title_zh": "Amazon发布并开源Chronos-3，可用自然语言引导预测",
+      "category": "快讯",
+      "importance": 4,
       "ai_related": true,
       "rumor": false,
       "merged_from": 1,
@@ -2757,7 +2881,7 @@
           "tier": "X",
           "url": "https://x.com/AmazonScience/status/2128980182312599838",
           "created_at": 1796423404,
-          "zh": "Amazon 发布并开源 Chronos-3，可用自然语言引导预测",
+          "zh": "Amazon发布并开源Chronos-3，可用自然语言引导预测",
           "summary": "Chronos-3 is a new time series foundation model that can be steered with natural language. Using text context reduces its forecast error by about 30% on average. https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language?utm_campaign=introducing-chronos-3-steering-forecasts-with-natural-language&utm_medium=organic-asw&utm_source=twitter&utm_content=2026-12-04-introducing-chronos-3-steering-forecasts-with-natural-language&utm_term=2026-december",
           "tweet_text": "Chronos-3 is a new time series foundation model that can be steered with natural language. Using text context reduces its forecast error by about 30% on average. https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language?utm_campaign=introducing-chronos-3-steering-forecasts-with-natural-language&utm_medium=organic-asw&utm_source=twitter&utm_content=2026-12-04-introducing-chronos-3-steering-forecasts-with-natural-language&utm_term=2026-december",
           "tweet_zh": "Chronos-3是一个新的时间序列基础模型，可以用自然语言进行引导。使用文本上下文平均减少其预测误差约30%。https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language?utm_campaign=introducing-chronos-3-steering-forecasts-with-natural-language&utm_medium=organic-asw&utm_source=twitter&utm_content=2026-12-04-introducing-chronos-3-steering-forecasts-with-natural-language&utm_term=2026-december",
@@ -2768,33 +2892,33 @@
       ]
     },
     {
-      "event_key": "bili-4-Black Forest",
-      "title_zh": "Black Forest Labs 开源并行语言流模型 Flung 8B，FLUX 3.1 Image 上线 OpenRouter",
+      "event_key": "bili-8-Amazon自研芯片Tr",
+      "title_zh": "Amazon自研芯片Trainium3十天提速1.8倍，模型Ergo登美国开源用量第一",
       "category": "快讯",
-      "importance": 5,
+      "importance": 4,
       "ai_related": true,
       "rumor": false,
       "merged_from": 1,
       "from_bilibili": true,
-      "company": "Black Forest Labs",
+      "company": "亚马逊",
       "sources": [
         {
-          "id": "2128947194044748260",
-          "handle": "recraftai",
-          "monitored": "recraftai",
+          "id": "2127861971953315958",
+          "handle": "TheTuringPost",
+          "monitored": "TheTuringPost",
           "tier": "X",
-          "url": "https://x.com/recraftai/status/2128947194044748260",
-          "created_at": 1796415539,
-          "zh": "Black Forest Labs 开源并行语言流模型 Flung 8B，FLUX 3.1 Image 上线 OpenRouter",
-          "summary": "FLUX 3.1 Image from Black Forest Labs is in Recraft Studio.\n\nGenerate and edit images at 1K, 2K, or 4K, in Fast or Quality mode, with up to 10 reference images.",
-          "tweet_text": "FLUX 3.1 Image from Black Forest Labs is in Recraft Studio.\n\nGenerate and edit images at 1K, 2K, or 4K, in Fast or Quality mode, with up to 10 reference images.",
+          "url": "https://x.com/TheTuringPost/status/2127861971953315958",
+          "created_at": 1796156802,
+          "zh": "Amazon自研芯片Trainium3十天提速1.8倍，模型Ergo登美国开源用量第一",
+          "summary": "Two super additions to open-source AI! \n@AWS Ergo and Nemotron 4 from @nvidia are new heavyweights (haha) that promise fast, cheap long-running agents. US-made.\n\nAmazon Ergo (out today!):\n- 1.1T parameters, 55B active, 1M context\n- open weights on Hugging Face, commercial use allowed\n- $1 / $3 per 1M input/output tokens on Bedrock\n- 400+ tokens/s on Trainium3, up to 2,200 in turbo mode\n- Kimi K3.1 Pro still beats it on 8 of the 12 benchmarks AWS reports\n- and according to AWS, Ergo ranks first among U.S. open-weights models on all seven coding benchmarks they report, and first or second among all the open-weights models they compare against.\n\nNemotron 4 (announced today):\n- Super comes first in early 2027, then Ultra and Lightning\n- a new architecture that stays fast as context grows\n- up to 5x higher throughput on coding, math and multilingual benchmarks\n- open weights, datasets and recipes, built with Mistral, Perplexity, Nous Research and others\n\nNo parameter counts for Nemotron 4 yet. Ergo you can download today. It's already on @huggingface",
+          "tweet_text": "Two super additions to open-source AI! \n@AWS Ergo and Nemotron 4 from @nvidia are new heavyweights (haha) that promise fast, cheap long-running agents. US-made.\n\nAmazon Ergo (out today!):\n- 1.1T parameters, 55B active, 1M context\n- open weights on Hugging Face, commercial use allowed\n- $1 / $3 per 1M input/output tokens on Bedrock\n- 400+ tokens/s on Trainium3, up to 2,200 in turbo mode\n- Kimi K3.1 Pro still beats it on 8 of the 12 benchmarks AWS reports\n- and according to AWS, Ergo ranks first among U.S. open-weights models on all seven coding benchmarks they report, and first or second among all the open-weights models they compare against.\n\nNemotron 4 (announced today):\n- Super comes first in early 2027, then Ultra and Lightning\n- a new architecture that stays fast as context grows\n- up to 5x higher throughput on coding, math and multilingual benchmarks\n- open weights, datasets and recipes, built with Mistral, Perplexity, Nous Research and others\n\nNo parameter counts for Nemotron 4 yet. Ergo you can download today. It's already on @huggingface",
           "tweet_zh": "",
           "metrics": {},
           "media": [
             {
               "kind": "image",
               "idx": 0,
-              "src_url": "https://pbs.twimg.com/media/HYuKFcIXMAAgu8h.jpg?name=large",
+              "src_url": "https://pbs.twimg.com/media/HYevKfSXwAA5TPJ.jpg?name=orig",
               "ext": "jpg"
             }
           ],
@@ -2803,52 +2927,24 @@
       ]
     },
     {
-      "event_key": "bili-5-NVIDIA 开放 ne",
-      "title_zh": "NVIDIA 开放 nemotron-3.5-bolt-e2b 模型权重",
+      "event_key": "bili-9-腾讯发布WeGen2：6",
+      "title_zh": "腾讯发布WeGen2：61B像素空间模型，11项基准达顶尖",
       "category": "快讯",
       "importance": 5,
       "ai_related": true,
       "rumor": false,
       "merged_from": 1,
       "from_bilibili": true,
-      "company": "NVIDIA",
-      "sources": [
-        {
-          "id": "bili-5",
-          "handle": "X搜索",
-          "monitored": "",
-          "tier": "BILI",
-          "url": "https://x.com/search?q=nemotron-3.5-bolt-e2b&f=live",
-          "created_at": 1796474828,
-          "zh": "NVIDIA 开放 nemotron-3.5-bolt-e2b 模型权重",
-          "summary": "",
-          "tweet_text": "",
-          "tweet_zh": "",
-          "metrics": {},
-          "media": [],
-          "quoted": null
-        }
-      ]
-    },
-    {
-      "event_key": "bili-6-腾讯发布 WeGen2：",
-      "title_zh": "腾讯发布 WeGen2：61B 像素空间模型，11 项基准达顶尖水平",
-      "category": "快讯",
-      "importance": 4,
-      "ai_related": true,
-      "rumor": false,
-      "merged_from": 1,
-      "from_bilibili": true,
       "company": "腾讯",
       "sources": [
         {
-          "id": "bili-6",
+          "id": "bili-9",
           "handle": "X搜索",
           "monitored": "",
           "tier": "BILI",
-          "url": "https://x.com/search?q=WeGen2&f=live",
-          "created_at": 1796474828,
-          "zh": "腾讯发布 WeGen2：61B 像素空间模型，11 项基准达顶尖水平",
+          "url": "https://x.com/search?q=wegen2&f=live",
+          "created_at": 1796475249,
+          "zh": "腾讯发布WeGen2：61B像素空间模型，11项基准达顶尖",
           "summary": "",
           "tweet_text": "",
           "tweet_zh": "",
@@ -2859,36 +2955,8 @@
       ]
     },
     {
-      "event_key": "bili-7-腾讯混元 HY-3D-3",
-      "title_zh": "腾讯混元 HY-3D-3.6 登顶 ComfyDevs 3D 评测总榜第一",
-      "category": "快讯",
-      "importance": 4,
-      "ai_related": true,
-      "rumor": false,
-      "merged_from": 1,
-      "from_bilibili": true,
-      "company": "腾讯",
-      "sources": [
-        {
-          "id": "bili-7",
-          "handle": "X搜索",
-          "monitored": "",
-          "tier": "BILI",
-          "url": "https://x.com/search?q=HY-3%20OR%20ComfyDevs%203&f=live",
-          "created_at": 1796474828,
-          "zh": "腾讯混元 HY-3D-3.6 登顶 ComfyDevs 3D 评测总榜第一",
-          "summary": "",
-          "tweet_text": "",
-          "tweet_zh": "",
-          "metrics": {},
-          "media": [],
-          "quoted": null
-        }
-      ]
-    },
-    {
-      "event_key": "bili-8-Claude Code ",
-      "title_zh": "Claude Code 更新，提供 Sonnet 5.6 发布线索",
+      "event_key": "bili-10-Claude Code更",
+      "title_zh": "Claude Code更新现Sonnet 5.6发布线索，新增终端插件安装功能",
       "category": "快讯",
       "importance": 4,
       "ai_related": true,
@@ -2898,69 +2966,13 @@
       "company": "Anthropic",
       "sources": [
         {
-          "id": "bili-8",
-          "handle": "X搜索",
-          "monitored": "",
-          "tier": "BILI",
-          "url": "https://x.com/search?q=Sonnet%205.6&f=live",
-          "created_at": 1796474828,
-          "zh": "Claude Code 更新，提供 Sonnet 5.6 发布线索",
-          "summary": "",
-          "tweet_text": "",
-          "tweet_zh": "",
-          "metrics": {},
-          "media": [],
-          "quoted": null
-        }
-      ]
-    },
-    {
-      "event_key": "bili-9-DeepSeek 12 ",
-      "title_zh": "DeepSeek 12 月 3 日发布 AI 系统性风险管理政策，L1～L3 三档管理",
-      "category": "快讯",
-      "importance": 4,
-      "ai_related": true,
-      "rumor": false,
-      "merged_from": 1,
-      "from_bilibili": true,
-      "company": "DeepSeek",
-      "sources": [
-        {
-          "id": "bili-9",
-          "handle": "X搜索",
-          "monitored": "",
-          "tier": "BILI",
-          "url": "https://x.com/search?q=DeepSeek%2012&f=live",
-          "created_at": 1796474828,
-          "zh": "DeepSeek 12 月 3 日发布 AI 系统性风险管理政策，L1～L3 三档管理",
-          "summary": "",
-          "tweet_text": "",
-          "tweet_zh": "",
-          "metrics": {},
-          "media": [],
-          "quoted": null
-        }
-      ]
-    },
-    {
-      "event_key": "bili-10-百度推 AI 模型交易平",
-      "title_zh": "百度推 AI 模型交易平台引入信用账，PaddleOCR-VL-1.8 登顶文档榜",
-      "category": "快讯",
-      "importance": 4,
-      "ai_related": true,
-      "rumor": false,
-      "merged_from": 1,
-      "from_bilibili": true,
-      "company": "Baidu",
-      "sources": [
-        {
           "id": "bili-10",
           "handle": "X搜索",
           "monitored": "",
           "tier": "BILI",
-          "url": "https://x.com/search?q=VL-1.8&f=live",
-          "created_at": 1796474828,
-          "zh": "百度推 AI 模型交易平台引入信用账，PaddleOCR-VL-1.8 登顶文档榜",
+          "url": "https://x.com/search?q=sonnet56&f=live",
+          "created_at": 1796475249,
+          "zh": "Claude Code更新现Sonnet 5.6发布线索，新增终端插件安装功能",
           "summary": "",
           "tweet_text": "",
           "tweet_zh": "",
@@ -2971,8 +2983,92 @@
       ]
     },
     {
-      "event_key": "bili-11-Ai2 发布 4B 开源",
-      "title_zh": "Ai2 发布 4B 开源深度研究模型 DR Tulu 2",
+      "event_key": "bili-11-NVIDIA开放nemo",
+      "title_zh": "NVIDIA开放nemotron-3.5-bolt-e2b模型权重",
+      "category": "快讯",
+      "importance": 4,
+      "ai_related": true,
+      "rumor": false,
+      "merged_from": 1,
+      "from_bilibili": true,
+      "company": "NVIDIA",
+      "sources": [
+        {
+          "id": "bili-11",
+          "handle": "X搜索",
+          "monitored": "",
+          "tier": "BILI",
+          "url": "https://x.com/search?q=nemotron35bolte2b&f=live",
+          "created_at": 1796475249,
+          "zh": "NVIDIA开放nemotron-3.5-bolt-e2b模型权重",
+          "summary": "",
+          "tweet_text": "",
+          "tweet_zh": "",
+          "metrics": {},
+          "media": [],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "bili-12-腾讯联合开源分层具身架构",
+      "title_zh": "腾讯联合开源分层具身架构Apexio-1.0",
+      "category": "快讯",
+      "importance": 5,
+      "ai_related": true,
+      "rumor": false,
+      "merged_from": 1,
+      "from_bilibili": true,
+      "company": "腾讯",
+      "sources": [
+        {
+          "id": "bili-12",
+          "handle": "X搜索",
+          "monitored": "",
+          "tier": "BILI",
+          "url": "https://x.com/search?q=apexio10&f=live",
+          "created_at": 1796475249,
+          "zh": "腾讯联合开源分层具身架构Apexio-1.0",
+          "summary": "",
+          "tweet_text": "",
+          "tweet_zh": "",
+          "metrics": {},
+          "media": [],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "bili-13-百度推AI模型交易平台引",
+      "title_zh": "百度推AI模型交易平台引入信用账；PaddleOCR-VL-1.8登顶文档榜",
+      "category": "快讯",
+      "importance": 4,
+      "ai_related": true,
+      "rumor": false,
+      "merged_from": 1,
+      "from_bilibili": true,
+      "company": "百度",
+      "sources": [
+        {
+          "id": "bili-13",
+          "handle": "X搜索",
+          "monitored": "",
+          "tier": "BILI",
+          "url": "https://x.com/search?q=vl18&f=live",
+          "created_at": 1796475249,
+          "zh": "百度推AI模型交易平台引入信用账；PaddleOCR-VL-1.8登顶文档榜",
+          "summary": "",
+          "tweet_text": "",
+          "tweet_zh": "",
+          "metrics": {},
+          "media": [],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "bili-14-Ai2开源27B强化学习",
+      "title_zh": "Ai2开源27B强化学习网页智能体，对标GLM/GPT-5.4",
       "category": "快讯",
       "importance": 4,
       "ai_related": true,
@@ -2982,97 +3078,13 @@
       "company": "Ai2",
       "sources": [
         {
-          "id": "bili-11",
-          "handle": "X搜索",
-          "monitored": "",
-          "tier": "BILI",
-          "url": "https://x.com/search?q=Ai2%20OR%20Tulu%202&f=live",
-          "created_at": 1796474828,
-          "zh": "Ai2 发布 4B 开源深度研究模型 DR Tulu 2",
-          "summary": "",
-          "tweet_text": "",
-          "tweet_zh": "",
-          "metrics": {},
-          "media": [],
-          "quoted": null
-        }
-      ]
-    },
-    {
-      "event_key": "bili-12-Ai2 开源 27B 强",
-      "title_zh": "Ai2 开源 27B 强化学习网页智能体，对标 GLM/GPT-5.4",
-      "category": "快讯",
-      "importance": 5,
-      "ai_related": true,
-      "rumor": false,
-      "merged_from": 1,
-      "from_bilibili": true,
-      "company": "智谱",
-      "sources": [
-        {
-          "id": "bili-12",
-          "handle": "X搜索",
-          "monitored": "",
-          "tier": "BILI",
-          "url": "https://x.com/search?q=Ai2%20OR%20GPT-5.4&f=live",
-          "created_at": 1796474828,
-          "zh": "Ai2 开源 27B 强化学习网页智能体，对标 GLM/GPT-5.4",
-          "summary": "",
-          "tweet_text": "",
-          "tweet_zh": "",
-          "metrics": {},
-          "media": [],
-          "quoted": null
-        }
-      ]
-    },
-    {
-      "event_key": "bili-13-腾讯混元宣布Hy3D V",
-      "title_zh": "腾讯混元宣布Hy3D V3.6登顶榜首并致谢ComfyUI：截图未注明具体榜单",
-      "category": "快讯",
-      "importance": 4,
-      "ai_related": true,
-      "rumor": false,
-      "merged_from": 1,
-      "from_bilibili": true,
-      "company": "腾讯",
-      "sources": [
-        {
-          "id": "bili-13",
-          "handle": "X搜索",
-          "monitored": "",
-          "tier": "BILI",
-          "url": "https://x.com/search?q=Hy3D%20V3&f=live",
-          "created_at": 1796474828,
-          "zh": "腾讯混元宣布Hy3D V3.6登顶榜首并致谢ComfyUI：截图未注明具体榜单",
-          "summary": "",
-          "tweet_text": "",
-          "tweet_zh": "",
-          "metrics": {},
-          "media": [],
-          "quoted": null
-        }
-      ]
-    },
-    {
-      "event_key": "bili-14-腾讯联合开源分层具身架构",
-      "title_zh": "腾讯联合开源分层具身架构 Apexio-1.0",
-      "category": "快讯",
-      "importance": 4,
-      "ai_related": true,
-      "rumor": false,
-      "merged_from": 1,
-      "from_bilibili": true,
-      "company": "腾讯",
-      "sources": [
-        {
           "id": "bili-14",
           "handle": "X搜索",
           "monitored": "",
           "tier": "BILI",
-          "url": "https://x.com/search?q=Apexio-1.0&f=live",
-          "created_at": 1796474828,
-          "zh": "腾讯联合开源分层具身架构 Apexio-1.0",
+          "url": "https://x.com/search?q=gpt54&f=live",
+          "created_at": 1796475249,
+          "zh": "Ai2开源27B强化学习网页智能体，对标GLM/GPT-5.4",
           "summary": "",
           "tweet_text": "",
           "tweet_zh": "",
@@ -3083,24 +3095,24 @@
       ]
     },
     {
-      "event_key": "bili-15-Amazon 自研芯片与",
-      "title_zh": "Amazon 自研芯片与模型双突破：Trainium3 十天提速 1.8 倍，Ergo 登美国开源用量第一",
+      "event_key": "bili-15-Ai2发布4B开源深度研",
+      "title_zh": "Ai2发布4B开源深度研究模型DR Tulu 2",
       "category": "快讯",
-      "importance": 5,
+      "importance": 4,
       "ai_related": true,
       "rumor": false,
       "merged_from": 1,
       "from_bilibili": true,
-      "company": "亚马逊",
+      "company": "Ai2",
       "sources": [
         {
           "id": "bili-15",
           "handle": "X搜索",
           "monitored": "",
           "tier": "BILI",
-          "url": "https://x.com/search?q=Trainium3&f=live",
-          "created_at": 1796474828,
-          "zh": "Amazon 自研芯片与模型双突破：Trainium3 十天提速 1.8 倍，Ergo 登美国开源用量第一",
+          "url": "https://x.com/search?q=tulu2&f=live",
+          "created_at": 1796475249,
+          "zh": "Ai2发布4B开源深度研究模型DR Tulu 2",
           "summary": "",
           "tweet_text": "",
           "tweet_zh": "",
@@ -3111,8 +3123,99 @@
       ]
     },
     {
-      "event_key": "bili-16-Gemini 4 Kry",
-      "title_zh": "Gemini 4 Krypton 疑似现身，鹈鹕骑车图被评电影级",
+      "event_key": "bili-16-Anthropic公开C",
+      "title_zh": "Anthropic公开Claude预训练Loss曲线，Jared Kaplan讨论用loss控速的利弊",
+      "category": "快讯",
+      "importance": 4,
+      "ai_related": true,
+      "rumor": false,
+      "merged_from": 1,
+      "from_bilibili": true,
+      "company": "Anthropic",
+      "sources": [
+        {
+          "id": "2128932614069444731",
+          "handle": "AnthropicAI",
+          "monitored": "AnthropicAI",
+          "tier": "X",
+          "url": "https://x.com/AnthropicAI/status/2128932614069444731",
+          "created_at": 1796412063,
+          "zh": "Anthropic公开Claude预训练Loss曲线，Jared Kaplan讨论用loss控速的利弊",
+          "summary": "OpenAI’s @merettm recently shared the pretraining loss trend for their models. Now our Chief Science Officer, Jared Kaplan, is sharing ours.\n\nJared also discusses the advantages and drawbacks of loss as a measure for pacing the frontier: https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+          "tweet_text": "OpenAI’s @merettm recently shared the pretraining loss trend for their models. Now our Chief Science Officer, Jared Kaplan, is sharing ours.\n\nJared also discusses the advantages and drawbacks of loss as a measure for pacing the frontier: https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+          "tweet_zh": "",
+          "metrics": {},
+          "media": [
+            {
+              "kind": "image",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/media/HYt8flGa8AAaHvI.jpg?name=orig",
+              "ext": "jpg"
+            }
+          ],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "bili-17-ChatGPT Dots",
+      "title_zh": "ChatGPT Dots面向全球Plus与Pro用户开放",
+      "category": "快讯",
+      "importance": 4,
+      "ai_related": true,
+      "rumor": false,
+      "merged_from": 1,
+      "from_bilibili": true,
+      "company": "OpenAI",
+      "sources": [
+        {
+          "id": "2128136924430991456",
+          "handle": "OpenAI",
+          "monitored": "OpenAI",
+          "tier": "X",
+          "url": "https://x.com/OpenAI/status/2128136924430991456",
+          "created_at": 1796222356,
+          "zh": "ChatGPT Dots面向全球Plus与Pro用户开放",
+          "summary": "Dots are now included in Plus, Pro, Business, and Enterprise plans worldwide.\n\nYes, even for the EU, the UK, Iceland, Norway, Switzerland, and Liechtenstein.\n\nRolling out now in ChatGPT.\n\nhttps://openai.com/index/bringing-dots-to-more-people-in-chatgpt/",
+          "tweet_text": "Dots are now included in Plus, Pro, Business, and Enterprise plans worldwide.\n\nYes, even for the EU, the UK, Iceland, Norway, Switzerland, and Liechtenstein.\n\nRolling out now in ChatGPT.\n\nhttps://openai.com/index/bringing-dots-to-more-people-in-chatgpt/",
+          "tweet_zh": "",
+          "metrics": {},
+          "media": [],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "bili-18-社区爆料Antigrav",
+      "title_zh": "社区爆料Antigravity周配额疑缩水40%：Ultra 20x由2200降至1300",
+      "category": "快讯",
+      "importance": 4,
+      "ai_related": true,
+      "rumor": false,
+      "merged_from": 1,
+      "from_bilibili": true,
+      "company": "Google",
+      "sources": [
+        {
+          "id": "2128774525080719472",
+          "handle": "testingcatalog",
+          "monitored": "testingcatalog",
+          "tier": "X",
+          "url": "https://x.com/testingcatalog/status/2128774525080719472",
+          "created_at": 1796374372,
+          "zh": "社区爆料Antigravity周配额疑缩水40%：Ultra 20x由2200降至1300",
+          "summary": "DAILY AI BRIEF 🗞 — Dec 4\n\nOPENAI 🔥:\n- OpenAI's annualized revenue stalled at about $50B in November, roughly 20% below its internal Q4 target, per WSJ.\n- ChatGPT added Tax Checkup for US users to estimate what they owe or get back.\n\nALIBABA $87.26 (−1.11%) 🔥:\n- Qwen4-35B-A3B, a 3B-active multimodal MoE with 1M context, launched under Apache 2.0 as the top model under 150B parameters on Artificial Analysis.\n\nMINIMAX $19.66 (+16.21%) 🔥:\n- MiniMax M4, a 2.74T-parameter MoE with 66B active and 1M context, launched on its API and MiniMax Code, with weights coming later.\n\nGOOGLE $291.71 (+0.03%) 🔥:\n- Gemini 4 Neon is rolling out globally in AI Mode in Search for AI Pro and Ultra subscribers.\n- Google Labs launched Pillowfort, an experiment for making remixable 2D and 3D games from prompts and sketches.\n- The Gemini API now lets developers change system instructions mid-conversation, in preview.\n- Antigravity is getting Computer Use to run macOS desktop apps with sub-agents.\n- Antigravity is also preparing Banked Resets to refill Gemini limits to 100%.\n\nANTHROPIC $121.04 (+8.28%) 🔥:\n- Claude is now on Apple Watch for voice conversations on all plans.\n- Personal Finance in Claude rolled out in beta to all US Pro, Max and Ultra users.\n- The Anthropic Terraform provider is in public beta for managing Claude Managed Agents as code.\n- Claude can now run on premises in customers' data centers through AWS AI Factories.\n- Claude's desktop apps now support Ubuntu and Debian.\n\nDEEPSEEK 🔥:\n- DeepSeek published a safety policy that may keep its most capable models from open-weight release.\n\nSPACEXSI $138.74 (−0.81%) 🔥:\n- Grok Bot 1.7.0 lets routines use saved logins on the sites they're saved for.\n\nMICROSOFT $467.11 (−1.98%) 🔥:\n- MAI Transcribe 2.5 launched on Foundry, OpenRouter and Vercel at $0.10 per hour of audio.\n- GitHub Copilot can now connect 17 more services through GitHub-verified MCP servers, in public preview.\n\nMETA $627.51 (−2.91%) 🔥:\n- Meta is nearing deals worth tens of billions to rent Google TPUs through Crux AI and Google Cloud, per The Information.\n\nMISTRAL 🔥:\n- Mistral released Crashtral, a 1.5B physics foundation model that predicts a full vehicle crash in seconds.\n- Mistral added AI output marking and detection across its products, on by default in Vibe.\n\nPERPLEXITY 🔥:\n- The Agent API added Code Mode, so models can write scripts that call tools in parallel.\n- Perplexity Teammates now work with CarPlay.\n\nNOUS RESEARCH 🔥:\n- A new OpenShell plugin runs Hermes Agent inside an NVIDIA OpenShell sandbox, in beta.\n\nOPENCLAW 🔥:\n- OpenClaw now supports PostgresDB for storage.\n- ShellBench added 7 models, with GPT-6 Astra leading at 62.5%.\n\n* Used Grok to compose this brief, cherry-picking the news and doing some post-editing.",
+          "tweet_text": "DAILY AI BRIEF 🗞 — Dec 4\n\nOPENAI 🔥:\n- OpenAI's annualized revenue stalled at about $50B in November, roughly 20% below its internal Q4 target, per WSJ.\n- ChatGPT added Tax Checkup for US users to estimate what they owe or get back.\n\nALIBABA $87.26 (−1.11%) 🔥:\n- Qwen4-35B-A3B, a 3B-active multimodal MoE with 1M context, launched under Apache 2.0 as the top model under 150B parameters on Artificial Analysis.\n\nMINIMAX $19.66 (+16.21%) 🔥:\n- MiniMax M4, a 2.74T-parameter MoE with 66B active and 1M context, launched on its API and MiniMax Code, with weights coming later.\n\nGOOGLE $291.71 (+0.03%) 🔥:\n- Gemini 4 Neon is rolling out globally in AI Mode in Search for AI Pro and Ultra subscribers.\n- Google Labs launched Pillowfort, an experiment for making remixable 2D and 3D games from prompts and sketches.\n- The Gemini API now lets developers change system instructions mid-conversation, in preview.\n- Antigravity is getting Computer Use to run macOS desktop apps with sub-agents.\n- Antigravity is also preparing Banked Resets to refill Gemini limits to 100%.\n\nANTHROPIC $121.04 (+8.28%) 🔥:\n- Claude is now on Apple Watch for voice conversations on all plans.\n- Personal Finance in Claude rolled out in beta to all US Pro, Max and Ultra users.\n- The Anthropic Terraform provider is in public beta for managing Claude Managed Agents as code.\n- Claude can now run on premises in customers' data centers through AWS AI Factories.\n- Claude's desktop apps now support Ubuntu and Debian.\n\nDEEPSEEK 🔥:\n- DeepSeek published a safety policy that may keep its most capable models from open-weight release.\n\nSPACEXSI $138.74 (−0.81%) 🔥:\n- Grok Bot 1.7.0 lets routines use saved logins on the sites they're saved for.\n\nMICROSOFT $467.11 (−1.98%) 🔥:\n- MAI Transcribe 2.5 launched on Foundry, OpenRouter and Vercel at $0.10 per hour of audio.\n- GitHub Copilot can now connect 17 more services through GitHub-verified MCP servers, in public preview.\n\nMETA $627.51 (−2.91%) 🔥:\n- Meta is nearing deals worth tens of billions to rent Google TPUs through Crux AI and Google Cloud, per The Information.\n\nMISTRAL 🔥:\n- Mistral released Crashtral, a 1.5B physics foundation model that predicts a full vehicle crash in seconds.\n- Mistral added AI output marking and detection across its products, on by default in Vibe.\n\nPERPLEXITY 🔥:\n- The Agent API added Code Mode, so models can write scripts that call tools in parallel.\n- Perplexity Teammates now work with CarPlay.\n\nNOUS RESEARCH 🔥:\n- A new OpenShell plugin runs Hermes Agent inside an NVIDIA OpenShell sandbox, in beta.\n\nOPENCLAW 🔥:\n- OpenClaw now supports PostgresDB for storage.\n- ShellBench added 7 models, with GPT-6 Astra leading at 62.5%.\n\n* Used Grok to compose this brief, cherry-picking the news and doing some post-editing.",
+          "tweet_zh": "",
+          "metrics": {},
+          "media": [],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "bili-19-疑似Gemini 4 K",
+      "title_zh": "疑似Gemini 4 Krypton现身，鹈鹕骑车图被评电影级",
       "category": "快讯",
       "importance": 4,
       "ai_related": true,
@@ -3128,7 +3231,7 @@
           "tier": "X",
           "url": "https://x.com/Mr_Salio/status/2129171386253942932",
           "created_at": 1796468991,
-          "zh": "Gemini 4 Krypton 疑似现身，鹈鹕骑车图被评电影级",
+          "zh": "疑似Gemini 4 Krypton现身，鹈鹕骑车图被评电影级",
           "summary": "Gemini 4 Krypton also appeared in the same repo",
           "tweet_text": "Gemini 4 Krypton also appeared in the same repo",
           "tweet_zh": "",
@@ -3139,36 +3242,8 @@
       ]
     },
     {
-      "event_key": "bili-17-GLM 5.4 在 AA",
-      "title_zh": "GLM 5.4 在 AA 得 42 分，介于 Qwen4 与 Step 5 之间",
-      "category": "快讯",
-      "importance": 5,
-      "ai_related": true,
-      "rumor": false,
-      "merged_from": 1,
-      "from_bilibili": true,
-      "company": "智谱",
-      "sources": [
-        {
-          "id": "2129006551189049395",
-          "handle": "arena",
-          "monitored": "arena",
-          "tier": "X",
-          "url": "https://x.com/arena/status/2129006551189049395",
-          "created_at": 1796429691,
-          "zh": "GLM 5.4 在 AA 得 42 分，介于 Qwen4 与 Step 5 之间",
-          "summary": "This Week in the Arena: Open-weight models gain towards closing the gap.\n\n- The Agent Arena Index has a new #1 open model: MiniMax-M4 by @MiniMax_AI with 1194 pts (#17 overall).\n\n- Ergo by @amazon debuted at #4 among open models (#32 overall) with 1108 pts in the Agent Arena Index. \n\n- Qwen4-35B-A3B by @Alibaba_Qwen landed #46 overall in the Agent Arena Index with 1087 pts, placing it #11 among open models.\n\n- GLM-5.4 (Max) by @Zai_org gained 36 pts over GLM-5.3 (Max), reaching 1134 pts and #26 overall in the Agent Arena Index. Open weights coming soon.\n\n- More news for open-weight models, we launched a Safety Leaderboard preview, measuring AI agent safety through real-world use on Arena. See scores in thread!\n\nhttps://www.youtube.com/live/CNVhp6lQpPc",
-          "tweet_text": "This Week in the Arena: Open-weight models gain towards closing the gap.\n\n- The Agent Arena Index has a new #1 open model: MiniMax-M4 by @MiniMax_AI with 1194 pts (#17 overall).\n\n- Ergo by @amazon debuted at #4 among open models (#32 overall) with 1108 pts in the Agent Arena Index. \n\n- Qwen4-35B-A3B by @Alibaba_Qwen landed #46 overall in the Agent Arena Index with 1087 pts, placing it #11 among open models.\n\n- GLM-5.4 (Max) by @Zai_org gained 36 pts over GLM-5.3 (Max), reaching 1134 pts and #26 overall in the Agent Arena Index. Open weights coming soon.\n\n- More news for open-weight models, we launched a Safety Leaderboard preview, measuring AI agent safety through real-world use on Arena. See scores in thread!\n\nhttps://www.youtube.com/live/CNVhp6lQpPc",
-          "tweet_zh": "",
-          "metrics": {},
-          "media": [],
-          "quoted": null
-        }
-      ]
-    },
-    {
-      "event_key": "bili-18-Anthropic 下代",
-      "title_zh": "Anthropic 下代模型 ECI 分数疑流出：Sonnet-Next 176",
+      "event_key": "bili-20-Anthropic下代模",
+      "title_zh": "Anthropic下代模型ECI分数疑流出：Sonnet-Next 176",
       "category": "快讯",
       "importance": 4,
       "ai_related": true,
@@ -3184,7 +3259,7 @@
           "tier": "X",
           "url": "https://x.com/NFT_Chen/status/2129057244797178027",
           "created_at": 1796441777,
-          "zh": "Anthropic 下代模型 ECI 分数疑流出：Sonnet-Next 176",
+          "zh": "Anthropic下代模型ECI分数疑流出：Sonnet-Next 176",
           "summary": "🚨重磅披露！Anthropic 悄悄透露了自己3款内部模型的实力，比现在公开能用的强很多！\n\nSonnet-Next早已追平GPT-6.2 Astra，Opus-Next和Fable-Next更是远超当前所有公开模型。\n\n综合能力评分（越高越强）：\n🔹Sonnet-Next：176 几乎比肩GPT-6.2 Astra，略高于Fable 5.1（175）\n\n🔹Opus-Next：182 大幅领先Opus 5.5（177）和Fable 5.2（179）\n\n🔹Fable-Next：186（最高） 从Fable 5.2的179直接跳到186，涨幅相当于之前整代提升\n\n内部领先幅度非常明显，OpenAI目前差距不小。\n\n#Anthropic #Claude #AI进展 #内部模型 #OpenAI #Dario #SamAltman",
           "tweet_text": "🚨重磅披露！Anthropic 悄悄透露了自己3款内部模型的实力，比现在公开能用的强很多！\n\nSonnet-Next早已追平GPT-6.2 Astra，Opus-Next和Fable-Next更是远超当前所有公开模型。\n\n综合能力评分（越高越强）：\n🔹Sonnet-Next：176 几乎比肩GPT-6.2 Astra，略高于Fable 5.1（175）\n\n🔹Opus-Next：182 大幅领先Opus 5.5（177）和Fable 5.2（179）\n\n🔹Fable-Next：186（最高） 从Fable 5.2的179直接跳到186，涨幅相当于之前整代提升\n\n内部领先幅度非常明显，OpenAI目前差距不小。\n\n#Anthropic #Claude #AI进展 #内部模型 #OpenAI #Dario #SamAltman",
           "tweet_zh": "🚨重磅披露！Anthropic 悄悄透露了自己3款内部模型的实力，比现在公开能用的强很多！\n\nSonnet-Next早已追平GPT-6.2 Astra，Opus-Next和Fable-Next更是远超当前所有公开模型。\n\n综合能力评分（越高越强）：\n🔹Sonnet-Next：176 几乎比肩GPT-6.2 Astra，略高于Fable 5.1（175）\n\n🔹Opus-Next：182 大幅领先Opus 5.5（177）和Fable 5.2（179）\n\n🔹Fable-Next：186（最高） 从Fable 5.2的179直接跳到186，涨幅相当于之前整代提升\n\n内部领先幅度非常明显，OpenAI目前差距不小。\n\n#Anthropic #Claude #AI进展 #内部模型 #OpenAI #Dario #SamAltman",
@@ -3202,80 +3277,24 @@
       ]
     },
     {
-      "event_key": "bili-19-Artificial A",
-      "title_zh": "Artificial Analysis 给 MiniMax M4 智能指数 47 分，单任务成本 1.74 美元",
+      "event_key": "bili-21-豆包工作AI同事向飞书企",
+      "title_zh": "豆包工作AI同事向飞书企业客户全量开放",
       "category": "快讯",
       "importance": 4,
       "ai_related": true,
       "rumor": false,
       "merged_from": 1,
       "from_bilibili": true,
-      "company": "MiniMax",
-      "sources": [
-        {
-          "id": "2129177715613806921",
-          "handle": "miora_design",
-          "monitored": "miora_design",
-          "tier": "X",
-          "url": "https://x.com/Miora_Design/status/2129177715613806921",
-          "created_at": 1796470500,
-          "zh": "Artificial Analysis 给 MiniMax M4 智能指数 47 分，单任务成本 1.74 美元",
-          "summary": "MiniMax M4 by @MiniMax_AI is now on Miora.\nCoding, 3D modeling, and multimodal capabilities, powered by:\n2.74T total parameters\n66B active per token\n1M context window\nSee what M4 can bring to your next creative project.",
-          "tweet_text": "MiniMax M4 by @MiniMax_AI is now on Miora.\nCoding, 3D modeling, and multimodal capabilities, powered by:\n2.74T total parameters\n66B active per token\n1M context window\nSee what M4 can bring to your next creative project.",
-          "tweet_zh": "",
-          "metrics": {},
-          "media": [],
-          "quoted": null
-        }
-      ]
-    },
-    {
-      "event_key": "bili-20-Gemini API 上",
-      "title_zh": "Gemini API 上线即时配额档位升级，缓存命中率提升超 10%",
-      "category": "快讯",
-      "importance": 4,
-      "ai_related": true,
-      "rumor": false,
-      "merged_from": 1,
-      "from_bilibili": true,
-      "company": "Google",
-      "sources": [
-        {
-          "id": "bili-20",
-          "handle": "X搜索",
-          "monitored": "",
-          "tier": "BILI",
-          "url": "https://x.com/search?q=Gemini%20API%20%E4%B8%8A%E7%BA%BF%E5%8D%B3%E6%97%B6%E9%85%8D%E9%A2%9D%E6%A1%A3%E4%BD%8D%E5%8D%87%E7%BA%A7%EF%BC%8C%E7%BC%93%E5%AD%98&f=live",
-          "created_at": 1796474828,
-          "zh": "Gemini API 上线即时配额档位升级，缓存命中率提升超 10%",
-          "summary": "",
-          "tweet_text": "",
-          "tweet_zh": "",
-          "metrics": {},
-          "media": [],
-          "quoted": null
-        }
-      ]
-    },
-    {
-      "event_key": "bili-21-Google Antig",
-      "title_zh": "Google Antigravity 统一本地远程代理体验，上线 80 余插件与 swarm 等 9 项能力",
-      "category": "快讯",
-      "importance": 4,
-      "ai_related": true,
-      "rumor": false,
-      "merged_from": 1,
-      "from_bilibili": true,
-      "company": "Google",
+      "company": "字节跳动",
       "sources": [
         {
           "id": "bili-21",
           "handle": "X搜索",
           "monitored": "",
           "tier": "BILI",
-          "url": "https://x.com/search?q=Google%20Antigravity%20%E7%BB%9F%E4%B8%80%E6%9C%AC%E5%9C%B0%E8%BF%9C&f=live",
-          "created_at": 1796474828,
-          "zh": "Google Antigravity 统一本地远程代理体验，上线 80 余插件与 swarm 等 9 项能力",
+          "url": "https://x.com/search?q=%E8%B1%86%E5%8C%85%E5%B7%A5%E4%BD%9CAI%E5%90%8C%E4%BA%8B%E5%90%91%E9%A3%9E%E4%B9%A6%E4%BC%81%E4%B8%9A%E5%AE%A2%E6%88%B7%E5%85%A8%E9%87%8F%E5%BC%80%E6%94%BE&f=live",
+          "created_at": 1796475249,
+          "zh": "豆包工作AI同事向飞书企业客户全量开放",
           "summary": "",
           "tweet_text": "",
           "tweet_zh": "",
@@ -3286,24 +3305,24 @@
       ]
     },
     {
-      "event_key": "bili-22-社区爆料 Antigra",
-      "title_zh": "社区爆料 Antigravity 周配额疑缩水 40%，Ultra 20x 由 2200 降至 1300",
+      "event_key": "bili-22-英伟达开源USDCraf",
+      "title_zh": "英伟达开源USDCraft v2生成仿真资产",
       "category": "快讯",
       "importance": 4,
       "ai_related": true,
       "rumor": false,
       "merged_from": 1,
       "from_bilibili": true,
-      "company": "Google",
+      "company": "NVIDIA",
       "sources": [
         {
           "id": "bili-22",
           "handle": "X搜索",
           "monitored": "",
           "tier": "BILI",
-          "url": "https://x.com/search?q=Ultra%2020&f=live",
-          "created_at": 1796474828,
-          "zh": "社区爆料 Antigravity 周配额疑缩水 40%，Ultra 20x 由 2200 降至 1300",
+          "url": "https://x.com/search?q=%E8%8B%B1%E4%BC%9F%E8%BE%BE%E5%BC%80%E6%BA%90USDCraft%20v2%E7%94%9F%E6%88%90%E4%BB%BF%E7%9C%9F%E8%B5%84%E4%BA%A7&f=live",
+          "created_at": 1796475249,
+          "zh": "英伟达开源USDCraft v2生成仿真资产",
           "summary": "",
           "tweet_text": "",
           "tweet_zh": "",
@@ -3314,8 +3333,8 @@
       ]
     },
     {
-      "event_key": "bili-23-Google Labs ",
-      "title_zh": "Google Labs 推出游戏创作画布 Pillowfort 预览",
+      "event_key": "bili-23-Gemini API配额",
+      "title_zh": "Gemini API配额等级升级可立即生效，缓存命中率提升",
       "category": "快讯",
       "importance": 4,
       "ai_related": true,
@@ -3329,9 +3348,9 @@
           "handle": "X搜索",
           "monitored": "",
           "tier": "BILI",
-          "url": "https://x.com/search?q=Google%20Labs%20%E6%8E%A8%E5%87%BA%E6%B8%B8%E6%88%8F%E5%88%9B%E4%BD%9C%E7%94%BB%E5%B8%83%20Pil&f=live",
-          "created_at": 1796474828,
-          "zh": "Google Labs 推出游戏创作画布 Pillowfort 预览",
+          "url": "https://x.com/search?q=Gemini%20API%E9%85%8D%E9%A2%9D%E7%AD%89%E7%BA%A7%E5%8D%87%E7%BA%A7%E5%8F%AF%E7%AB%8B%E5%8D%B3%E7%94%9F%E6%95%88%EF%BC%8C%E7%BC%93%E5%AD%98&f=live",
+          "created_at": 1796475249,
+          "zh": "Gemini API配额等级升级可立即生效，缓存命中率提升",
           "summary": "",
           "tweet_text": "",
           "tweet_zh": "",
@@ -3342,24 +3361,24 @@
       ]
     },
     {
-      "event_key": "bili-24-腾讯发布 FiatLux",
-      "title_zh": "腾讯发布 FiatLux：在视频中放置光源，重打实拍画面",
+      "event_key": "bili-24-Antigravity ",
+      "title_zh": "Antigravity App v2.38发布：上下文配额便捷显示，统一本地远程代理体验",
       "category": "快讯",
       "importance": 4,
       "ai_related": true,
       "rumor": false,
       "merged_from": 1,
       "from_bilibili": true,
-      "company": "腾讯",
+      "company": "Google",
       "sources": [
         {
           "id": "bili-24",
           "handle": "X搜索",
           "monitored": "",
           "tier": "BILI",
-          "url": "https://x.com/search?q=%E8%85%BE%E8%AE%AF%E5%8F%91%E5%B8%83%20FiatLux%EF%BC%9A%E5%9C%A8%E8%A7%86%E9%A2%91%E4%B8%AD%E6%94%BE%E7%BD%AE%E5%85%89%E6%BA%90%EF%BC%8C%E9%87%8D%E6%89%93&f=live",
-          "created_at": 1796474828,
-          "zh": "腾讯发布 FiatLux：在视频中放置光源，重打实拍画面",
+          "url": "https://x.com/search?q=Antigravity%20App%20v2.38%E5%8F%91%E5%B8%83%EF%BC%9A&f=live",
+          "created_at": 1796475249,
+          "zh": "Antigravity App v2.38发布：上下文配额便捷显示，统一本地远程代理体验",
           "summary": "",
           "tweet_text": "",
           "tweet_zh": "",
@@ -3370,24 +3389,24 @@
       ]
     },
     {
-      "event_key": "bili-25-ChatGPT Dots",
-      "title_zh": "ChatGPT Dots 面向全球 Plus 与 Pro 用户开放",
+      "event_key": "bili-25-Google Antig",
+      "title_zh": "Google Antigravity上线论文数据整理与引文核查功能",
       "category": "快讯",
       "importance": 4,
       "ai_related": true,
       "rumor": false,
       "merged_from": 1,
       "from_bilibili": true,
-      "company": "OpenAI",
+      "company": "Google",
       "sources": [
         {
           "id": "bili-25",
           "handle": "X搜索",
           "monitored": "",
           "tier": "BILI",
-          "url": "https://x.com/search?q=ChatGPT%20Dots%20%E9%9D%A2%E5%90%91%E5%85%A8%E7%90%83%20Plus%20%E4%B8%8E&f=live",
-          "created_at": 1796474828,
-          "zh": "ChatGPT Dots 面向全球 Plus 与 Pro 用户开放",
+          "url": "https://x.com/search?q=Google%20Antigravity%E4%B8%8A%E7%BA%BF%E8%AE%BA%E6%96%87%E6%95%B0%E6%8D%AE&f=live",
+          "created_at": 1796475249,
+          "zh": "Google Antigravity上线论文数据整理与引文核查功能",
           "summary": "",
           "tweet_text": "",
           "tweet_zh": "",
@@ -3398,24 +3417,24 @@
       ]
     },
     {
-      "event_key": "bili-26-Anthropic 公开",
-      "title_zh": "Anthropic 公开 pretraining loss，含两款未发布模型数据",
+      "event_key": "bili-26-Google Labs推",
+      "title_zh": "Google Labs推出游戏创作画布Pillowfort预览",
       "category": "快讯",
       "importance": 4,
       "ai_related": true,
       "rumor": false,
       "merged_from": 1,
       "from_bilibili": true,
-      "company": "Anthropic",
+      "company": "Google",
       "sources": [
         {
           "id": "bili-26",
           "handle": "X搜索",
           "monitored": "",
           "tier": "BILI",
-          "url": "https://x.com/search?q=Anthropic%20%E5%85%AC%E5%BC%80%20pretraining&f=live",
-          "created_at": 1796474828,
-          "zh": "Anthropic 公开 pretraining loss，含两款未发布模型数据",
+          "url": "https://x.com/search?q=Google%20Labs%E6%8E%A8%E5%87%BA%E6%B8%B8%E6%88%8F%E5%88%9B%E4%BD%9C%E7%94%BB%E5%B8%83Pillo&f=live",
+          "created_at": 1796475249,
+          "zh": "Google Labs推出游戏创作画布Pillowfort预览",
           "summary": "",
           "tweet_text": "",
           "tweet_zh": "",
@@ -3426,24 +3445,24 @@
       ]
     },
     {
-      "event_key": "bili-27-Claude 桌面端更新",
-      "title_zh": "Claude 桌面端更新，支持实时干预子智能体",
+      "event_key": "bili-27-阿里开放「百慕大」科研大",
+      "title_zh": "阿里开放「百慕大」科研大模型，服务全球科学家",
       "category": "快讯",
-      "importance": 4,
+      "importance": 5,
       "ai_related": true,
       "rumor": false,
       "merged_from": 1,
       "from_bilibili": true,
-      "company": "Anthropic",
+      "company": "阿里",
       "sources": [
         {
           "id": "bili-27",
           "handle": "X搜索",
           "monitored": "",
           "tier": "BILI",
-          "url": "https://x.com/search?q=Claude%20%E6%A1%8C%E9%9D%A2%E7%AB%AF%E6%9B%B4%E6%96%B0%EF%BC%8C%E6%94%AF%E6%8C%81%E5%AE%9E%E6%97%B6%E5%B9%B2%E9%A2%84%E5%AD%90%E6%99%BA%E8%83%BD%E4%BD%93&f=live",
-          "created_at": 1796474828,
-          "zh": "Claude 桌面端更新，支持实时干预子智能体",
+          "url": "https://x.com/search?q=%E9%98%BF%E9%87%8C%E5%BC%80%E6%94%BE%E3%80%8C%E7%99%BE%E6%85%95%E5%A4%A7%E3%80%8D%E7%A7%91%E7%A0%94%E5%A4%A7%E6%A8%A1%E5%9E%8B%EF%BC%8C%E6%9C%8D%E5%8A%A1%E5%85%A8%E7%90%83%E7%A7%91%E5%AD%A6%E5%AE%B6&f=live",
+          "created_at": 1796475249,
+          "zh": "阿里开放「百慕大」科研大模型，服务全球科学家",
           "summary": "",
           "tweet_text": "",
           "tweet_zh": "",
@@ -3454,148 +3473,8 @@
       ]
     },
     {
-      "event_key": "bili-28-Anthropic 公开",
-      "title_zh": "Anthropic 公开三代预训练 Loss 曲线，多数算力低于 10²⁶ FLOPs",
-      "category": "快讯",
-      "importance": 4,
-      "ai_related": true,
-      "rumor": false,
-      "merged_from": 1,
-      "from_bilibili": true,
-      "company": "Anthropic",
-      "sources": [
-        {
-          "id": "bili-28",
-          "handle": "X搜索",
-          "monitored": "",
-          "tier": "BILI",
-          "url": "https://x.com/search?q=Anthropic%20%E5%85%AC%E5%BC%80%E4%B8%89%E4%BB%A3%E9%A2%84%E8%AE%AD%E7%BB%83%20Loss%20%E6%9B%B2&f=live",
-          "created_at": 1796474828,
-          "zh": "Anthropic 公开三代预训练 Loss 曲线，多数算力低于 10²⁶ FLOPs",
-          "summary": "",
-          "tweet_text": "",
-          "tweet_zh": "",
-          "metrics": {},
-          "media": [],
-          "quoted": null
-        }
-      ]
-    },
-    {
-      "event_key": "bili-29-Anthropic 公开",
-      "title_zh": "Anthropic 公开两款内部模型的预训练数据",
-      "category": "快讯",
-      "importance": 4,
-      "ai_related": true,
-      "rumor": false,
-      "merged_from": 1,
-      "from_bilibili": true,
-      "company": "Anthropic",
-      "sources": [
-        {
-          "id": "bili-29",
-          "handle": "X搜索",
-          "monitored": "",
-          "tier": "BILI",
-          "url": "https://x.com/search?q=Anthropic%20%E5%85%AC%E5%BC%80%E4%B8%A4%E6%AC%BE%E5%86%85%E9%83%A8%E6%A8%A1%E5%9E%8B%E7%9A%84%E9%A2%84%E8%AE%AD%E7%BB%83%E6%95%B0%E6%8D%AE&f=live",
-          "created_at": 1796474828,
-          "zh": "Anthropic 公开两款内部模型的预训练数据",
-          "summary": "",
-          "tweet_text": "",
-          "tweet_zh": "",
-          "metrics": {},
-          "media": [],
-          "quoted": null
-        }
-      ]
-    },
-    {
-      "event_key": "bili-30-英伟达开源 USDCra",
-      "title_zh": "英伟达开源 USDCraft v2 生成仿真资产",
-      "category": "快讯",
-      "importance": 5,
-      "ai_related": true,
-      "rumor": false,
-      "merged_from": 1,
-      "from_bilibili": true,
-      "company": "NVIDIA",
-      "sources": [
-        {
-          "id": "bili-30",
-          "handle": "X搜索",
-          "monitored": "",
-          "tier": "BILI",
-          "url": "https://x.com/search?q=%E8%8B%B1%E4%BC%9F%E8%BE%BE%E5%BC%80%E6%BA%90%20USDCraft%20v2%20%E7%94%9F%E6%88%90%E4%BB%BF%E7%9C%9F%E8%B5%84%E4%BA%A7&f=live",
-          "created_at": 1796474828,
-          "zh": "英伟达开源 USDCraft v2 生成仿真资产",
-          "summary": "",
-          "tweet_text": "",
-          "tweet_zh": "",
-          "metrics": {},
-          "media": [],
-          "quoted": null
-        }
-      ]
-    },
-    {
-      "event_key": "bili-31-Hugging Face",
-      "title_zh": "Hugging Face 发布 containers，镜像与模型同库管理",
-      "category": "快讯",
-      "importance": 5,
-      "ai_related": true,
-      "rumor": false,
-      "merged_from": 1,
-      "from_bilibili": true,
-      "company": "NVIDIA",
-      "sources": [
-        {
-          "id": "bili-31",
-          "handle": "X搜索",
-          "monitored": "",
-          "tier": "BILI",
-          "url": "https://x.com/search?q=Hugging%20Face%20%E5%8F%91%E5%B8%83%20containe&f=live",
-          "created_at": 1796474828,
-          "zh": "Hugging Face 发布 containers，镜像与模型同库管理",
-          "summary": "",
-          "tweet_text": "",
-          "tweet_zh": "",
-          "metrics": {},
-          "media": [],
-          "quoted": null
-        }
-      ]
-    },
-    {
-      "event_key": "bili-32-豆包工作 AI 同事向飞",
-      "title_zh": "豆包工作 AI 同事向飞书企业客户全量开放",
-      "category": "快讯",
-      "importance": 4,
-      "ai_related": true,
-      "rumor": false,
-      "merged_from": 1,
-      "from_bilibili": true,
-      "company": "字节跳动",
-      "sources": [
-        {
-          "id": "bili-32",
-          "handle": "X搜索",
-          "monitored": "",
-          "tier": "BILI",
-          "url": "https://x.com/search?q=%E8%B1%86%E5%8C%85%E5%B7%A5%E4%BD%9C%20AI%20%E5%90%8C%E4%BA%8B%E5%90%91%E9%A3%9E%E4%B9%A6%E4%BC%81%E4%B8%9A%E5%AE%A2%E6%88%B7%E5%85%A8%E9%87%8F%E5%BC%80%E6%94%BE&f=live",
-          "created_at": 1796474828,
-          "zh": "豆包工作 AI 同事向飞书企业客户全量开放",
-          "summary": "",
-          "tweet_text": "",
-          "tweet_zh": "",
-          "metrics": {},
-          "media": [],
-          "quoted": null
-        }
-      ]
-    },
-    {
-      "event_key": "bili-33-xAI 面向开发者推出 ",
-      "title_zh": "xAI 面向开发者推出 Grok for Builders 计划",
+      "event_key": "bili-28-SpaceXSI面向开发",
+      "title_zh": "SpaceXSI面向开发者推出Grok for Builders计划",
       "category": "快讯",
       "importance": 4,
       "ai_related": true,
@@ -3605,13 +3484,13 @@
       "company": "xAI",
       "sources": [
         {
-          "id": "bili-33",
+          "id": "bili-28",
           "handle": "X搜索",
           "monitored": "",
           "tier": "BILI",
-          "url": "https://x.com/search?q=xAI%20%E9%9D%A2%E5%90%91%E5%BC%80%E5%8F%91%E8%80%85%E6%8E%A8%E5%87%BA%20Grok%20for%20Bui&f=live",
-          "created_at": 1796474828,
-          "zh": "xAI 面向开发者推出 Grok for Builders 计划",
+          "url": "https://x.com/search?q=SpaceXSI%E9%9D%A2%E5%90%91%E5%BC%80%E5%8F%91%E8%80%85%E6%8E%A8%E5%87%BAGrok%20for%20&f=live",
+          "created_at": 1796475249,
+          "zh": "SpaceXSI面向开发者推出Grok for Builders计划",
           "summary": "",
           "tweet_text": "",
           "tweet_zh": "",
@@ -3622,10 +3501,10 @@
       ]
     },
     {
-      "event_key": "bili-34-腾讯公开 Hy4 的 4",
-      "title_zh": "腾讯公开 Hy4 的 416 次数学推理轨迹并开源 HyProver",
+      "event_key": "bili-29-腾讯发布FiatLux：",
+      "title_zh": "腾讯发布FiatLux：在视频中放置光源，重打实拍画面",
       "category": "快讯",
-      "importance": 4,
+      "importance": 5,
       "ai_related": true,
       "rumor": false,
       "merged_from": 1,
@@ -3633,13 +3512,13 @@
       "company": "腾讯",
       "sources": [
         {
-          "id": "bili-34",
+          "id": "bili-29",
           "handle": "X搜索",
           "monitored": "",
           "tier": "BILI",
-          "url": "https://x.com/search?q=Hy4&f=live",
-          "created_at": 1796474828,
-          "zh": "腾讯公开 Hy4 的 416 次数学推理轨迹并开源 HyProver",
+          "url": "https://x.com/search?q=%E8%85%BE%E8%AE%AF%E5%8F%91%E5%B8%83FiatLux%EF%BC%9A%E5%9C%A8%E8%A7%86%E9%A2%91%E4%B8%AD%E6%94%BE%E7%BD%AE%E5%85%89%E6%BA%90%EF%BC%8C%E9%87%8D%E6%89%93%E5%AE%9E&f=live",
+          "created_at": 1796475249,
+          "zh": "腾讯发布FiatLux：在视频中放置光源，重打实拍画面",
           "summary": "",
           "tweet_text": "",
           "tweet_zh": "",
@@ -3650,10 +3529,38 @@
       ]
     },
     {
-      "event_key": "bili-35-Meta 发布最先进视觉",
-      "title_zh": "Meta 发布最先进视觉编码器 Perception Encoder",
+      "event_key": "bili-30-腾讯公开Hy4的416次",
+      "title_zh": "腾讯公开Hy4的416次数学推理轨迹并开源HyProver",
       "category": "快讯",
-      "importance": 3,
+      "importance": 5,
+      "ai_related": true,
+      "rumor": false,
+      "merged_from": 1,
+      "from_bilibili": true,
+      "company": "腾讯",
+      "sources": [
+        {
+          "id": "bili-30",
+          "handle": "X搜索",
+          "monitored": "",
+          "tier": "BILI",
+          "url": "https://x.com/search?q=%E8%85%BE%E8%AE%AF%E5%85%AC%E5%BC%80Hy4%E7%9A%84416%E6%AC%A1%E6%95%B0%E5%AD%A6%E6%8E%A8%E7%90%86%E8%BD%A8%E8%BF%B9%E5%B9%B6%E5%BC%80%E6%BA%90HyP&f=live",
+          "created_at": 1796475249,
+          "zh": "腾讯公开Hy4的416次数学推理轨迹并开源HyProver",
+          "summary": "",
+          "tweet_text": "",
+          "tweet_zh": "",
+          "metrics": {},
+          "media": [],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "bili-31-Meta发布最先进视觉编",
+      "title_zh": "Meta发布最先进视觉编码器Perception Encoder",
+      "category": "快讯",
+      "importance": 4,
       "ai_related": true,
       "rumor": false,
       "merged_from": 1,
@@ -3661,13 +3568,13 @@
       "company": "Meta",
       "sources": [
         {
-          "id": "bili-35",
+          "id": "bili-31",
           "handle": "X搜索",
           "monitored": "",
           "tier": "BILI",
-          "url": "https://x.com/search?q=Meta%20%E5%8F%91%E5%B8%83%E6%9C%80%E5%85%88%E8%BF%9B%E8%A7%86%E8%A7%89%E7%BC%96%E7%A0%81%E5%99%A8%20Percepti&f=live",
-          "created_at": 1796474828,
-          "zh": "Meta 发布最先进视觉编码器 Perception Encoder",
+          "url": "https://x.com/search?q=Meta%E5%8F%91%E5%B8%83%E6%9C%80%E5%85%88%E8%BF%9B%E8%A7%86%E8%A7%89%E7%BC%96%E7%A0%81%E5%99%A8Perception&f=live",
+          "created_at": 1796475249,
+          "zh": "Meta发布最先进视觉编码器Perception Encoder",
           "summary": "",
           "tweet_text": "",
           "tweet_zh": "",
@@ -3678,10 +3585,248 @@
       ]
     },
     {
-      "event_key": "bili-36-亚马逊 Ergo 成美国",
-      "title_zh": "亚马逊 Ergo 成美国开源权重模型第一，险胜 Inkling 2 Small",
+      "event_key": "bili-32-Mistral发布多模态",
+      "title_zh": "Mistral发布多模态嵌入模型Clipstral：支持Forge微调与航拍变化检索",
+      "category": "快讯",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "merged_from": 1,
+      "from_bilibili": true,
+      "company": "Mistral",
+      "sources": [
+        {
+          "id": "bili-32",
+          "handle": "X搜索",
+          "monitored": "",
+          "tier": "BILI",
+          "url": "https://x.com/search?q=Mistral%E5%8F%91%E5%B8%83%E5%A4%9A%E6%A8%A1%E6%80%81%E5%B5%8C%E5%85%A5%E6%A8%A1%E5%9E%8BClipstra&f=live",
+          "created_at": 1796475249,
+          "zh": "Mistral发布多模态嵌入模型Clipstral：支持Forge微调与航拍变化检索",
+          "summary": "",
+          "tweet_text": "",
+          "tweet_zh": "",
+          "metrics": {},
+          "media": [],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "bili-33-阶跃星辰发起StepTh",
+      "title_zh": "阶跃星辰发起StepThesis科研助力计划，面向科研人员开放申请",
+      "category": "快讯",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "merged_from": 1,
+      "from_bilibili": true,
+      "company": "阶跃星辰",
+      "sources": [
+        {
+          "id": "bili-33",
+          "handle": "X搜索",
+          "monitored": "",
+          "tier": "BILI",
+          "url": "https://x.com/search?q=%E9%98%B6%E8%B7%83%E6%98%9F%E8%BE%B0%E5%8F%91%E8%B5%B7StepThesis%E7%A7%91%E7%A0%94%E5%8A%A9%E5%8A%9B%E8%AE%A1%E5%88%92%EF%BC%8C%E9%9D%A2&f=live",
+          "created_at": 1796475249,
+          "zh": "阶跃星辰发起StepThesis科研助力计划，面向科研人员开放申请",
+          "summary": "",
+          "tweet_text": "",
+          "tweet_zh": "",
+          "metrics": {},
+          "media": [],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "bili-34-Hugging Face",
+      "title_zh": "Hugging Face推出原生Containers容器托管，Xet按块去重加速大模型镜像分发",
+      "category": "快讯",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "merged_from": 1,
+      "from_bilibili": true,
+      "company": "HuggingFace",
+      "sources": [
+        {
+          "id": "bili-34",
+          "handle": "X搜索",
+          "monitored": "",
+          "tier": "BILI",
+          "url": "https://x.com/search?q=Hugging%20Face%E6%8E%A8%E5%87%BA%E5%8E%9F%E7%94%9FContaine&f=live",
+          "created_at": 1796475249,
+          "zh": "Hugging Face推出原生Containers容器托管，Xet按块去重加速大模型镜像分发",
+          "summary": "",
+          "tweet_text": "",
+          "tweet_zh": "",
+          "metrics": {},
+          "media": [],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "bili-35-BlackForestL",
+      "title_zh": "BlackForestLabs开源并行语言流模型Flung 8B，FLUX 3.1 Image五折上线OpenRouter",
+      "category": "快讯",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "merged_from": 1,
+      "from_bilibili": true,
+      "company": "BlackForestLabs",
+      "sources": [
+        {
+          "id": "2128947194044748260",
+          "handle": "recraftai",
+          "monitored": "recraftai",
+          "tier": "X",
+          "url": "https://x.com/recraftai/status/2128947194044748260",
+          "created_at": 1796415539,
+          "zh": "BlackForestLabs开源并行语言流模型Flung 8B，FLUX 3.1 Image五折上线OpenRouter",
+          "summary": "FLUX 3.1 Image from Black Forest Labs is in Recraft Studio.\n\nGenerate and edit images at 1K, 2K, or 4K, in Fast or Quality mode, with up to 10 reference images.",
+          "tweet_text": "FLUX 3.1 Image from Black Forest Labs is in Recraft Studio.\n\nGenerate and edit images at 1K, 2K, or 4K, in Fast or Quality mode, with up to 10 reference images.",
+          "tweet_zh": "",
+          "metrics": {},
+          "media": [
+            {
+              "kind": "image",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/media/HYuKFcIXMAAgu8h.jpg?name=large",
+              "ext": "jpg"
+            }
+          ],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "bili-36-ModelBest发布端",
+      "title_zh": "ModelBest发布端侧智能体模型MiniCPM5-15B-A2.5B，单张RTX 3080可运行",
+      "category": "快讯",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "merged_from": 1,
+      "from_bilibili": true,
+      "company": "ModelBest",
+      "sources": [
+        {
+          "id": "2129045831974264865",
+          "handle": "openbmb",
+          "monitored": "openbmb",
+          "tier": "X",
+          "url": "https://x.com/OpenBMB/status/2129045831974264865",
+          "created_at": 1796439056,
+          "zh": "ModelBest发布端侧智能体模型MiniCPM5-15B-A2.5B，单张RTX 3080可运行",
+          "summary": "Thanks @PaulGug a lot for running this speed race on your RTX 3080 with 51K context and sharing the results!🙌 Super impressed to see MiniCPM5-15B-A2.5B reaching 146 tok/s.",
+          "tweet_text": "Thanks @PaulGug a lot for running this speed race on your RTX 3080 with 51K context and sharing the results!🙌 Super impressed to see MiniCPM5-15B-A2.5B reaching 146 tok/s.",
+          "tweet_zh": "太感谢 @PaulGug 在 RTX 3080 上跑这场速度赛了，51K 上下文，结果也分享出来了！🙌 看到 MiniCPM5-15B-A2.5B 跑到 146 tok/s，真的超惊艳。",
+          "metrics": {},
+          "media": [],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "bili-37-Molmo 3上线Tra",
+      "title_zh": "Molmo 3上线Transformers，面向3D理解与定位",
+      "category": "快讯",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "merged_from": 1,
+      "from_bilibili": true,
+      "company": "Molmo 3",
+      "sources": [
+        {
+          "id": "2128883081146736905",
+          "handle": "allen_ai",
+          "monitored": "allen_ai",
+          "tier": "X",
+          "url": "https://x.com/allen_ai/status/2128883081146736905",
+          "created_at": 1796400253,
+          "zh": "Molmo 3上线Transformers，面向3D理解与定位",
+          "summary": "Molmo 3 just landed in 🤗 Transformers v5.26.0.\n\nOur open vision-language model for 3D understanding & grounding now runs natively in the library. Huge thanks to @huggingface for the integration. 🧵 \n\nhttps://github.com/huggingface/transformers/releases/tag/v5.26.0",
+          "tweet_text": "Molmo 3 just landed in 🤗 Transformers v5.26.0.\n\nOur open vision-language model for 3D understanding & grounding now runs natively in the library. Huge thanks to @huggingface for the integration. 🧵 \n\nhttps://github.com/huggingface/transformers/releases/tag/v5.26.0",
+          "tweet_zh": "",
+          "metrics": {},
+          "media": [
+            {
+              "kind": "image",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/media/HYtP4ZVX0AEdLMC.jpg?name=orig",
+              "ext": "jpg"
+            }
+          ],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "bili-38-OpenAI · Git",
+      "title_zh": "OpenAI · GitHub 公开 736 篇模型数学手稿；Brockman 发备忘录要求营收优先",
+      "category": "快讯",
+      "importance": 4,
+      "ai_related": true,
+      "rumor": false,
+      "merged_from": 1,
+      "from_bilibili": true,
+      "company": "OpenAI",
+      "sources": [
+        {
+          "id": "bili-38",
+          "handle": "X搜索",
+          "monitored": "",
+          "tier": "BILI",
+          "url": "https://x.com/search?q=OpenAI%20%C2%B7%20GitHub%20%E5%85%AC%E5%BC%80%20736%20%E7%AF%87&f=live",
+          "created_at": 1796475249,
+          "zh": "OpenAI · GitHub 公开 736 篇模型数学手稿；Brockman 发备忘录要求营收优先",
+          "summary": "",
+          "tweet_text": "",
+          "tweet_zh": "",
+          "metrics": {},
+          "media": [],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "bili-39-DeepSeek 或因安",
+      "title_zh": "DeepSeek 或因安全顾虑限制开源发布",
       "category": "快讯",
       "importance": 5,
+      "ai_related": true,
+      "rumor": false,
+      "merged_from": 1,
+      "from_bilibili": true,
+      "company": "DeepSeek",
+      "sources": [
+        {
+          "id": "bili-39",
+          "handle": "X搜索",
+          "monitored": "",
+          "tier": "BILI",
+          "url": "https://x.com/search?q=DeepSeek%20%E6%88%96%E5%9B%A0%E5%AE%89%E5%85%A8%E9%A1%BE%E8%99%91%E9%99%90%E5%88%B6%E5%BC%80%E6%BA%90%E5%8F%91%E5%B8%83&f=live",
+          "created_at": 1796475249,
+          "zh": "DeepSeek 或因安全顾虑限制开源发布",
+          "summary": "",
+          "tweet_text": "",
+          "tweet_zh": "",
+          "metrics": {},
+          "media": [],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "bili-40-Arena：亚马逊 Er",
+      "title_zh": "Arena：亚马逊 Ergo 成美国开源权重模型第一（1108 比 1104 险胜 Inkling 2 Small）",
+      "category": "快讯",
+      "importance": 4,
       "ai_related": true,
       "rumor": false,
       "merged_from": 1,
@@ -3695,7 +3840,7 @@
           "tier": "X",
           "url": "https://x.com/arena/status/2128982411157577853",
           "created_at": 1796423936,
-          "zh": "亚马逊 Ergo 成美国开源权重模型第一，险胜 Inkling 2 Small",
+          "zh": "Arena：亚马逊 Ergo 成美国开源权重模型第一（1108 比 1104 险胜 Inkling 2 Small）",
           "summary": "To sum up, here is where each leading US open-weight model wins.\n\nErgo:\n\n- Index performance: Overall, Alignment, Work and Coding\n- Model behaviors: Steering\n- Efficiency: time per task (2.1 vs 11.5 min)\n\nInkling 2 Small:\n\n- Index performance: Chat\n- Model behaviors: Tool Use, and Task Outcome by a hair (1,102 vs 1,096)\n- Efficiency: cost per task ($0.26 vs $0.32)\n\nThe verdict: Ergo is the stronger all-rounder. It is faster, better aligned and ahead on professional work, for a modestly higher cost. However, Inkling 2 Small remains the better choice if you are looking for a reliable everyday assistant, and cost plays an important role for you.",
           "tweet_text": "To sum up, here is where each leading US open-weight model wins.\n\nErgo:\n\n- Index performance: Overall, Alignment, Work and Coding\n- Model behaviors: Steering\n- Efficiency: time per task (2.1 vs 11.5 min)\n\nInkling 2 Small:\n\n- Index performance: Chat\n- Model behaviors: Tool Use, and Task Outcome by a hair (1,102 vs 1,096)\n- Efficiency: cost per task ($0.26 vs $0.32)\n\nThe verdict: Ergo is the stronger all-rounder. It is faster, better aligned and ahead on professional work, for a modestly higher cost. However, Inkling 2 Small remains the better choice if you are looking for a reliable everyday assistant, and cost plays an important role for you.",
           "tweet_zh": "",
@@ -3713,120 +3858,8 @@
       ]
     },
     {
-      "event_key": "bili-37-Mistral 发布多模",
-      "title_zh": "Mistral 发布多模态嵌入模型 Clipstral，支持 Forge 微调",
-      "category": "快讯",
-      "importance": 3,
-      "ai_related": true,
-      "rumor": false,
-      "merged_from": 1,
-      "from_bilibili": true,
-      "company": "Mistral",
-      "sources": [
-        {
-          "id": "bili-37",
-          "handle": "X搜索",
-          "monitored": "",
-          "tier": "BILI",
-          "url": "https://x.com/search?q=Mistral%20%E5%8F%91%E5%B8%83%E5%A4%9A%E6%A8%A1%E6%80%81%E5%B5%8C%E5%85%A5%E6%A8%A1%E5%9E%8B%20Clipst&f=live",
-          "created_at": 1796474828,
-          "zh": "Mistral 发布多模态嵌入模型 Clipstral，支持 Forge 微调",
-          "summary": "",
-          "tweet_text": "",
-          "tweet_zh": "",
-          "metrics": {},
-          "media": [],
-          "quoted": null
-        }
-      ]
-    },
-    {
-      "event_key": "bili-38-阶跃星辰发起 StepT",
-      "title_zh": "阶跃星辰发起 StepThesis 科研助力计划，面向科研人员开放申请",
-      "category": "快讯",
-      "importance": 3,
-      "ai_related": true,
-      "rumor": false,
-      "merged_from": 1,
-      "from_bilibili": true,
-      "company": "阶跃星辰",
-      "sources": [
-        {
-          "id": "bili-38",
-          "handle": "X搜索",
-          "monitored": "",
-          "tier": "BILI",
-          "url": "https://x.com/search?q=%E9%98%B6%E8%B7%83%E6%98%9F%E8%BE%B0%E5%8F%91%E8%B5%B7%20StepThesis%20%E7%A7%91%E7%A0%94%E5%8A%A9%E5%8A%9B%E8%AE%A1%E5%88%92&f=live",
-          "created_at": 1796474828,
-          "zh": "阶跃星辰发起 StepThesis 科研助力计划，面向科研人员开放申请",
-          "summary": "",
-          "tweet_text": "",
-          "tweet_zh": "",
-          "metrics": {},
-          "media": [],
-          "quoted": null
-        }
-      ]
-    },
-    {
-      "event_key": "bili-39-HuggingFace ",
-      "title_zh": "HuggingFace 推出原生 Containers 容器托管，Xet 按块去重加速分发",
-      "category": "快讯",
-      "importance": 3,
-      "ai_related": true,
-      "rumor": false,
-      "merged_from": 1,
-      "from_bilibili": true,
-      "company": "Hugging Face",
-      "sources": [
-        {
-          "id": "bili-39",
-          "handle": "X搜索",
-          "monitored": "",
-          "tier": "BILI",
-          "url": "https://x.com/search?q=HuggingFace%20%E6%8E%A8%E5%87%BA%E5%8E%9F%E7%94%9F%20Contain&f=live",
-          "created_at": 1796474828,
-          "zh": "HuggingFace 推出原生 Containers 容器托管，Xet 按块去重加速分发",
-          "summary": "",
-          "tweet_text": "",
-          "tweet_zh": "",
-          "metrics": {},
-          "media": [],
-          "quoted": null
-        }
-      ]
-    },
-    {
-      "event_key": "bili-40-OpenAI · Git",
-      "title_zh": "OpenAI · GitHub 公开 736 篇模型数学手稿；Brockman 发备忘录要求营收优先",
-      "category": "快讯",
-      "importance": 4,
-      "ai_related": true,
-      "rumor": false,
-      "merged_from": 1,
-      "from_bilibili": true,
-      "company": "OpenAI",
-      "sources": [
-        {
-          "id": "bili-40",
-          "handle": "X搜索",
-          "monitored": "",
-          "tier": "BILI",
-          "url": "https://x.com/search?q=OpenAI%20%C2%B7%20GitHub%20%E5%85%AC%E5%BC%80%20736%20%E7%AF%87&f=live",
-          "created_at": 1796474828,
-          "zh": "OpenAI · GitHub 公开 736 篇模型数学手稿；Brockman 发备忘录要求营收优先",
-          "summary": "",
-          "tweet_text": "",
-          "tweet_zh": "",
-          "metrics": {},
-          "media": [],
-          "quoted": null
-        }
-      ]
-    },
-    {
-      "event_key": "bili-41-Antigravity ",
-      "title_zh": "Antigravity App v2.38 发布：上下文配额便捷显示",
+      "event_key": "bili-41-Google Antig",
+      "title_zh": "Google Antigravity测试Computer Use功能",
       "category": "快讯",
       "importance": 4,
       "ai_related": true,
@@ -3836,15 +3869,15 @@
       "company": "Google",
       "sources": [
         {
-          "id": "bili-41",
-          "handle": "X搜索",
-          "monitored": "",
-          "tier": "BILI",
-          "url": "https://x.com/search?q=Antigravity%20App%20v2.38%20%E5%8F%91%E5%B8%83&f=live",
-          "created_at": 1796474828,
-          "zh": "Antigravity App v2.38 发布：上下文配额便捷显示",
-          "summary": "",
-          "tweet_text": "",
+          "id": "2128619645397582019",
+          "handle": "testingcatalog",
+          "monitored": "testingcatalog",
+          "tier": "X",
+          "url": "https://x.com/testingcatalog/status/2128619645397582019",
+          "created_at": 1796337445,
+          "zh": "Google Antigravity测试Computer Use功能",
+          "summary": "GOOGLE 🔥: Early look at the upcoming Computer Use on Antigravity! \n\nComputer Use lets Antigravity run desktop apps on macOS. Antigravity can open several apps simultaneously, each run by a different sub-agent. \n\nOpened apps will appear in a dedicated window, so users can see what's happening without leaving Antigravity. \n\nTesting time 👀",
+          "tweet_text": "GOOGLE 🔥: Early look at the upcoming Computer Use on Antigravity! \n\nComputer Use lets Antigravity run desktop apps on macOS. Antigravity can open several apps simultaneously, each run by a different sub-agent. \n\nOpened apps will appear in a dedicated window, so users can see what's happening without leaving Antigravity. \n\nTesting time 👀",
           "tweet_zh": "",
           "metrics": {},
           "media": [],
@@ -3853,8 +3886,106 @@
       ]
     },
     {
-      "event_key": "bili-42-微软发布 Android",
-      "title_zh": "微软发布 Android 9B 多模态 GUI 智能体 Sico-GUI",
+      "event_key": "bili-42-Google Antig",
+      "title_zh": "Google Antigravity筹备Banked Reset重置额度功能",
+      "category": "快讯",
+      "importance": 4,
+      "ai_related": true,
+      "rumor": false,
+      "merged_from": 1,
+      "from_bilibili": true,
+      "company": "Google",
+      "sources": [
+        {
+          "id": "2128649648667513270",
+          "handle": "testingcatalog",
+          "monitored": "testingcatalog",
+          "tier": "X",
+          "url": "https://x.com/testingcatalog/status/2128649648667513270",
+          "created_at": 1796344599,
+          "zh": "Google Antigravity筹备Banked Reset重置额度功能",
+          "summary": "GOOGLE 🔥: Banked Reset support on Antigravity is being prepared for the release. We can get it as early as tomorrow (not publicly available yet). \n\n> \"Refill your Gemini limits to 100%, with the soonest-expiring reset being used first.\"\n\nBanked reset for Christmas? ☃️",
+          "tweet_text": "GOOGLE 🔥: Banked Reset support on Antigravity is being prepared for the release. We can get it as early as tomorrow (not publicly available yet). \n\n> \"Refill your Gemini limits to 100%, with the soonest-expiring reset being used first.\"\n\nBanked reset for Christmas? ☃️",
+          "tweet_zh": "",
+          "metrics": {},
+          "media": [
+            {
+              "kind": "image",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/media/HYp7IqlWAAA8kc7.jpg?name=orig",
+              "ext": "jpg"
+            }
+          ],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "bili-43-Chrome将于2027",
+      "title_zh": "Chrome将于2027年3月起停信P-256 CA证书",
+      "category": "快讯",
+      "importance": 4,
+      "ai_related": true,
+      "rumor": false,
+      "merged_from": 1,
+      "from_bilibili": true,
+      "company": "Google",
+      "sources": [
+        {
+          "id": "2129148774966599980",
+          "handle": "marionawfal",
+          "monitored": "marionawfal",
+          "tier": "X",
+          "url": "https://x.com/MarioNawfal/status/2129148774966599980",
+          "created_at": 1796463600,
+          "zh": "Chrome将于2027年3月起停信P-256 CA证书",
+          "summary": "🇺🇸 Google and Mozilla are racing to replace a security standard used by millions of websites after the NSA warned of AI breakthroughs that threaten existing encryption systems.\n\nStarting March 15, Chrome users visiting websites with digital certificates based on the P-256 cryptographic standard will encounter full-page security warnings.\n\nThese certificates help browsers verify that users are accessing genuine websites rather than fraudulent copies designed to steal their personal information.\n\nMore than half of the hundreds of millions of digital certificates issued last month contained a P-256-derived public key, meaning the transition could affect a significant portion of the internet.\n\nMozilla's Firefox is also moving away from the standard, as U.S. intelligence officials urge companies to adopt encryption designed to withstand even quantum computers.\n\nWhile there's no confirmation that AI has cracked P-256, the technology is already forcing browser makers to reconsider which websites they can safely tell users to trust.\n\nSource: Reuters / Writer: Mhedi",
+          "tweet_text": "🇺🇸 Google and Mozilla are racing to replace a security standard used by millions of websites after the NSA warned of AI breakthroughs that threaten existing encryption systems.\n\nStarting March 15, Chrome users visiting websites with digital certificates based on the P-256 cryptographic standard will encounter full-page security warnings.\n\nThese certificates help browsers verify that users are accessing genuine websites rather than fraudulent copies designed to steal their personal information.\n\nMore than half of the hundreds of millions of digital certificates issued last month contained a P-256-derived public key, meaning the transition could affect a significant portion of the internet.\n\nMozilla's Firefox is also moving away from the standard, as U.S. intelligence officials urge companies to adopt encryption designed to withstand even quantum computers.\n\nWhile there's no confirmation that AI has cracked P-256, the technology is already forcing browser makers to reconsider which websites they can safely tell users to trust.\n\nSource: Reuters / Writer: Mhedi",
+          "tweet_zh": "",
+          "metrics": {},
+          "media": [
+            {
+              "kind": "image",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/media/HYw64gcXYAE8Ljs.jpg?name=large",
+              "ext": "jpg"
+            }
+          ],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "bili-44-Grok Bot新增Ap",
+      "title_zh": "Grok Bot新增Apple Health功能",
+      "category": "快讯",
+      "importance": 4,
+      "ai_related": true,
+      "rumor": false,
+      "merged_from": 1,
+      "from_bilibili": true,
+      "company": "xAI",
+      "sources": [
+        {
+          "id": "2129066043775803619",
+          "handle": "brianroemmele",
+          "monitored": "brianroemmele",
+          "tier": "X",
+          "url": "https://x.com/BrianRoemmele/status/2129066043775803619",
+          "created_at": 1796443875,
+          "zh": "Grok Bot新增Apple Health功能",
+          "summary": "NEW GROK BOT!\n\nYour doctor has about 15 minutes. Your Apple Watch has a year of data. Almost none of it makes it into the exam room.\n\nI built a Grok Bot to fix that: Doctor Visit Prep.\n\nConnect Apple Health (read-only, you pick the categories), answer a few questions about your visit, and it builds a clean, clinical PDF your doctor can read in 60 seconds, plus a one-page question sheet for you.\n\nWhat's in the report:\n\nPage 1, the 60-second summary\nWhy you're going, in your own words\nKey flags, in order: device events (irregular rhythm alerts, ECG classifications, high or low heart rate alerts, falls), then readings outside standard reference ranges, then changes against YOUR OWN baseline\nAn at-a-glance table: last 30 days vs. your baseline vs. the full year, with units and reference ranges\nData coverage and gaps, shown honestly. Missing days are marked as missing, never filled in\n\nPage 2, trends\nCharts over 365 days with dates and units, the last 90 and 30 days shaded, a 7-day average, your baseline line and the reference band: resting and walking heart rate, HRV, home blood pressure, blood oxygen, respiratory rate, VO2 max, weight\n\nPage 3, readings and ranges\nAverage, range and count for every measure over 30, 90 and 365 days\nYour home blood pressure log, color-marked at 130/80 and 140/90\nGlucose readings, weight, BMI, body fat, wrist temperature\n\nPage 4, sleep and activity\nSleep stages night by night (deep, core, REM, awake), bedtime and wake time, nights under 6 hours\nWeekly steps and exercise minutes, walking steadiness, falls, mindful minutes, headphone audio exposure\n\nPage 5, heart rhythm events and symptoms\nA 60-day timeline lining up symptoms, ECGs and Watch alerts\nEvery ECG with its classification and heart rate\nYour symptom log merged with your own timeline\n\nPage 6, meds, records and your questions\nMedications with doses logged vs. scheduled, plus supplements\nLabs and immunizations from Health Records\nYour questions, in priority order\nA methods appendix: devices, sampling, and what Apple Health can and can't measure\n\nWhy use it:\nSaves appointment time. No scrolling through your phone in the exam room\nYour own trends at a glance, against your own baseline, not someone else's average\nBetter questions. It helps you turn worries into specific questions and prints a sheet with room for the answers\nPrivacy. Read-only. Used only for your report. Never sold. Deleted when you ask. Nothing goes to any doctor unless YOU send it\n\nIt doesn't diagnose. Every page says \"patient-generated data, not a diagnosis.\" It organizes your facts so you and your clinician can use the time well.\n\nThe sample in the images uses invented example data.\n\nFree to use. Try it: https://x.ai/bot/ELx1ynSiMG8P_6Skqk-2f",
+          "tweet_text": "NEW GROK BOT!\n\nYour doctor has about 15 minutes. Your Apple Watch has a year of data. Almost none of it makes it into the exam room.\n\nI built a Grok Bot to fix that: Doctor Visit Prep.\n\nConnect Apple Health (read-only, you pick the categories), answer a few questions about your visit, and it builds a clean, clinical PDF your doctor can read in 60 seconds, plus a one-page question sheet for you.\n\nWhat's in the report:\n\nPage 1, the 60-second summary\nWhy you're going, in your own words\nKey flags, in order: device events (irregular rhythm alerts, ECG classifications, high or low heart rate alerts, falls), then readings outside standard reference ranges, then changes against YOUR OWN baseline\nAn at-a-glance table: last 30 days vs. your baseline vs. the full year, with units and reference ranges\nData coverage and gaps, shown honestly. Missing days are marked as missing, never filled in\n\nPage 2, trends\nCharts over 365 days with dates and units, the last 90 and 30 days shaded, a 7-day average, your baseline line and the reference band: resting and walking heart rate, HRV, home blood pressure, blood oxygen, respiratory rate, VO2 max, weight\n\nPage 3, readings and ranges\nAverage, range and count for every measure over 30, 90 and 365 days\nYour home blood pressure log, color-marked at 130/80 and 140/90\nGlucose readings, weight, BMI, body fat, wrist temperature\n\nPage 4, sleep and activity\nSleep stages night by night (deep, core, REM, awake), bedtime and wake time, nights under 6 hours\nWeekly steps and exercise minutes, walking steadiness, falls, mindful minutes, headphone audio exposure\n\nPage 5, heart rhythm events and symptoms\nA 60-day timeline lining up symptoms, ECGs and Watch alerts\nEvery ECG with its classification and heart rate\nYour symptom log merged with your own timeline\n\nPage 6, meds, records and your questions\nMedications with doses logged vs. scheduled, plus supplements\nLabs and immunizations from Health Records\nYour questions, in priority order\nA methods appendix: devices, sampling, and what Apple Health can and can't measure\n\nWhy use it:\nSaves appointment time. No scrolling through your phone in the exam room\nYour own trends at a glance, against your own baseline, not someone else's average\nBetter questions. It helps you turn worries into specific questions and prints a sheet with room for the answers\nPrivacy. Read-only. Used only for your report. Never sold. Deleted when you ask. Nothing goes to any doctor unless YOU send it\n\nIt doesn't diagnose. Every page says \"patient-generated data, not a diagnosis.\" It organizes your facts so you and your clinician can use the time well.\n\nThe sample in the images uses invented example data.\n\nFree to use. Try it: https://x.ai/bot/ELx1ynSiMG8P_6Skqk-2f",
+          "tweet_zh": "",
+          "metrics": {},
+          "media": [],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "bili-45-微软发布Android ",
+      "title_zh": "微软发布Android 9B多模态GUI智能体Sico-GUI",
       "category": "快讯",
       "importance": 3,
       "ai_related": true,
@@ -3864,13 +3995,13 @@
       "company": "微软",
       "sources": [
         {
-          "id": "bili-42",
+          "id": "bili-45",
           "handle": "X搜索",
           "monitored": "",
           "tier": "BILI",
-          "url": "https://x.com/search?q=Android%209&f=live",
-          "created_at": 1796474828,
-          "zh": "微软发布 Android 9B 多模态 GUI 智能体 Sico-GUI",
+          "url": "https://x.com/search?q=android9&f=live",
+          "created_at": 1796475249,
+          "zh": "微软发布Android 9B多模态GUI智能体Sico-GUI",
           "summary": "",
           "tweet_text": "",
           "tweet_zh": "",
@@ -3881,8 +4012,8 @@
       ]
     },
     {
-      "event_key": "bili-43-SGLang 1.0 发",
-      "title_zh": "SGLang 1.0 发布及端侧开源新品",
+      "event_key": "bili-46-SGLang 1.0与端",
+      "title_zh": "SGLang 1.0与端侧开源新品发布",
       "category": "快讯",
       "importance": 3,
       "ai_related": true,
@@ -3892,97 +4023,13 @@
       "company": "SGLang",
       "sources": [
         {
-          "id": "bili-43",
-          "handle": "X搜索",
-          "monitored": "",
-          "tier": "BILI",
-          "url": "https://x.com/search?q=SGLang%201.0&f=live",
-          "created_at": 1796474828,
-          "zh": "SGLang 1.0 发布及端侧开源新品",
-          "summary": "",
-          "tweet_text": "",
-          "tweet_zh": "",
-          "metrics": {},
-          "media": [],
-          "quoted": null
-        }
-      ]
-    },
-    {
-      "event_key": "bili-44-Juice-1“设计审美",
-      "title_zh": "Juice-1“设计审美”模型发布，公司自测超过多款前沿模型",
-      "category": "快讯",
-      "importance": 3,
-      "ai_related": true,
-      "rumor": false,
-      "merged_from": 1,
-      "from_bilibili": true,
-      "company": "Juice",
-      "sources": [
-        {
-          "id": "bili-44",
-          "handle": "X搜索",
-          "monitored": "",
-          "tier": "BILI",
-          "url": "https://x.com/search?q=Juice-1&f=live",
-          "created_at": 1796474828,
-          "zh": "Juice-1“设计审美”模型发布，公司自测超过多款前沿模型",
-          "summary": "",
-          "tweet_text": "",
-          "tweet_zh": "",
-          "metrics": {},
-          "media": [],
-          "quoted": null
-        }
-      ]
-    },
-    {
-      "event_key": "bili-45-Molmo 3 上线 T",
-      "title_zh": "Molmo 3 上线 Transformers，面向 3D 理解与定位",
-      "category": "快讯",
-      "importance": 3,
-      "ai_related": true,
-      "rumor": false,
-      "merged_from": 1,
-      "from_bilibili": true,
-      "company": "Molmo",
-      "sources": [
-        {
-          "id": "bili-45",
-          "handle": "X搜索",
-          "monitored": "",
-          "tier": "BILI",
-          "url": "https://x.com/search?q=Molmo%203&f=live",
-          "created_at": 1796474828,
-          "zh": "Molmo 3 上线 Transformers，面向 3D 理解与定位",
-          "summary": "",
-          "tweet_text": "",
-          "tweet_zh": "",
-          "metrics": {},
-          "media": [],
-          "quoted": null
-        }
-      ]
-    },
-    {
-      "event_key": "bili-46-Goedel-Prove",
-      "title_zh": "Goedel-Prover-V3 开源，单卡可运行",
-      "category": "快讯",
-      "importance": 3,
-      "ai_related": true,
-      "rumor": false,
-      "merged_from": 1,
-      "from_bilibili": true,
-      "company": "Goedel-Prover-V3",
-      "sources": [
-        {
           "id": "bili-46",
           "handle": "X搜索",
           "monitored": "",
           "tier": "BILI",
-          "url": "https://x.com/search?q=Prover-V3&f=live",
-          "created_at": 1796474828,
-          "zh": "Goedel-Prover-V3 开源，单卡可运行",
+          "url": "https://x.com/search?q=sglang10&f=live",
+          "created_at": 1796475249,
+          "zh": "SGLang 1.0与端侧开源新品发布",
           "summary": "",
           "tweet_text": "",
           "tweet_zh": "",
@@ -3993,7 +4040,35 @@
       ]
     },
     {
-      "event_key": "bili-47-芯片荒砸穿天花板！台积电",
+      "event_key": "bili-47-Goedel-Prove",
+      "title_zh": "Goedel-Prover-V3开源，单卡可运行",
+      "category": "快讯",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "merged_from": 1,
+      "from_bilibili": true,
+      "company": "Goedel-Prover",
+      "sources": [
+        {
+          "id": "bili-47",
+          "handle": "X搜索",
+          "monitored": "",
+          "tier": "BILI",
+          "url": "https://x.com/search?q=proverv3&f=live",
+          "created_at": 1796475249,
+          "zh": "Goedel-Prover-V3开源，单卡可运行",
+          "summary": "",
+          "tweet_text": "",
+          "tweet_zh": "",
+          "metrics": {},
+          "media": [],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "bili-48-芯片荒砸穿天花板！台积电",
       "title_zh": "芯片荒砸穿天花板！台积电再投千亿美元扩建美厂、黄仁勋缺席！微软Copilot登顶编程榜省67%，OpenAI营收停滞，抖音推三大CLI。【AI早报】",
       "category": "快讯",
       "importance": 3,
@@ -4004,12 +4079,12 @@
       "company": "台积电",
       "sources": [
         {
-          "id": "bili-47",
+          "id": "bili-48",
           "handle": "X搜索",
           "monitored": "",
           "tier": "BILI",
           "url": "https://x.com/search?q=%E8%8A%AF%E7%89%87%E8%8D%92%E7%A0%B8%E7%A9%BF%E5%A4%A9%E8%8A%B1%E6%9D%BF%EF%BC%81%E5%8F%B0%E7%A7%AF%E7%94%B5%E5%86%8D%E6%8A%95%E5%8D%83%E4%BA%BF%E7%BE%8E%E5%85%83%E6%89%A9%E5%BB%BA%E7%BE%8E%E5%8E%82%E3%80%81%E9%BB%84&f=live",
-          "created_at": 1796474828,
+          "created_at": 1796475249,
           "zh": "芯片荒砸穿天花板！台积电再投千亿美元扩建美厂、黄仁勋缺席！微软Copilot登顶编程榜省67%，OpenAI营收停滞，抖音推三大CLI。【AI早报】",
           "summary": "",
           "tweet_text": "",
@@ -4021,52 +4096,24 @@
       ]
     },
     {
-      "event_key": "bili-48-谷歌 TPU 首席架构师",
-      "title_zh": "谷歌 TPU 首席架构师称 Token 成本主要来自内存租金",
+      "event_key": "bili-49-英伟达提交12b-25推",
+      "title_zh": "英伟达提交12b-25推迟季报并自曝重大缺陷：董事会独立调查黄仁勋，12月10日再赴国会",
       "category": "快讯",
       "importance": 4,
       "ai_related": true,
       "rumor": false,
       "merged_from": 1,
       "from_bilibili": true,
-      "company": "Google",
-      "sources": [
-        {
-          "id": "bili-48",
-          "handle": "X搜索",
-          "monitored": "",
-          "tier": "BILI",
-          "url": "https://x.com/search?q=%E8%B0%B7%E6%AD%8C%20TPU%20%E9%A6%96%E5%B8%AD%E6%9E%B6%E6%9E%84%E5%B8%88%E7%A7%B0%20Token%20%E6%88%90%E6%9C%AC%E4%B8%BB%E8%A6%81&f=live",
-          "created_at": 1796474828,
-          "zh": "谷歌 TPU 首席架构师称 Token 成本主要来自内存租金",
-          "summary": "",
-          "tweet_text": "",
-          "tweet_zh": "",
-          "metrics": {},
-          "media": [],
-          "quoted": null
-        }
-      ]
-    },
-    {
-      "event_key": "bili-49-OpenAI 年化收入 ",
-      "title_zh": "OpenAI 年化收入 500 亿美元不及内部预期，IPO 前把北极星换成营收",
-      "category": "快讯",
-      "importance": 4,
-      "ai_related": true,
-      "rumor": false,
-      "merged_from": 1,
-      "from_bilibili": true,
-      "company": "OpenAI",
+      "company": "NVIDIA",
       "sources": [
         {
           "id": "bili-49",
           "handle": "X搜索",
           "monitored": "",
           "tier": "BILI",
-          "url": "https://x.com/search?q=OpenAI%20%E5%B9%B4%E5%8C%96%E6%94%B6%E5%85%A5%20500%20%E4%BA%BF%E7%BE%8E%E5%85%83%E4%B8%8D%E5%8F%8A%E5%86%85%E9%83%A8%E9%A2%84&f=live",
-          "created_at": 1796474828,
-          "zh": "OpenAI 年化收入 500 亿美元不及内部预期，IPO 前把北极星换成营收",
+          "url": "https://x.com/search?q=%E8%8B%B1%E4%BC%9F%E8%BE%BE%E6%8F%90%E4%BA%A412b-25%E6%8E%A8%E8%BF%9F%E5%AD%A3%E6%8A%A5%E5%B9%B6%E8%87%AA%E6%9B%9D%E9%87%8D%E5%A4%A7%E7%BC%BA%E9%99%B7%EF%BC%9A%E8%91%A3&f=live",
+          "created_at": 1796475249,
+          "zh": "英伟达提交12b-25推迟季报并自曝重大缺陷：董事会独立调查黄仁勋，12月10日再赴国会",
           "summary": "",
           "tweet_text": "",
           "tweet_zh": "",
@@ -4077,8 +4124,8 @@
       ]
     },
     {
-      "event_key": "bili-50-OpenAI 广告业务年",
-      "title_zh": "OpenAI 广告业务年化收入达 30 亿美元，三个月前为 10 亿美元",
+      "event_key": "bili-50-OpenAI年化收入50",
+      "title_zh": "OpenAI年化收入500亿美元不及内部预期，第四季度营收落后目标，IPO前把北极星换成营收",
       "category": "快讯",
       "importance": 4,
       "ai_related": true,
@@ -4092,9 +4139,9 @@
           "handle": "X搜索",
           "monitored": "",
           "tier": "BILI",
-          "url": "https://x.com/search?q=OpenAI%20%E5%B9%BF%E5%91%8A%E4%B8%9A%E5%8A%A1%E5%B9%B4%E5%8C%96%E6%94%B6%E5%85%A5%E8%BE%BE%2030%20%E4%BA%BF%E7%BE%8E%E5%85%83%EF%BC%8C&f=live",
-          "created_at": 1796474828,
-          "zh": "OpenAI 广告业务年化收入达 30 亿美元，三个月前为 10 亿美元",
+          "url": "https://x.com/search?q=OpenAI%E5%B9%B4%E5%8C%96%E6%94%B6%E5%85%A5500%E4%BA%BF%E7%BE%8E%E5%85%83%E4%B8%8D%E5%8F%8A%E5%86%85%E9%83%A8%E9%A2%84%E6%9C%9F%EF%BC%8C%E7%AC%AC&f=live",
+          "created_at": 1796475249,
+          "zh": "OpenAI年化收入500亿美元不及内部预期，第四季度营收落后目标，IPO前把北极星换成营收",
           "summary": "",
           "tweet_text": "",
           "tweet_zh": "",
@@ -4105,8 +4152,8 @@
       ]
     },
     {
-      "event_key": "bili-51-OpenAI 与加州签全",
-      "title_zh": "OpenAI 与加州签全州协议，ChatGPT Enterprise 免平台费",
+      "event_key": "bili-51-OpenAI广告业务年化",
+      "title_zh": "OpenAI广告业务年化收入达30亿美元，三个月前为10亿美元",
       "category": "快讯",
       "importance": 4,
       "ai_related": true,
@@ -4120,9 +4167,9 @@
           "handle": "X搜索",
           "monitored": "",
           "tier": "BILI",
-          "url": "https://x.com/search?q=OpenAI%20%E4%B8%8E%E5%8A%A0%E5%B7%9E%E7%AD%BE%E5%85%A8%E5%B7%9E%E5%8D%8F%E8%AE%AE%EF%BC%8CChatGPT%20&f=live",
-          "created_at": 1796474828,
-          "zh": "OpenAI 与加州签全州协议，ChatGPT Enterprise 免平台费",
+          "url": "https://x.com/search?q=OpenAI%E5%B9%BF%E5%91%8A%E4%B8%9A%E5%8A%A1%E5%B9%B4%E5%8C%96%E6%94%B6%E5%85%A5%E8%BE%BE30%E4%BA%BF%E7%BE%8E%E5%85%83%EF%BC%8C%E4%B8%89%E4%B8%AA%E6%9C%88&f=live",
+          "created_at": 1796475249,
+          "zh": "OpenAI广告业务年化收入达30亿美元，三个月前为10亿美元",
           "summary": "",
           "tweet_text": "",
           "tweet_zh": "",
@@ -4133,24 +4180,24 @@
       ]
     },
     {
-      "event_key": "bili-52-Codex CLI 支持",
-      "title_zh": "Codex CLI 支持从终端开启云端会话",
+      "event_key": "bili-52-谷歌TPU首席架构师称T",
+      "title_zh": "谷歌TPU首席架构师称Token成本主要来自内存租金",
       "category": "快讯",
       "importance": 4,
       "ai_related": true,
       "rumor": false,
       "merged_from": 1,
       "from_bilibili": true,
-      "company": "OpenAI",
+      "company": "Google",
       "sources": [
         {
           "id": "bili-52",
           "handle": "X搜索",
           "monitored": "",
           "tier": "BILI",
-          "url": "https://x.com/search?q=Codex%20CLI%20%E6%94%AF%E6%8C%81%E4%BB%8E%E7%BB%88%E7%AB%AF%E5%BC%80%E5%90%AF%E4%BA%91%E7%AB%AF%E4%BC%9A%E8%AF%9D&f=live",
-          "created_at": 1796474828,
-          "zh": "Codex CLI 支持从终端开启云端会话",
+          "url": "https://x.com/search?q=%E8%B0%B7%E6%AD%8CTPU%E9%A6%96%E5%B8%AD%E6%9E%B6%E6%9E%84%E5%B8%88%E7%A7%B0Token%E6%88%90%E6%9C%AC%E4%B8%BB%E8%A6%81%E6%9D%A5%E8%87%AA%E5%86%85%E5%AD%98&f=live",
+          "created_at": 1796475249,
+          "zh": "谷歌TPU首席架构师称Token成本主要来自内存租金",
           "summary": "",
           "tweet_text": "",
           "tweet_zh": "",
@@ -4161,120 +4208,8 @@
       ]
     },
     {
-      "event_key": "bili-53-OpenAI 黑客松奖金",
-      "title_zh": "OpenAI 黑客松奖金提高到百万美元",
-      "category": "快讯",
-      "importance": 4,
-      "ai_related": true,
-      "rumor": false,
-      "merged_from": 1,
-      "from_bilibili": true,
-      "company": "OpenAI",
-      "sources": [
-        {
-          "id": "bili-53",
-          "handle": "X搜索",
-          "monitored": "",
-          "tier": "BILI",
-          "url": "https://x.com/search?q=OpenAI%20%E9%BB%91%E5%AE%A2%E6%9D%BE%E5%A5%96%E9%87%91%E6%8F%90%E9%AB%98%E5%88%B0%E7%99%BE%E4%B8%87%E7%BE%8E%E5%85%83&f=live",
-          "created_at": 1796474828,
-          "zh": "OpenAI 黑客松奖金提高到百万美元",
-          "summary": "",
-          "tweet_text": "",
-          "tweet_zh": "",
-          "metrics": {},
-          "media": [],
-          "quoted": null
-        }
-      ]
-    },
-    {
-      "event_key": "bili-54-Claude Code ",
-      "title_zh": "Claude Code 新增终端插件安装功能",
-      "category": "快讯",
-      "importance": 4,
-      "ai_related": true,
-      "rumor": false,
-      "merged_from": 1,
-      "from_bilibili": true,
-      "company": "Anthropic",
-      "sources": [
-        {
-          "id": "bili-54",
-          "handle": "X搜索",
-          "monitored": "",
-          "tier": "BILI",
-          "url": "https://x.com/search?q=Claude%20Code%20%E6%96%B0%E5%A2%9E%E7%BB%88%E7%AB%AF%E6%8F%92%E4%BB%B6%E5%AE%89%E8%A3%85%E5%8A%9F%E8%83%BD&f=live",
-          "created_at": 1796474828,
-          "zh": "Claude Code 新增终端插件安装功能",
-          "summary": "",
-          "tweet_text": "",
-          "tweet_zh": "",
-          "metrics": {},
-          "media": [],
-          "quoted": null
-        }
-      ]
-    },
-    {
-      "event_key": "bili-55-Claude 网页版测试",
-      "title_zh": "Claude 网页版测试全新界面",
-      "category": "快讯",
-      "importance": 4,
-      "ai_related": true,
-      "rumor": false,
-      "merged_from": 1,
-      "from_bilibili": true,
-      "company": "Anthropic",
-      "sources": [
-        {
-          "id": "bili-55",
-          "handle": "X搜索",
-          "monitored": "",
-          "tier": "BILI",
-          "url": "https://x.com/search?q=Claude%20%E7%BD%91%E9%A1%B5%E7%89%88%E6%B5%8B%E8%AF%95%E5%85%A8%E6%96%B0%E7%95%8C%E9%9D%A2&f=live",
-          "created_at": 1796474828,
-          "zh": "Claude 网页版测试全新界面",
-          "summary": "",
-          "tweet_text": "",
-          "tweet_zh": "",
-          "metrics": {},
-          "media": [],
-          "quoted": null
-        }
-      ]
-    },
-    {
-      "event_key": "bili-56-英伟达提交 12b-25",
-      "title_zh": "英伟达提交 12b-25 推迟季报并自曝重大缺陷，董事会独立调查黄仁勋",
-      "category": "快讯",
-      "importance": 5,
-      "ai_related": true,
-      "rumor": false,
-      "merged_from": 1,
-      "from_bilibili": true,
-      "company": "NVIDIA",
-      "sources": [
-        {
-          "id": "bili-56",
-          "handle": "X搜索",
-          "monitored": "",
-          "tier": "BILI",
-          "url": "https://x.com/search?q=%E8%8B%B1%E4%BC%9F%E8%BE%BE%E6%8F%90%E4%BA%A4%2012b-25%20%E6%8E%A8%E8%BF%9F%E5%AD%A3%E6%8A%A5%E5%B9%B6%E8%87%AA%E6%9B%9D%E9%87%8D%E5%A4%A7%E7%BC%BA%E9%99%B7&f=live",
-          "created_at": 1796474828,
-          "zh": "英伟达提交 12b-25 推迟季报并自曝重大缺陷，董事会独立调查黄仁勋",
-          "summary": "",
-          "tweet_text": "",
-          "tweet_zh": "",
-          "metrics": {},
-          "media": [],
-          "quoted": null
-        }
-      ]
-    },
-    {
-      "event_key": "bili-57-字节 Seed 首次系统",
-      "title_zh": "字节 Seed 首次系统披露 AGI 路线：明确不蒸馏、不投外部通用大模型公司",
+      "event_key": "bili-53-字节Seed首次系统披露",
+      "title_zh": "字节Seed首次系统披露AGI路线：明确不蒸馏、不投外部通用大模型公司",
       "category": "快讯",
       "importance": 4,
       "ai_related": true,
@@ -4284,13 +4219,13 @@
       "company": "字节跳动",
       "sources": [
         {
-          "id": "bili-57",
+          "id": "bili-53",
           "handle": "X搜索",
           "monitored": "",
           "tier": "BILI",
-          "url": "https://x.com/search?q=%E5%AD%97%E8%8A%82%20Seed%20%E9%A6%96%E6%AC%A1%E7%B3%BB%E7%BB%9F%E6%8A%AB%E9%9C%B2%20AGI%20%E8%B7%AF%E7%BA%BF%EF%BC%9A%E6%98%8E%E7%A1%AE&f=live",
-          "created_at": 1796474828,
-          "zh": "字节 Seed 首次系统披露 AGI 路线：明确不蒸馏、不投外部通用大模型公司",
+          "url": "https://x.com/search?q=%E5%AD%97%E8%8A%82Seed%E9%A6%96%E6%AC%A1%E7%B3%BB%E7%BB%9F%E6%8A%AB%E9%9C%B2AGI%E8%B7%AF%E7%BA%BF%EF%BC%9A%E6%98%8E%E7%A1%AE%E4%B8%8D%E8%92%B8%E9%A6%8F%E3%80%81&f=live",
+          "created_at": 1796475249,
+          "zh": "字节Seed首次系统披露AGI路线：明确不蒸馏、不投外部通用大模型公司",
           "summary": "",
           "tweet_text": "",
           "tweet_zh": "",
@@ -4301,148 +4236,8 @@
       ]
     },
     {
-      "event_key": "bili-58-Grok Bot 新增 ",
-      "title_zh": "Grok Bot 新增 Apple Health 功能",
-      "category": "快讯",
-      "importance": 4,
-      "ai_related": true,
-      "rumor": false,
-      "merged_from": 1,
-      "from_bilibili": true,
-      "company": "xAI",
-      "sources": [
-        {
-          "id": "bili-58",
-          "handle": "X搜索",
-          "monitored": "",
-          "tier": "BILI",
-          "url": "https://x.com/search?q=Grok%20Bot%20%E6%96%B0%E5%A2%9E%20Apple%20Health&f=live",
-          "created_at": 1796474828,
-          "zh": "Grok Bot 新增 Apple Health 功能",
-          "summary": "",
-          "tweet_text": "",
-          "tweet_zh": "",
-          "metrics": {},
-          "media": [],
-          "quoted": null
-        }
-      ]
-    },
-    {
-      "event_key": "bili-59-腾讯致歉并取消外部模型额",
-      "title_zh": "腾讯致歉并取消外部模型额度限制，12 月 7 日起生效",
-      "category": "快讯",
-      "importance": 4,
-      "ai_related": true,
-      "rumor": false,
-      "merged_from": 1,
-      "from_bilibili": true,
-      "company": "腾讯",
-      "sources": [
-        {
-          "id": "bili-59",
-          "handle": "X搜索",
-          "monitored": "",
-          "tier": "BILI",
-          "url": "https://x.com/search?q=%E8%85%BE%E8%AE%AF%E8%87%B4%E6%AD%89%E5%B9%B6%E5%8F%96%E6%B6%88%E5%A4%96%E9%83%A8%E6%A8%A1%E5%9E%8B%E9%A2%9D%E5%BA%A6%E9%99%90%E5%88%B6%EF%BC%8C12%20%E6%9C%88%207%20%E6%97%A5&f=live",
-          "created_at": 1796474828,
-          "zh": "腾讯致歉并取消外部模型额度限制，12 月 7 日起生效",
-          "summary": "",
-          "tweet_text": "",
-          "tweet_zh": "",
-          "metrics": {},
-          "media": [],
-          "quoted": null
-        }
-      ]
-    },
-    {
-      "event_key": "bili-60-Mistral 携手欧盟",
-      "title_zh": "Mistral 携手欧盟及 ASML、西门子、SAP 等启动工业 AI 与芯片计划",
-      "category": "快讯",
-      "importance": 3,
-      "ai_related": true,
-      "rumor": false,
-      "merged_from": 1,
-      "from_bilibili": true,
-      "company": "Mistral",
-      "sources": [
-        {
-          "id": "bili-60",
-          "handle": "X搜索",
-          "monitored": "",
-          "tier": "BILI",
-          "url": "https://x.com/search?q=Mistral%20%E6%90%BA%E6%89%8B%E6%AC%A7%E7%9B%9F%E5%8F%8A%20ASML%E3%80%81%E8%A5%BF%E9%97%A8%E5%AD%90%E3%80%81S&f=live",
-          "created_at": 1796474828,
-          "zh": "Mistral 携手欧盟及 ASML、西门子、SAP 等启动工业 AI 与芯片计划",
-          "summary": "",
-          "tweet_text": "",
-          "tweet_zh": "",
-          "metrics": {},
-          "media": [],
-          "quoted": null
-        }
-      ]
-    },
-    {
-      "event_key": "bili-61-网友实测：MiniCPM",
-      "title_zh": "网友实测：MiniCPM5-15B-A2.5B 在单张 RTX 3080、5.1 万上下文下跑到 146 token/秒（单个用户测试）",
-      "category": "快讯",
-      "importance": 3,
-      "ai_related": true,
-      "rumor": false,
-      "merged_from": 1,
-      "from_bilibili": true,
-      "company": "",
-      "sources": [
-        {
-          "id": "2128985197307957452",
-          "handle": "paulgug",
-          "monitored": "paulgug",
-          "tier": "X",
-          "url": "https://x.com/PaulGug/status/2128985197307957452",
-          "created_at": 1796424600,
-          "zh": "网友实测：MiniCPM5-15B-A2.5B 在单张 RTX 3080、5.1 万上下文下跑到 146 token/秒（单个用户测试）",
-          "summary": "MiniCPM5 15B A2.5B on my M2 MacBook Air.\n\n33 tok/s. So much LLM 'IQ' for an old laptop. Nice job @OpenBMB 👏\n\n(thanks @atomic_chat_hq for the IQ3 quant)",
-          "tweet_text": "MiniCPM5 15B A2.5B on my M2 MacBook Air.\n\n33 tok/s. So much LLM 'IQ' for an old laptop. Nice job @OpenBMB 👏\n\n(thanks @atomic_chat_hq for the IQ3 quant)",
-          "tweet_zh": "MiniCPM5 15B A2.5B 跑在我的 M2 MacBook Air 上。\n\n速度 33 tok/s。这么老的本子能跑出这么多 LLM“智商”，太牛了。@OpenBMB 干得漂亮 👏\n\n（感谢 @atomic_chat_hq 提供的 IQ3 量化版）",
-          "metrics": {},
-          "media": [],
-          "quoted": null
-        }
-      ]
-    },
-    {
-      "event_key": "bili-62-黄仁勋参议院听证会三小时",
-      "title_zh": "黄仁勋参议院听证会三小时：被指天真且傲慢，首次确认与 Alice Huang 关系",
-      "category": "快讯",
-      "importance": 5,
-      "ai_related": true,
-      "rumor": false,
-      "merged_from": 1,
-      "from_bilibili": true,
-      "company": "NVIDIA",
-      "sources": [
-        {
-          "id": "bili-62",
-          "handle": "X搜索",
-          "monitored": "",
-          "tier": "BILI",
-          "url": "https://x.com/search?q=%E9%BB%84%E4%BB%81%E5%8B%8B%E5%8F%82%E8%AE%AE%E9%99%A2%E5%90%AC%E8%AF%81%E4%BC%9A%E4%B8%89%E5%B0%8F%E6%97%B6%EF%BC%9A%E8%A2%AB%E6%8C%87%E5%A4%A9%E7%9C%9F%E4%B8%94%E5%82%B2%E6%85%A2%EF%BC%8C%E9%A6%96%E6%AC%A1%E7%A1%AE&f=live",
-          "created_at": 1796474828,
-          "zh": "黄仁勋参议院听证会三小时：被指天真且傲慢，首次确认与 Alice Huang 关系",
-          "summary": "",
-          "tweet_text": "",
-          "tweet_zh": "",
-          "metrics": {},
-          "media": [],
-          "quoted": null
-        }
-      ]
-    },
-    {
-      "event_key": "bili-63-OpenAI 首席研究官",
-      "title_zh": "OpenAI 首席研究官 Mark Chen 回应安全评估权限争议",
+      "event_key": "bili-54-Codex CLI可以从",
+      "title_zh": "Codex CLI可以从终端开云端会话",
       "category": "快讯",
       "importance": 4,
       "ai_related": true,
@@ -4452,13 +4247,13 @@
       "company": "OpenAI",
       "sources": [
         {
-          "id": "bili-63",
+          "id": "bili-54",
           "handle": "X搜索",
           "monitored": "",
           "tier": "BILI",
-          "url": "https://x.com/search?q=OpenAI%20%E9%A6%96%E5%B8%AD%E7%A0%94%E7%A9%B6%E5%AE%98%20Mark%20Chen%20%E5%9B%9E&f=live",
-          "created_at": 1796474828,
-          "zh": "OpenAI 首席研究官 Mark Chen 回应安全评估权限争议",
+          "url": "https://x.com/search?q=Codex%20CLI%E5%8F%AF%E4%BB%A5%E4%BB%8E%E7%BB%88%E7%AB%AF%E5%BC%80%E4%BA%91%E7%AB%AF%E4%BC%9A%E8%AF%9D&f=live",
+          "created_at": 1796475249,
+          "zh": "Codex CLI可以从终端开云端会话",
           "summary": "",
           "tweet_text": "",
           "tweet_zh": "",
@@ -4469,7 +4264,91 @@
       ]
     },
     {
-      "event_key": "bili-64-谷歌AI Pro家庭组在",
+      "event_key": "bili-55-OpenAI黑客松奖金提",
+      "title_zh": "OpenAI黑客松奖金提高到百万美元",
+      "category": "快讯",
+      "importance": 4,
+      "ai_related": true,
+      "rumor": false,
+      "merged_from": 1,
+      "from_bilibili": true,
+      "company": "OpenAI",
+      "sources": [
+        {
+          "id": "bili-55",
+          "handle": "X搜索",
+          "monitored": "",
+          "tier": "BILI",
+          "url": "https://x.com/search?q=OpenAI%E9%BB%91%E5%AE%A2%E6%9D%BE%E5%A5%96%E9%87%91%E6%8F%90%E9%AB%98%E5%88%B0%E7%99%BE%E4%B8%87%E7%BE%8E%E5%85%83&f=live",
+          "created_at": 1796475249,
+          "zh": "OpenAI黑客松奖金提高到百万美元",
+          "summary": "",
+          "tweet_text": "",
+          "tweet_zh": "",
+          "metrics": {},
+          "media": [],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "bili-56-OpenAI与加州签全州",
+      "title_zh": "OpenAI与加州签全州协议，ChatGPT Enterprise免平台费",
+      "category": "快讯",
+      "importance": 4,
+      "ai_related": true,
+      "rumor": false,
+      "merged_from": 1,
+      "from_bilibili": true,
+      "company": "OpenAI",
+      "sources": [
+        {
+          "id": "bili-56",
+          "handle": "X搜索",
+          "monitored": "",
+          "tier": "BILI",
+          "url": "https://x.com/search?q=OpenAI%E4%B8%8E%E5%8A%A0%E5%B7%9E%E7%AD%BE%E5%85%A8%E5%B7%9E%E5%8D%8F%E8%AE%AE%EF%BC%8CChatGPT%20E&f=live",
+          "created_at": 1796475249,
+          "zh": "OpenAI与加州签全州协议，ChatGPT Enterprise免平台费",
+          "summary": "",
+          "tweet_text": "",
+          "tweet_zh": "",
+          "metrics": {},
+          "media": [],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "bili-57-OpenAI首席研究官M",
+      "title_zh": "OpenAI首席研究官Mark Chen回应安全评估权限争议",
+      "category": "快讯",
+      "importance": 4,
+      "ai_related": true,
+      "rumor": false,
+      "merged_from": 1,
+      "from_bilibili": true,
+      "company": "OpenAI",
+      "sources": [
+        {
+          "id": "bili-57",
+          "handle": "X搜索",
+          "monitored": "",
+          "tier": "BILI",
+          "url": "https://x.com/search?q=OpenAI%E9%A6%96%E5%B8%AD%E7%A0%94%E7%A9%B6%E5%AE%98Mark%20Chen%E5%9B%9E%E5%BA%94%E5%AE%89%E5%85%A8&f=live",
+          "created_at": 1796475249,
+          "zh": "OpenAI首席研究官Mark Chen回应安全评估权限争议",
+          "summary": "",
+          "tweet_text": "",
+          "tweet_zh": "",
+          "metrics": {},
+          "media": [],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "bili-58-谷歌AI Pro家庭组在",
       "title_zh": "谷歌AI Pro家庭组在Antigravity降为入门配额：仅剩Hydrogen可用",
       "category": "快讯",
       "importance": 4,
@@ -4480,12 +4359,12 @@
       "company": "Google",
       "sources": [
         {
-          "id": "bili-64",
+          "id": "bili-58",
           "handle": "X搜索",
           "monitored": "",
           "tier": "BILI",
           "url": "https://x.com/search?q=%E8%B0%B7%E6%AD%8CAI%20Pro%E5%AE%B6%E5%BA%AD%E7%BB%84%E5%9C%A8Antigravity%E9%99%8D&f=live",
-          "created_at": 1796474828,
+          "created_at": 1796475249,
           "zh": "谷歌AI Pro家庭组在Antigravity降为入门配额：仅剩Hydrogen可用",
           "summary": "",
           "tweet_text": "",
@@ -4497,7 +4376,35 @@
       ]
     },
     {
-      "event_key": "bili-65-爆料称Carbon取消5",
+      "event_key": "bili-59-Google Antig",
+      "title_zh": "Google Antigravity智能体可用Chrome DevTools诊断网站瓶颈",
+      "category": "快讯",
+      "importance": 4,
+      "ai_related": true,
+      "rumor": false,
+      "merged_from": 1,
+      "from_bilibili": true,
+      "company": "Google",
+      "sources": [
+        {
+          "id": "bili-59",
+          "handle": "X搜索",
+          "monitored": "",
+          "tier": "BILI",
+          "url": "https://x.com/search?q=Google%20Antigravity%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%AF%E7%94%A8C&f=live",
+          "created_at": 1796475249,
+          "zh": "Google Antigravity智能体可用Chrome DevTools诊断网站瓶颈",
+          "summary": "",
+          "tweet_text": "",
+          "tweet_zh": "",
+          "metrics": {},
+          "media": [],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "bili-60-爆料称Carbon取消5",
       "title_zh": "爆料称Carbon取消5小时硬保护：单日重度会话或消耗超50%周配额",
       "category": "快讯",
       "importance": 4,
@@ -4508,12 +4415,12 @@
       "company": "Google",
       "sources": [
         {
-          "id": "bili-65",
+          "id": "bili-60",
           "handle": "X搜索",
           "monitored": "",
           "tier": "BILI",
           "url": "https://x.com/search?q=%E7%88%86%E6%96%99%E7%A7%B0Carbon%E5%8F%96%E6%B6%885%E5%B0%8F%E6%97%B6%E7%A1%AC%E4%BF%9D%E6%8A%A4%EF%BC%9A%E5%8D%95%E6%97%A5%E9%87%8D%E5%BA%A6%E4%BC%9A%E8%AF%9D&f=live",
-          "created_at": 1796474828,
+          "created_at": 1796475249,
           "zh": "爆料称Carbon取消5小时硬保护：单日重度会话或消耗超50%周配额",
           "summary": "",
           "tweet_text": "",
@@ -4525,8 +4432,8 @@
       ]
     },
     {
-      "event_key": "bili-66-Antigravity ",
-      "title_zh": "Antigravity 智能体可用 Chrome DevTools 诊断网站瓶颈",
+      "event_key": "bili-61-Arena估算：200美",
+      "title_zh": "Arena估算：200美元订阅里谷歌能完成的任务最多",
       "category": "快讯",
       "importance": 4,
       "ai_related": true,
@@ -4536,13 +4443,13 @@
       "company": "Google",
       "sources": [
         {
-          "id": "bili-66",
+          "id": "bili-61",
           "handle": "X搜索",
           "monitored": "",
           "tier": "BILI",
-          "url": "https://x.com/search?q=Antigravity%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%8F%AF%E7%94%A8%20Chrome&f=live",
-          "created_at": 1796474828,
-          "zh": "Antigravity 智能体可用 Chrome DevTools 诊断网站瓶颈",
+          "url": "https://x.com/search?q=Arena%E4%BC%B0%E7%AE%97%EF%BC%9A200%E7%BE%8E%E5%85%83%E8%AE%A2%E9%98%85%E9%87%8C%E8%B0%B7%E6%AD%8C%E8%83%BD%E5%AE%8C%E6%88%90%E7%9A%84%E4%BB%BB%E5%8A%A1&f=live",
+          "created_at": 1796475249,
+          "zh": "Arena估算：200美元订阅里谷歌能完成的任务最多",
           "summary": "",
           "tweet_text": "",
           "tweet_zh": "",
@@ -4553,24 +4460,24 @@
       ]
     },
     {
-      "event_key": "bili-67-Chrome将于2027",
-      "title_zh": "Chrome将于2027年3月起停信P-256 CA证书",
+      "event_key": "bili-62-腾讯致歉并取消外部模型额",
+      "title_zh": "腾讯致歉并取消外部模型额度限制，12月7日起生效",
       "category": "快讯",
-      "importance": 4,
+      "importance": 5,
       "ai_related": true,
       "rumor": false,
       "merged_from": 1,
       "from_bilibili": true,
-      "company": "Google",
+      "company": "腾讯",
       "sources": [
         {
-          "id": "bili-67",
+          "id": "bili-62",
           "handle": "X搜索",
           "monitored": "",
           "tier": "BILI",
-          "url": "https://x.com/search?q=Chrome%E5%B0%86%E4%BA%8E2027%E5%B9%B43%E6%9C%88%E8%B5%B7%E5%81%9C%E4%BF%A1P-256%20&f=live",
-          "created_at": 1796474828,
-          "zh": "Chrome将于2027年3月起停信P-256 CA证书",
+          "url": "https://x.com/search?q=%E8%85%BE%E8%AE%AF%E8%87%B4%E6%AD%89%E5%B9%B6%E5%8F%96%E6%B6%88%E5%A4%96%E9%83%A8%E6%A8%A1%E5%9E%8B%E9%A2%9D%E5%BA%A6%E9%99%90%E5%88%B6%EF%BC%8C12%E6%9C%887%E6%97%A5%E8%B5%B7%E7%94%9F%E6%95%88&f=live",
+          "created_at": 1796475249,
+          "zh": "腾讯致歉并取消外部模型额度限制，12月7日起生效",
           "summary": "",
           "tweet_text": "",
           "tweet_zh": "",
@@ -4581,24 +4488,87 @@
       ]
     },
     {
-      "event_key": "bili-68-谷歌 Chrome 明年",
-      "title_zh": "谷歌 Chrome 明年三月加密证书迁移计划",
+      "event_key": "bili-63-GitHub Copil",
+      "title_zh": "GitHub Copilot Fusion以60分登顶AA编程智能体指数，成本约为Claude Code的三分之一",
+      "category": "快讯",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "merged_from": 1,
+      "from_bilibili": true,
+      "company": "微软",
+      "sources": [
+        {
+          "id": "2128897423720202341",
+          "handle": "ArtificialAnlys",
+          "monitored": "ArtificialAnlys",
+          "tier": "X",
+          "url": "https://x.com/ArtificialAnlys/status/2128897423720202341",
+          "created_at": 1796403673,
+          "zh": "GitHub Copilot Fusion以60分登顶AA编程智能体指数，成本约为Claude Code的三分之一",
+          "summary": "Copilot Fusion in GitHub Copilot leads the Artificial Analysis Coding Agent Index with a score of 60, at a third of the Cost per Task of Claude Opus 5.5 in Claude Code\n\nCopilot Fusion orchestrates requests using multiple model families such as models from Anthropic and OpenAI. In the GitHub Copilot CLI, Copilot Fusion (max) scores 60 on the Coding Agent Index v2.1, 1 point ahead of Gemini 4 Neon in Antigravity CLI (xhigh, 59), and 2 points ahead of Claude Fable 5.2 in Claude Code (xhigh, 58) and Devin Fusion with Claude Opus 5.5 (max) + GPT-6 Luna (high) (58).\n\nKey takeaways:\n\n➤ Lower Cost per Task than other leading agents: Copilot Fusion sits on the Coding Agent Index vs. Cost per Task Pareto frontier at $4.13 per task. That compares with $6.86 for Gemini 4 Neon (xhigh), $8.75 for Devin Fusion and $12.61 for Claude Opus 5.5 in Claude Code (max).\n\n➤ Leads Terminal-Bench 4.1: Copilot Fusion scores 71% on Terminal-Bench 4.1, ahead of Claude Opus 5.5 in Claude Code (max, 65%) and Gemini 4 Neon (65%). It scores 63% on SWE-Atlas-QnA-AA, behind Devin Fusion (68%) and Claude Opus 5.5 in Claude Code (max, 66%). On FrontierCode 2.0 it scores 46%, behind Claude Fable 5.2 (xhigh, 49%).\n\n➤ Half the tokens of Opus 5.5 in Claude Code: Copilot Fusion uses 7.7M tokens per task, compared with 15.9M for Claude Opus 5.5 in Claude Code (max), 13.8M for Gemini 4 Neon (xhigh) and 12.4M for Devin Fusion.",
+          "tweet_text": "Copilot Fusion in GitHub Copilot leads the Artificial Analysis Coding Agent Index with a score of 60, at a third of the Cost per Task of Claude Opus 5.5 in Claude Code\n\nCopilot Fusion orchestrates requests using multiple model families such as models from Anthropic and OpenAI. In the GitHub Copilot CLI, Copilot Fusion (max) scores 60 on the Coding Agent Index v2.1, 1 point ahead of Gemini 4 Neon in Antigravity CLI (xhigh, 59), and 2 points ahead of Claude Fable 5.2 in Claude Code (xhigh, 58) and Devin Fusion with Claude Opus 5.5 (max) + GPT-6 Luna (high) (58).\n\nKey takeaways:\n\n➤ Lower Cost per Task than other leading agents: Copilot Fusion sits on the Coding Agent Index vs. Cost per Task Pareto frontier at $4.13 per task. That compares with $6.86 for Gemini 4 Neon (xhigh), $8.75 for Devin Fusion and $12.61 for Claude Opus 5.5 in Claude Code (max).\n\n➤ Leads Terminal-Bench 4.1: Copilot Fusion scores 71% on Terminal-Bench 4.1, ahead of Claude Opus 5.5 in Claude Code (max, 65%) and Gemini 4 Neon (65%). It scores 63% on SWE-Atlas-QnA-AA, behind Devin Fusion (68%) and Claude Opus 5.5 in Claude Code (max, 66%). On FrontierCode 2.0 it scores 46%, behind Claude Fable 5.2 (xhigh, 49%).\n\n➤ Half the tokens of Opus 5.5 in Claude Code: Copilot Fusion uses 7.7M tokens per task, compared with 15.9M for Claude Opus 5.5 in Claude Code (max), 13.8M for Gemini 4 Neon (xhigh) and 12.4M for Devin Fusion.",
+          "tweet_zh": "",
+          "metrics": {},
+          "media": [
+            {
+              "kind": "image",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/media/HYtcaPMXIAAtuYe.jpg?name=orig",
+              "ext": "jpg"
+            }
+          ],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "bili-64-Kyutai开源Pock",
+      "title_zh": "Kyutai开源Pocket TTS：任意CPU实时文本转语音",
+      "category": "快讯",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "merged_from": 1,
+      "from_bilibili": true,
+      "company": "Kyutai",
+      "sources": [
+        {
+          "id": "2128871674560819276",
+          "handle": "kyutai_labs",
+          "monitored": "kyutai_labs",
+          "tier": "X",
+          "url": "https://x.com/kyutai_labs/status/2128871674560819276",
+          "created_at": 1796397534,
+          "zh": "Kyutai开源Pocket TTS：任意CPU实时文本转语音",
+          "summary": "Need an open-source text-to-speech model that runs in real time on any CPU? Go for Pocket TTS, already 10k+ stars on Github!\n\nNot good enough on your eval? Now you can fine-tune it  for your task with Gaussian Z RL: Reinforcement learning with any reward you can measure on the audio. 🧵",
+          "tweet_text": "Need an open-source text-to-speech model that runs in real time on any CPU? Go for Pocket TTS, already 10k+ stars on Github!\n\nNot good enough on your eval? Now you can fine-tune it  for your task with Gaussian Z RL: Reinforcement learning with any reward you can measure on the audio. 🧵",
+          "tweet_zh": "",
+          "metrics": {},
+          "media": [],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "bili-65-黄仁勋参议院听证会三小时",
+      "title_zh": "黄仁勋参议院听证会三小时：被指天真且傲慢，首次确认与 Alice Huang 关系",
       "category": "快讯",
       "importance": 4,
       "ai_related": true,
       "rumor": false,
       "merged_from": 1,
       "from_bilibili": true,
-      "company": "Google",
+      "company": "NVIDIA",
       "sources": [
         {
-          "id": "bili-68",
+          "id": "bili-65",
           "handle": "X搜索",
           "monitored": "",
           "tier": "BILI",
-          "url": "https://x.com/search?q=%E8%B0%B7%E6%AD%8C%20Chrome%20%E6%98%8E%E5%B9%B4%E4%B8%89%E6%9C%88%E5%8A%A0%E5%AF%86%E8%AF%81%E4%B9%A6%E8%BF%81%E7%A7%BB%E8%AE%A1%E5%88%92&f=live",
-          "created_at": 1796474828,
-          "zh": "谷歌 Chrome 明年三月加密证书迁移计划",
+          "url": "https://x.com/search?q=%E9%BB%84%E4%BB%81%E5%8B%8B%E5%8F%82%E8%AE%AE%E9%99%A2%E5%90%AC%E8%AF%81%E4%BC%9A%E4%B8%89%E5%B0%8F%E6%97%B6%EF%BC%9A%E8%A2%AB%E6%8C%87%E5%A4%A9%E7%9C%9F%E4%B8%94%E5%82%B2%E6%85%A2%EF%BC%8C%E9%A6%96%E6%AC%A1%E7%A1%AE&f=live",
+          "created_at": 1796475249,
+          "zh": "黄仁勋参议院听证会三小时：被指天真且傲慢，首次确认与 Alice Huang 关系",
           "summary": "",
           "tweet_text": "",
           "tweet_zh": "",
@@ -4609,7 +4579,7 @@
       ]
     },
     {
-      "event_key": "bili-69-苹果：AA 实测：iPh",
+      "event_key": "bili-66-苹果：AA 实测：iPh",
       "title_zh": "苹果：AA 实测：iPhone 18 Pro 本地跑小模型比 iPhone 17 Pro 快约 50%",
       "category": "快讯",
       "importance": 3,
@@ -4644,8 +4614,64 @@
       ]
     },
     {
-      "event_key": "bili-70-GitHub Copil",
-      "title_zh": "GitHub Copilot Fusion 以 60 分登顶 AA 编程智能体指数",
+      "event_key": "bili-67-Mistral · 携手",
+      "title_zh": "Mistral · 携手欧盟及 ASML、西门子、SAP 等八大巨头启动工业 AI 与芯片计划",
+      "category": "快讯",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "merged_from": 1,
+      "from_bilibili": true,
+      "company": "Mistral",
+      "sources": [
+        {
+          "id": "bili-67",
+          "handle": "X搜索",
+          "monitored": "",
+          "tier": "BILI",
+          "url": "https://x.com/search?q=Mistral%20%C2%B7%20%E6%90%BA%E6%89%8B%E6%AC%A7%E7%9B%9F%E5%8F%8A%20ASML%E3%80%81%E8%A5%BF%E9%97%A8%E5%AD%90&f=live",
+          "created_at": 1796475249,
+          "zh": "Mistral · 携手欧盟及 ASML、西门子、SAP 等八大巨头启动工业 AI 与芯片计划",
+          "summary": "",
+          "tweet_text": "",
+          "tweet_zh": "",
+          "metrics": {},
+          "media": [],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "bili-68-千问4有了本地量化版本",
+      "title_zh": "千问4有了本地量化版本",
+      "category": "快讯",
+      "importance": 5,
+      "ai_related": true,
+      "rumor": false,
+      "merged_from": 1,
+      "from_bilibili": true,
+      "company": "阿里",
+      "sources": [
+        {
+          "id": "bili-68",
+          "handle": "X搜索",
+          "monitored": "",
+          "tier": "BILI",
+          "url": "https://x.com/search?q=%E5%8D%83%E9%97%AE4%E6%9C%89%E4%BA%86%E6%9C%AC%E5%9C%B0%E9%87%8F%E5%8C%96%E7%89%88%E6%9C%AC&f=live",
+          "created_at": 1796475249,
+          "zh": "千问4有了本地量化版本",
+          "summary": "",
+          "tweet_text": "",
+          "tweet_zh": "",
+          "metrics": {},
+          "media": [],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "bili-69-Win11预览「基于US",
+      "title_zh": "Win11预览「基于USB4的RDMA」，多台电脑一线串联共享GPU跑大模型",
       "category": "快讯",
       "importance": 3,
       "ai_related": true,
@@ -4655,13 +4681,13 @@
       "company": "微软",
       "sources": [
         {
-          "id": "bili-70",
+          "id": "bili-69",
           "handle": "X搜索",
           "monitored": "",
           "tier": "BILI",
-          "url": "https://x.com/search?q=GitHub%20Copilot%20Fusion%20%E4%BB%A5%20&f=live",
-          "created_at": 1796474828,
-          "zh": "GitHub Copilot Fusion 以 60 分登顶 AA 编程智能体指数",
+          "url": "https://x.com/search?q=win11%20OR%20usb4&f=live",
+          "created_at": 1796475249,
+          "zh": "Win11预览「基于USB4的RDMA」，多台电脑一线串联共享GPU跑大模型",
           "summary": "",
           "tweet_text": "",
           "tweet_zh": "",
@@ -4672,288 +4698,8 @@
       ]
     },
     {
-      "event_key": "bili-71-Win11 预览“基于 ",
-      "title_zh": "Win11 预览“基于 USB4 的 RDMA”，多台电脑一线串联共享 GPU",
-      "category": "快讯",
-      "importance": 3,
-      "ai_related": true,
-      "rumor": false,
-      "merged_from": 1,
-      "from_bilibili": true,
-      "company": "微软",
-      "sources": [
-        {
-          "id": "bili-71",
-          "handle": "X搜索",
-          "monitored": "",
-          "tier": "BILI",
-          "url": "https://x.com/search?q=Win11%20OR%20USB4&f=live",
-          "created_at": 1796474828,
-          "zh": "Win11 预览“基于 USB4 的 RDMA”，多台电脑一线串联共享 GPU",
-          "summary": "",
-          "tweet_text": "",
-          "tweet_zh": "",
-          "metrics": {},
-          "media": [],
-          "quoted": null
-        }
-      ]
-    },
-    {
-      "event_key": "bili-72-Vercel 沙箱开始支",
-      "title_zh": "Vercel 沙箱开始支持 Arm64 架构",
-      "category": "快讯",
-      "importance": 3,
-      "ai_related": true,
-      "rumor": false,
-      "merged_from": 1,
-      "from_bilibili": true,
-      "company": "Vercel",
-      "sources": [
-        {
-          "id": "bili-72",
-          "handle": "X搜索",
-          "monitored": "",
-          "tier": "BILI",
-          "url": "https://x.com/search?q=Arm64&f=live",
-          "created_at": 1796474828,
-          "zh": "Vercel 沙箱开始支持 Arm64 架构",
-          "summary": "",
-          "tweet_text": "",
-          "tweet_zh": "",
-          "metrics": {},
-          "media": [],
-          "quoted": null
-        }
-      ]
-    },
-    {
-      "event_key": "bili-73-OpenCode 上线 ",
-      "title_zh": "OpenCode 上线 Tinsel Alpha 及免费隐身模型",
-      "category": "快讯",
-      "importance": 3,
-      "ai_related": true,
-      "rumor": false,
-      "merged_from": 1,
-      "from_bilibili": true,
-      "company": "OpenCode",
-      "sources": [
-        {
-          "id": "bili-73",
-          "handle": "X搜索",
-          "monitored": "",
-          "tier": "BILI",
-          "url": "https://x.com/search?q=OpenCode%20%E4%B8%8A%E7%BA%BF%20Tinsel%20Alpha&f=live",
-          "created_at": 1796474828,
-          "zh": "OpenCode 上线 Tinsel Alpha 及免费隐身模型",
-          "summary": "",
-          "tweet_text": "",
-          "tweet_zh": "",
-          "metrics": {},
-          "media": [],
-          "quoted": null
-        }
-      ]
-    },
-    {
-      "event_key": "bili-74-HigurashiAI ",
-      "title_zh": "HigurashiAI 发布 122B 全双工语音对话模型 Haru",
-      "category": "快讯",
-      "importance": 3,
-      "ai_related": true,
-      "rumor": false,
-      "merged_from": 1,
-      "from_bilibili": true,
-      "company": "HigurashiAI",
-      "sources": [
-        {
-          "id": "bili-74",
-          "handle": "X搜索",
-          "monitored": "",
-          "tier": "BILI",
-          "url": "https://x.com/search?q=HigurashiAI%20%E5%8F%91%E5%B8%83%20122B%20%E5%85%A8%E5%8F%8C%E5%B7%A5%E8%AF%AD&f=live",
-          "created_at": 1796474828,
-          "zh": "HigurashiAI 发布 122B 全双工语音对话模型 Haru",
-          "summary": "",
-          "tweet_text": "",
-          "tweet_zh": "",
-          "metrics": {},
-          "media": [],
-          "quoted": null
-        }
-      ]
-    },
-    {
-      "event_key": "bili-75-Kyutai 开源 Po",
-      "title_zh": "Kyutai 开源 Pocket TTS：任意 CPU 实时文本转语音",
-      "category": "快讯",
-      "importance": 3,
-      "ai_related": true,
-      "rumor": false,
-      "merged_from": 1,
-      "from_bilibili": true,
-      "company": "Kyutai",
-      "sources": [
-        {
-          "id": "bili-75",
-          "handle": "X搜索",
-          "monitored": "",
-          "tier": "BILI",
-          "url": "https://x.com/search?q=Kyutai%20%E5%BC%80%E6%BA%90%20Pocket%20TTS%EF%BC%9A%E4%BB%BB%E6%84%8F%20&f=live",
-          "created_at": 1796474828,
-          "zh": "Kyutai 开源 Pocket TTS：任意 CPU 实时文本转语音",
-          "summary": "",
-          "tweet_text": "",
-          "tweet_zh": "",
-          "metrics": {},
-          "media": [],
-          "quoted": null
-        }
-      ]
-    },
-    {
-      "event_key": "bili-76-Multiverse 发",
-      "title_zh": "Multiverse 发布边缘机器人模型 Ash",
-      "category": "快讯",
-      "importance": 3,
-      "ai_related": true,
-      "rumor": false,
-      "merged_from": 1,
-      "from_bilibili": true,
-      "company": "Multiverse",
-      "sources": [
-        {
-          "id": "bili-76",
-          "handle": "X搜索",
-          "monitored": "",
-          "tier": "BILI",
-          "url": "https://x.com/search?q=Multiverse%20%E5%8F%91%E5%B8%83%E8%BE%B9%E7%BC%98%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%A8%A1%E5%9E%8B%20Ash&f=live",
-          "created_at": 1796474828,
-          "zh": "Multiverse 发布边缘机器人模型 Ash",
-          "summary": "",
-          "tweet_text": "",
-          "tweet_zh": "",
-          "metrics": {},
-          "media": [],
-          "quoted": null
-        }
-      ]
-    },
-    {
-      "event_key": "bili-77-扣子宣布 12 月 11",
-      "title_zh": "扣子宣布 12 月 11 日起升级为 TRAE 轻量版",
-      "category": "快讯",
-      "importance": 3,
-      "ai_related": true,
-      "rumor": false,
-      "merged_from": 1,
-      "from_bilibili": true,
-      "company": "扣子",
-      "sources": [
-        {
-          "id": "bili-77",
-          "handle": "X搜索",
-          "monitored": "",
-          "tier": "BILI",
-          "url": "https://x.com/search?q=%E6%89%A3%E5%AD%90%E5%AE%A3%E5%B8%83%2012%20%E6%9C%88%2011%20%E6%97%A5%E8%B5%B7%E5%8D%87%E7%BA%A7%E4%B8%BA%20TRAE%20&f=live",
-          "created_at": 1796474828,
-          "zh": "扣子宣布 12 月 11 日起升级为 TRAE 轻量版",
-          "summary": "",
-          "tweet_text": "",
-          "tweet_zh": "",
-          "metrics": {},
-          "media": [],
-          "quoted": null
-        }
-      ]
-    },
-    {
-      "event_key": "bili-78-神秘视频模型 Black",
-      "title_zh": "神秘视频模型 Black Falcon 曝光，支持 45 秒生成",
-      "category": "快讯",
-      "importance": 3,
-      "ai_related": true,
-      "rumor": false,
-      "merged_from": 1,
-      "from_bilibili": true,
-      "company": "Black Falcon",
-      "sources": [
-        {
-          "id": "bili-78",
-          "handle": "X搜索",
-          "monitored": "",
-          "tier": "BILI",
-          "url": "https://x.com/search?q=%E7%A5%9E%E7%A7%98%E8%A7%86%E9%A2%91%E6%A8%A1%E5%9E%8B%20Black%20Falcon%20%E6%9B%9D%E5%85%89%EF%BC%8C%E6%94%AF&f=live",
-          "created_at": 1796474828,
-          "zh": "神秘视频模型 Black Falcon 曝光，支持 45 秒生成",
-          "summary": "",
-          "tweet_text": "",
-          "tweet_zh": "",
-          "metrics": {},
-          "media": [],
-          "quoted": null
-        }
-      ]
-    },
-    {
-      "event_key": "bili-79-日本开发者开源从零自研模",
-      "title_zh": "日本开发者开源从零自研模型 Meguru，CPU 上可对话",
-      "category": "快讯",
-      "importance": 3,
-      "ai_related": true,
-      "rumor": false,
-      "merged_from": 1,
-      "from_bilibili": true,
-      "company": "Meguru",
-      "sources": [
-        {
-          "id": "bili-79",
-          "handle": "X搜索",
-          "monitored": "",
-          "tier": "BILI",
-          "url": "https://x.com/search?q=%E6%97%A5%E6%9C%AC%E5%BC%80%E5%8F%91%E8%80%85%E5%BC%80%E6%BA%90%E4%BB%8E%E9%9B%B6%E8%87%AA%E7%A0%94%E6%A8%A1%E5%9E%8B%20Meguru%EF%BC%8CCPU&f=live",
-          "created_at": 1796474828,
-          "zh": "日本开发者开源从零自研模型 Meguru，CPU 上可对话",
-          "summary": "",
-          "tweet_text": "",
-          "tweet_zh": "",
-          "metrics": {},
-          "media": [],
-          "quoted": null
-        }
-      ]
-    },
-    {
-      "event_key": "bili-80-日本开发者从零训练出大模",
-      "title_zh": "日本开发者从零训练出大模型 PHOTON 35B A3B",
-      "category": "快讯",
-      "importance": 3,
-      "ai_related": true,
-      "rumor": false,
-      "merged_from": 1,
-      "from_bilibili": true,
-      "company": "PHOTON",
-      "sources": [
-        {
-          "id": "bili-80",
-          "handle": "X搜索",
-          "monitored": "",
-          "tier": "BILI",
-          "url": "https://x.com/search?q=PHOTON%2035&f=live",
-          "created_at": 1796474828,
-          "zh": "日本开发者从零训练出大模型 PHOTON 35B A3B",
-          "summary": "",
-          "tweet_text": "",
-          "tweet_zh": "",
-          "metrics": {},
-          "media": [],
-          "quoted": null
-        }
-      ]
-    },
-    {
-      "event_key": "bili-81-Ideogram 推出 ",
-      "title_zh": "Ideogram 推出 CLI：Agent 可操控生成图片与视频",
+      "event_key": "bili-70-Ideogram推出CL",
+      "title_zh": "Ideogram推出CLI：Agent可操控生成图片与视频",
       "category": "快讯",
       "importance": 3,
       "ai_related": true,
@@ -4963,13 +4709,13 @@
       "company": "Ideogram",
       "sources": [
         {
-          "id": "bili-81",
+          "id": "bili-70",
           "handle": "X搜索",
           "monitored": "",
           "tier": "BILI",
-          "url": "https://x.com/search?q=Ideogram%20%E6%8E%A8%E5%87%BA%20CLI%EF%BC%9AAgent%20%E5%8F%AF%E6%93%8D&f=live",
-          "created_at": 1796474828,
-          "zh": "Ideogram 推出 CLI：Agent 可操控生成图片与视频",
+          "url": "https://x.com/search?q=Ideogram%E6%8E%A8%E5%87%BACLI%EF%BC%9AAgent%E5%8F%AF%E6%93%8D%E6%8E%A7%E7%94%9F%E6%88%90&f=live",
+          "created_at": 1796475249,
+          "zh": "Ideogram推出CLI：Agent可操控生成图片与视频",
           "summary": "",
           "tweet_text": "",
           "tweet_zh": "",
@@ -4980,24 +4726,332 @@
       ]
     },
     {
-      "event_key": "bili-82-Qoder 发布 For",
-      "title_zh": "Qoder 发布 Forge 模式：从需求推进到可验收交付",
+      "event_key": "bili-71-抖音CLI仅留视频转写、",
+      "title_zh": "抖音CLI仅留视频转写、公开数据与AI分身：自动化发布接口趋严",
       "category": "快讯",
       "importance": 3,
       "ai_related": true,
       "rumor": false,
       "merged_from": 1,
       "from_bilibili": true,
-      "company": "Qoder",
+      "company": "抖音",
+      "sources": [
+        {
+          "id": "bili-71",
+          "handle": "X搜索",
+          "monitored": "",
+          "tier": "BILI",
+          "url": "https://x.com/search?q=%E6%8A%96%E9%9F%B3CLI%E4%BB%85%E7%95%99%E8%A7%86%E9%A2%91%E8%BD%AC%E5%86%99%E3%80%81%E5%85%AC%E5%BC%80%E6%95%B0%E6%8D%AE%E4%B8%8EAI%E5%88%86%E8%BA%AB%EF%BC%9A%E8%87%AA%E5%8A%A8&f=live",
+          "created_at": 1796475249,
+          "zh": "抖音CLI仅留视频转写、公开数据与AI分身：自动化发布接口趋严",
+          "summary": "",
+          "tweet_text": "",
+          "tweet_zh": "",
+          "metrics": {},
+          "media": [],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "bili-72-HigurashiAI发",
+      "title_zh": "HigurashiAI发布122B全双工语音对话模型Haru",
+      "category": "快讯",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "merged_from": 1,
+      "from_bilibili": true,
+      "company": "HigurashiAI",
+      "sources": [
+        {
+          "id": "bili-72",
+          "handle": "X搜索",
+          "monitored": "",
+          "tier": "BILI",
+          "url": "https://x.com/search?q=HigurashiAI%E5%8F%91%E5%B8%83122B%E5%85%A8%E5%8F%8C%E5%B7%A5%E8%AF%AD%E9%9F%B3%E5%AF%B9%E8%AF%9D&f=live",
+          "created_at": 1796475249,
+          "zh": "HigurashiAI发布122B全双工语音对话模型Haru",
+          "summary": "",
+          "tweet_text": "",
+          "tweet_zh": "",
+          "metrics": {},
+          "media": [],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "bili-73-日本开发者开源从零自研模",
+      "title_zh": "日本开发者开源从零自研模型Meguru，CPU上可对话",
+      "category": "快讯",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "merged_from": 1,
+      "from_bilibili": true,
+      "company": "日本开发者",
+      "sources": [
+        {
+          "id": "bili-73",
+          "handle": "X搜索",
+          "monitored": "",
+          "tier": "BILI",
+          "url": "https://x.com/search?q=%E6%97%A5%E6%9C%AC%E5%BC%80%E5%8F%91%E8%80%85%E5%BC%80%E6%BA%90%E4%BB%8E%E9%9B%B6%E8%87%AA%E7%A0%94%E6%A8%A1%E5%9E%8BMeguru%EF%BC%8CCPU%E4%B8%8A&f=live",
+          "created_at": 1796475249,
+          "zh": "日本开发者开源从零自研模型Meguru，CPU上可对话",
+          "summary": "",
+          "tweet_text": "",
+          "tweet_zh": "",
+          "metrics": {},
+          "media": [],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "bili-74-日本开发者从零训练出大模",
+      "title_zh": "日本开发者从零训练出大模型PHOTON 35B A3B",
+      "category": "快讯",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "merged_from": 1,
+      "from_bilibili": true,
+      "company": "日本开发者",
+      "sources": [
+        {
+          "id": "bili-74",
+          "handle": "X搜索",
+          "monitored": "",
+          "tier": "BILI",
+          "url": "https://x.com/search?q=photon35&f=live",
+          "created_at": 1796475249,
+          "zh": "日本开发者从零训练出大模型PHOTON 35B A3B",
+          "summary": "",
+          "tweet_text": "",
+          "tweet_zh": "",
+          "metrics": {},
+          "media": [],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "bili-75-Multiverse发布",
+      "title_zh": "Multiverse发布边缘机器人模型Ash",
+      "category": "快讯",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "merged_from": 1,
+      "from_bilibili": true,
+      "company": "Multiverse",
+      "sources": [
+        {
+          "id": "bili-75",
+          "handle": "X搜索",
+          "monitored": "",
+          "tier": "BILI",
+          "url": "https://x.com/search?q=Multiverse%E5%8F%91%E5%B8%83%E8%BE%B9%E7%BC%98%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%A8%A1%E5%9E%8BAsh&f=live",
+          "created_at": 1796475249,
+          "zh": "Multiverse发布边缘机器人模型Ash",
+          "summary": "",
+          "tweet_text": "",
+          "tweet_zh": "",
+          "metrics": {},
+          "media": [],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "bili-76-OpenCode Zen",
+      "title_zh": "OpenCode Zen上线免费隐身模型",
+      "category": "快讯",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "merged_from": 1,
+      "from_bilibili": true,
+      "company": "OpenCode",
+      "sources": [
+        {
+          "id": "bili-76",
+          "handle": "X搜索",
+          "monitored": "",
+          "tier": "BILI",
+          "url": "https://x.com/search?q=OpenCode%20Zen%E4%B8%8A%E7%BA%BF%E5%85%8D%E8%B4%B9%E9%9A%90%E8%BA%AB%E6%A8%A1%E5%9E%8B&f=live",
+          "created_at": 1796475249,
+          "zh": "OpenCode Zen上线免费隐身模型",
+          "summary": "",
+          "tweet_text": "",
+          "tweet_zh": "",
+          "metrics": {},
+          "media": [],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "bili-77-OpenCode上线Ti",
+      "title_zh": "OpenCode上线Tinsel Alpha",
+      "category": "快讯",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "merged_from": 1,
+      "from_bilibili": true,
+      "company": "OpenCode",
+      "sources": [
+        {
+          "id": "bili-77",
+          "handle": "X搜索",
+          "monitored": "",
+          "tier": "BILI",
+          "url": "https://x.com/search?q=OpenCode%E4%B8%8A%E7%BA%BFTinsel%20Alpha&f=live",
+          "created_at": 1796475249,
+          "zh": "OpenCode上线Tinsel Alpha",
+          "summary": "",
+          "tweet_text": "",
+          "tweet_zh": "",
+          "metrics": {},
+          "media": [],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "bili-78-扣子宣布12月11日起升",
+      "title_zh": "扣子宣布12月11日起升级为TRAE轻量版",
+      "category": "快讯",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "merged_from": 1,
+      "from_bilibili": true,
+      "company": "扣子",
+      "sources": [
+        {
+          "id": "bili-78",
+          "handle": "X搜索",
+          "monitored": "",
+          "tier": "BILI",
+          "url": "https://x.com/search?q=%E6%89%A3%E5%AD%90%E5%AE%A3%E5%B8%8312%E6%9C%8811%E6%97%A5%E8%B5%B7%E5%8D%87%E7%BA%A7%E4%B8%BATRAE%E8%BD%BB%E9%87%8F%E7%89%88&f=live",
+          "created_at": 1796475249,
+          "zh": "扣子宣布12月11日起升级为TRAE轻量版",
+          "summary": "",
+          "tweet_text": "",
+          "tweet_zh": "",
+          "metrics": {},
+          "media": [],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "bili-79-神秘视频模型Black ",
+      "title_zh": "神秘视频模型Black Falcon曝光，支持45秒生成",
+      "category": "快讯",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "merged_from": 1,
+      "from_bilibili": true,
+      "company": "神秘团队",
+      "sources": [
+        {
+          "id": "bili-79",
+          "handle": "X搜索",
+          "monitored": "",
+          "tier": "BILI",
+          "url": "https://x.com/search?q=%E7%A5%9E%E7%A7%98%E8%A7%86%E9%A2%91%E6%A8%A1%E5%9E%8BBlack%20Falcon%E6%9B%9D%E5%85%89%EF%BC%8C%E6%94%AF%E6%8C%814&f=live",
+          "created_at": 1796475249,
+          "zh": "神秘视频模型Black Falcon曝光，支持45秒生成",
+          "summary": "",
+          "tweet_text": "",
+          "tweet_zh": "",
+          "metrics": {},
+          "media": [],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "bili-80-ARC-AGI-2冠军拿",
+      "title_zh": "ARC-AGI-2冠军拿下91.25%",
+      "category": "快讯",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "merged_from": 1,
+      "from_bilibili": true,
+      "company": "ARC-AGI-2",
+      "sources": [
+        {
+          "id": "bili-80",
+          "handle": "X搜索",
+          "monitored": "",
+          "tier": "BILI",
+          "url": "https://x.com/search?q=agi2&f=live",
+          "created_at": 1796475249,
+          "zh": "ARC-AGI-2冠军拿下91.25%",
+          "summary": "",
+          "tweet_text": "",
+          "tweet_zh": "",
+          "metrics": {},
+          "media": [],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "bili-81-Vercel沙箱开始支持",
+      "title_zh": "Vercel沙箱开始支持Arm64",
+      "category": "快讯",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "merged_from": 1,
+      "from_bilibili": true,
+      "company": "Vercel",
+      "sources": [
+        {
+          "id": "bili-81",
+          "handle": "X搜索",
+          "monitored": "",
+          "tier": "BILI",
+          "url": "https://x.com/search?q=arm64&f=live",
+          "created_at": 1796475249,
+          "zh": "Vercel沙箱开始支持Arm64",
+          "summary": "",
+          "tweet_text": "",
+          "tweet_zh": "",
+          "metrics": {},
+          "media": [],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "bili-82-Datasette Gr",
+      "title_zh": "Datasette GraphQL插件更新",
+      "category": "快讯",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "merged_from": 1,
+      "from_bilibili": true,
+      "company": "Datasette",
       "sources": [
         {
           "id": "bili-82",
           "handle": "X搜索",
           "monitored": "",
           "tier": "BILI",
-          "url": "https://x.com/search?q=Qoder%20%E5%8F%91%E5%B8%83%20Forge%20%E6%A8%A1%E5%BC%8F%EF%BC%9A%E4%BB%8E%E9%9C%80%E6%B1%82%E6%8E%A8%E8%BF%9B%E5%88%B0&f=live",
-          "created_at": 1796474828,
-          "zh": "Qoder 发布 Forge 模式：从需求推进到可验收交付",
+          "url": "https://x.com/search?q=Datasette%20GraphQL%E6%8F%92%E4%BB%B6%E6%9B%B4%E6%96%B0&f=live",
+          "created_at": 1796475249,
+          "zh": "Datasette GraphQL插件更新",
           "summary": "",
           "tweet_text": "",
           "tweet_zh": "",
@@ -5008,24 +5062,24 @@
       ]
     },
     {
-      "event_key": "bili-83-ARC-AGI-2 冠军",
-      "title_zh": "ARC-AGI-2 冠军拿下 91.25% 得分",
+      "event_key": "bili-83-新模型：Juice-1“",
+      "title_zh": "新模型：Juice-1“设计审美”模型（公司自测超过多款前沿模型）",
       "category": "快讯",
       "importance": 3,
       "ai_related": true,
       "rumor": false,
       "merged_from": 1,
       "from_bilibili": true,
-      "company": "ARC-AGI",
+      "company": "",
       "sources": [
         {
           "id": "bili-83",
           "handle": "X搜索",
           "monitored": "",
           "tier": "BILI",
-          "url": "https://x.com/search?q=AGI-2&f=live",
-          "created_at": 1796474828,
-          "zh": "ARC-AGI-2 冠军拿下 91.25% 得分",
+          "url": "https://x.com/search?q=juice1&f=live",
+          "created_at": 1796475249,
+          "zh": "新模型：Juice-1“设计审美”模型（公司自测超过多款前沿模型）",
           "summary": "",
           "tweet_text": "",
           "tweet_zh": "",
@@ -5036,63 +5090,7 @@
       ]
     },
     {
-      "event_key": "bili-84-Datasette Gr",
-      "title_zh": "Datasette GraphQL 插件更新",
-      "category": "快讯",
-      "importance": 3,
-      "ai_related": true,
-      "rumor": false,
-      "merged_from": 1,
-      "from_bilibili": true,
-      "company": "",
-      "sources": [
-        {
-          "id": "bili-84",
-          "handle": "X搜索",
-          "monitored": "",
-          "tier": "BILI",
-          "url": "https://x.com/search?q=Datasette%20GraphQL%20%E6%8F%92%E4%BB%B6%E6%9B%B4%E6%96%B0&f=live",
-          "created_at": 1796474828,
-          "zh": "Datasette GraphQL 插件更新",
-          "summary": "",
-          "tweet_text": "",
-          "tweet_zh": "",
-          "metrics": {},
-          "media": [],
-          "quoted": null
-        }
-      ]
-    },
-    {
-      "event_key": "bili-85-开源：AAAWorld ",
-      "title_zh": "开源：AAAWorld 用 1001 款 Steam 游戏做参照，评测“一句话做 3A 游戏”",
-      "category": "快讯",
-      "importance": 3,
-      "ai_related": true,
-      "rumor": false,
-      "merged_from": 1,
-      "from_bilibili": true,
-      "company": "",
-      "sources": [
-        {
-          "id": "bili-85",
-          "handle": "X搜索",
-          "monitored": "",
-          "tier": "BILI",
-          "url": "https://x.com/search?q=%E5%BC%80%E6%BA%90%EF%BC%9AAAAWorld%20%E7%94%A8%201001%20%E6%AC%BE%20Ste&f=live",
-          "created_at": 1796474828,
-          "zh": "开源：AAAWorld 用 1001 款 Steam 游戏做参照，评测“一句话做 3A 游戏”",
-          "summary": "",
-          "tweet_text": "",
-          "tweet_zh": "",
-          "metrics": {},
-          "media": [],
-          "quoted": null
-        }
-      ]
-    },
-    {
-      "event_key": "bili-86-Salesforce插件",
+      "event_key": "bili-84-Salesforce插件",
       "title_zh": "Salesforce插件升级",
       "category": "快讯",
       "importance": 3,
@@ -5100,15 +5098,15 @@
       "rumor": false,
       "merged_from": 1,
       "from_bilibili": true,
-      "company": "",
+      "company": "Salesforce",
       "sources": [
         {
-          "id": "bili-86",
+          "id": "bili-84",
           "handle": "X搜索",
           "monitored": "",
           "tier": "BILI",
           "url": "https://x.com/search?q=Salesforce%E6%8F%92%E4%BB%B6%E5%8D%87%E7%BA%A7&f=live",
-          "created_at": 1796474828,
+          "created_at": 1796475249,
           "zh": "Salesforce插件升级",
           "summary": "",
           "tweet_text": "",
@@ -5120,24 +5118,94 @@
       ]
     },
     {
-      "event_key": "bili-87-Cognition 与 ",
-      "title_zh": "Cognition 与 Baseten 公布最新业务与资本动态",
+      "event_key": "bili-85-Artificial A",
+      "title_zh": "Artificial Analysis：部分模型在 Codex 中改用碎片推理",
       "category": "快讯",
       "importance": 3,
       "ai_related": true,
       "rumor": false,
       "merged_from": 1,
       "from_bilibili": true,
-      "company": "Cognition",
+      "company": "Artificial Analysis",
+      "sources": [
+        {
+          "id": "2128557379696349381",
+          "handle": "TeksEdge",
+          "monitored": "TeksEdge",
+          "tier": "X",
+          "url": "https://x.com/TeksEdge/status/2128557379696349381",
+          "created_at": 1796322600,
+          "zh": "Artificial Analysis：部分模型在 Codex 中改用碎片推理",
+          "summary": "📱 New Local AI MoE model! \n\nIt beats small dense in most benchmarks. \n\nThis 15B local coding and reasoning model is generating 30 tps on an iPhone using just ~3GB of runtime memory! 🤯\n\n... and it's trained to help predict which parts of itself to load from your phone's storage! 🔮\n\n@OpenBMB released MiniCPM5-15B-A2.5B, an open-weight MoE model designed for on-device AI agents.\n\nI posted earlier about MiniCPM-V 4.7 running on iPhones using Layered Expert Streaming (LES)? 👈\n\nLook at OpenBMB's reported iPhone 18 Pro Max numbers ...\n\n🚀 Unrestricted memory → 52 tps\n💾 ~3GB memory usage → 30 tps\n\nThese are the intelligence numbers!\n\nArtificial Analysis Intelligence Index v5.0.2 ...\n🔥 MiniCPM5-15B-A2.5B → 11 👈\n🔵 K2 Horizon 7B → 11\n🔵 K2 Horizon 3.7B → 8\n🔵 Muse Glimmer (high) → 6\n🟣 Liquid LFM3-1.7B → 6\n🟢 Gemma 4 E4B → 5\n🟢 Gemma 4 31B → 4\n\nBut look at OpenBMB's reported average across 36 benchmarks ...\n🔥 MiniCPM5-15B-A2.5B → 64.4\n🟠 Qwen3.5-27B → 63.2\n🟠 Qwen3.6-27B → 63.0\n🔵 Muse-Glimmer-30B → 61.5\n🟠 Qwen3.6-35B-A3B → 59.9\n🟠 Qwen3.5-35B-A3B → 58.7\n🟢 Gemma-4-26B-A4B-it → 55.1\n\nA 15B MoE model outperforming even the 27B dense Qwen models on this evaluation suite!\n\nSome particularly interesting MiniCPM5 vs. Qwen3.6-35B results ...\n🧮 IMO-ProofBench → 64.1 vs. 28.0\n💻 LiveCodeBench v6 → 82.1 vs. 73.0\n🤖 AutomationBench → 26.2 vs. 8.3\n💻 SWE-Bench Pro Verified → 52.2 vs. 47.3\n🦞 Claw-Gym → 73.2 vs. 64.5\n\nModel stats ...\n🧠 15B total / 2.5B active\n📚 524K supported context\n🤖 Reasoning + tool calling\n💾 BF16 download → 30GB\n📱 Mobile Q3_gud-LCO GGUF → ~6.8GB\n🔓 Apache 2.0\n\n🥫 Secret Sauce \nThe model isn't actually 3GB!\n\nOpenBMB uses Layered Expert Streaming to load MoE experts from flash storage as needed.\n\nAnd this time they've incorporated expert-prefetch prediction into model training.\n\n🎯 ~11% reported improvement in expert-prefetch prediction accuracy\n\n💾 Predictor occupies just ~71MB in the mobile GGUF\nThe model helps predict which experts will be needed next so the inference engine can load them ahead of time.\n\nAnd this is a model designed for local AI agents ...\n\nCompatible agent harnesses include:\n✅ Claude Code\n✅ Codex\n✅ DeepSeek Harness\n✅ WorkBuddy\n✅ opencode\n\nInference options ...\n⚙️ llama.cpp (b12847+)\n⚙️ LM Studio\n⚙️ Ollama\n⚙️ MLX\n⚙️ vLLM + SGLang\n🚀 DSpark speculative decoding\n\n⚠️ The exact context length for the 30 tps / 3GB benchmark hasn't been disclosed yet. \n\nLink in ALT",
+          "tweet_text": "📱 New Local AI MoE model! \n\nIt beats small dense in most benchmarks. \n\nThis 15B local coding and reasoning model is generating 30 tps on an iPhone using just ~3GB of runtime memory! 🤯\n\n... and it's trained to help predict which parts of itself to load from your phone's storage! 🔮\n\n@OpenBMB released MiniCPM5-15B-A2.5B, an open-weight MoE model designed for on-device AI agents.\n\nI posted earlier about MiniCPM-V 4.7 running on iPhones using Layered Expert Streaming (LES)? 👈\n\nLook at OpenBMB's reported iPhone 18 Pro Max numbers ...\n\n🚀 Unrestricted memory → 52 tps\n💾 ~3GB memory usage → 30 tps\n\nThese are the intelligence numbers!\n\nArtificial Analysis Intelligence Index v5.0.2 ...\n🔥 MiniCPM5-15B-A2.5B → 11 👈\n🔵 K2 Horizon 7B → 11\n🔵 K2 Horizon 3.7B → 8\n🔵 Muse Glimmer (high) → 6\n🟣 Liquid LFM3-1.7B → 6\n🟢 Gemma 4 E4B → 5\n🟢 Gemma 4 31B → 4\n\nBut look at OpenBMB's reported average across 36 benchmarks ...\n🔥 MiniCPM5-15B-A2.5B → 64.4\n🟠 Qwen3.5-27B → 63.2\n🟠 Qwen3.6-27B → 63.0\n🔵 Muse-Glimmer-30B → 61.5\n🟠 Qwen3.6-35B-A3B → 59.9\n🟠 Qwen3.5-35B-A3B → 58.7\n🟢 Gemma-4-26B-A4B-it → 55.1\n\nA 15B MoE model outperforming even the 27B dense Qwen models on this evaluation suite!\n\nSome particularly interesting MiniCPM5 vs. Qwen3.6-35B results ...\n🧮 IMO-ProofBench → 64.1 vs. 28.0\n💻 LiveCodeBench v6 → 82.1 vs. 73.0\n🤖 AutomationBench → 26.2 vs. 8.3\n💻 SWE-Bench Pro Verified → 52.2 vs. 47.3\n🦞 Claw-Gym → 73.2 vs. 64.5\n\nModel stats ...\n🧠 15B total / 2.5B active\n📚 524K supported context\n🤖 Reasoning + tool calling\n💾 BF16 download → 30GB\n📱 Mobile Q3_gud-LCO GGUF → ~6.8GB\n🔓 Apache 2.0\n\n🥫 Secret Sauce \nThe model isn't actually 3GB!\n\nOpenBMB uses Layered Expert Streaming to load MoE experts from flash storage as needed.\n\nAnd this time they've incorporated expert-prefetch prediction into model training.\n\n🎯 ~11% reported improvement in expert-prefetch prediction accuracy\n\n💾 Predictor occupies just ~71MB in the mobile GGUF\nThe model helps predict which experts will be needed next so the inference engine can load them ahead of time.\n\nAnd this is a model designed for local AI agents ...\n\nCompatible agent harnesses include:\n✅ Claude Code\n✅ Codex\n✅ DeepSeek Harness\n✅ WorkBuddy\n✅ opencode\n\nInference options ...\n⚙️ llama.cpp (b12847+)\n⚙️ LM Studio\n⚙️ Ollama\n⚙️ MLX\n⚙️ vLLM + SGLang\n🚀 DSpark speculative decoding\n\n⚠️ The exact context length for the 30 tps / 3GB benchmark hasn't been disclosed yet. \n\nLink in ALT",
+          "tweet_zh": "",
+          "metrics": {},
+          "media": [
+            {
+              "kind": "image",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/media/HYoQtw4aMAARTJj.jpg?name=orig",
+              "ext": "jpg"
+            }
+          ],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "bili-86-Ergo与Inkling",
+      "title_zh": "Ergo与Inkling分项对比：Ergo编程办公领先，Inkling对话反超67分",
+      "category": "快讯",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "merged_from": 1,
+      "from_bilibili": true,
+      "company": "",
+      "sources": [
+        {
+          "id": "2128982392966881671",
+          "handle": "arena",
+          "monitored": "arena",
+          "tier": "X",
+          "url": "https://x.com/arena/status/2128982392966881671",
+          "created_at": 1796423931,
+          "zh": "Ergo与Inkling分项对比：Ergo编程办公领先，Inkling对话反超67分",
+          "summary": "US open-weight models have a new leader: Ergo by @amazon.\n\nReleased this week, it has edged past Inkling 2 Small by @thinkymachines on the Agent Arena Index, 1,108 to 1,104. \n\nTwo major US open weight models now sit side by side with similar headline scores. However, their strengths differ, and the details in the thread may help illuminate which one suits you best.\n\nFirst, their strengths lie in different areas, as Agent Arena indices show:\n\n- Coding Index: Ergo ahead - 1,187 vs 1,130 (+57)\n- Work Index: Ergo ahead -  1,156 vs 1,108 (+48)\n- Chat Index: Inkling 2 Small ahead - 1,075 vs 1,008 (+67)\n\nThis shows Ergo is the stronger pick for professional work and for developers. On the other hand, Inkling 2 Small is winning for day-to-day use.\n\nDive into more differences in thread, and congrats to @amazon on this release!",
+          "tweet_text": "US open-weight models have a new leader: Ergo by @amazon.\n\nReleased this week, it has edged past Inkling 2 Small by @thinkymachines on the Agent Arena Index, 1,108 to 1,104. \n\nTwo major US open weight models now sit side by side with similar headline scores. However, their strengths differ, and the details in the thread may help illuminate which one suits you best.\n\nFirst, their strengths lie in different areas, as Agent Arena indices show:\n\n- Coding Index: Ergo ahead - 1,187 vs 1,130 (+57)\n- Work Index: Ergo ahead -  1,156 vs 1,108 (+48)\n- Chat Index: Inkling 2 Small ahead - 1,075 vs 1,008 (+67)\n\nThis shows Ergo is the stronger pick for professional work and for developers. On the other hand, Inkling 2 Small is winning for day-to-day use.\n\nDive into more differences in thread, and congrats to @amazon on this release!",
+          "tweet_zh": "",
+          "metrics": {},
+          "media": [
+            {
+              "kind": "image",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/media/HYuoe4CbQAEWO-S.jpg?name=large",
+              "ext": "jpg"
+            }
+          ],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "bili-87-台积电再投千亿美元扩建美",
+      "title_zh": "台积电再投千亿美元扩建美厂，川普称亚利桑那第五厂将生产1.4纳米芯片",
+      "category": "快讯",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "merged_from": 1,
+      "from_bilibili": true,
+      "company": "台积电",
       "sources": [
         {
           "id": "bili-87",
           "handle": "X搜索",
           "monitored": "",
           "tier": "BILI",
-          "url": "https://x.com/search?q=Cognition%20%E4%B8%8E%20Baseten%20%E5%85%AC%E5%B8%83%E6%9C%80%E6%96%B0&f=live",
-          "created_at": 1796474828,
-          "zh": "Cognition 与 Baseten 公布最新业务与资本动态",
+          "url": "https://x.com/search?q=%E5%8F%B0%E7%A7%AF%E7%94%B5%E5%86%8D%E6%8A%95%E5%8D%83%E4%BA%BF%E7%BE%8E%E5%85%83%E6%89%A9%E5%BB%BA%E7%BE%8E%E5%8E%82%EF%BC%8C%E5%B7%9D%E6%99%AE%E7%A7%B0%E4%BA%9A%E5%88%A9%E6%A1%91%E9%82%A3%E7%AC%AC%E4%BA%94%E5%8E%82&f=live",
+          "created_at": 1796475249,
+          "zh": "台积电再投千亿美元扩建美厂，川普称亚利桑那第五厂将生产1.4纳米芯片",
           "summary": "",
           "tweet_text": "",
           "tweet_zh": "",
@@ -5148,8 +5216,8 @@
       ]
     },
     {
-      "event_key": "bili-88-抖音官方 CLI 强升至",
-      "title_zh": "抖音官方 CLI 强升至 v1.0.11，站内搜索、自动发文与本人回评下线",
+      "event_key": "bili-88-抖音官方CLI强升至v1",
+      "title_zh": "抖音官方CLI强升至v1.0.11：站内搜索、自动发文与本人回评下线",
       "category": "快讯",
       "importance": 3,
       "ai_related": true,
@@ -5163,9 +5231,9 @@
           "handle": "X搜索",
           "monitored": "",
           "tier": "BILI",
-          "url": "https://x.com/search?q=%E6%8A%96%E9%9F%B3%E5%AE%98%E6%96%B9%20CLI%20%E5%BC%BA%E5%8D%87%E8%87%B3%20v1.0.11%EF%BC%8C%E7%AB%99%E5%86%85%E6%90%9C&f=live",
-          "created_at": 1796474828,
-          "zh": "抖音官方 CLI 强升至 v1.0.11，站内搜索、自动发文与本人回评下线",
+          "url": "https://x.com/search?q=%E6%8A%96%E9%9F%B3%E5%AE%98%E6%96%B9CLI%E5%BC%BA%E5%8D%87%E8%87%B3v1.0.11%EF%BC%9A%E7%AB%99%E5%86%85%E6%90%9C%E7%B4%A2%E3%80%81%E8%87%AA&f=live",
+          "created_at": 1796475249,
+          "zh": "抖音官方CLI强升至v1.0.11：站内搜索、自动发文与本人回评下线",
           "summary": "",
           "tweet_text": "",
           "tweet_zh": "",
@@ -5176,24 +5244,24 @@
       ]
     },
     {
-      "event_key": "bili-89-Comfy Agent ",
-      "title_zh": "Comfy Agent 登陆桌面画布",
+      "event_key": "bili-89-Comfy Agent登",
+      "title_zh": "Comfy Agent登陆桌面画布",
       "category": "快讯",
       "importance": 3,
       "ai_related": true,
       "rumor": false,
       "merged_from": 1,
       "from_bilibili": true,
-      "company": "ComfyUI",
+      "company": "Comfy Agent",
       "sources": [
         {
           "id": "bili-89",
           "handle": "X搜索",
           "monitored": "",
           "tier": "BILI",
-          "url": "https://x.com/search?q=Comfy%20Agent%20%E7%99%BB%E9%99%86%E6%A1%8C%E9%9D%A2%E7%94%BB%E5%B8%83&f=live",
-          "created_at": 1796474828,
-          "zh": "Comfy Agent 登陆桌面画布",
+          "url": "https://x.com/search?q=Comfy%20Agent%E7%99%BB%E9%99%86%E6%A1%8C%E9%9D%A2%E7%94%BB%E5%B8%83&f=live",
+          "created_at": 1796475249,
+          "zh": "Comfy Agent登陆桌面画布",
           "summary": "",
           "tweet_text": "",
           "tweet_zh": "",
@@ -5204,24 +5272,24 @@
       ]
     },
     {
-      "event_key": "bili-90-Tesla：特斯拉辅助驾",
-      "title_zh": "Tesla：特斯拉辅助驾驶据称向",
+      "event_key": "bili-90-DoorDash遭自动化",
+      "title_zh": "DoorDash遭自动化AI工具攻击",
       "category": "快讯",
       "importance": 3,
       "ai_related": true,
       "rumor": false,
       "merged_from": 1,
       "from_bilibili": true,
-      "company": "",
+      "company": "DoorDash",
       "sources": [
         {
           "id": "bili-90",
           "handle": "X搜索",
           "monitored": "",
           "tier": "BILI",
-          "url": "https://x.com/search?q=Tesla%EF%BC%9A%E7%89%B9%E6%96%AF%E6%8B%89%E8%BE%85%E5%8A%A9%E9%A9%BE%E9%A9%B6%E6%8D%AE%E7%A7%B0%E5%90%91&f=live",
-          "created_at": 1796474828,
-          "zh": "Tesla：特斯拉辅助驾驶据称向",
+          "url": "https://x.com/search?q=DoorDash%E9%81%AD%E8%87%AA%E5%8A%A8%E5%8C%96AI%E5%B7%A5%E5%85%B7%E6%94%BB%E5%87%BB&f=live",
+          "created_at": 1796475249,
+          "zh": "DoorDash遭自动化AI工具攻击",
           "summary": "",
           "tweet_text": "",
           "tweet_zh": "",
@@ -5232,24 +5300,24 @@
       ]
     },
     {
-      "event_key": "bili-91-火山引擎整治 Seeda",
-      "title_zh": "火山引擎整治 Seedance API 转售：有群众被骗 700 余万元",
+      "event_key": "bili-91-AAAWorld用100",
+      "title_zh": "AAAWorld用1001款Steam游戏做参照，评测「一句话做3A游戏」",
       "category": "快讯",
       "importance": 3,
       "ai_related": true,
       "rumor": false,
       "merged_from": 1,
       "from_bilibili": true,
-      "company": "",
+      "company": "AAAWorld",
       "sources": [
         {
           "id": "bili-91",
           "handle": "X搜索",
           "monitored": "",
           "tier": "BILI",
-          "url": "https://x.com/search?q=%E7%81%AB%E5%B1%B1%E5%BC%95%E6%93%8E%E6%95%B4%E6%B2%BB%20Seedance%20API%20%E8%BD%AC%E5%94%AE%EF%BC%9A%E6%9C%89&f=live",
-          "created_at": 1796474828,
-          "zh": "火山引擎整治 Seedance API 转售：有群众被骗 700 余万元",
+          "url": "https://x.com/search?q=AAAWorld%E7%94%A81001%E6%AC%BESteam%E6%B8%B8%E6%88%8F%E5%81%9A%E5%8F%82%E7%85%A7&f=live",
+          "created_at": 1796475249,
+          "zh": "AAAWorld用1001款Steam游戏做参照，评测「一句话做3A游戏」",
           "summary": "",
           "tweet_text": "",
           "tweet_zh": "",
@@ -5260,8 +5328,8 @@
       ]
     },
     {
-      "event_key": "bili-92-粗制 Blender 动",
-      "title_zh": "粗制 Blender 动画可引导动作生成",
+      "event_key": "bili-92-Tesla：特斯拉辅助驾",
+      "title_zh": "Tesla：特斯拉辅助驾驶据称向",
       "category": "快讯",
       "importance": 3,
       "ai_related": true,
@@ -5275,9 +5343,9 @@
           "handle": "X搜索",
           "monitored": "",
           "tier": "BILI",
-          "url": "https://x.com/search?q=%E7%B2%97%E5%88%B6%20Blender%20%E5%8A%A8%E7%94%BB%E5%8F%AF%E5%BC%95%E5%AF%BC%E5%8A%A8%E4%BD%9C%E7%94%9F%E6%88%90&f=live",
-          "created_at": 1796474828,
-          "zh": "粗制 Blender 动画可引导动作生成",
+          "url": "https://x.com/search?q=Tesla%EF%BC%9A%E7%89%B9%E6%96%AF%E6%8B%89%E8%BE%85%E5%8A%A9%E9%A9%BE%E9%A9%B6%E6%8D%AE%E7%A7%B0%E5%90%91&f=live",
+          "created_at": 1796475249,
+          "zh": "Tesla：特斯拉辅助驾驶据称向",
           "summary": "",
           "tweet_text": "",
           "tweet_zh": "",
@@ -5288,8 +5356,8 @@
       ]
     },
     {
-      "event_key": "bili-93-DoorDash 遭自动",
-      "title_zh": "DoorDash 遭自动化 AI 工具攻击",
+      "event_key": "bili-93-Cognition：Co",
+      "title_zh": "Cognition：Cognition 与 Baseten 公布最新业务与资本动态",
       "category": "快讯",
       "importance": 3,
       "ai_related": true,
@@ -5303,9 +5371,9 @@
           "handle": "X搜索",
           "monitored": "",
           "tier": "BILI",
-          "url": "https://x.com/search?q=DoorDash%20%E9%81%AD%E8%87%AA%E5%8A%A8%E5%8C%96%20AI%20%E5%B7%A5%E5%85%B7%E6%94%BB%E5%87%BB&f=live",
-          "created_at": 1796474828,
-          "zh": "DoorDash 遭自动化 AI 工具攻击",
+          "url": "https://x.com/search?q=Cognition%EF%BC%9ACognition%20%E4%B8%8E%20Ba&f=live",
+          "created_at": 1796475249,
+          "zh": "Cognition：Cognition 与 Baseten 公布最新业务与资本动态",
           "summary": "",
           "tweet_text": "",
           "tweet_zh": "",
@@ -5316,8 +5384,8 @@
       ]
     },
     {
-      "event_key": "bili-94-Ars 直播讨论 AI ",
-      "title_zh": "Ars 直播讨论 AI 社会收益",
+      "event_key": "bili-94-火山引擎整治 Seeda",
+      "title_zh": "火山引擎整治 Seedance API 转售：有群众被骗 700 余万元",
       "category": "快讯",
       "importance": 3,
       "ai_related": true,
@@ -5331,9 +5399,9 @@
           "handle": "X搜索",
           "monitored": "",
           "tier": "BILI",
-          "url": "https://x.com/search?q=Ars%20%E7%9B%B4%E6%92%AD%E8%AE%A8%E8%AE%BA%20AI%20%E7%A4%BE%E4%BC%9A%E6%94%B6%E7%9B%8A&f=live",
-          "created_at": 1796474828,
-          "zh": "Ars 直播讨论 AI 社会收益",
+          "url": "https://x.com/search?q=%E7%81%AB%E5%B1%B1%E5%BC%95%E6%93%8E%E6%95%B4%E6%B2%BB%20Seedance%20API%20%E8%BD%AC%E5%94%AE%EF%BC%9A%E6%9C%89&f=live",
+          "created_at": 1796475249,
+          "zh": "火山引擎整治 Seedance API 转售：有群众被骗 700 余万元",
           "summary": "",
           "tweet_text": "",
           "tweet_zh": "",
@@ -5344,8 +5412,8 @@
       ]
     },
     {
-      "event_key": "bili-95-Pipedream 被黑",
-      "title_zh": "Pipedream 被黑停服",
+      "event_key": "bili-95-粗制 Blender 动",
+      "title_zh": "粗制 Blender 动画可引导动作生成",
       "category": "快讯",
       "importance": 3,
       "ai_related": true,
@@ -5359,9 +5427,65 @@
           "handle": "X搜索",
           "monitored": "",
           "tier": "BILI",
-          "url": "https://x.com/search?q=Pipedream%20%E8%A2%AB%E9%BB%91%E5%81%9C%E6%9C%8D&f=live",
-          "created_at": 1796474828,
-          "zh": "Pipedream 被黑停服",
+          "url": "https://x.com/search?q=%E7%B2%97%E5%88%B6%20Blender%20%E5%8A%A8%E7%94%BB%E5%8F%AF%E5%BC%95%E5%AF%BC%E5%8A%A8%E4%BD%9C%E7%94%9F%E6%88%90&f=live",
+          "created_at": 1796475249,
+          "zh": "粗制 Blender 动画可引导动作生成",
+          "summary": "",
+          "tweet_text": "",
+          "tweet_zh": "",
+          "metrics": {},
+          "media": [],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "bili-96-Ars 直播讨论 AI ",
+      "title_zh": "Ars 直播讨论 AI 社会收益",
+      "category": "快讯",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "merged_from": 1,
+      "from_bilibili": true,
+      "company": "",
+      "sources": [
+        {
+          "id": "bili-96",
+          "handle": "X搜索",
+          "monitored": "",
+          "tier": "BILI",
+          "url": "https://x.com/search?q=Ars%20%E7%9B%B4%E6%92%AD%E8%AE%A8%E8%AE%BA%20AI%20%E7%A4%BE%E4%BC%9A%E6%94%B6%E7%9B%8A&f=live",
+          "created_at": 1796475249,
+          "zh": "Ars 直播讨论 AI 社会收益",
+          "summary": "",
+          "tweet_text": "",
+          "tweet_zh": "",
+          "metrics": {},
+          "media": [],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "bili-97-Pipedream被黑停",
+      "title_zh": "Pipedream被黑停服",
+      "category": "快讯",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "merged_from": 1,
+      "from_bilibili": true,
+      "company": "Pipedream",
+      "sources": [
+        {
+          "id": "bili-97",
+          "handle": "X搜索",
+          "monitored": "",
+          "tier": "BILI",
+          "url": "https://x.com/search?q=Pipedream%E8%A2%AB%E9%BB%91%E5%81%9C%E6%9C%8D&f=live",
+          "created_at": 1796475249,
+          "zh": "Pipedream被黑停服",
           "summary": "",
           "tweet_text": "",
           "tweet_zh": "",

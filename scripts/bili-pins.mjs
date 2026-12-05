@@ -7,6 +7,7 @@
 // 所以拿这句话去 X 库里找同一条新闻，补上原文。
 
 import fs from "node:fs";
+import { fetchTweetsForCompanies } from "./x-search.mjs";
 import path from "node:path";
 
 const SKILL_OUT = process.env.SKILL_OUT || path.resolve("skills/bili-pins/out");
@@ -186,7 +187,23 @@ async function main() {
   ]);
   const seen = new Set();
   for (const t of [...a, ...b]) { if (!seen.has(t.id)) { seen.add(t.id); tweets.push(t); } }
-  console.log(`候选推文 ${tweets.length} 条`);
+  console.log(`候选推文（D1）${tweets.length} 条`);
+
+  // 再从 X 实时拉一批：账号 A 的库锁着 / 我们自己没采到的，这里能补上
+  const companies = [...new Set(items.map((x) => x.company).filter(Boolean))];
+  try {
+    const live = await fetchTweetsForCompanies(companies, { perAccount: 40 });
+    let added = 0;
+    for (const t of live) {
+      if (seen.has(t.id)) continue;
+      seen.add(t.id);
+      tweets.push(t);
+      added++;
+    }
+    console.log(`候选推文合计 ${tweets.length} 条（新拉 ${added} 条）`);
+  } catch (e) {
+    console.warn("实时拉取失败，仅用 D1 候选:", e.message);
+  }
 
   const tweetTok = tweets.map((t) => ({ t, tok: tokens(`${t.text} ${t.handle}`) }));
 
@@ -229,7 +246,27 @@ async function main() {
       if (assign.has(i)) break;
     }
   }
-  console.log(`型号名精确匹配：${assign.size}/${items.length} 条找到对应推文`);
+  console.log(`型号名精确匹配：${assign.size}/${items.length} 条`);
+
+  // 第二道：没有型号名的条目，用特征词匹配（要求 ≥3 个共同词，池子大了要更严）
+  const tweetTok2 = tweets.map((t) => ({ t, tok: tokens(`${t.text} ${t.author_handle || t.handle}`) }));
+  for (let i = 0; i < items.length; i++) {
+    if (assign.has(i)) continue;
+    const itTok = tokens(items[i].text);
+    if (itTok.size < 3) continue;
+    let best = null, bestShared = 0;
+    for (const cand of tweetTok2) {
+      if (usedTweet.has(cand.t.id)) continue;
+      let shared = 0;
+      for (const k of itTok) if (cand.tok.has(k)) shared++;
+      if (shared > bestShared) { bestShared = shared; best = cand.t; }
+    }
+    if (best && bestShared >= 3) {
+      usedTweet.add(best.id);
+      assign.set(i, { k: tweets.indexOf(best), s: bestShared / 3 });
+    }
+  }
+  console.log(`加特征词匹配后：${assign.size}/${items.length} 条`);
   // ── 文本去重：同一件事换个说法只留一条 ──────────────────────────
   function bigrams(s) {
     const t = String(s).replace(/[^\u4e00-\u9fa5a-zA-Z0-9]/g, "");
