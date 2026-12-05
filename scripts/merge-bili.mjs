@@ -70,14 +70,19 @@ const biliEvents = list.map((it, n) => {
   };
 });
 
-// 保留非「快讯」事件，替换掉旧的快讯
-const others = (report.events || []).filter((e) => e.category !== "快讯" && !e.from_bilibili);
-const merged = [...biliEvents, ...others].sort((a, b) => (b.importance ?? 0) - (a.importance ?? 0));
+// 先做一次迁移：老版本把 B 站条目混在 events 里，这里把它们挪出去
+const before = (report.events || []).length;
+const mixed = (report.events || []).filter((e) => e.from_bilibili || e.category === "快讯");
+if (mixed.length) {
+  report.events = (report.events || []).filter((e) => !(e.from_bilibili || e.category === "快讯"));
+  console.log(`迁移：从 events 移出 ${mixed.length} 条旧 B 站条目（${before} → ${report.events.length}）`);
+}
 
-report.events = merged;
-report.stats = { ...(report.stats || {}), events: merged.length, bili_count: biliEvents.length };
+// B 站快讯单独存 bili_items，**不混进主日报的 events**（避免把精华淹掉）
+report.bili_items = biliEvents;
+report.stats = { ...(report.stats || {}), bili_count: biliEvents.length };
 fs.writeFileSync(REPORT, JSON.stringify(report, null, 2));
-console.log(`合并完成：B站快讯 ${biliEvents.length} 条 + 其他 ${others.length} 条 = ${merged.length} 条`);
+console.log(`写入 bili_items ${biliEvents.length} 条（主日报 ${(report.events || []).length} 条保持不变）`);
 
 // 重渲染（不调用 LLM）
 const r = spawnSync(process.execPath, ["report/src/generate.mjs", "--date", DAY, "--render-only"], {

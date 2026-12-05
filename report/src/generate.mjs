@@ -1,4 +1,4 @@
-﻿// 每日 AI 日报生成：D1 取当日推文 → 规则初筛 → LLM 翻译/摘要/评分/聚类 → 跨期去重 → JSON + Markdown
+// 每日 AI 日报生成：D1 取当日推文 → 规则初筛 → LLM 翻译/摘要/评分/聚类 → 跨期去重 → JSON + Markdown
 // 用法：
 //   node report/src/generate.mjs --date 2026-12-03
 //   node report/src/generate.mjs --local --no-llm     # 用本地 .local-run/state.json，不调模型
@@ -726,6 +726,83 @@ ${list}`;
 }
 
 // ---------- RSS ----------
+/** B 站置顶评论单独成页（不混进主日报） */
+function renderBiliHtml(report, items) {
+  const groups = new Map();
+  for (const it of items) {
+    const c = it.company || "其他";
+    if (!groups.has(c)) groups.set(c, []);
+    groups.get(c).push(it);
+  }
+
+  const sections = [...groups.entries()]
+    .map(([company, list]) => {
+      const rows = list
+        .map((e) => {
+          const s = e.sources?.[0] || {};
+          const imgs = (s.media || []).filter((m) => m.kind === "image").slice(0, 2);
+          const thumb = imgs.length
+            ? `<div class="imgs">${imgs.map((m) => `<a class="lb" href="${proxyImg(m.src_url)}" data-src="${proxyImg(m.src_url)}"><img loading="lazy" src="${proxyImg(m.src_url)}" alt=""></a>`).join("")}</div>`
+            : "";
+          const link = s.url ? `<a class="src" href="${esc(s.url)}" target="_blank">@${esc(s.handle)} ↗</a>` : `<span class="src">B站置顶评论</span>`;
+          return `<li class="item"><div class="tx">${esc(e.title_zh)}</div>${thumb}<div class="meta">${link}</div></li>`;
+        })
+        .join("");
+      return `<section class="grp"><h2>${esc(company)}</h2><ul>${rows}</ul></section>`;
+    })
+    .join("");
+
+  return `<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B站快讯 · ${esc(report.date)}</title>
+<link rel="alternate" type="application/rss+xml" title="AI 日报 RSS" href="./feed.xml">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7f9;color:#16181d;font:16px/1.7 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+a{color:#2563eb;text-decoration:none}a:hover{text-decoration:underline}
+.nav4{position:sticky;top:0;z-index:60;background:#fff;border-bottom:1px solid #e5e7eb}
+.nav4-in{max-width:900px;margin:0 auto;padding:0 20px;display:flex;gap:4px;align-items:center;overflow-x:auto}
+.nav4 .n{padding:11px 14px;font-size:14px;color:#4b5563;white-space:nowrap;border-bottom:2px solid transparent}
+.nav4 .n.on{color:#2563eb;border-bottom-color:#2563eb;font-weight:600}
+.nav4 .arc{margin-left:auto;font-size:12.5px;color:#9ca3af;padding:11px 6px}
+.wrap{max-width:900px;margin:0 auto;padding:24px 20px 90px}
+h1{font-size:24px;margin:0 0 6px}
+.sub{color:#6b7280;font-size:13.5px;margin:0 0 26px}
+.grp{margin:0 0 26px}
+.grp h2{font-size:16px;margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid #e5e7eb}
+.grp ul{list-style:none;padding:0;margin:0}
+.item{background:#fff;border:1px solid #e5e7eb;border-radius:11px;padding:12px 15px;margin:0 0 9px}
+.tx{font-size:15px;line-height:1.65}
+.imgs{display:flex;gap:7px;margin-top:8px}
+.imgs img{width:110px;height:110px;object-fit:cover;border-radius:8px;border:1px solid #e5e7eb;cursor:zoom-in}
+.meta{margin-top:6px;font-size:12px}
+.src{color:#6b7280}
+#lb{position:fixed;inset:0;background:rgba(10,12,16,.93);display:none;align-items:center;justify-content:center;z-index:999;padding:24px}
+#lb.on{display:flex}#lb img{max-width:94vw;max-height:88vh;object-fit:contain;border-radius:8px}
+#lb .close{position:absolute;top:14px;right:22px;color:#fff;font-size:36px;cursor:pointer}
+</style>
+<nav class="nav4"><div class="nav4-in">
+  <a class="n" href="./">今天的日报</a>
+  <a class="n" href="./live.html">实时快讯</a>
+  <a class="n" href="./raw.html">原始推文</a>
+  <a class="n" href="./zh.html">只看中文</a>
+  <a class="n on" href="./bili.html">B站快讯</a>
+  <a class="arc" href="./archive.html">历史日报 →</a>
+</div></nav>
+<div class="wrap">
+  <h1>B站快讯 · ${esc(report.date)}</h1>
+  <p class="sub">来源：${items.length} 条 B 站 AI 日报类 UP 主当天视频的置顶评论 · 已与 X 原文交叉核对 · 与日报分开呈现</p>
+  ${sections}
+</div>
+<div id="lb"><span class="close">×</span><img id="lbimg" alt=""></div>
+<script>
+document.addEventListener("click",function(e){
+  if(e.target.tagName==="IMG"&&e.target.dataset.src){document.getElementById("lbimg").src=e.target.dataset.src;document.getElementById("lb").classList.add("on");}
+  if(e.target.id==="lb"||e.target.className==="close"){document.getElementById("lb").classList.remove("on");}
+});
+</script></html>`;
+}
+
 function renderRss(report, baseUrl) {
   // RSS 要能带图文：description 放纯文本，content:encoded 放 HTML（含 <img>），
   // 再补 enclosure / media:content 兼容各类阅读器（Feedly、Inoreader、Reeder、FreshRSS…）。
@@ -756,7 +833,7 @@ function renderRss(report, baseUrl) {
 
       const html = [
         `<h2>${esc(e.title_zh)}</h2>`,
-        ...imgs.map((u) => `<p><img src="${esc(u)}" alt="" style="max-width:100%"></p>`),
+        ...imgs.map((u) => `<p><img src="${esc(proxyImg(u))}" alt="" style="max-width:100%"></p>`),
         ...e.sources.slice(0, 4).map(
           (s) =>
             `<p><strong>@${esc(s.handle)}</strong>${s.zh ? `<br>${esc(s.zh)}` : ""}${
@@ -799,7 +876,18 @@ ${items}
 }
 
 // ---------- 图文 HTML ----------
-/** 统一按北京时间显示（之前用 toISOString 显示的是 UTC，导致 12-04 00:00(CST) 显示成 12-03 16:00） */
+/** 统一按北京时间显示（之前用 toISOString 显示的是 UTC，导致 12-04 00:00(CST) 显示成 12-03 16:00） */// 图片代理：pbs.twimg.com 在国内被墙，统一改走 Worker 的 /img?u=... （Worker 取回后缓存 30 天）
+const IMG_PROXY_BASE = process.env.IMG_PROXY_BASE || "https://ai-xmon-b-0.aixmon-b352.workers.dev";
+function proxyImg(u) {
+  if (!u || typeof u !== "string") return u;
+  if (!/^https?:\/\//i.test(u)) return u;
+  // 已经是代理地址就不重复包
+  if (u.startsWith(IMG_PROXY_BASE)) return u;
+  // 已经在 R2 上的图（国内可访问）直接用，不要再套一层代理
+  if (/\.r2\.dev\//i.test(u) || /r2\.cloudflarestorage\.com/i.test(u)) return u;
+  return `${IMG_PROXY_BASE}/img?u=${encodeURIComponent(u)}`;
+}
+
 function fmtCST(ts, withSeconds = false) {
   const d = new Date((Number(ts) || 0) * 1000 + 8 * 3600 * 1000);
   const s = d.toISOString().replace("T", " ");
@@ -826,7 +914,7 @@ function renderHtml(report) {
             ? `<div class="imgs">${imgs
                 .map((m) => {
                   const u = mediaUrl(s, m);
-                  return `<a class="lb" href="${u}" data-src="${u}"><img loading="lazy" src="${u}" alt=""></a>`;
+                  return `<a class="lb" href="${proxyImg(u)}" data-src="${proxyImg(u)}"><img loading="lazy" src="${proxyImg(u)}" alt=""></a>`;
                 })
                 .join("")}</div>`
             : "";
@@ -972,6 +1060,7 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
   <a class="n" href="./live.html">实时快讯</a>
   <a class="n" href="./raw.html">原始推文</a>
   <a class="n" href="./zh.html">只看中文</a>
+  <a class="n" href="./bili.html">B站快讯</a>
   <a class="arc" href="./archive.html">历史日报 →</a>
 </div></nav>
 <div class="topbar"><div class="topbar-in">
@@ -1069,7 +1158,10 @@ if (has("render-only")) {
   fs.writeFileSync(path.join(OUT_DIR, `${DAY}.md`), renderMarkdown(rpt));
   fs.writeFileSync(path.join(OUT_DIR, `${DAY}.html`), renderHtml(rpt));
   fs.writeFileSync(path.join(OUT_DIR, `${DAY}.xml`), renderRss(rpt, `https://siweimidu.github.io/ai-daily-xmon/${DAY}.html`));
-  console.log(`已重渲染 ${DAY}（${rpt.events.length} 个事件）`);
+  if (rpt.bili_items?.length) {
+    fs.writeFileSync(path.join(OUT_DIR, `bili-${DAY}.html`), renderBiliHtml(rpt, rpt.bili_items));
+  }
+  console.log(`已重渲染 ${DAY}（${rpt.events.length} 个事件${rpt.bili_items?.length ? ` + B站 ${rpt.bili_items.length} 条` : ""}）`);
   process.exit(0);
 }
 
@@ -1242,9 +1334,10 @@ let biliEvents = [];
 }
 let finalEvents = fresh;
 if (biliEvents.length) {
-  finalEvents = [...biliEvents, ...fresh];
-  finalEvents.sort((a, b) => b.importance - a.importance);
-  console.log(`合并后共 ${finalEvents.length} 条（X 事件 ${fresh.length} + B站快讯 ${biliEvents.length}）`);
+  // 关键：B 站快讯**不混进主日报**。主日报保持原来的精华（30-40 条），
+  // B 站清单单独存 report.bili_items，渲染成独立页面（bili-<date>.html）。
+  // 之前把 173 条混进主列表，把精华全淹了、目录也被撑爆。
+  console.log(`B 站快讯 ${biliEvents.length} 条，单独成页（不并入主列表）`);
 }
 
 
@@ -1273,6 +1366,7 @@ const report = {
     tokens: { ...TOKEN_USAGE },
   },
   events: finalEvents,
+  bili_items: biliEvents,
   dropped,
 };
 
@@ -1281,6 +1375,10 @@ fs.writeFileSync(path.join(OUT_DIR, `${DAY}.json`), JSON.stringify(report, null,
 fs.writeFileSync(path.join(OUT_DIR, `${DAY}.md`), renderMarkdown(report));
 fs.writeFileSync(path.join(OUT_DIR, `${DAY}.html`), renderHtml(report));
 fs.writeFileSync(path.join(OUT_DIR, `${DAY}.xml`), renderRss(report, `https://siweimidu.github.io/ai-daily-xmon/${DAY}.html`));
+if (biliEvents.length) {
+  fs.writeFileSync(path.join(OUT_DIR, `bili-${DAY}.html`), renderBiliHtml(report, biliEvents));
+  console.log(`B 站快讯页：report/out/bili-${DAY}.html（${biliEvents.length} 条）`);
+}
 fs.writeFileSync(path.join(OUT_DIR, "index.json"), JSON.stringify(updateIndex(index, fresh), null, 2));
 
 console.log(`\n输出 report/out/${DAY}.{json,md,html,xml}`);

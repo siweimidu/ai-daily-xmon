@@ -1,4 +1,4 @@
-// 生成 GitHub Pages 的索引页（列出所有日期）
+﻿// 生成 GitHub Pages 的索引页（列出所有日期）
 import fs from "node:fs";
 
 const OUT = "_site";
@@ -28,6 +28,7 @@ const navHtml = (active) => `<nav class="nav4"><div class="nav4-in">
   <a class="n${active === "live.html" ? " on" : ""}" href="./live.html">实时快讯</a>
   <a class="n${active === "raw.html" ? " on" : ""}" href="./raw.html">原始推文</a>
   <a class="n${active === "zh.html" ? " on" : ""}" href="./zh.html">只看中文</a>
+  <a class="n${active === "bili.html" ? " on" : ""}" href="./bili.html">B站快讯</a>
   <a class="arc" href="./archive.html">历史日报 →</a>
 </div></nav>`;
 
@@ -71,6 +72,15 @@ for (const [file, title, active, src] of frames) {
   );
 }
 console.log("已生成 live/raw/zh 三个切换页");
+
+// 最新的 B 站快讯页 → bili.html
+const biliFiles = fs.readdirSync("report/out").filter((f) => /^bili-\d{4}-\d{2}-\d{2}\.html$/.test(f)).sort().reverse();
+if (biliFiles.length) {
+  fs.copyFileSync(`report/out/${biliFiles[0]}`, `${OUT}/bili.html`);
+  console.log(`bili.html = ${biliFiles[0]}`);
+} else {
+  fs.writeFileSync(`${OUT}/bili.html`, wrap("B站快讯", "bili.html", `<div style="padding:60px 20px;text-align:center;color:#6b7280">暂无 B 站快讯（每天 10:00 / 16:00 生成）</div>`));
+}
 
 // 3) 历史日报列表
 const rows = files

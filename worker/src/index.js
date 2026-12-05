@@ -352,6 +352,37 @@ export default {
       }
     }
 
+    // 图片代理：国内直连 pbs.twimg.com 打不开，浏览器只访问本 Worker，由它去取并缓存 30 天。
+    if (url.pathname === "/img") {
+      const u = url.searchParams.get("u");
+      if (!u) return new Response("missing u\n", { status: 400 });
+      let host = "";
+      try { host = new URL(u).host; } catch { return new Response("bad u\n", { status: 400 }); }
+      if (!/^(pbs|video)\.twimg\.com$/.test(host)) return new Response("forbidden host\n", { status: 403 });
+
+      const cacheKey = new Request(`https://img-cache.internal/${encodeURIComponent(u)}`, { method: "GET" });
+      const hit = await caches.default.match(cacheKey);
+      if (hit) return hit;
+
+      try {
+        const r = await fetch(u, {
+          headers: { "User-Agent": "Mozilla/5.0 (compatible; ai-xmon/1.0)", Referer: "https://x.com/" },
+        });
+        if (!r.ok) return new Response(`upstream ${r.status}\n`, { status: 502 });
+        const res = new Response(r.body, {
+          headers: {
+            "content-type": r.headers.get("content-type") || "image/jpeg",
+            "cache-control": "public, max-age=2592000, immutable",
+            "access-control-allow-origin": "*",
+          },
+        });
+        if (ctx) ctx.waitUntil(caches.default.put(cacheKey, res.clone()));
+        return res;
+      } catch (e) {
+        return new Response(`fetch failed: ${e.message}\n`, { status: 502 });
+      }
+    }
+
     // 服务端渲染的实时页：不依赖前端 fetch / 跨域，任何浏览器都能开
     if (url.pathname === "/live") {
       const officialOnly = url.searchParams.get("official") === "1";
