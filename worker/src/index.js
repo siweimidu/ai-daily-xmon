@@ -1,4 +1,4 @@
-// Worker 入口。同一份代码部署 5 次：
+﻿// Worker 入口。同一份代码部署 5 次：
 //   ai-xmon-0..3  ROLE=discover SHARD=0..3
 //   ai-xmon-media ROLE=media
 // 5 个 cron 正好是 Cloudflare 免费版的上限。
@@ -7,7 +7,7 @@ import { createSources } from "./sources.js";
 import { D1Store } from "./d1-store.js";
 import { fetchToBucket, enforceStorageCap } from "./archive.js";
 import { dispatchFlash } from "./alerts.js";
-import { ALERT_HANDLES } from "./alerts.js";
+import { ALERT_HANDLES, LEAK_HANDLES } from "./alerts.js";
 import { renderLivePage } from "./live-page.js";
 import { renderRawPage } from "./raw-page.js";
 import { runShard, runMediaDrain } from "./poll.js";
@@ -262,7 +262,10 @@ export default {
       const officialOnly = url.searchParams.get("official") === "1";
       const store = new D1Store(env.DB);
       let rows = await store.recentForLive({ since: 0, limit: 400 });
-      const isOfficial = (r) => ALERT_HANDLES.has(String(r.handle).toLowerCase());
+      const isOfficial = (r) => {
+        const h = String(r.handle).toLowerCase();
+        return ALERT_HANDLES.has(h) || LEAK_HANDLES.has(h);
+      };
       rows = officialOnly ? rows.filter(isOfficial) : rows.filter((r) => isOfficial(r) || r.keyword_hit === 1);
       rows = rows.slice(0, 40);
       const items = rows.map((r) => toLiveItem(r, isOfficial(r)));
@@ -278,7 +281,10 @@ export default {
       const officialOnly = url.searchParams.get("official") === "1";
       const store = new D1Store(env.DB);
       let rows = await store.recentForLive({ since, limit: 120 });
-      const isOfficial = (r) => ALERT_HANDLES.has(String(r.handle).toLowerCase());
+      const isOfficial = (r) => {
+        const h = String(r.handle).toLowerCase();
+        return ALERT_HANDLES.has(h) || LEAK_HANDLES.has(h);
+      };
       if (officialOnly) {
         rows = rows.filter(isOfficial);
       } else {
@@ -286,7 +292,7 @@ export default {
         rows = rows.filter((r) => isOfficial(r) || r.keyword_hit === 1);
       }
       rows = rows.slice(0, limit);
-      const items = rows.map((r) => toLiveItem(r, ALERT_HANDLES.has(String(r.handle).toLowerCase()) || ALERT_HANDLES.has(String(r.author_handle || "").toLowerCase())));
+      const items = rows.map((r) => toLiveItem(r, (ALERT_HANDLES.has(String(r.handle).toLowerCase()) || LEAK_HANDLES.has(String(r.handle).toLowerCase())) || ALERT_HANDLES.has(String(r.author_handle || "").toLowerCase())));
       return new Response(
         JSON.stringify({ ok: true, now: Math.floor(Date.now() / 1000), count: items.length, items }, null, 0),
         {

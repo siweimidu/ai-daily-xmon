@@ -1,7 +1,7 @@
-// 分片轮询编排：不碰 env / D1 / R2，只依赖注入进来的 store / sources，方便本地干跑验证。
+﻿// 分片轮询编排：不碰 env / D1 / R2，只依赖注入进来的 store / sources，方便本地干跑验证。
 
 import { normalizeStatus, matchKeywords } from "./normalize.js";
-import { shouldAlert, dispatchFlash, ALERT_HANDLES } from "./alerts.js";
+import { shouldAlert, dispatchFlash, ALERT_HANDLES, LEAK_HANDLES } from "./alerts.js";
 import { translateText } from "./translate.js";
 
 /** 分级轮询间隔（分钟）。355 账号按这个配比算出约 105 次/分钟，5 分片 × 24 预算 = 120，余量 1.14x。 */
@@ -134,7 +134,12 @@ export async function runShard({
 
     // 官方号新推文顺手翻成中文（每天十几条，token 很省），存库供 /live 和 /raw 复用
     if (envRef?.LLM_KEY) {
-      const ids = rows.filter((r) => ALERT_HANDLES.has(String(r.handle).toLowerCase())).map((r) => r.id);
+      const ids = rows
+        .filter((r) => {
+          const h = String(r.handle).toLowerCase();
+          return ALERT_HANDLES.has(h) || LEAK_HANDLES.has(h);
+        })
+        .map((r) => r.id);
       if (ids.length) {
         const todo = await store.getUntranslated(ids, 2);
         for (const t of todo) {

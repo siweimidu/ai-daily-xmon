@@ -2,6 +2,9 @@
 // 这是唯一能做到「5 分钟内收到」的通道：GitHub 自带的 schedule 在本仓库从不触发，
 // 而 Cloudflare Worker 是每分钟真在跑的，所以由它直接调 GitHub API 最可靠。
 
+/** 爆料号：内容不一定命中英文关键词，但每条都值得展示；实时页和白名单都要放行 */
+export const LEAK_HANDLES = new Set(["nft_chen"]);
+
 /** 值得即时推送的官方账号（模型/产品发布为主，避免刷屏） */
 export const ALERT_HANDLES = new Set([
   // 中国大模型公司
