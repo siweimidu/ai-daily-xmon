@@ -1,0 +1,962 @@
+{
+  "scanCount": 30,
+  "splitTimeline": true,
+  "minItemLength": 10,
+  "pinNewsRatio": 0.6,
+  "sortMode": "heat",
+  "decluster": true,
+  "maxLines": 0,
+  "maxTextLength": 0,
+  "showSource": false,
+  "requestGapMs": 1200,
+  "dedupeThreshold": 0.55,
+  "tokenContainment": 0.7,
+  "dropSeenHistory": true,
+  "requireAiKeyword": true,
+  "chapterPatterns": [
+    "^输出示例",
+    "^价格",
+    "^跑分",
+    "^安全性",
+    "^开场",
+    "^结尾",
+    "^总结",
+    "^前言",
+    "^背景",
+    "^实测",
+    "^上手",
+    "^演示",
+    "^订阅",
+    "^购买"
+  ],
+  "offTopicPatterns": [
+    "MacBook",
+    "iPhone",
+    "iPad",
+    "AirPods",
+    "耳机",
+    "手表",
+    "手机壳",
+    "笔记本",
+    "眼镜",
+    "财报",
+    "营收",
+    "股价",
+    "市值",
+    "股票",
+    "财年",
+    "年化收入",
+    "季度收入",
+    "全球出货量"
+  ],
+  "aiKeywords": [
+    "AI",
+    "模型",
+    "大模型",
+    "智能体",
+    "智能",
+    "GPT",
+    "ChatGPT",
+    "Claude",
+    "Gemini",
+    "OpenAI",
+    "Anthropic",
+    "Copilot",
+    "DeepSeek",
+    "Qwen",
+    "Kimi",
+    "豆包",
+    "通义",
+    "文心",
+    "Sora",
+    "Midjourney",
+    "Mistral",
+    "MiniMax",
+    "Grok",
+    "Nemotron",
+    "SenseNova",
+    "Hugging Face",
+    "Google",
+    "谷歌",
+    "微软",
+    "Microsoft",
+    "Meta",
+    "苹果",
+    "Apple",
+    "英伟达",
+    "NVIDIA",
+    "AMD",
+    "甲骨文",
+    "开源",
+    "Agent",
+    "LLM",
+    "算力",
+    "芯片",
+    "API",
+    "多模态",
+    "语音识别",
+    "图像生成",
+    "OCR",
+    "AIGC",
+    "RAG",
+    "微调",
+    "蒸馏",
+    "上下文",
+    "推理",
+    "训练",
+    "GitHub",
+    "商汤",
+    "阿里",
+    "腾讯",
+    "字节",
+    "小米",
+    "百度",
+    "月之暗面",
+    "智谱",
+    "机器人"
+  ],
+  "actionKeywords": [
+    "发布",
+    "推出",
+    "上线",
+    "开源",
+    "开放",
+    "更新",
+    "升级",
+    "融资",
+    "收购",
+    "并购",
+    "起诉",
+    "诉讼",
+    "宣布",
+    "公布",
+    "曝光",
+    "泄露",
+    "召回",
+    "宕机",
+    "裁员",
+    "投资",
+    "合作",
+    "联手",
+    "集成",
+    "支持",
+    "接入",
+    "新增",
+    "涨价",
+    "降价",
+    "取消",
+    "预览",
+    "内测",
+    "公测",
+    "部署",
+    "登顶",
+    "回应",
+    "达成",
+    "突破",
+    "整合",
+    "发放",
+    "出货",
+    "解禁",
+    "禁用",
+    "限制"
+  ],
+  "junkPatterns": [
+    "抽奖",
+    "转发抽",
+    "关注转发",
+    "一键三连",
+    "互关",
+    "商务合作",
+    "加粉丝群",
+    "进群领",
+    "[doge]",
+    "[藏狐]"
+  ],
+  "titleFallbackRatio": 0.3,
+  "headlineTargetLength": 28,
+  "genericTokens": [
+    "ai",
+    "api",
+    "llm",
+    "agent",
+    "openai",
+    "chatgpt",
+    "anthropic",
+    "claude",
+    "gemini",
+    "google",
+    "github",
+    "copilot",
+    "meta",
+    "apple",
+    "microsoft",
+    "nvidia",
+    "model",
+    "chat",
+    "work",
+    "dot",
+    "pro",
+    "max",
+    "for"
+  ],
+  "historySimilarity": 0.7,
+  "dedupeAgainstSeen": true,
+  "todayOnly": true,
+  "seenDays": 4,
+  "groupByCompany": true,
+  "companyOrder": [
+    "NVIDIA",
+    "OpenAI",
+    "Anthropic",
+    "Google",
+    "字节跳动",
+    "百度",
+    "阿里",
+    "DeepSeek",
+    "智谱",
+    "xAI",
+    "Runway",
+    "DeepMind",
+    "上海创智学院",
+    "小红书",
+    "DeepL",
+    "腾讯",
+    "微软",
+    "Meta",
+    "亚马逊",
+    "苹果",
+    "AMD",
+    "华为",
+    "小米",
+    "美团",
+    "网易",
+    "京东",
+    "商汤",
+    "科大讯飞",
+    "月之暗面",
+    "Hugging Face",
+    "Mistral",
+    "Perplexity",
+    "Tesla",
+    "三星",
+    "高通",
+    "台积电",
+    "Arm",
+    "联想",
+    "大疆",
+    "宇树",
+    "OpenRouter",
+    "Unsloth",
+    "Command Code",
+    "Stripe",
+    "Cohere",
+    "Stability AI",
+    "Character.AI",
+    "Inflection",
+    "Scale AI",
+    "Figure",
+    "Groq",
+    "Together AI",
+    "Midjourney",
+    "Databricks",
+    "阶跃星辰",
+    "百川智能",
+    "零一万物",
+    "昆仑万维",
+    "云从科技",
+    "旷视",
+    "依图",
+    "寒武纪",
+    "摩尔线程",
+    "燧原科技",
+    "壁仞科技",
+    "中芯国际",
+    "浪潮",
+    "中兴",
+    "荣耀",
+    "OPPO",
+    "vivo",
+    "Vercel",
+    "Cognition",
+    "World Labs",
+    "Sierra",
+    "LangChain",
+    "Liquid AI",
+    "Hark",
+    "Mirendil",
+    "Blank Bio",
+    "智元",
+    "Edge0",
+    "Artificial Analysis"
+  ],
+  "companyRules": [
+    {
+      "name": "xAI",
+      "kws": [
+        "xAI",
+        "Grok",
+        "马斯克",
+        "SpaceX",
+        "Cursor",
+        "Optimus"
+      ]
+    },
+    {
+      "name": "字节跳动",
+      "kws": [
+        "字节",
+        "ByteDance",
+        "张一鸣",
+        "Spell",
+        "豆包",
+        "Doubao",
+        "CapCut",
+        "剪映"
+      ]
+    },
+    {
+      "name": "OpenAI",
+      "kws": [
+        "OpenAI",
+        "ChatGPT",
+        "Altman",
+        "奥特曼",
+        "Codex",
+        "Tibo",
+        "Sora",
+        "DALL",
+        "GPT",
+        "GPT-6.2",
+        "GPT‑6.2",
+        "Astra"
+      ]
+    },
+    {
+      "name": "Anthropic",
+      "kws": [
+        "Anthropic",
+        "Claude",
+        "Opus",
+        "Amodei",
+        "Fable"
+      ]
+    },
+    {
+      "name": "NVIDIA",
+      "kws": [
+        "NVIDIA",
+        "英伟达",
+        "黄仁勋",
+        "GR00T"
+      ]
+    },
+    {
+      "name": "百度",
+      "kws": [
+        "百度",
+        "ERNIE",
+        "文心",
+        "百Du"
+      ]
+    },
+    {
+      "name": "阿里",
+      "kws": [
+        "阿里",
+        "Alibaba",
+        "Qwen",
+        "通义",
+        "千问"
+      ]
+    },
+    {
+      "name": "DeepSeek",
+      "kws": [
+        "DeepSeek",
+        "深度求索"
+      ]
+    },
+    {
+      "name": "智谱",
+      "kws": [
+        "智谱",
+        "ZCode",
+        "GLM"
+      ]
+    },
+    {
+      "name": "Runway",
+      "kws": [
+        "Runway",
+        "Praxis"
+      ]
+    },
+    {
+      "name": "上海创智学院",
+      "kws": [
+        "上海创智学院",
+        "Nex-N"
+      ]
+    },
+    {
+      "name": "小红书",
+      "kws": [
+        "小红书",
+        "dots.tts"
+      ]
+    },
+    {
+      "name": "DeepL",
+      "kws": [
+        "DeepL",
+        "Aure"
+      ]
+    },
+    {
+      "name": "腾讯",
+      "kws": [
+        "腾讯",
+        "Tencent",
+        "元宝",
+        "TX",
+        "微信",
+        "WeChat",
+        "QQ",
+        "混元",
+        "Hy Realtime"
+      ]
+    },
+    {
+      "name": "微软",
+      "kws": [
+        "微软",
+        "Microsoft",
+        "Copilot",
+        "MAI-",
+        "MAI"
+      ]
+    },
+    {
+      "name": "MiniMax",
+      "kws": [
+        "MiniMax",
+        "HeyGen",
+        "H3-Image",
+        "H3‑Image",
+        "H3Image"
+      ]
+    },
+    {
+      "name": "JetBrains",
+      "kws": [
+        "JetBrains"
+      ]
+    },
+    {
+      "name": "vLLM",
+      "kws": [
+        "vLLM"
+      ]
+    },
+    {
+      "name": "SGLang",
+      "kws": [
+        "SGLang"
+      ]
+    },
+    {
+      "name": "OpenRouter",
+      "kws": [
+        "OpenRouter"
+      ]
+    },
+    {
+      "name": "Unsloth",
+      "kws": [
+        "Unsloth"
+      ]
+    },
+    {
+      "name": "Command Code",
+      "kws": [
+        "Command Code"
+      ]
+    },
+    {
+      "name": "Google",
+      "kws": [
+        "Google",
+        "谷歌",
+        "Gemini",
+        "DeepMind",
+        "AlphaGenome",
+        "MuJoCo",
+        "Antigravity",
+        "Tabletop",
+        "CarPlay",
+        "Pixel",
+        "Gmail",
+        "Android",
+        "Chrome",
+        "MDN",
+        "Firefox",
+        "Carbon",
+        "Hydrogen",
+        "Gemini 4"
+      ]
+    },
+    {
+      "name": "Meta",
+      "kws": [
+        "Meta",
+        "Llama",
+        "Muse"
+      ]
+    },
+    {
+      "name": "亚马逊",
+      "kws": [
+        "亚马逊",
+        "Amazon",
+        "AWS"
+      ]
+    },
+    {
+      "name": "苹果",
+      "kws": [
+        "苹果",
+        "Apple",
+        "iPhone",
+        "iOS"
+      ]
+    },
+    {
+      "name": "AMD",
+      "kws": [
+        "AMD",
+        "MI300",
+        "锐龙"
+      ]
+    },
+    {
+      "name": "华为",
+      "kws": [
+        "华为",
+        "Huawei",
+        "昇腾",
+        "鸿蒙"
+      ]
+    },
+    {
+      "name": "小米",
+      "kws": [
+        "小米",
+        "Xiaomi",
+        "MiMo"
+      ]
+    },
+    {
+      "name": "美团",
+      "kws": [
+        "美团",
+        "LongCat"
+      ]
+    },
+    {
+      "name": "网易",
+      "kws": [
+        "网易",
+        "NetEase",
+        "有道"
+      ]
+    },
+    {
+      "name": "京东",
+      "kws": [
+        "京东",
+        "JD"
+      ]
+    },
+    {
+      "name": "商汤",
+      "kws": [
+        "商汤",
+        "SenseTime",
+        "SenseNova",
+        "RoboRSI"
+      ]
+    },
+    {
+      "name": "科大讯飞",
+      "kws": [
+        "科大讯飞",
+        "讯飞",
+        "iFlytek"
+      ]
+    },
+    {
+      "name": "月之暗面",
+      "kws": [
+        "月之暗面",
+        "Moonshot",
+        "Kimi"
+      ]
+    },
+    {
+      "name": "Hugging Face",
+      "kws": [
+        "Hugging Face",
+        "Sentence Transformers"
+      ]
+    },
+    {
+      "name": "Mistral",
+      "kws": [
+        "Mistral"
+      ]
+    },
+    {
+      "name": "Perplexity",
+      "kws": [
+        "Perplexity"
+      ]
+    },
+    {
+      "name": "Tesla",
+      "kws": [
+        "Tesla",
+        "特斯拉"
+      ]
+    },
+    {
+      "name": "三星",
+      "kws": [
+        "三星",
+        "Samsung"
+      ]
+    },
+    {
+      "name": "高通",
+      "kws": [
+        "高通",
+        "Qualcomm",
+        "骁龙"
+      ]
+    },
+    {
+      "name": "台积电",
+      "kws": [
+        "台积电",
+        "TSMC"
+      ]
+    },
+    {
+      "name": "Arm",
+      "kws": [
+        "Arm"
+      ]
+    },
+    {
+      "name": "联想",
+      "kws": [
+        "联想",
+        "Lenovo"
+      ]
+    },
+    {
+      "name": "大疆",
+      "kws": [
+        "大疆",
+        "DJI"
+      ]
+    },
+    {
+      "name": "宇树",
+      "kws": [
+        "宇树",
+        "Unitree"
+      ]
+    },
+    {
+      "name": "Stripe",
+      "kws": [
+        "Stripe"
+      ]
+    },
+    {
+      "name": "Cohere",
+      "kws": [
+        "Cohere"
+      ]
+    },
+    {
+      "name": "Stability AI",
+      "kws": [
+        "Stability AI",
+        "Stable Diffusion"
+      ]
+    },
+    {
+      "name": "Character.AI",
+      "kws": [
+        "Character.AI",
+        "Character AI"
+      ]
+    },
+    {
+      "name": "Inflection",
+      "kws": [
+        "Inflection"
+      ]
+    },
+    {
+      "name": "Scale AI",
+      "kws": [
+        "Scale AI"
+      ]
+    },
+    {
+      "name": "Figure",
+      "kws": [
+        "Figure AI",
+        "Figure 01",
+        "Figure 02"
+      ]
+    },
+    {
+      "name": "Groq",
+      "kws": [
+        "Groq"
+      ]
+    },
+    {
+      "name": "Together AI",
+      "kws": [
+        "Together AI"
+      ]
+    },
+    {
+      "name": "Midjourney",
+      "kws": [
+        "Midjourney"
+      ]
+    },
+    {
+      "name": "Databricks",
+      "kws": [
+        "Databricks",
+        "MosaicML"
+      ]
+    },
+    {
+      "name": "阶跃星辰",
+      "kws": [
+        "阶跃",
+        "StepFun"
+      ]
+    },
+    {
+      "name": "百川智能",
+      "kws": [
+        "百川"
+      ]
+    },
+    {
+      "name": "零一万物",
+      "kws": [
+        "零一万物",
+        "01.AI"
+      ]
+    },
+    {
+      "name": "昆仑万维",
+      "kws": [
+        "昆仑万维",
+        "天工"
+      ]
+    },
+    {
+      "name": "云从科技",
+      "kws": [
+        "云从"
+      ]
+    },
+    {
+      "name": "旷视",
+      "kws": [
+        "旷视",
+        "Megvii"
+      ]
+    },
+    {
+      "name": "依图",
+      "kws": [
+        "依图",
+        "Yitu"
+      ]
+    },
+    {
+      "name": "寒武纪",
+      "kws": [
+        "寒武纪",
+        "Cambricon"
+      ]
+    },
+    {
+      "name": "摩尔线程",
+      "kws": [
+        "摩尔线程",
+        "Moore Threads"
+      ]
+    },
+    {
+      "name": "燧原科技",
+      "kws": [
+        "燧原"
+      ]
+    },
+    {
+      "name": "壁仞科技",
+      "kws": [
+        "壁仞",
+        "Biren"
+      ]
+    },
+    {
+      "name": "中芯国际",
+      "kws": [
+        "中芯国际",
+        "SMIC"
+      ]
+    },
+    {
+      "name": "浪潮",
+      "kws": [
+        "浪潮",
+        "Inspur"
+      ]
+    },
+    {
+      "name": "中兴",
+      "kws": [
+        "中兴",
+        "ZTE"
+      ]
+    },
+    {
+      "name": "荣耀",
+      "kws": [
+        "荣耀",
+        "HONOR"
+      ]
+    },
+    {
+      "name": "OPPO",
+      "kws": [
+        "OPPO"
+      ]
+    },
+    {
+      "name": "vivo",
+      "kws": [
+        "vivo"
+      ]
+    },
+    {
+      "name": "Vercel",
+      "kws": [
+        "Vercel"
+      ]
+    },
+    {
+      "name": "Cognition",
+      "kws": [
+        "Cognition",
+        "Devin",
+        "SWE-2"
+      ]
+    },
+    {
+      "name": "World Labs",
+      "kws": [
+        "World Labs",
+        "李飞飞",
+        "Atlas"
+      ]
+    },
+    {
+      "name": "Sierra",
+      "kws": [
+        "Sierra",
+        "Poppy"
+      ]
+    },
+    {
+      "name": "LangChain",
+      "kws": [
+        "LangChain",
+        "LangGraph"
+      ]
+    },
+    {
+      "name": "Liquid AI",
+      "kws": [
+        "Liquid AI",
+        "LiquidCodec"
+      ]
+    },
+    {
+      "name": "Hark",
+      "kws": [
+        "Hark",
+        "Handoff"
+      ]
+    },
+    {
+      "name": "Mirendil",
+      "kws": [
+        "Mirendil"
+      ]
+    },
+    {
+      "name": "Blank Bio",
+      "kws": [
+        "Blank Bio",
+        "Ladon"
+      ]
+    },
+    {
+      "name": "智元",
+      "kws": [
+        "智元",
+        "AgiBot",
+        "WITA"
+      ]
+    },
+    {
+      "name": "Edge0",
+      "kws": [
+        "Edge0"
+      ]
+    },
+    {
+      "name": "Artificial Analysis",
+      "kws": [
+        "Artificial Analysis"
+      ]
+    }
+  ],
+  "companyParent": {
+    "Hugging Face": "NVIDIA",
+    "OpenRouter": "Stripe",
+    "DeepMind": "Google",
+    "Carbon": "Google",
+    "Cursor": "xAI",
+    "Character.AI": "Google",
+    "Inflection": "Microsoft",
+    "Scale AI": "Meta",
+    "MosaicML": "Databricks",
+    "Windsurf": "Google",
+    "Anysphere": "xAI"
+  }
+}

@@ -1,4 +1,4 @@
-// 每日 AI 日报生成：D1 取当日推文 → 规则初筛 → LLM 翻译/摘要/评分/聚类 → 跨期去重 → JSON + Markdown
+﻿// 每日 AI 日报生成：D1 取当日推文 → 规则初筛 → LLM 翻译/摘要/评分/聚类 → 跨期去重 → JSON + Markdown
 // 用法：
 //   node report/src/generate.mjs --date 2026-12-03
 //   node report/src/generate.mjs --local --no-llm     # 用本地 .local-run/state.json，不调模型
@@ -1180,8 +1180,76 @@ console.log(`最终收录 ${events.length} 个事件（重要度≥${MIN_IMPORTA
 const index = loadPublishedIndex();
 const { fresh, dropped } = dedupeAcrossDays(events, index);
 
+// ── 合并 B 站置顶评论清单 ────────────────────────────────────────
+// 技能先抓 B 站 UP 主当天视频的置顶评论 → out/latest.md（按公司分组）
+// → scripts/bili-pins.mjs 解析并与 X 库匹配 → report/out/bili-<date>.json
+// 这里把清单并入日报，类目「快讯」，有匹配到 X 原文的带链接和配图。
+const MAX_BILI = Number(process.env.MAX_BILI || 200);
+let biliEvents = [];
+{
+  const biliPath = path.join(OUT_DIR, `bili-${DAY}.json`);
+  if (fs.existsSync(biliPath)) {
+    try {
+      const bj = JSON.parse(fs.readFileSync(biliPath, "utf8"));
+      const list = (bj.items || []).filter((x) => x.text && x.text.length >= 8);
+      // 按公司首次出现顺序给重要度：越靠前越重要
+      const order = new Map();
+      for (const it of list) {
+        const c = it.company || "其他";
+        if (!order.has(c)) order.set(c, order.size);
+      }
+      const impOf = (c) => {
+        const i = order.get(c || "其他") ?? 99;
+        if (i < 5) return 5;
+        if (i < 15) return 4;
+        return 3;
+      };
+      biliEvents = list.slice(0, MAX_BILI).map((it, n) => {
+        const t = it.tweet;
+        const media = (t?.images || []).map((u, i) => ({ kind: "image", idx: i, src_url: u, ext: "jpg" }));
+        return {
+          event_key: `bili-${n}-${String(it.text).slice(0, 12)}`,
+          title_zh: it.text,
+          category: "快讯",
+          importance: impOf(it.company),
+          ai_related: true,
+          rumor: false,
+          merged_from: 1,
+          from_bilibili: true,
+          company: it.company || "",
+          sources: [
+            {
+              id: t?.id || `bili-${n}`,
+              handle: t?.handle || "B站置顶评论",
+              monitored: t?.handle || "",
+              tier: t ? "X" : "BILI",
+              url: t?.url || "",
+              created_at: t?.created_at || Math.floor(Date.now() / 1000),
+              zh: it.text,
+              summary: it.text,
+              metrics: {},
+              media,
+              quoted: null,
+            },
+          ],
+        };
+      });
+      console.log(`并入 B 站置顶评论 ${biliEvents.length} 条（匹配到 X 原文 ${list.filter((x) => x.matched).length} 条）`);
+    } catch (e) {
+      console.warn("读取 B 站清单失败：", e.message);
+    }
+  }
+}
+let finalEvents = fresh;
+if (biliEvents.length) {
+  finalEvents = [...biliEvents, ...fresh];
+  finalEvents.sort((a, b) => b.importance - a.importance);
+  console.log(`合并后共 ${finalEvents.length} 条（X 事件 ${fresh.length} + B站快讯 ${biliEvents.length}）`);
+}
+
+
 console.log("生成今日摘要…");
-const digest = NO_LLM ? "" : await makeDigest(fresh);
+const digest = NO_LLM ? "" : await makeDigest(finalEvents);
 
 const report = {
   date: DAY,
@@ -1199,12 +1267,12 @@ const report = {
     clustered: allEvents.length,
     noise_dropped: noiseDropped,
     merge_saved: mergeSaved + llmMergeSaved,
-    events: events.length,
+    events: finalEvents.length,
     deduped: dropped.length,
     llm_enriched: enriched.filter((x) => x.enriched).length,
     tokens: { ...TOKEN_USAGE },
   },
-  events: fresh,
+  events: finalEvents,
   dropped,
 };
 
