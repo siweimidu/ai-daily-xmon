@@ -2,9 +2,8 @@ name: daily-report
 
 on:
   schedule:
-    # 06:30 CST = 22:30 UTC（前一天）。日报对时效是小时级，故意避开 Actions 高峰。
-    # 注意：GitHub 自带 schedule 在本仓库实测从不触发，真正可靠的是下面两个入口。
-    - cron: "30 22 * * *"
+    # 09:00 CST = 01:00 UTC。必须晚于 UTC 00:00 的 D1 额度重置，否则读到的是"额度已用完"的库。
+    - cron: "0 1 * * *"
   # 由 Cloudflare Worker 每天 22:30 UTC 调用 GitHub API 主动派发（可靠入口）
   repository_dispatch:
     types: [daily-report]

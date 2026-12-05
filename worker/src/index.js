@@ -106,12 +106,12 @@ async function runOnce(env, startedAt, overrides = {}) {
     logs.push(`fatal: ${e.message}`);
   }
 
-  // 每天 22:30 UTC 主动派发 GitHub 的日报工作流。
-  // 原因：GitHub 自带的 schedule 触发器在本仓库实测从不触发（几天下来 0 条 schedule 事件），
-  // 只能靠我们自己的 cron 每分钟跑着，到点调用 GitHub API。
+  // 每天 01:00 UTC（09:00 CST）主动派发 GitHub 的日报工作流。
+  // 选 09:00 CST 是因为 Cloudflare D1 的每日额度在 UTC 00:00 重置，
+  // 早于这个点跑会读到「额度已用完」的库（实测 06:30 跑会失败）。
   if (role !== "media" && Number(env.SHARD || 0) === 0 && env.GH_DISPATCH_TOKEN && env.GH_REPO) {
     const dt = new Date(startedAt * 1000);
-    if (dt.getUTCHours() === 22 && dt.getUTCMinutes() === 30) {
+    if (dt.getUTCHours() === 1 && dt.getUTCMinutes() === 0) {
       try {
         const r = await fetch(`https://api.github.com/repos/${env.GH_REPO}/dispatches`, {
           method: "POST",
