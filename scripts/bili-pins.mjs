@@ -97,7 +97,7 @@ async function curate(items) {
             { role: "system", content: CURATE_SYS },
             { role: "user", content: userMsg },
           ],
-          temperature: 0.2,
+          temperature: 0,
           max_tokens: 6000,
         }),
       });
@@ -271,6 +271,65 @@ async function main() {
     });
   }
   console.log(`文本去重：${scored.length} → ${out.length} 条（移除 ${drop.size} 条换个说法的重复）`);
+
+  // ── 按型号合并：同一个模型被"参数/跑分/成本"多个侧面报道，只留最全的一条 ──
+  // 用户明确要求过：一句话换个表述就算重复。
+  function modelKeys(text) {
+    const keys = new Set();
+    const re = /\b[A-Za-z][A-Za-z0-9]{1,}[- ]?(?:\d+(?:\.\d+)?|[A-Z]\d+)(?:[- ][A-Za-z0-9.]+)*/g;
+    for (const m of String(text).match(re) || []) {
+      const k = m.toLowerCase().replace(/[-\s]/g, "");
+      if (k.length >= 4) keys.add(k);
+    }
+    return keys;
+  }
+  const withKeys = out.map((x) => ({ x, keys: modelKeys(x.text) }));
+  const merged = [];
+  const consumed = new Set();
+  for (let i = 0; i < withKeys.length; i++) {
+    if (consumed.has(i)) continue;
+    let best = withKeys[i];
+    const group = [i];
+    for (let k = i + 1; k < withKeys.length; k++) {
+      if (consumed.has(k)) continue;
+      let share = false;
+      for (const t of best.keys) if (withKeys[k].keys.has(t)) { share = true; break; }
+      if (!share) continue;
+      group.push(k);
+      consumed.add(k);
+      // 保留信息量更大的（文字更长）
+      if (withKeys[k].x.text.length > best.x.text.length) best = withKeys[k];
+    }
+    consumed.add(i);
+    merged.push(best.x);
+    if (group.length > 1) console.log(`  同型号合并 ${group.length} 条 → ${best.x.text.slice(0, 40)}`);
+  }
+  out.length = 0;
+  out.push(...merged);
+  console.log(`按型号合并后：${merged.length} 条`);
+
+  // ── 硬上限：按重要度打分排序后截断 ────────────────────────────
+  // 模型每次返回的条数不稳定（72~162），这里用确定性规则兜底，保证每天规模一致。
+  const TOP = ["nvidia","openai","anthropic","google","microsoft","meta","amazon","apple","腾讯","阿里","阿里巴巴","字节","百度","deepseek","智谱","minimax","月之暗面","阶跃","xai","mistral","ai2","black forest","hugging face","qwen","kimi","glm"];
+  const ACTION = /发布|开源|上线|推出|登顶|跑分|融资|收购|降级|升级|公开|致谢|合作|开放|首发|更新|泄露|曝光|开源|release|launch/i;
+  function impScore(x) {
+    const t = x.text, c = (x.company || "").toLowerCase();
+    let s = 0;
+    if (TOP.some((k) => c.includes(k) || t.toLowerCase().includes(k))) s += 3;
+    if (modelKeys(t).size) s += 2;
+    if (ACTION.test(t)) s += 2;
+    if (t.length >= 15 && t.length <= 70) s += 1;
+    if (x.tweet) s += 1;
+    return s;
+  }
+  for (const x of out) x._score = impScore(x);
+  out.sort((a, b) => b._score - a._score);
+  const MAX_ITEMS = Number(process.env.MAX_BILI_ITEMS || 120);
+  if (out.length > MAX_ITEMS) {
+    console.log(`硬上限：${out.length} → ${MAX_ITEMS} 条（按重要度截断）`);
+    out.length = MAX_ITEMS;
+  }
+  for (const x of out) delete x._score;
 
   fs.mkdirSync("report/out", { recursive: true });
   const outPath = `report/out/bili-${DATE}.json`;
