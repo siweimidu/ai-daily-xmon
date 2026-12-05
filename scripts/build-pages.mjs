@@ -2,6 +2,8 @@
 import fs from "node:fs";
 
 const OUT = "_site";
+// 动态页（实时/原始/只看中文）走哪个 Worker。账号 A 额度满时切到账号 B。
+const API_BASE = process.env.API_BASE || "https://ai-xmon-b-0.aixmon-b352.workers.dev";
 fs.mkdirSync(OUT, { recursive: true });
 
 for (const f of fs.readdirSync("report/out")) {
@@ -58,9 +60,9 @@ if (latest) {
 // 2) 三个 iframe 包装页
 const frameCss = `html,body{height:100%}iframe{width:100%;height:calc(100vh - 45px);border:0;display:block;background:#f6f7f9}`;
 const frames = [
-  ["live.html", "实时快讯", "live", "https://ai-xmon-0.352388732.workers.dev/live?embed=1"],
-  ["raw.html", "原始推文", "raw", "https://ai-xmon-0.352388732.workers.dev/raw?embed=1"],
-  ["zh.html", "只看中文", "zh", "https://ai-xmon-0.352388732.workers.dev/raw?f=zh&embed=1"],
+  ["live.html", "实时快讯", "live", `${API_BASE}/live?embed=1`],
+  ["raw.html", "原始推文", "raw", `${API_BASE}/raw?embed=1`],
+  ["zh.html", "只看中文", "zh", `${API_BASE}/raw?f=zh&embed=1`],
 ];
 for (const [file, title, active, src] of frames) {
   fs.writeFileSync(
