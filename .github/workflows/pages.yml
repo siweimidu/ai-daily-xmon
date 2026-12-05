@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "report/out/**"
+      - "web/**"
       - "scripts/build-pages.mjs"
       - ".github/workflows/pages.yml"
   # 关键：daily-report 用 GITHUB_TOKEN 提交，不会触发其他 workflow（GitHub 防递归）。
