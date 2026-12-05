@@ -8,9 +8,30 @@ import { D1Store } from "./d1-store.js";
 import { fetchToBucket, enforceStorageCap } from "./archive.js";
 import { dispatchFlash } from "./alerts.js";
 import { ALERT_HANDLES } from "./alerts.js";
+import { renderLivePage } from "./live-page.js";
 import { runShard, runMediaDrain } from "./poll.js";
 
 const SHARDS = 4;
+
+/** D1 行 → 实时页/API 统一的条目结构 */
+function toLiveItem(r, official) {
+  let media = [];
+  try { media = JSON.parse(r.media_json || "[]"); } catch {}
+  let likes = 0;
+  try { likes = JSON.parse(r.metrics_json || "{}").likes ?? 0; } catch {}
+  return {
+    id: r.id,
+    handle: r.author_handle || r.handle,
+    monitored: r.handle,
+    name: r.author_name,
+    text: r.text,
+    created_at: r.created_at,
+    url: r.url,
+    official: !!official,
+    images: media.filter((m) => m.kind === "image").map((m) => m.src_url).slice(0, 4),
+    likes,
+  };
+}
 
 /** 抽出来，cron 和手动 /run 走同一条路径 */
 async function runOnce(env, startedAt, overrides = {}) {
@@ -211,6 +232,20 @@ export default {
       });
     }
 
+    // 服务端渲染的实时页：不依赖前端 fetch / 跨域，任何浏览器都能开
+    if (url.pathname === "/live") {
+      const officialOnly = url.searchParams.get("official") === "1";
+      const store = new D1Store(env.DB);
+      let rows = await store.recentForLive({ since: 0, limit: 400 });
+      const isOfficial = (r) => ALERT_HANDLES.has(String(r.handle).toLowerCase());
+      rows = officialOnly ? rows.filter(isOfficial) : rows.filter((r) => isOfficial(r) || r.keyword_hit === 1);
+      rows = rows.slice(0, 40);
+      const items = rows.map((r) => toLiveItem(r, isOfficial(r)));
+      return new Response(renderLivePage(items, { officialOnly }), {
+        headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" },
+      });
+    }
+
     // 实时流 API：给 GitHub Pages 上的 live.html 轮询用
     if (url.pathname === "/api/live") {
       const since = Number(url.searchParams.get("since") || 0);
@@ -226,22 +261,7 @@ export default {
         rows = rows.filter((r) => isOfficial(r) || r.keyword_hit === 1);
       }
       rows = rows.slice(0, limit);
-      const items = rows.map((r) => {
-        let media = [];
-        try { media = JSON.parse(r.media_json || "[]"); } catch {}
-        return {
-          id: r.id,
-          handle: r.author_handle || r.handle,
-          monitored: r.handle,
-          name: r.author_name,
-          text: r.text,
-          created_at: r.created_at,
-          url: r.url,
-          official: ALERT_HANDLES.has(String(r.handle).toLowerCase()) || ALERT_HANDLES.has(String(r.author_handle || "").toLowerCase()),
-          images: media.filter((m) => m.kind === "image").map((m) => m.src_url).slice(0, 4),
-          likes: (() => { try { return JSON.parse(r.metrics_json || "{}").likes ?? 0; } catch { return 0; } })(),
-        };
-      });
+      const items = rows.map((r) => toLiveItem(r, ALERT_HANDLES.has(String(r.handle).toLowerCase()) || ALERT_HANDLES.has(String(r.author_handle || "").toLowerCase())));
       return new Response(
         JSON.stringify({ ok: true, now: Math.floor(Date.now() / 1000), count: items.length, items }, null, 0),
         {
