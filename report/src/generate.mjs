@@ -109,6 +109,7 @@ function prefilter(rows) {
     if (negHit) return false;
 
     // S 档是 AI 公司/实验室官方号，发什么都与 AI 相关，全收。
+    if (NO_FILTER_HANDLES.has(String(r.handle || "").toLowerCase())) return true;
     if (r.tier === "S") return true;
 
     // A/B/C 档（研究员、高管、媒体、爆料号）会发大量个人动态。
@@ -122,10 +123,14 @@ function prefilter(rows) {
 }
 
 // ---------- 第二层：LLM ----------
+// 免过滤账号：爆料号发的每条都可能是独家，不按关键词/互动量筛。
+// 用户点名 @NFT_Chen（SuSu_酥酥）必须全收，且归到「爆料」类目。
+const NO_FILTER_HANDLES = new Set(["nft_chen"]);
+
 const SYS = `你是 AI 行业情报编辑，只关心 AI / 大模型 / 芯片算力 / AI 产品与融资相关的信息。
 
 输入是一批 X 推文，输出严格 JSON 数组，每条对应一条输入，字段：
-{"id":string,"ai_related":boolean,"zh":string,"summary":string,"category":"发布|融资|研究|产品|生态|观点|其他","importance":1-5,"event_key":string,"rumor":boolean}
+{"id":string,"ai_related":boolean,"zh":string,"summary":string,"category":"发布|融资|研究|产品|生态|观点|爆料|其他","importance":1-5,"event_key":string,"rumor":boolean}
 
 要求：
 - ai_related：这条内容是否真的与 AI 行业相关。个人生活分享、社交平台吐槽、非 AI 话题（体育/娱乐/天气/个人项目进度/年度总结/找朋友）、纯互动闲聊 → false。拿不准就给 false。
@@ -982,6 +987,7 @@ if (has("render-only")) {
 const range = dayRange(DAY);
 console.log(`日报日期 ${DAY}（UTC+${TZ_OFFSET}），窗口 ${range[0]} → ${range[1]}`);
 
+
 const rows = USE_LOCAL ? await loadLocal(range) : await loadRemote(range);
 console.log(`取回 ${rows.length} 条推文`);
 
@@ -1033,6 +1039,11 @@ const enriched = NO_LLM
     }))
   : await enrich(filtered);
 if (NO_LLM) console.log("（--no-llm 或未配 LLM_API_KEY：跳过模型加工）");
+
+// 爆料号强制归类，不依赖模型判断（模型对中文爆料经常归成「观点/其他」）
+for (const x of enriched) {
+  if (NO_FILTER_HANDLES.has(String(x.handle || "").toLowerCase())) x.category = "爆料";
+}
 
 // 把模型翻好的中文写回 D1 的 tweets.zh，这样 /raw 和 /live 也能看到中文，
 // 不用为同一条推文重复付费翻译。失败不影响出报。
