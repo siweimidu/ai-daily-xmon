@@ -1,4 +1,4 @@
-// Worker 入口。同一份代码部署 5 次：
+﻿// Worker 入口。同一份代码部署 5 次：
 //   ai-xmon-0..3  ROLE=discover SHARD=0..3
 //   ai-xmon-media ROLE=media
 // 5 个 cron 正好是 Cloudflare 免费版的上限。
@@ -110,7 +110,7 @@ async function runOnce(env, startedAt, overrides = {}) {
   //   01:00 UTC = 09:00 CST → 日报（必须晚于 D1 额度重置）
   //   02:00 UTC = 10:00 CST → B 站置顶评论（第一次）
   //   08:00 UTC = 16:00 CST → B 站置顶评论（第二次）
-  if (role !== "media" && Number(env.SHARD || 0) === 0 && env.GH_DISPATCH_TOKEN && env.GH_REPO) {
+  if (role !== "media" && Number(env.SHARD || 0) === 0 && env.DISPATCH !== "0" && env.GH_DISPATCH_TOKEN && env.GH_REPO) {
     const dt = new Date(startedAt * 1000);
     const h = dt.getUTCHours();
     const m = dt.getUTCMinutes();

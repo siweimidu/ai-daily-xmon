@@ -1,4 +1,4 @@
-// 部署第二个 Cloudflare 账号的 3 个分片（B/C 档账号）
+﻿// 部署第二个 Cloudflare 账号的 3 个分片（B/C 档账号）
 // 用法: node scripts/deploy-b.mjs
 import { spawnSync } from "node:child_process";
 import path from "node:path";
@@ -26,6 +26,7 @@ for (let i = 0; i < SHARDS; i++) {
     "--var", "ROLE:discover",
     "--var", "BUDGET:48",
     "--var", "COLD_START_MIN:720",
+    "--var", "DISPATCH:0",
     "--var", `RUN_TOKEN:${RUN_TOKEN}`,
     "--var", `GH_REPO:${GH_REPO}`,
     ...(GH_TOKEN ? ["--var", `GH_DISPATCH_TOKEN:${GH_TOKEN}`] : []),

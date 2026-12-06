@@ -51,13 +51,19 @@ const wrap = (title, active, body, extraCss = "") => `<!doctype html><html lang=
 ${navHtml(active)}
 ${body}</html>`;
 
-// 1) 默认主页 = 今天的日报（最新一期，直接就是完整日报页，已自带同款导航）
-const latest = files[0];
+// 1) 默认主页 = 最新一期**有事件**的日报
+//    B 站流程在没有当天日报时会建一个 0 事件的骨架，不能让它顶掉首页。
+let latest = files[0];
+for (const f of files) {
+  try {
+    const j = JSON.parse(fs.readFileSync(`report/out/${f.replace(".html", ".json")}`, "utf8"));
+    if ((j.events || []).length > 0) { latest = f; break; }
+  } catch {}
+}
 if (latest) {
   fs.copyFileSync(`report/out/${latest}`, `${OUT}/index.html`);
   console.log(`主页 = ${latest}`);
 }
-
 // 2) 三个 iframe 包装页
 const frameCss = `html,body{height:100%}iframe{width:100%;height:calc(100vh - 45px);border:0;display:block;background:#f6f7f9}`;
 const frames = [

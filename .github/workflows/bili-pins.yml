@@ -35,6 +35,23 @@ jobs:
           BILI_COOKIE: ${{ secrets.BILI_COOKIE }}
         run: node scripts/bili-run.mjs
 
+      # 先生成"当天进行中"的日报：否则今天没有日报，B 站匹配就没有复用池，
+      # 首页也一直是昨天的内容。
+      - name: 生成当天进行中的日报
+        continue-on-error: true
+        env:
+          CF_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CF_D1_DATABASE_ID: ${{ secrets.CF_D1_DATABASE_ID }}
+          CF_API_TOKEN_B: ${{ secrets.CF_API_TOKEN_B }}
+          CF_ACCOUNT_ID_B: ${{ secrets.CF_ACCOUNT_ID_B }}
+          CF_D1_DATABASE_ID_B: ${{ secrets.CF_D1_DATABASE_ID_B }}
+          LLM_POOL_JSON: ${{ secrets.LLM_POOL_JSON }}
+        run: |
+          D=$(TZ=Asia/Shanghai date +%F)
+          echo "生成 $D 的进行中日报"
+          node report/src/generate.mjs --date "$D" || echo "::warning::当天日报生成失败，继续"
+
       - name: 匹配 X 原文（先复用当天日报，再搜没有的）
         env:
           CF_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
