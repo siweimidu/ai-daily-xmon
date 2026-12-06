@@ -1,4 +1,4 @@
-// B站置顶评论 → 今日 AI 资讯清单 → 与 X 库匹配 → 生成 report/out/bili-YYYY-MM-DD.json
+﻿// B站置顶评论 → 今日 AI 资讯清单 → 与 X 库匹配 → 生成 report/out/bili-YYYY-MM-DD.json
 //
 // 输入：技能目录下的 out/latest.md（按公司分组的编号清单）
 // 输出：结构化条目，每条尽量配上 X 原文链接 / 中文译文 / 配图
@@ -7,7 +7,7 @@
 // 所以拿这句话去 X 库里找同一条新闻，补上原文。
 
 import fs from "node:fs";
-import { fetchTweetsForCompanies } from "./x-search.mjs";
+import { fetchTweetsForCompanies, COMPANY_HANDLES, AGGREGATORS } from "./x-search.mjs";
 import path from "node:path";
 
 const SKILL_OUT = process.env.SKILL_OUT || path.resolve("skills/bili-pins/out");
@@ -288,16 +288,32 @@ async function main() {
   // 实时拉来的推文只做兜底展示，不参与匹配（实测误配太多，比如"Sonnet 5.6"配到网友闲聊）。
   const matchPool = tweets.filter((t) => t._fromReport);
   console.log(`参与匹配的日报来源：${matchPool.length} 条`);
-  const tweetNorm = matchPool.map((t) => ({ t, n: norm(`${t.text} ${t.author_handle || t.handle}`) }));
+
+  // 按公司限定搜索范围：条目说"腾讯"，就只在腾讯官方号 + 泛资讯号里搜，
+  // 从根上避免"讲 NVIDIA 历史的推文"配给"英伟达开放模型权重"。
+  function handlesForCompany(company) {
+    const key = Object.keys(COMPANY_HANDLES).find((k) => String(company || "").includes(k));
+    const hs = new Set((key ? COMPANY_HANDLES[key] : []).map((h) => h.toLowerCase()));
+    for (const a of AGGREGATORS) hs.add(a.toLowerCase());
+    return hs;
+  }
+  const allTweets = tweets; // D1 + 实时拉取的全部候选
+  const normAll = allTweets.map((t) => ({ t, n: norm(`${t.text} ${t.author_handle || t.handle}`) }));
 
   const usedTweet = new Set();
   const assign = new Map();
   for (let i = 0; i < items.length; i++) {
+    // 只在"这条资讯所属公司"的账号范围内搜，避免跨公司误配
+    const allowed = handlesForCompany(items[i].company);
+    const scoped = normAll.filter((x) => {
+      const h = String(x.t.author_handle || x.t.handle).toLowerCase();
+      return allowed.has(h) || x.t._fromReport;
+    });
     const keys = [...modelKeysOf(items[i].text)].sort((a, b) => b.length - a.length);
     const itTok = tokens(items[i].text);
     for (const key of keys) {
       if (key.length < 5) continue; // 太短的型号名容易误命中
-      const cands = tweetNorm.filter((x) => !usedTweet.has(x.t.id) && x.n.includes(key));
+      const cands = scoped.filter((x) => !usedTweet.has(x.t.id) && x.n.includes(key));
       for (const hit of cands) {
         // 除了型号名，还要求至少 2 个"非型号"共同特征词，避免"都提到 MiniMax M4"就算同一条
         const tt = tokens(`${hit.t.text} ${hit.t.author_handle || hit.t.handle}`);
@@ -306,7 +322,7 @@ async function main() {
         for (const t of nonModel) if (tt.has(t)) shared++;
         if (shared < 2) continue;
         usedTweet.add(hit.t.id);
-        assign.set(i, { k: matchPool.indexOf(hit.t), s: 1, ref: hit.t });
+        assign.set(i, { k: -1, s: 1, ref: hit.t });
         break;
       }
       if (assign.has(i)) break;
