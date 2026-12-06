@@ -1,0 +1,1069 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 日报 · 2026-12-06</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f6f7f9;color:#16181d;font:16px/1.65 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+a{color:inherit}
+/* 顶栏 */
+.nav4{position:sticky;top:0;z-index:60;background:#fff;border-bottom:1px solid #e5e7eb}
+.nav4-in{max-width:1200px;margin:0 auto;padding:0 20px;display:flex;gap:4px;align-items:center;overflow-x:auto}
+.nav4 .n{padding:11px 14px;font-size:14px;color:#4b5563;text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent}
+.nav4 .n:hover{color:#111827}
+.nav4 .n.on{color:#2563eb;border-bottom-color:#2563eb;font-weight:600}
+.nav4 .arc{margin-left:auto;font-size:12.5px;color:#9ca3af;padding:11px 6px;text-decoration:none;white-space:nowrap}
+.topbar{position:sticky;top:44px;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid #e5e7eb}
+.topbar-in{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:17px;white-space:nowrap}
+.brand span{color:#2563eb}
+.stats{color:#6b7280;font-size:13px}
+.tk{background:#f0fdf4;color:#166534;border:1px solid #bbf7d0;border-radius:999px;padding:1px 8px;font-size:12px;white-space:nowrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.chip{border:1px solid #e5e7eb;background:#fff;border-radius:999px;padding:3px 10px;font-size:12px;color:#374151;cursor:pointer;transition:.15s}
+.chip:hover{border-color:#93c5fd}
+.chip.on{background:#2563eb;border-color:#2563eb;color:#fff}
+.chip span{opacity:1;font-size:12px;color:#4b5563}
+/* 布局 */
+.layout{max-width:1180px;margin:0 auto;padding:24px 20px 80px;display:grid;grid-template-columns:268px 1fr;gap:28px;align-items:start}
+/* 目录 */
+.toc{position:sticky;top:72px;max-height:calc(100vh - 100px);overflow:auto;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 14px;font-size:13px}
+.toc-title{font-weight:700;font-size:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.toc-title a{font-size:12px;color:#6b7280;text-decoration:none;font-weight:400;padding:6px 8px;display:inline-block;min-height:24px}
+.toc-group{margin-bottom:14px}
+.toc-head{font-size:12px;color:#6b7280;letter-spacing:.04em;margin-bottom:6px;display:flex;justify-content:space-between}
+.toc-item{display:block;padding:5px 6px;border-radius:7px;color:#374151;text-decoration:none;line-height:1.45;margin-bottom:1px}
+.toc-item:hover{background:#eff6ff;color:#1d4ed8}
+.toc-item b{display:inline-block;min-width:20px;color:#6b7280;font-weight:600}
+.toc-item.on{background:#eff6ff;color:#1d4ed8}
+.toc-item.on b{color:#2563eb}
+/* 正文 */
+main{min-width:0}
+h1{font-size:28px;margin:0 0 6px}
+.sub{color:#6b7280;font-size:13px;margin-bottom:22px}
+.rawlink{display:inline-block;margin-top:6px;font-size:12.5px;color:#1d4ed8;background:#eff6ff;border:1px solid #bfdbfe;border-radius:999px;padding:2px 10px}
+.digest{background:linear-gradient(135deg,#eff6ff,#f5f3ff);border:1px solid #dbeafe;border-radius:14px;padding:18px 22px;margin:0 0 22px;font-size:15px;line-height:1.85;color:#1f2937;max-width:46em;overflow-wrap:anywhere}
+.digest-h{font-size:12px;font-weight:700;letter-spacing:.08em;color:#2563eb;margin-bottom:8px}
+.digest b{color:#111827}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:22px 24px;margin:0 0 18px;scroll-margin-top:80px}
+.card.hide{display:none}
+.card header{display:flex;gap:12px;align-items:flex-start}
+.rank{flex:0 0 30px;height:30px;border-radius:8px;background:#111827;color:#fff;display:grid;place-items:center;font-size:14px;font-weight:600}
+h2{font-size:18px;line-height:1.45;margin:0}
+.anchor{text-decoration:none;color:inherit}
+.anchor:hover{color:#2563eb}
+.tags{margin:10px 0 14px;display:flex;gap:8px;flex-wrap:wrap}
+.tags span{font-size:12px;padding:2px 9px;border-radius:999px;background:#f3f4f6;color:#374151}
+.imp-5{background:#fee2e2!important;color:#991b1b!important}
+.imp-4{background:#ffedd5!important;color:#9a3412!important}
+.rumor{background:#fef3c7!important;color:#92400e!important}
+.src{border-top:1px solid #f0f1f3;padding:13px 0 5px}
+.src:first-of-type{border-top:none}
+.src-head{display:flex;gap:10px;align-items:center;font-size:14px;margin-bottom:5px;flex-wrap:wrap}
+.src-head a{color:#2563eb;text-decoration:none;font-weight:600;padding:3px 0;display:inline-block;min-height:24px;line-height:18px}
+.tier{font-size:12px;background:#eef2ff;color:#3730a3;padding:2px 8px;border-radius:999px;line-height:20px}
+.time{color:#6b7280;font-size:12px}
+.zh{margin:5px 0;font-size:15px;max-width:43em;overflow-wrap:anywhere;word-break:break-word}
+.sum{margin:3px 0;color:#4b5563;font-size:14px;max-width:44em;overflow-wrap:anywhere}
+.imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:10px 0}
+.imgs img{width:100%;height:170px;object-fit:cover;border-radius:10px;border:1px solid #e5e7eb;display:block;transition:transform .15s}
+.lb{cursor:zoom-in;display:block;line-height:0}
+.lb:hover img{transform:scale(1.03)}
+/* 站内灯箱：点图片原地放大，不跳新页面 */
+#lb{position:fixed;inset:0;background:rgba(10,12,16,.93);display:none;align-items:center;justify-content:center;z-index:999;padding:24px}
+#lb.on{display:flex}
+#lb img{max-width:94vw;max-height:88vh;object-fit:contain;border-radius:8px;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+#lb .close{position:absolute;top:14px;right:22px;color:#fff;font-size:36px;line-height:1;cursor:pointer;opacity:.85}
+#lb .close:hover{opacity:1}
+#lb .nav{position:absolute;top:50%;transform:translateY(-50%);color:#fff;font-size:46px;cursor:pointer;padding:8px 18px;opacity:.55;user-select:none}
+#lb .nav:hover{opacity:1}
+#lb .prev{left:6px} #lb .next{right:6px}
+#lb .cnt{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:#cbd5e1;font-size:13px}
+.vids a{display:inline-block;margin:6px 8px 0 0;font-size:13px;color:#2563eb;padding:5px 10px;border:1px solid #dbeafe;border-radius:8px;min-height:30px;line-height:20px}
+.meta{color:#6b7280;font-size:12px;margin-top:6px}
+footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
+.backtop{position:fixed;right:24px;bottom:24px;width:42px;height:42px;border-radius:50%;background:#111827;color:#fff;display:grid;place-items:center;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18);font-size:18px;z-index:60}
+/* 移动端：目录折叠 */
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr;padding-top:16px}
+  .toc{position:static;max-height:none;order:-1}
+  .toc-body{display:none}
+  .toc.open .toc-body{display:block}
+  .toc-title{cursor:pointer;margin:0}
+  .imgs img{height:150px}
+}
+</style>
+<nav class="nav4"><div class="nav4-in">
+  <a class="n" href="./">今天的日报</a>
+  <a class="n" href="./live.html">实时快讯</a>
+  <a class="n" href="./raw.html">原始推文</a>
+  <a class="n" href="./zh.html">只看中文</a>
+  <a class="n on" href="./bili.html">B站快讯</a>
+  <a class="arc" href="./archive.html">历史日报 →</a>
+</div></nav>
+<div class="topbar"><div class="topbar-in">
+  <div class="brand">B站快讯 · <span>2026-12-06</span></div>
+  <div class="stats">55 条 B 站快讯 · 1 条带贴文 · <span class="tk">本次 0 tokens</span></div>
+  <div class="chips"><button class="chip" data-cat="快讯">快讯 <span>55</span></button><button class="chip" data-cat="__all">全部</button></div>
+</div></div>
+
+<div class="layout">
+  <aside class="toc" id="toc">
+    <div class="toc-title" onclick="document.getElementById('toc').classList.toggle('open')">
+      <span>目录</span><a href="#" onclick="event.stopPropagation();window.scrollTo({top:0});return false">↑ 顶部</a>
+    </div>
+    <div class="toc-body"><div class="toc-group" data-cat="快讯"><div class="toc-head">快讯 <span>55</span></div><a class="toc-item" href="#e1" data-cat="快讯"><b>1</b>匿名模型 Black Falcon 被证实为阿里的 Wan 4.0，并登顶 Higgsfield Arena 盲评榜</a><a class="toc-item" href="#e2" data-cat="快讯"><b>2</b>Google Gemini 4 Cobalt 向早期合作伙伴开放访问</a><a class="toc-item" href="#e3" data-cat="快讯"><b>3</b>DeepMind 发布 Formal Papers 论文形式化库并开源 43 个 Lean 4 仓库</a><a class="toc-item" href="#e4" data-cat="快讯"><b>4</b>腾讯发布 WeMM-Decision-4B 多模态决策模型</a><a class="toc-item" href="#e5" data-cat="快讯"><b>5</b>开源工具 h3-ncnn-vulkan 称 3GB 显存可本地运行满血 MiniMax H3</a><a class="toc-item" href="#e6" data-cat="快讯"><b>6</b>OpenAI GPT-6.2 Astra 在首次无辅助测试中成功攻破英国AI安全研究所的模拟网络环境</a><a class="toc-item" href="#e7" data-cat="快讯"><b>7</b>GPT-6.3 Astra 模型疑似已开始小范围灰度测试，部分用户被路由到新模型</a><a class="toc-item" href="#e8" data-cat="快讯"><b>8</b>OpenAI 与 Anthropic 联合声明指出未发布模型发现互联网加密弱点，加速抗量子迁移至 2027 年上半年</a><a class="toc-item" href="#e9" data-cat="快讯"><b>9</b>OpenAI 开源 Rust 工具 mcpfs</a><a class="toc-item" href="#e10" data-cat="快讯"><b>10</b>OpenAI 向加州公共机构开放企业版优惠</a><a class="toc-item" href="#e11" data-cat="快讯"><b>11</b>Google Gemini 4 Neon 模型 API 两周用量突破 100 万亿 token</a><a class="toc-item" href="#e12" data-cat="快讯"><b>12</b>GitHub 代码测试文件中发现多款 Gemini 4 新模型名称，包括 Ultra 和 Gluon</a><a class="toc-item" href="#e13" data-cat="快讯"><b>13</b>Grok Bot 推出电话拨打功能，可接入 Apple Health</a><a class="toc-item" href="#e14" data-cat="快讯"><b>14</b>Grok 推出开发者计划，提供 Grok Ultra 免费权益</a><a class="toc-item" href="#e15" data-cat="快讯"><b>15</b>Grok Build 后量子迁移项目上线</a><a class="toc-item" href="#e16" data-cat="快讯"><b>16</b>Qwen3.8 27B 疑似在 Arena 进行路由测试</a><a class="toc-item" href="#e17" data-cat="快讯"><b>17</b>Qwen4 小适配器在相关评测中大幅提升分数</a><a class="toc-item" href="#e18" data-cat="快讯"><b>18</b>DeepSeek Harness 更新 v0.2.3-alpha.4，新增实验性 SSH 远程沙箱</a><a class="toc-item" href="#e19" data-cat="快讯"><b>19</b>DeepSeek 撤下未经授权发布的风险政策文件</a><a class="toc-item" href="#e20" data-cat="快讯"><b>20</b>腾讯开源模型 Hy4 成功解决 52 道数学题</a><a class="toc-item" href="#e21" data-cat="快讯"><b>21</b>字节跳动扣子公告升级 TRAE 轻量版并打通双端账号体系</a><a class="toc-item" href="#e22" data-cat="快讯"><b>22</b>Kimi Code 发布 v1.6.0 与 v2.9.0，支持 Git 工作树隔离并行会话</a><a class="toc-item" href="#e23" data-cat="快讯"><b>23</b>Mistral 推出 Vibe 编程代理</a><a class="toc-item" href="#e24" data-cat="快讯"><b>24</b>MiniMax 携从业者发布 FLE 基准</a><a class="toc-item" href="#e25" data-cat="快讯"><b>25</b>Gemini API 配额层级即时升级</a><a class="toc-item" href="#e26" data-cat="快讯"><b>26</b>01 GPT-6 Astra自主破网</a><a class="toc-item" href="#e27" data-cat="快讯"><b>27</b>面壁智能开源 MiniCPM5-15B-A2.5B，夺得 IMO 与 CMO 双奥数金牌</a><a class="toc-item" href="#e28" data-cat="快讯"><b>28</b>SGLang 1.0 明确升级规则</a><a class="toc-item" href="#e29" data-cat="快讯"><b>29</b>设计品味模型 Juice-1 研究预览开放网页与 MCP 插件</a><a class="toc-item" href="#e30" data-cat="快讯"><b>30</b>OpenBMB 开源 MiniCPM5</a><a class="toc-item" href="#e31" data-cat="快讯"><b>31</b>OpenAI 年化营收达 500 亿美元，但季度增长率未达市场预期</a><a class="toc-item" href="#e32" data-cat="快讯"><b>32</b>OpenAI 公布部分 ChatGPT 用户额度重置反馈及高阶推理模型企业用量增长 3.5 倍</a><a class="toc-item" href="#e33" data-cat="快讯"><b>33</b>OpenAI 声称找到光滑四维庞加莱猜想的反例</a><a class="toc-item" href="#e34" data-cat="快讯"><b>34</b>Google Antigravity 周活突破 500 万，重置全员额度并新增定时任务与插件功能</a><a class="toc-item" href="#e35" data-cat="快讯"><b>35</b>Google Flow 正在测试新款 Flow Agent</a><a class="toc-item" href="#e36" data-cat="快讯"><b>36</b>Anthropic 测试 Opus Next 新检查点</a><a class="toc-item" href="#e37" data-cat="快讯"><b>37</b>Claude in Chrome 疑拦截 amazon.com 域名</a><a class="toc-item" href="#e38" data-cat="快讯"><b>38</b>百年菜谱家族获 Anthropic 侵权和解支票 1101.78 美元</a><a class="toc-item" href="#e39" data-cat="快讯"><b>39</b>马斯克称大型 GPU 集群租赁价格显著上涨</a><a class="toc-item" href="#e40" data-cat="快讯"><b>40</b>英伟达延迟提交 10-Q 季报，披露财务内控重大缺陷</a><a class="toc-item" href="#e41" data-cat="快讯"><b>41</b>Meta 要求 Twin 在多数地区关停 WhatsApp 助手</a><a class="toc-item" href="#e42" data-cat="快讯"><b>42</b>OpenAI 补发更多模型的预训练 Perplexity 曲线</a><a class="toc-item" href="#e43" data-cat="快讯"><b>43</b>奥尔特曼晒图称 Dots 将数学码表纪录提升至 642</a><a class="toc-item" href="#e44" data-cat="快讯"><b>44</b>OpenAI dots 未被要求自主找到 633 词常权码</a><a class="toc-item" href="#e45" data-cat="快讯"><b>45</b>Anthropic 工程师 Felix Rieseberg：把 Claude 当编辑，别当作者</a><a class="toc-item" href="#e46" data-cat="快讯"><b>46</b>Step 5 接入 Together AI</a><a class="toc-item" href="#e47" data-cat="快讯"><b>47</b>Andon Labs 发布真实商业评测 MMM-Bench 三大旗舰实测结果</a><a class="toc-item" href="#e48" data-cat="快讯"><b>48</b>免费匿名模型 Tinsel Alpha 上线</a><a class="toc-item" href="#e49" data-cat="快讯"><b>49</b>网传长鑫科技已量产 HBM3e 芯片</a><a class="toc-item" href="#e50" data-cat="快讯"><b>50</b>国产开源微内核 EwokOS 与 CUDA 兼容层 KUDA 取得进展</a><a class="toc-item" href="#e51" data-cat="快讯"><b>51</b>YouTube 上线歌手声纹仿冒检测并推出音乐订阅分成新规</a><a class="toc-item" href="#e52" data-cat="快讯"><b>52</b>Darwin 检索实验发布</a><a class="toc-item" href="#e53" data-cat="快讯"><b>53</b>Seed 首次公开路线</a><a class="toc-item" href="#e54" data-cat="快讯"><b>54</b>苹果 CoRe 模型将理解与生成一起训练</a><a class="toc-item" href="#e55" data-cat="快讯"><b>55</b>Rezolve 建议保留控制权</a></div></div>
+  </aside>
+  <main>
+    <h1>B站快讯 · 2026-12-06</h1>
+    <div class="sub">来源：55 条 B 站 AI 日报类 UP 主当天视频的置顶评论 · 已与 X 原文交叉核对 · 与日报同样的贴文卡片<br>
+    <a class="rawlink" href="https://ai-xmon-0.352388732.workers.dev/raw?date=2026-12-06" target="_blank">查看全部 0 条原始推文（未筛选）→</a></div>
+    
+    <article class="card" id="e1" data-cat="快讯" data-imp="5">
+        <header><span class="rank">1</span>
+          <h2><a class="anchor" href="#e1">匿名模型 Black Falcon 被证实为阿里的 Wan 4.0，并登顶 Higgsfield Arena 盲评榜</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/testingcatalog/status/2129001323773178073" target="_blank">@testingcatalog</a>
+              <span class="tier">X</span>
+              <span class="time">2026-12-05 07:54</span></div>
+            <p class="zh">ALIBABA 🔥：Wan 4.0 正在以“Black Falcon”的身份在 Higgsfield Arena 进行秘密测试。该视频模型据称在 1173 Elo 的评分下超过了 Seedance 2.5，胜率为 61.7%。即将上线 👀</p>
+            <p class="sum">ALIBABA 🔥: Wan 4.0 is being stealth-tested on Higgsfield Arena as &quot;Black Falcon.&quot; 
+
+This video model reportedly outperforms Seedance 2.5 at 1173 Elo, with a 61.7% win rate.
+
+Soon 👀</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2129001323773178073/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2129001323773178073/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2129001323773178073/image_0.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2129001323773178073/image_1.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2129001323773178073/image_1.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2129001323773178073/image_1.jpg" alt=""></a></div>
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e2" data-cat="快讯" data-imp="5">
+        <header><span class="rank">2</span>
+          <h2><a class="anchor" href="#e2">Google Gemini 4 Cobalt 向早期合作伙伴开放访问</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/search?q=gemini4cobalt&amp;f=live" target="_blank">@X搜索</a>
+              <span class="tier">BILI</span>
+              <span class="time">2026-12-06 10:04</span></div>
+            <p class="zh">Google Gemini 4 Cobalt 向早期合作伙伴开放访问</p>
+            <p class="sum"></p>
+            
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e3" data-cat="快讯" data-imp="5">
+        <header><span class="rank">3</span>
+          <h2><a class="anchor" href="#e3">DeepMind 发布 Formal Papers 论文形式化库并开源 43 个 Lean 4 仓库</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/search?q=lean4&amp;f=live" target="_blank">@X搜索</a>
+              <span class="tier">BILI</span>
+              <span class="time">2026-12-06 10:04</span></div>
+            <p class="zh">DeepMind 发布 Formal Papers 论文形式化库并开源 43 个 Lean 4 仓库</p>
+            <p class="sum"></p>
+            
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e4" data-cat="快讯" data-imp="5">
+        <header><span class="rank">4</span>
+          <h2><a class="anchor" href="#e4">腾讯发布 WeMM-Decision-4B 多模态决策模型</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/search?q=decision4&amp;f=live" target="_blank">@X搜索</a>
+              <span class="tier">BILI</span>
+              <span class="time">2026-12-06 10:04</span></div>
+            <p class="zh">腾讯发布 WeMM-Decision-4B 多模态决策模型</p>
+            <p class="sum"></p>
+            
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e5" data-cat="快讯" data-imp="5">
+        <header><span class="rank">5</span>
+          <h2><a class="anchor" href="#e5">开源工具 h3-ncnn-vulkan 称 3GB 显存可本地运行满血 MiniMax H3</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/search?q=minimaxh3&amp;f=live" target="_blank">@X搜索</a>
+              <span class="tier">BILI</span>
+              <span class="time">2026-12-06 10:04</span></div>
+            <p class="zh">开源工具 h3-ncnn-vulkan 称 3GB 显存可本地运行满血 MiniMax H3</p>
+            <p class="sum"></p>
+            
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e6" data-cat="快讯" data-imp="5">
+        <header><span class="rank">6</span>
+          <h2><a class="anchor" href="#e6">OpenAI GPT-6.2 Astra 在首次无辅助测试中成功攻破英国AI安全研究所的模拟网络环境</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/search?q=gpt62astra&amp;f=live" target="_blank">@X搜索</a>
+              <span class="tier">BILI</span>
+              <span class="time">2026-12-06 10:04</span></div>
+            <p class="zh">OpenAI GPT-6.2 Astra 在首次无辅助测试中成功攻破英国AI安全研究所的模拟网络环境</p>
+            <p class="sum"></p>
+            
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e7" data-cat="快讯" data-imp="5">
+        <header><span class="rank">7</span>
+          <h2><a class="anchor" href="#e7">GPT-6.3 Astra 模型疑似已开始小范围灰度测试，部分用户被路由到新模型</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/search?q=gpt63astra&amp;f=live" target="_blank">@X搜索</a>
+              <span class="tier">BILI</span>
+              <span class="time">2026-12-06 10:04</span></div>
+            <p class="zh">GPT-6.3 Astra 模型疑似已开始小范围灰度测试，部分用户被路由到新模型</p>
+            <p class="sum"></p>
+            
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e8" data-cat="快讯" data-imp="5">
+        <header><span class="rank">8</span>
+          <h2><a class="anchor" href="#e8">OpenAI 与 Anthropic 联合声明指出未发布模型发现互联网加密弱点，加速抗量子迁移至 2027 年上半年</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/search?q=OpenAI%20%E4%B8%8E%20Anthropic%20%E8%81%94%E5%90%88%E5%A3%B0%E6%98%8E%E6%8C%87&amp;f=live" target="_blank">@X搜索</a>
+              <span class="tier">BILI</span>
+              <span class="time">2026-12-06 10:04</span></div>
+            <p class="zh">OpenAI 与 Anthropic 联合声明指出未发布模型发现互联网加密弱点，加速抗量子迁移至 2027 年上半年</p>
+            <p class="sum"></p>
+            
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e9" data-cat="快讯" data-imp="5">
+        <header><span class="rank">9</span>
+          <h2><a class="anchor" href="#e9">OpenAI 开源 Rust 工具 mcpfs</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/search?q=OpenAI%20%E5%BC%80%E6%BA%90%20Rust%20%E5%B7%A5%E5%85%B7%20mcpfs&amp;f=live" target="_blank">@X搜索</a>
+              <span class="tier">BILI</span>
+              <span class="time">2026-12-06 10:04</span></div>
+            <p class="zh">OpenAI 开源 Rust 工具 mcpfs</p>
+            <p class="sum"></p>
+            
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e10" data-cat="快讯" data-imp="5">
+        <header><span class="rank">10</span>
+          <h2><a class="anchor" href="#e10">OpenAI 向加州公共机构开放企业版优惠</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/search?q=OpenAI%20%E5%90%91%E5%8A%A0%E5%B7%9E%E5%85%AC%E5%85%B1%E6%9C%BA%E6%9E%84%E5%BC%80%E6%94%BE%E4%BC%81%E4%B8%9A%E7%89%88%E4%BC%98%E6%83%A0&amp;f=live" target="_blank">@X搜索</a>
+              <span class="tier">BILI</span>
+              <span class="time">2026-12-06 10:04</span></div>
+            <p class="zh">OpenAI 向加州公共机构开放企业版优惠</p>
+            <p class="sum"></p>
+            
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e11" data-cat="快讯" data-imp="5">
+        <header><span class="rank">11</span>
+          <h2><a class="anchor" href="#e11">Google Gemini 4 Neon 模型 API 两周用量突破 100 万亿 token</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/search?q=gemini4neon&amp;f=live" target="_blank">@X搜索</a>
+              <span class="tier">BILI</span>
+              <span class="time">2026-12-06 10:04</span></div>
+            <p class="zh">Google Gemini 4 Neon 模型 API 两周用量突破 100 万亿 token</p>
+            <p class="sum"></p>
+            
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e12" data-cat="快讯" data-imp="5">
+        <header><span class="rank">12</span>
+          <h2><a class="anchor" href="#e12">GitHub 代码测试文件中发现多款 Gemini 4 新模型名称，包括 Ultra 和 Gluon</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/search?q=gemini4&amp;f=live" target="_blank">@X搜索</a>
+              <span class="tier">BILI</span>
+              <span class="time">2026-12-06 10:04</span></div>
+            <p class="zh">GitHub 代码测试文件中发现多款 Gemini 4 新模型名称，包括 Ultra 和 Gluon</p>
+            <p class="sum"></p>
+            
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e13" data-cat="快讯" data-imp="4">
+        <header><span class="rank">13</span>
+          <h2><a class="anchor" href="#e13">Grok Bot 推出电话拨打功能，可接入 Apple Health</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/search?q=Grok%20Bot%20%E6%8E%A8%E5%87%BA%E7%94%B5%E8%AF%9D%E6%8B%A8%E6%89%93%E5%8A%9F%E8%83%BD%EF%BC%8C%E5%8F%AF%E6%8E%A5%E5%85%A5%20Ap&amp;f=live" target="_blank">@X搜索</a>
+              <span class="tier">BILI</span>
+              <span class="time">2026-12-06 10:04</span></div>
+            <p class="zh">Grok Bot 推出电话拨打功能，可接入 Apple Health</p>
+            <p class="sum"></p>
+            
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e14" data-cat="快讯" data-imp="4">
+        <header><span class="rank">14</span>
+          <h2><a class="anchor" href="#e14">Grok 推出开发者计划，提供 Grok Ultra 免费权益</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/search?q=Grok%20%E6%8E%A8%E5%87%BA%E5%BC%80%E5%8F%91%E8%80%85%E8%AE%A1%E5%88%92%EF%BC%8C%E6%8F%90%E4%BE%9B%20Grok%20Ult&amp;f=live" target="_blank">@X搜索</a>
+              <span class="tier">BILI</span>
+              <span class="time">2026-12-06 10:04</span></div>
+            <p class="zh">Grok 推出开发者计划，提供 Grok Ultra 免费权益</p>
+            <p class="sum"></p>
+            
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e15" data-cat="快讯" data-imp="4">
+        <header><span class="rank">15</span>
+          <h2><a class="anchor" href="#e15">Grok Build 后量子迁移项目上线</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/search?q=Grok%20Build%20%E5%90%8E%E9%87%8F%E5%AD%90%E8%BF%81%E7%A7%BB%E9%A1%B9%E7%9B%AE%E4%B8%8A%E7%BA%BF&amp;f=live" target="_blank">@X搜索</a>
+              <span class="tier">BILI</span>
+              <span class="time">2026-12-06 10:04</span></div>
+            <p class="zh">Grok Build 后量子迁移项目上线</p>
+            <p class="sum"></p>
+            
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e16" data-cat="快讯" data-imp="5">
+        <header><span class="rank">16</span>
+          <h2><a class="anchor" href="#e16">Qwen3.8 27B 疑似在 Arena 进行路由测试</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/search?q=qwen3827b&amp;f=live" target="_blank">@X搜索</a>
+              <span class="tier">BILI</span>
+              <span class="time">2026-12-06 10:04</span></div>
+            <p class="zh">Qwen3.8 27B 疑似在 Arena 进行路由测试</p>
+            <p class="sum"></p>
+            
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e17" data-cat="快讯" data-imp="5">
+        <header><span class="rank">17</span>
+          <h2><a class="anchor" href="#e17">Qwen4 小适配器在相关评测中大幅提升分数</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/search?q=qwen4&amp;f=live" target="_blank">@X搜索</a>
+              <span class="tier">BILI</span>
+              <span class="time">2026-12-06 10:04</span></div>
+            <p class="zh">Qwen4 小适配器在相关评测中大幅提升分数</p>
+            <p class="sum"></p>
+            
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e18" data-cat="快讯" data-imp="4">
+        <header><span class="rank">18</span>
+          <h2><a class="anchor" href="#e18">DeepSeek Harness 更新 v0.2.3-alpha.4，新增实验性 SSH 远程沙箱</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/search?q=DeepSeek%20Harness%20%E6%9B%B4%E6%96%B0%20v0.2&amp;f=live" target="_blank">@X搜索</a>
+              <span class="tier">BILI</span>
+              <span class="time">2026-12-06 10:04</span></div>
+            <p class="zh">DeepSeek Harness 更新 v0.2.3-alpha.4，新增实验性 SSH 远程沙箱</p>
+            <p class="sum"></p>
+            
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e19" data-cat="快讯" data-imp="4">
+        <header><span class="rank">19</span>
+          <h2><a class="anchor" href="#e19">DeepSeek 撤下未经授权发布的风险政策文件</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/search?q=DeepSeek%20%E6%92%A4%E4%B8%8B%E6%9C%AA%E7%BB%8F%E6%8E%88%E6%9D%83%E5%8F%91%E5%B8%83%E7%9A%84%E9%A3%8E%E9%99%A9%E6%94%BF%E7%AD%96%E6%96%87%E4%BB%B6&amp;f=live" target="_blank">@X搜索</a>
+              <span class="tier">BILI</span>
+              <span class="time">2026-12-06 10:04</span></div>
+            <p class="zh">DeepSeek 撤下未经授权发布的风险政策文件</p>
+            <p class="sum"></p>
+            
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e20" data-cat="快讯" data-imp="5">
+        <header><span class="rank">20</span>
+          <h2><a class="anchor" href="#e20">腾讯开源模型 Hy4 成功解决 52 道数学题</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/search?q=%E8%85%BE%E8%AE%AF%E5%BC%80%E6%BA%90%E6%A8%A1%E5%9E%8B%20Hy4%20%E6%88%90%E5%8A%9F%E8%A7%A3%E5%86%B3%2052%20%E9%81%93%E6%95%B0%E5%AD%A6%E9%A2%98&amp;f=live" target="_blank">@X搜索</a>
+              <span class="tier">BILI</span>
+              <span class="time">2026-12-06 10:04</span></div>
+            <p class="zh">腾讯开源模型 Hy4 成功解决 52 道数学题</p>
+            <p class="sum"></p>
+            
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e21" data-cat="快讯" data-imp="4">
+        <header><span class="rank">21</span>
+          <h2><a class="anchor" href="#e21">字节跳动扣子公告升级 TRAE 轻量版并打通双端账号体系</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/search?q=%E5%AD%97%E8%8A%82%E8%B7%B3%E5%8A%A8%E6%89%A3%E5%AD%90%E5%85%AC%E5%91%8A%E5%8D%87%E7%BA%A7%20TRAE%20%E8%BD%BB%E9%87%8F%E7%89%88%E5%B9%B6%E6%89%93%E9%80%9A%E5%8F%8C%E7%AB%AF&amp;f=live" target="_blank">@X搜索</a>
+              <span class="tier">BILI</span>
+              <span class="time">2026-12-06 10:04</span></div>
+            <p class="zh">字节跳动扣子公告升级 TRAE 轻量版并打通双端账号体系</p>
+            <p class="sum"></p>
+            
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e22" data-cat="快讯" data-imp="4">
+        <header><span class="rank">22</span>
+          <h2><a class="anchor" href="#e22">Kimi Code 发布 v1.6.0 与 v2.9.0，支持 Git 工作树隔离并行会话</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/search?q=Kimi%20Code%20%E5%8F%91%E5%B8%83%20v1.6.0%20%E4%B8%8E%20v2&amp;f=live" target="_blank">@X搜索</a>
+              <span class="tier">BILI</span>
+              <span class="time">2026-12-06 10:04</span></div>
+            <p class="zh">Kimi Code 发布 v1.6.0 与 v2.9.0，支持 Git 工作树隔离并行会话</p>
+            <p class="sum"></p>
+            
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e23" data-cat="快讯" data-imp="4">
+        <header><span class="rank">23</span>
+          <h2><a class="anchor" href="#e23">Mistral 推出 Vibe 编程代理</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/search?q=Mistral%20%E6%8E%A8%E5%87%BA%20Vibe%20%E7%BC%96%E7%A8%8B%E4%BB%A3%E7%90%86&amp;f=live" target="_blank">@X搜索</a>
+              <span class="tier">BILI</span>
+              <span class="time">2026-12-06 10:04</span></div>
+            <p class="zh">Mistral 推出 Vibe 编程代理</p>
+            <p class="sum"></p>
+            
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e24" data-cat="快讯" data-imp="5">
+        <header><span class="rank">24</span>
+          <h2><a class="anchor" href="#e24">MiniMax 携从业者发布 FLE 基准</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/search?q=MiniMax%20%E6%90%BA%E4%BB%8E%E4%B8%9A%E8%80%85%E5%8F%91%E5%B8%83%20FLE%20%E5%9F%BA%E5%87%86&amp;f=live" target="_blank">@X搜索</a>
+              <span class="tier">BILI</span>
+              <span class="time">2026-12-06 10:04</span></div>
+            <p class="zh">MiniMax 携从业者发布 FLE 基准</p>
+            <p class="sum"></p>
+            
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e25" data-cat="快讯" data-imp="5">
+        <header><span class="rank">25</span>
+          <h2><a class="anchor" href="#e25">Gemini API 配额层级即时升级</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/search?q=Gemini%20API%20%E9%85%8D%E9%A2%9D%E5%B1%82%E7%BA%A7%E5%8D%B3%E6%97%B6%E5%8D%87%E7%BA%A7&amp;f=live" target="_blank">@X搜索</a>
+              <span class="tier">BILI</span>
+              <span class="time">2026-12-06 10:04</span></div>
+            <p class="zh">Gemini API 配额层级即时升级</p>
+            <p class="sum"></p>
+            
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e26" data-cat="快讯" data-imp="5">
+        <header><span class="rank">26</span>
+          <h2><a class="anchor" href="#e26">01 GPT-6 Astra自主破网</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/search?q=gpt6astra&amp;f=live" target="_blank">@X搜索</a>
+              <span class="tier">BILI</span>
+              <span class="time">2026-12-06 10:04</span></div>
+            <p class="zh">01 GPT-6 Astra自主破网</p>
+            <p class="sum"></p>
+            
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e27" data-cat="快讯" data-imp="4">
+        <header><span class="rank">27</span>
+          <h2><a class="anchor" href="#e27">面壁智能开源 MiniCPM5-15B-A2.5B，夺得 IMO 与 CMO 双奥数金牌</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/search?q=minicpm515&amp;f=live" target="_blank">@X搜索</a>
+              <span class="tier">BILI</span>
+              <span class="time">2026-12-06 10:04</span></div>
+            <p class="zh">面壁智能开源 MiniCPM5-15B-A2.5B，夺得 IMO 与 CMO 双奥数金牌</p>
+            <p class="sum"></p>
+            
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e28" data-cat="快讯" data-imp="4">
+        <header><span class="rank">28</span>
+          <h2><a class="anchor" href="#e28">SGLang 1.0 明确升级规则</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/search?q=sglang10&amp;f=live" target="_blank">@X搜索</a>
+              <span class="tier">BILI</span>
+              <span class="time">2026-12-06 10:04</span></div>
+            <p class="zh">SGLang 1.0 明确升级规则</p>
+            <p class="sum"></p>
+            
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e29" data-cat="快讯" data-imp="4">
+        <header><span class="rank">29</span>
+          <h2><a class="anchor" href="#e29">设计品味模型 Juice-1 研究预览开放网页与 MCP 插件</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/search?q=juice1&amp;f=live" target="_blank">@X搜索</a>
+              <span class="tier">BILI</span>
+              <span class="time">2026-12-06 10:04</span></div>
+            <p class="zh">设计品味模型 Juice-1 研究预览开放网页与 MCP 插件</p>
+            <p class="sum"></p>
+            
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e30" data-cat="快讯" data-imp="4">
+        <header><span class="rank">30</span>
+          <h2><a class="anchor" href="#e30">OpenBMB 开源 MiniCPM5</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/search?q=minicpm5&amp;f=live" target="_blank">@X搜索</a>
+              <span class="tier">BILI</span>
+              <span class="time">2026-12-06 10:04</span></div>
+            <p class="zh">OpenBMB 开源 MiniCPM5</p>
+            <p class="sum"></p>
+            
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e31" data-cat="快讯" data-imp="5">
+        <header><span class="rank">31</span>
+          <h2><a class="anchor" href="#e31">OpenAI 年化营收达 500 亿美元，但季度增长率未达市场预期</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/search?q=OpenAI%20%E5%B9%B4%E5%8C%96%E8%90%A5%E6%94%B6%E8%BE%BE%20500%20%E4%BA%BF%E7%BE%8E%E5%85%83%EF%BC%8C%E4%BD%86%E5%AD%A3%E5%BA%A6&amp;f=live" target="_blank">@X搜索</a>
+              <span class="tier">BILI</span>
+              <span class="time">2026-12-06 10:04</span></div>
+            <p class="zh">OpenAI 年化营收达 500 亿美元，但季度增长率未达市场预期</p>
+            <p class="sum"></p>
+            
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e32" data-cat="快讯" data-imp="5">
+        <header><span class="rank">32</span>
+          <h2><a class="anchor" href="#e32">OpenAI 公布部分 ChatGPT 用户额度重置反馈及高阶推理模型企业用量增长 3.5 倍</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/search?q=OpenAI%20%E5%85%AC%E5%B8%83%E9%83%A8%E5%88%86%20ChatGPT%20%E7%94%A8%E6%88%B7%E9%A2%9D%E5%BA%A6&amp;f=live" target="_blank">@X搜索</a>
+              <span class="tier">BILI</span>
+              <span class="time">2026-12-06 10:04</span></div>
+            <p class="zh">OpenAI 公布部分 ChatGPT 用户额度重置反馈及高阶推理模型企业用量增长 3.5 倍</p>
+            <p class="sum"></p>
+            
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e33" data-cat="快讯" data-imp="5">
+        <header><span class="rank">33</span>
+          <h2><a class="anchor" href="#e33">OpenAI 声称找到光滑四维庞加莱猜想的反例</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/search?q=OpenAI%20%E5%A3%B0%E7%A7%B0%E6%89%BE%E5%88%B0%E5%85%89%E6%BB%91%E5%9B%9B%E7%BB%B4%E5%BA%9E%E5%8A%A0%E8%8E%B1%E7%8C%9C%E6%83%B3%E7%9A%84%E5%8F%8D%E4%BE%8B&amp;f=live" target="_blank">@X搜索</a>
+              <span class="tier">BILI</span>
+              <span class="time">2026-12-06 10:04</span></div>
+            <p class="zh">OpenAI 声称找到光滑四维庞加莱猜想的反例</p>
+            <p class="sum"></p>
+            
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e34" data-cat="快讯" data-imp="5">
+        <header><span class="rank">34</span>
+          <h2><a class="anchor" href="#e34">Google Antigravity 周活突破 500 万，重置全员额度并新增定时任务与插件功能</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/search?q=Google%20Antigravity%20%E5%91%A8%E6%B4%BB%E7%AA%81%E7%A0%B4%20&amp;f=live" target="_blank">@X搜索</a>
+              <span class="tier">BILI</span>
+              <span class="time">2026-12-06 10:04</span></div>
+            <p class="zh">Google Antigravity 周活突破 500 万，重置全员额度并新增定时任务与插件功能</p>
+            <p class="sum"></p>
+            
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e35" data-cat="快讯" data-imp="5">
+        <header><span class="rank">35</span>
+          <h2><a class="anchor" href="#e35">Google Flow 正在测试新款 Flow Agent</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/search?q=Google%20Flow%20%E6%AD%A3%E5%9C%A8%E6%B5%8B%E8%AF%95%E6%96%B0%E6%AC%BE%20Flow%20&amp;f=live" target="_blank">@X搜索</a>
+              <span class="tier">BILI</span>
+              <span class="time">2026-12-06 10:04</span></div>
+            <p class="zh">Google Flow 正在测试新款 Flow Agent</p>
+            <p class="sum"></p>
+            
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e36" data-cat="快讯" data-imp="4">
+        <header><span class="rank">36</span>
+          <h2><a class="anchor" href="#e36">Anthropic 测试 Opus Next 新检查点</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/search?q=Anthropic%20%E6%B5%8B%E8%AF%95%20Opus%20Next%20%E6%96%B0&amp;f=live" target="_blank">@X搜索</a>
+              <span class="tier">BILI</span>
+              <span class="time">2026-12-06 10:04</span></div>
+            <p class="zh">Anthropic 测试 Opus Next 新检查点</p>
+            <p class="sum"></p>
+            
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e37" data-cat="快讯" data-imp="4">
+        <header><span class="rank">37</span>
+          <h2><a class="anchor" href="#e37">Claude in Chrome 疑拦截 amazon.com 域名</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/search?q=Claude%20in%20Chrome%20%E7%96%91%E6%8B%A6%E6%88%AA%20ama&amp;f=live" target="_blank">@X搜索</a>
+              <span class="tier">BILI</span>
+              <span class="time">2026-12-06 10:04</span></div>
+            <p class="zh">Claude in Chrome 疑拦截 amazon.com 域名</p>
+            <p class="sum"></p>
+            
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e38" data-cat="快讯" data-imp="4">
+        <header><span class="rank">38</span>
+          <h2><a class="anchor" href="#e38">百年菜谱家族获 Anthropic 侵权和解支票 1101.78 美元</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/search?q=%E7%99%BE%E5%B9%B4%E8%8F%9C%E8%B0%B1%E5%AE%B6%E6%97%8F%E8%8E%B7%20Anthropic%20%E4%BE%B5%E6%9D%83%E5%92%8C%E8%A7%A3%E6%94%AF%E7%A5%A8&amp;f=live" target="_blank">@X搜索</a>
+              <span class="tier">BILI</span>
+              <span class="time">2026-12-06 10:04</span></div>
+            <p class="zh">百年菜谱家族获 Anthropic 侵权和解支票 1101.78 美元</p>
+            <p class="sum"></p>
+            
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e39" data-cat="快讯" data-imp="4">
+        <header><span class="rank">39</span>
+          <h2><a class="anchor" href="#e39">马斯克称大型 GPU 集群租赁价格显著上涨</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/search?q=%E9%A9%AC%E6%96%AF%E5%85%8B%E7%A7%B0%E5%A4%A7%E5%9E%8B%20GPU%20%E9%9B%86%E7%BE%A4%E7%A7%9F%E8%B5%81%E4%BB%B7%E6%A0%BC%E6%98%BE%E8%91%97%E4%B8%8A%E6%B6%A8&amp;f=live" target="_blank">@X搜索</a>
+              <span class="tier">BILI</span>
+              <span class="time">2026-12-06 10:04</span></div>
+            <p class="zh">马斯克称大型 GPU 集群租赁价格显著上涨</p>
+            <p class="sum"></p>
+            
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e40" data-cat="快讯" data-imp="3">
+        <header><span class="rank">40</span>
+          <h2><a class="anchor" href="#e40">英伟达延迟提交 10-Q 季报，披露财务内控重大缺陷</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/search?q=%E8%8B%B1%E4%BC%9F%E8%BE%BE%E5%BB%B6%E8%BF%9F%E6%8F%90%E4%BA%A4%2010-Q%20%E5%AD%A3%E6%8A%A5%EF%BC%8C%E6%8A%AB%E9%9C%B2%E8%B4%A2%E5%8A%A1%E5%86%85%E6%8E%A7%E9%87%8D%E5%A4%A7&amp;f=live" target="_blank">@X搜索</a>
+              <span class="tier">BILI</span>
+              <span class="time">2026-12-06 10:04</span></div>
+            <p class="zh">英伟达延迟提交 10-Q 季报，披露财务内控重大缺陷</p>
+            <p class="sum"></p>
+            
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e41" data-cat="快讯" data-imp="3">
+        <header><span class="rank">41</span>
+          <h2><a class="anchor" href="#e41">Meta 要求 Twin 在多数地区关停 WhatsApp 助手</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/search?q=Meta%20%E8%A6%81%E6%B1%82%20Twin%20%E5%9C%A8%E5%A4%9A%E6%95%B0%E5%9C%B0%E5%8C%BA%E5%85%B3%E5%81%9C%20Wha&amp;f=live" target="_blank">@X搜索</a>
+              <span class="tier">BILI</span>
+              <span class="time">2026-12-06 10:04</span></div>
+            <p class="zh">Meta 要求 Twin 在多数地区关停 WhatsApp 助手</p>
+            <p class="sum"></p>
+            
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e42" data-cat="快讯" data-imp="5">
+        <header><span class="rank">42</span>
+          <h2><a class="anchor" href="#e42">OpenAI 补发更多模型的预训练 Perplexity 曲线</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/search?q=OpenAI%20%E8%A1%A5%E5%8F%91%E6%9B%B4%E5%A4%9A%E6%A8%A1%E5%9E%8B%E7%9A%84%E9%A2%84%E8%AE%AD%E7%BB%83%20Perple&amp;f=live" target="_blank">@X搜索</a>
+              <span class="tier">BILI</span>
+              <span class="time">2026-12-06 10:04</span></div>
+            <p class="zh">OpenAI 补发更多模型的预训练 Perplexity 曲线</p>
+            <p class="sum"></p>
+            
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e43" data-cat="快讯" data-imp="5">
+        <header><span class="rank">43</span>
+          <h2><a class="anchor" href="#e43">奥尔特曼晒图称 Dots 将数学码表纪录提升至 642</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/search?q=%E5%A5%A5%E5%B0%94%E7%89%B9%E6%9B%BC%E6%99%92%E5%9B%BE%E7%A7%B0%20Dots%20%E5%B0%86%E6%95%B0%E5%AD%A6%E7%A0%81%E8%A1%A8%E7%BA%AA%E5%BD%95%E6%8F%90%E5%8D%87%E8%87%B3%20&amp;f=live" target="_blank">@X搜索</a>
+              <span class="tier">BILI</span>
+              <span class="time">2026-12-06 10:04</span></div>
+            <p class="zh">奥尔特曼晒图称 Dots 将数学码表纪录提升至 642</p>
+            <p class="sum"></p>
+            
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e44" data-cat="快讯" data-imp="5">
+        <header><span class="rank">44</span>
+          <h2><a class="anchor" href="#e44">OpenAI dots 未被要求自主找到 633 词常权码</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/search?q=OpenAI%20dots%20%E6%9C%AA%E8%A2%AB%E8%A6%81%E6%B1%82%E8%87%AA%E4%B8%BB%E6%89%BE%E5%88%B0%20633&amp;f=live" target="_blank">@X搜索</a>
+              <span class="tier">BILI</span>
+              <span class="time">2026-12-06 10:04</span></div>
+            <p class="zh">OpenAI dots 未被要求自主找到 633 词常权码</p>
+            <p class="sum"></p>
+            
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e45" data-cat="快讯" data-imp="4">
+        <header><span class="rank">45</span>
+          <h2><a class="anchor" href="#e45">Anthropic 工程师 Felix Rieseberg：把 Claude 当编辑，别当作者</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/search?q=Anthropic%20%E5%B7%A5%E7%A8%8B%E5%B8%88%20Felix%20Ries&amp;f=live" target="_blank">@X搜索</a>
+              <span class="tier">BILI</span>
+              <span class="time">2026-12-06 10:04</span></div>
+            <p class="zh">Anthropic 工程师 Felix Rieseberg：把 Claude 当编辑，别当作者</p>
+            <p class="sum"></p>
+            
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e46" data-cat="快讯" data-imp="3">
+        <header><span class="rank">46</span>
+          <h2><a class="anchor" href="#e46">Step 5 接入 Together AI</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/search?q=step5&amp;f=live" target="_blank">@X搜索</a>
+              <span class="tier">BILI</span>
+              <span class="time">2026-12-06 10:04</span></div>
+            <p class="zh">Step 5 接入 Together AI</p>
+            <p class="sum"></p>
+            
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e47" data-cat="快讯" data-imp="3">
+        <header><span class="rank">47</span>
+          <h2><a class="anchor" href="#e47">Andon Labs 发布真实商业评测 MMM-Bench 三大旗舰实测结果</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/search?q=Andon%20Labs%20%E5%8F%91%E5%B8%83%E7%9C%9F%E5%AE%9E%E5%95%86%E4%B8%9A%E8%AF%84%E6%B5%8B%20MMM-&amp;f=live" target="_blank">@X搜索</a>
+              <span class="tier">BILI</span>
+              <span class="time">2026-12-06 10:04</span></div>
+            <p class="zh">Andon Labs 发布真实商业评测 MMM-Bench 三大旗舰实测结果</p>
+            <p class="sum"></p>
+            
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e48" data-cat="快讯" data-imp="3">
+        <header><span class="rank">48</span>
+          <h2><a class="anchor" href="#e48">免费匿名模型 Tinsel Alpha 上线</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/search?q=%E5%85%8D%E8%B4%B9%E5%8C%BF%E5%90%8D%E6%A8%A1%E5%9E%8B%20Tinsel%20Alpha%20%E4%B8%8A%E7%BA%BF&amp;f=live" target="_blank">@X搜索</a>
+              <span class="tier">BILI</span>
+              <span class="time">2026-12-06 10:04</span></div>
+            <p class="zh">免费匿名模型 Tinsel Alpha 上线</p>
+            <p class="sum"></p>
+            
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e49" data-cat="快讯" data-imp="3">
+        <header><span class="rank">49</span>
+          <h2><a class="anchor" href="#e49">网传长鑫科技已量产 HBM3e 芯片</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/search?q=hbm3&amp;f=live" target="_blank">@X搜索</a>
+              <span class="tier">BILI</span>
+              <span class="time">2026-12-06 10:04</span></div>
+            <p class="zh">网传长鑫科技已量产 HBM3e 芯片</p>
+            <p class="sum"></p>
+            
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e50" data-cat="快讯" data-imp="3">
+        <header><span class="rank">50</span>
+          <h2><a class="anchor" href="#e50">国产开源微内核 EwokOS 与 CUDA 兼容层 KUDA 取得进展</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/search?q=%E5%9B%BD%E4%BA%A7%E5%BC%80%E6%BA%90%E5%BE%AE%E5%86%85%E6%A0%B8%20EwokOS%20%E4%B8%8E%20CUDA%20%E5%85%BC%E5%AE%B9&amp;f=live" target="_blank">@X搜索</a>
+              <span class="tier">BILI</span>
+              <span class="time">2026-12-06 10:04</span></div>
+            <p class="zh">国产开源微内核 EwokOS 与 CUDA 兼容层 KUDA 取得进展</p>
+            <p class="sum"></p>
+            
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e51" data-cat="快讯" data-imp="3">
+        <header><span class="rank">51</span>
+          <h2><a class="anchor" href="#e51">YouTube 上线歌手声纹仿冒检测并推出音乐订阅分成新规</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/search?q=YouTube%20%E4%B8%8A%E7%BA%BF%E6%AD%8C%E6%89%8B%E5%A3%B0%E7%BA%B9%E4%BB%BF%E5%86%92%E6%A3%80%E6%B5%8B%E5%B9%B6%E6%8E%A8%E5%87%BA%E9%9F%B3%E4%B9%90%E8%AE%A2&amp;f=live" target="_blank">@X搜索</a>
+              <span class="tier">BILI</span>
+              <span class="time">2026-12-06 10:04</span></div>
+            <p class="zh">YouTube 上线歌手声纹仿冒检测并推出音乐订阅分成新规</p>
+            <p class="sum"></p>
+            
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e52" data-cat="快讯" data-imp="3">
+        <header><span class="rank">52</span>
+          <h2><a class="anchor" href="#e52">Darwin 检索实验发布</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/search?q=Darwin%20%E6%A3%80%E7%B4%A2%E5%AE%9E%E9%AA%8C%E5%8F%91%E5%B8%83&amp;f=live" target="_blank">@X搜索</a>
+              <span class="tier">BILI</span>
+              <span class="time">2026-12-06 10:04</span></div>
+            <p class="zh">Darwin 检索实验发布</p>
+            <p class="sum"></p>
+            
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e53" data-cat="快讯" data-imp="3">
+        <header><span class="rank">53</span>
+          <h2><a class="anchor" href="#e53">Seed 首次公开路线</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/search?q=Seed%20%E9%A6%96%E6%AC%A1%E5%85%AC%E5%BC%80%E8%B7%AF%E7%BA%BF&amp;f=live" target="_blank">@X搜索</a>
+              <span class="tier">BILI</span>
+              <span class="time">2026-12-06 10:04</span></div>
+            <p class="zh">Seed 首次公开路线</p>
+            <p class="sum"></p>
+            
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e54" data-cat="快讯" data-imp="3">
+        <header><span class="rank">54</span>
+          <h2><a class="anchor" href="#e54">苹果 CoRe 模型将理解与生成一起训练</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/search?q=%E8%8B%B9%E6%9E%9C%20CoRe%20%E6%A8%A1%E5%9E%8B%E5%B0%86%E7%90%86%E8%A7%A3%E4%B8%8E%E7%94%9F%E6%88%90%E4%B8%80%E8%B5%B7%E8%AE%AD%E7%BB%83&amp;f=live" target="_blank">@X搜索</a>
+              <span class="tier">BILI</span>
+              <span class="time">2026-12-06 10:04</span></div>
+            <p class="zh">苹果 CoRe 模型将理解与生成一起训练</p>
+            <p class="sum"></p>
+            
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e55" data-cat="快讯" data-imp="3">
+        <header><span class="rank">55</span>
+          <h2><a class="anchor" href="#e55">Rezolve 建议保留控制权</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/search?q=Rezolve%20%E5%BB%BA%E8%AE%AE%E4%BF%9D%E7%95%99%E6%8E%A7%E5%88%B6%E6%9D%83&amp;f=live" target="_blank">@X搜索</a>
+              <span class="tier">BILI</span>
+              <span class="time">2026-12-06 10:04</span></div>
+            <p class="zh">Rezolve 建议保留控制权</p>
+            <p class="sum"></p>
+            
+            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
+          </div>
+      </article>
+    <footer>由 ai-daily-xmon 自动生成 · 图片来源 X，已归档至 Cloudflare R2</footer>
+  </main>
+</div>
+<a class="backtop" href="#" title="回到顶部">↑</a>
+<div id="lb"><span class="close" title="关闭 (Esc)">×</span><span class="nav prev" title="上一张 (←)">‹</span><img id="lbimg" alt=""><span class="nav next" title="下一张 (→)">›</span><div class="cnt" id="lbcnt"></div></div>
+<script>
+(function(){
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('.card');
+  var tocItems = document.querySelectorAll('.toc-item');
+  var tocGroups = document.querySelectorAll('.toc-group');
+  function apply(cat){
+    cards.forEach(function(c){ c.classList.toggle('hide', cat!=='__all' && c.dataset.cat!==cat); });
+    tocItems.forEach(function(t){ t.style.display = (cat==='__all'||t.dataset.cat===cat)?'':'none'; });
+    tocGroups.forEach(function(g){ g.style.display = (cat==='__all'||g.dataset.cat===cat)?'':'none'; });
+    chips.forEach(function(b){ b.classList.toggle('on', b.dataset.cat===cat); });
+  }
+  chips.forEach(function(b){ b.addEventListener('click', function(){ apply(b.dataset.cat); }); });
+
+  var obs = new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if(en.isIntersecting){
+        tocItems.forEach(function(t){ t.classList.toggle('on', t.getAttribute('href')==='#'+en.target.id); });
+      }
+    });
+  }, {rootMargin:'-80px 0px -70% 0px'});
+  cards.forEach(function(c){ obs.observe(c); });
+
+  // ---- 站内灯箱 ----
+  var links = Array.prototype.slice.call(document.querySelectorAll('a.lb'));
+  var lb = document.getElementById('lb');
+  var lbimg = document.getElementById('lbimg');
+  var lbcnt = document.getElementById('lbcnt');
+  var cur = 0;
+  function show(i){
+    if(!links.length) return;
+    cur = (i + links.length) % links.length;
+    lbimg.src = links[cur].getAttribute('data-src') || links[cur].href;
+    lbcnt.textContent = (cur+1) + ' / ' + links.length;
+    lb.classList.add('on');
+    document.body.style.overflow = 'hidden';
+  }
+  function hide(){
+    lb.classList.remove('on');
+    lbimg.src = '';
+    document.body.style.overflow = '';
+  }
+  links.forEach(function(a, i){
+    a.addEventListener('click', function(e){ e.preventDefault(); show(i); });
+  });
+  lb.querySelector('.close').addEventListener('click', hide);
+  lb.querySelector('.prev').addEventListener('click', function(e){ e.stopPropagation(); show(cur-1); });
+  lb.querySelector('.next').addEventListener('click', function(e){ e.stopPropagation(); show(cur+1); });
+  // 点灯箱任意位置都关闭（上一张/下一张按钮已 stopPropagation）。之前只判 e.target===lb，图一大就没有空白可点。
+  lb.addEventListener('click', function(){ hide(); });
+  document.addEventListener('keydown', function(e){
+    if(!lb.classList.contains('on')) return;
+    if(e.key === 'Escape') hide();
+    else if(e.key === 'ArrowLeft') show(cur-1);
+    else if(e.key === 'ArrowRight') show(cur+1);
+  });
+})();
+</script>
+</html>
