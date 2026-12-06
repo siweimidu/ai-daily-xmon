@@ -91,7 +91,11 @@ const rows = files
     try {
       const j = JSON.parse(fs.readFileSync(`report/out/${d}.json`, "utf8"));
       n = j.events.length;
-      digest = String(j.digest || "").replace(/<[^>]+>/g, "").slice(0, 150);
+      // 摘要是 Markdown（含 **粗体**），要转成 HTML 再输出，否则页面上会显示一堆星号
+    let dtxt = String(j.digest || "").replace(/<[^>]+>/g, "").slice(0, 170);
+    dtxt = dtxt.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    dtxt = dtxt.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*\*/g, "");
+    digest = dtxt;
     } catch {}
     return `<li>
       <a href="./${f}">${d}</a>
@@ -108,7 +112,7 @@ fs.writeFileSync(
     "archive.html",
     `<div class="wrap">
   <h1>历史日报</h1>
-  <p class="sub">355 个 AI 相关 X 账号 · 每分钟采集 · 每天 06:30 自动生成 · <a href="./feed.xml">RSS 订阅</a></p>
+  <p class="sub">355 个 AI 相关 X 账号 · 每分钟采集 · 每天 09:00 自动生成 · <a href="./feed.xml">RSS 订阅</a></p>
   <ul>${rows}</ul>
 </div>`,
     `.wrap{max-width:820px;margin:0 auto;padding:36px 20px 80px}
