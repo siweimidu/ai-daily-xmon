@@ -1,0 +1,885 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+     xmlns:content="http://purl.org/rss/1.0/modules/content/"
+     xmlns:media="http://search.yahoo.com/mrss/"
+     xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>AI 日报 · X 实时监控</title>
+  <link>https://siweimidu.github.io/ai-daily-xmon/2026-12-07.html</link>
+  <atom:link href="https://siweimidu.github.io/ai-daily-xmon/2026-12-07.htmlfeed.xml" rel="self" type="application/rss+xml"/>
+  <description>AI 日报 X 实时监控采集 · 2026-12-07 · 40 个事件</description>
+  <language>zh-cn</language>
+  <lastBuildDate>Tue, 08 Dec 2026 16:47:19 GMT</lastBuildDate>
+    <item>
+      <title>MiniMax 官方解释 MFlashKV 技术原理，旨在通过 SSD 优化 KV Cache 存储。</title>
+      <link>https://x.com/MiniMax_AI/status/2129781908368441380</link>
+      <guid isPermaLink="false">2026-12-07-MiniMax-MFlashKV开源</guid>
+      <pubDate>Mon, 07 Dec 2026 03:35:51 GMT</pubDate>
+      <category>产品</category>
+      <description>MiniMax 官方解释 MFlashKV 技术原理，旨在通过 SSD 优化 KV Cache 存储。
+
+@minimax_ai：MiniMax 官方解释 MFlashKV 技术原理，旨在通过 SSD 优化 KV Cache 存储。
+@nft_chen：MiniMax 开源 MFlashKV，利用 SSD 替代 HBM 存储 KV Cache，大幅降低成本。
+@huggingpapers：MiniMax 发布 MSA2，稀疏注意力机制降低 4 倍 KV 缓存并提升 8 倍吞吐。
+
+原文：https://x.com/MiniMax_AI/status/2129781908368441380</description>
+      <content:encoded><![CDATA[<h2>MiniMax 官方解释 MFlashKV 技术原理，旨在通过 SSD 优化 KV Cache 存储。</h2>
+<p><img src="https://ai-xmon-b-0.aixmon-b352.workers.dev/img?u=https%3A%2F%2Fpbs.twimg.com%2Fmedia%2FHY6BSU9acAAdnSS.jpg%3Fname%3Dorig" alt="" style="max-width:100%"></p>
+<p><img src="https://ai-xmon-b-0.aixmon-b352.workers.dev/img?u=https%3A%2F%2Fpbs.twimg.com%2Fmedia%2FHY6SSd6bIAAOmyE.jpg%3Fname%3Dorig" alt="" style="max-width:100%"></p>
+<p><img src="https://ai-xmon-b-0.aixmon-b352.workers.dev/img?u=https%3A%2F%2Fpbs.twimg.com%2Fmedia%2FHY6SSeMboAEPiiS.jpg%3Fname%3Dorig" alt="" style="max-width:100%"></p>
+<p><strong>@minimax_ai</strong><br>独立创新并不意味着重做别人已经做过的事，而是找到自己的路。  
+
+在 MiniMax，我们在 M4 上采取了这种方法。这个规模的模型已经需要大量的 HBM。通过我们的 MSA2 优化，长 agent 运行中只有约 0.2% 用于注意力机制。KV cache 仍然占用太多空间。  
+
+因此，我们构建了 MFlashKV，利用 SSD 将大部分缓存卸载，这是首批在计算过程中使用 SSD 的系统之一……
+引用：对 @RyanLeeMiniMax 的精彩撰写。很高兴看到 @MiniMax_AI 团队开源 MFlashKV。
+
+M4 在注意力层提前两层选择所需的 KV 块。这给 GPU 时间去获取……<br><a href="https://x.com/MiniMax_AI/status/2129781908368441380">原文</a></p>
+<p><strong>@nft_chen</strong><br>😱太狠了？！华为昇腾直接替代英伟达 CUDA，每 GB 1.25 刀 SSD 打平 220 刀 HBM！把大模型的 KV Cache 放到 SSD 上，而不是全靠贵得离谱的 HBM！
+
+MiniMax 刚开源 MFlashKV：KV Cache 甩到 NVMe SSD，768 路并发中位延迟 14.2ms 直接打平全 HBM，成本砍 99%。
+
+昇腾 950 AIV（UDMA）和 NVIDIA Hopper+ 双后端都支持，加速器直接驱动 4K 块 I/O + 两层预取，读盘等待几乎忽略。
+
+关键亮点：
+🔹成本：SSD $1.25/GB vs HBM $220/GB
+
+🔹性能：768 路打平 HBM，更高并发仅 0.8% 时间等读
+
+🔹硬件：昇腾 950 原生支持，同步兼容 NVIDIA
+
+🔹开源：MIT，立刻可用
+
+快速上手：
+1️⃣克隆 https://github.com/MiniMax-AI/MFlashKV
+
+2️⃣按 README 编译 Ascend 或 CUDA 后端 + 加载 target 模块
+
+3️⃣跑官方 read/write 示例验证直通
+
+4️⃣集成
+引用：别了英伟达！异构算力系统绝对是中国模型的新利器！让国产模型摆脱单一芯片的限制！还能收获了一个9倍RL的可能性！
+
+MiniMax M4（2.74T）自研异构算力系统正式落地，华为昇腾950DT、阿里平头哥真武M890都能高效跑通。
+
+在HBM只有GB300一半、算力只有13%的昇腾950DT上，单芯片解码吞吐1589 tokens/s（用户100 TPS），吞吐直接是英伟达GB300上Kimi K<br><a href="https://x.com/NFT_Chen/status/2129801594896302319">原文</a></p>
+<p><strong>@huggingpapers</strong><br>MiniMax 发布了 MSA2。一种硬件高效的稀疏注意力机制，用于长上下文建模，将每个 token 的 KV 缓存减少 4 倍（相比 MiniMax-M3），并在 FP8 解码中将稀疏注意力吞吐量提高多达 8 倍。<br><a href="https://x.com/HuggingPapers/status/2129790489151127590">原文</a></p>
+<p><strong>@huggingpapers</strong><br>论文：https://paperswithcode.co/paper/2612.07395 部署在 MiniMax-M4 的每个注意力层中，MSA2 通过共享-KV MQA、低精度块评分和 2 层前瞻，协同设计稀疏注意力以适配 GPU 约束。<br><a href="https://x.com/HuggingPapers/status/2129790498969980943">原文</a></p>]]></content:encoded>
+      <enclosure url="https://pbs.twimg.com/media/HY6BSU9acAAdnSS.jpg?name=orig" type="image/jpeg" length="0"/>
+      <media:content url="https://pbs.twimg.com/media/HY6BSU9acAAdnSS.jpg?name=orig" medium="image"/>
+      <media:content url="https://pbs.twimg.com/media/HY6SSd6bIAAOmyE.jpg?name=orig" medium="image"/>
+      <media:content url="https://pbs.twimg.com/media/HY6SSeMboAEPiiS.jpg?name=orig" medium="image"/>
+    </item>
+    <item>
+      <title>Z.ai首个Loop Transformer模型GLM-5.4上线阿里云Model Studio及Qwen Cloud</title>
+      <link>https://x.com/alibaba_cloud/status/2129853108285039060</link>
+      <guid isPermaLink="false">2026-12-07-Z.ai-GLM5.4上线</guid>
+      <pubDate>Mon, 07 Dec 2026 08:18:46 GMT</pubDate>
+      <category>发布</category>
+      <description>Z.ai首个Loop Transformer模型GLM-5.4上线阿里云Model Studio及Qwen Cloud
+
+@alibaba_cloud：Z.ai首个Loop Transformer模型GLM-5.4上线阿里云Model Studio及Qwen Cloud
+@byteplusglobal：GLM-5.4 上线 BytePlus ModelArk，具备视觉能力，基于 Loop Transformer 架构。
+
+原文：https://x.com/alibaba_cloud/status/2129853108285039060</description>
+      <content:encoded><![CDATA[<h2>Z.ai首个Loop Transformer模型GLM-5.4上线阿里云Model Studio及Qwen Cloud</h2>
+<p><img src="https://ai-xmon-b-0.aixmon-b352.workers.dev/img?u=https%3A%2F%2Fpbs.twimg.com%2Fmedia%2FHY7CHUSWEAAraN-.jpg%3Fname%3Dlarge" alt="" style="max-width:100%"></p>
+<p><img src="https://ai-xmon-b-0.aixmon-b352.workers.dev/img?u=https%3A%2F%2Fpbs.twimg.com%2Fmedia%2FHY7pSgNa8AAeZh0.jpg%3Fname%3Dlarge" alt="" style="max-width:100%"></p>
+<p><strong>@alibaba_cloud</strong><br>GLM-5.4 已上线阿里云 Model Studio 和 Qwen Cloud。
+
+http://Z.ai 的首个 Loop Transformer 旗舰： 
+• 约 750B 参数 — 宣称 2–3T 级别智能 
+• 通用编码：代码 → 视频、游戏、3D 
+• 文本 + 图像输入，1M 上下文，128K 输出 
+• 专为长程、复杂任务打造。
+
+通过 API 试用：
+· Model Studio: https://click.alibabacloud.com/m/20000005886/ 
+· Qwen Cloud: https://click.qwencloud.com/m/20000005894/   
+#ModelStudio #AlibabaCloud #GLM #AI<br><a href="https://x.com/alibaba_cloud/status/2129853108285039060">原文</a></p>
+<p><strong>@byteplusglobal</strong><br>GLM-5.4 现已在 BytePlus 的 ModelArk 上可用。这是 Z.ai 基于 Loop Transformer 架构构建的首个旗舰模型。引入了视觉能力。GLM-5.4 将解锁超越编码的广泛用例。<br><a href="https://x.com/BytePlusGlobal/status/2129897136485789967">原文</a></p>]]></content:encoded>
+      <enclosure url="https://pbs.twimg.com/media/HY7CHUSWEAAraN-.jpg?name=large" type="image/jpeg" length="0"/>
+      <media:content url="https://pbs.twimg.com/media/HY7CHUSWEAAraN-.jpg?name=large" medium="image"/>
+      <media:content url="https://pbs.twimg.com/media/HY7pSgNa8AAeZh0.jpg?name=large" medium="image"/>
+    </item>
+    <item>
+      <title>Alibaba Cloud与Emaar在GITEX 2026宣布战略合作，推进企业AI应用。</title>
+      <link>https://x.com/alibaba_cloud/status/2129887671765844125</link>
+      <guid isPermaLink="false">2026-12-07-AlibabaCloud-Emaar合作</guid>
+      <pubDate>Mon, 07 Dec 2026 10:36:07 GMT</pubDate>
+      <category>生态</category>
+      <description>Alibaba Cloud与Emaar在GITEX 2026宣布战略合作，推进企业AI应用。
+
+@alibaba_cloud：Alibaba Cloud与Emaar在GITEX 2026宣布战略合作，推进企业AI应用。
+
+原文：https://x.com/alibaba_cloud/status/2129887671765844125</description>
+      <content:encoded><![CDATA[<h2>Alibaba Cloud与Emaar在GITEX 2026宣布战略合作，推进企业AI应用。</h2>
+<p><img src="https://ai-xmon-b-0.aixmon-b352.workers.dev/img?u=https%3A%2F%2Fpbs.twimg.com%2Fmedia%2FHY7hi8ZXMAAIbsU.jpg%3Fname%3Dlarge" alt="" style="max-width:100%"></p>
+<p><strong>@alibaba_cloud</strong><br>数字化转型的新里程碑！
+
+在 GITEX GLOBAL 2026 上，Alibaba Cloud 和 Emaar Properties 宣布了多年战略合作伙伴关系，以加速云现代化、企业 AI 采用和数字工作场所转型。
+
+我们共同旨在推动创新，提高运营效率，并为客户和员工提供更智能的体验。
+
+#AlibabaCloud #Emaar #GITEXGLOBAL2026 #AI #CloudComputing #DigitalTransformation #Innovation<br><a href="https://x.com/alibaba_cloud/status/2129887671765844125">原文</a></p>]]></content:encoded>
+      <enclosure url="https://pbs.twimg.com/media/HY7hi8ZXMAAIbsU.jpg?name=large" type="image/jpeg" length="0"/>
+      <media:content url="https://pbs.twimg.com/media/HY7hi8ZXMAAIbsU.jpg?name=large" medium="image"/>
+    </item>
+    <item>
+      <title>官宣12月10日在首尔举办Qwen Conference Korea 2026，含模型与Agent赛道。</title>
+      <link>https://x.com/alibaba_cloud/status/2129891059253612980</link>
+      <guid isPermaLink="false">2026-12-07-Alibaba-QwenKorea2026</guid>
+      <pubDate>Mon, 07 Dec 2026 10:49:34 GMT</pubDate>
+      <category>生态</category>
+      <description>官宣12月10日在首尔举办Qwen Conference Korea 2026，含模型与Agent赛道。
+
+@alibaba_cloud：官宣12月10日在首尔举办Qwen Conference Korea 2026，含模型与Agent赛道。
+
+原文：https://x.com/alibaba_cloud/status/2129891059253612980</description>
+      <content:encoded><![CDATA[<h2>官宣12月10日在首尔举办Qwen Conference Korea 2026，含模型与Agent赛道。</h2>
+<p><img src="https://ai-xmon-b-0.aixmon-b352.workers.dev/img?u=https%3A%2F%2Fpbs.twimg.com%2Fmedia%2FHY7kobqXAAAQ06e.jpg%3Fname%3Dlarge" alt="" style="max-width:100%"></p>
+<p><strong>@alibaba_cloud</strong><br>还有3天！Qwen Conference Korea 2026将于12月10日在首尔举行，包含主题演讲及模型与Agent/AX赛道，由基于Qwen构建AI的领导者参与。点击直播链接观看。#Qwen #AlibabaCloud #AgenticAI<br><a href="https://x.com/alibaba_cloud/status/2129891059253612980">原文</a></p>]]></content:encoded>
+      <enclosure url="https://pbs.twimg.com/media/HY7kobqXAAAQ06e.jpg?name=large" type="image/jpeg" length="0"/>
+      <media:content url="https://pbs.twimg.com/media/HY7kobqXAAAQ06e.jpg?name=large" medium="image"/>
+    </item>
+    <item>
+      <title>Alibaba Cloud在上海举办Physical AI Tour，与40+日企探讨具身AI。</title>
+      <link>https://x.com/alibaba_cloud/status/2129822799749636260</link>
+      <guid isPermaLink="false">2026-12-07-Alibaba-PhysicalAITour</guid>
+      <pubDate>Mon, 07 Dec 2026 06:18:20 GMT</pubDate>
+      <category>生态</category>
+      <description>Alibaba Cloud在上海举办Physical AI Tour，与40+日企探讨具身AI。
+
+@alibaba_cloud：Alibaba Cloud在上海举办Physical AI Tour，与40+日企探讨具身AI。
+@alibaba_cloud：回顾12月3日上海举办的Japan Physical AI Tour，强调具身AI行业对话。
+
+原文：https://x.com/alibaba_cloud/status/2129822799749636260</description>
+      <content:encoded><![CDATA[<h2>Alibaba Cloud在上海举办Physical AI Tour，与40+日企探讨具身AI。</h2>
+<p><img src="https://ai-xmon-b-0.aixmon-b352.workers.dev/img?u=https%3A%2F%2Fpbs.twimg.com%2Fmedia%2FHY6l5AAX0AAAwZ7.jpg%3Fname%3Dlarge" alt="" style="max-width:100%"></p>
+<p><img src="https://ai-xmon-b-0.aixmon-b352.workers.dev/img?u=https%3A%2F%2Fpbs.twimg.com%2Fmedia%2FHY6l4_YXkAA_EVS.jpg%3Fname%3Dlarge" alt="" style="max-width:100%"></p>
+<p><img src="https://ai-xmon-b-0.aixmon-b352.workers.dev/img?u=https%3A%2F%2Fpbs.twimg.com%2Fmedia%2FHY6l4_hXwAA_ys-.jpg%3Fname%3Dlarge" alt="" style="max-width:100%"></p>
+<p><strong>@alibaba_cloud</strong><br>12月3日，Alibaba Cloud在上海举办Japan Physical AI Tour 2026，招待了40多家日本及全球公司。九场关于具身AI的工作坊，涵盖基础模型、仿真和机器人学习。正在筹备2027版。<br><a href="https://x.com/alibaba_cloud/status/2129822799749636260">原文</a></p>
+<p><strong>@alibaba_cloud</strong><br>从演示到对话——Japan Physical AI Tour 2026。12月3日，Alibaba Cloud在上海招待了40多家公司，通过九场具身AI工作坊展开对话，涵盖基础模型、仿真、机器人学习等。<br><a href="https://x.com/alibaba_cloud/status/2129822078111006758">原文</a></p>]]></content:encoded>
+      <enclosure url="https://pbs.twimg.com/media/HY6l5AAX0AAAwZ7.jpg?name=large" type="image/jpeg" length="0"/>
+      <media:content url="https://pbs.twimg.com/media/HY6l5AAX0AAAwZ7.jpg?name=large" medium="image"/>
+      <media:content url="https://pbs.twimg.com/media/HY6l4_YXkAA_EVS.jpg?name=large" medium="image"/>
+      <media:content url="https://pbs.twimg.com/media/HY6l4_hXwAA_ys-.jpg?name=large" medium="image"/>
+    </item>
+    <item>
+      <title>腾讯云推广Enterprise AI Suite，支持在私有云沙箱中运行自选模型AI智能体</title>
+      <link>https://x.com/tencentcloud/status/2129774303969530238</link>
+      <guid isPermaLink="false">2026-12-07-TencentCloud-EnterpriseAISuite</guid>
+      <pubDate>Mon, 07 Dec 2026 03:05:38 GMT</pubDate>
+      <category>产品</category>
+      <description>腾讯云推广Enterprise AI Suite，支持在私有云沙箱中运行自选模型AI智能体
+
+@tencentcloud：腾讯云推广Enterprise AI Suite，支持在私有云沙箱中运行自选模型AI智能体
+
+原文：https://x.com/tencentcloud/status/2129774303969530238</description>
+      <content:encoded><![CDATA[<h2>腾讯云推广Enterprise AI Suite，支持在私有云沙箱中运行自选模型AI智能体</h2>
+<p><img src="https://ai-xmon-b-0.aixmon-b352.workers.dev/img?u=https%3A%2F%2Fpbs.twimg.com%2Famplify_video_thumb%2F2129774213536075776%2Fimg%2F-CZRg0wqhydZ0EAg.jpg" alt="" style="max-width:100%"></p>
+<p><strong>@tencentcloud</strong><br>AI 智能体能否在本地运行？
+
+腾讯云 Enterprise AI Suite 允许公司在私有云上的隔离沙箱中运行使用其自选模型的智能体。
+
+体验模型控制台之旅。
+
+AI in Action, Value at Scale.
+
+#AIinAction #ValueatScale #TencentCloud #TencentCloudEnterprise #TCEAISuite<br><a href="https://x.com/tencentcloud/status/2129774303969530238">原文</a></p>]]></content:encoded>
+      <enclosure url="https://pbs.twimg.com/amplify_video_thumb/2129774213536075776/img/-CZRg0wqhydZ0EAg.jpg" type="image/jpeg" length="0"/>
+      <media:content url="https://pbs.twimg.com/amplify_video_thumb/2129774213536075776/img/-CZRg0wqhydZ0EAg.jpg" medium="image"/>
+    </item>
+    <item>
+      <title>路透：应 NSA 要求，Google、OpenAI、Anthropic 冻结密码学研究并考虑限制模型破译能力。</title>
+      <link>https://x.com/AndrewCurran_/status/2129694722918900210</link>
+      <guid isPermaLink="false">2026-12-07-NSA-AI密码学限制</guid>
+      <pubDate>Sun, 06 Dec 2026 21:49:24 GMT</pubDate>
+      <category>生态</category>
+      <description>路透：应 NSA 要求，Google、OpenAI、Anthropic 冻结密码学研究并考虑限制模型破译能力。
+
+@andrewcurran_：路透：应 NSA 要求，Google、OpenAI、Anthropic 冻结密码学研究并考虑限制模型破译能力。
+@andrewcurran_：Axios 报道 NSA 要求 AI 实验室放缓加密破解研究，实验室称已具备破解能力。
+@0x0sojalsec：NSA 被指作为 AI 监管者，要求放缓密码学相关研究并审查未发布模型。
+
+原文：https://x.com/AndrewCurran_/status/2129694722918900210</description>
+      <content:encoded><![CDATA[<h2>路透：应 NSA 要求，Google、OpenAI、Anthropic 冻结密码学研究并考虑限制模型破译能力。</h2>
+<p><img src="https://ai-xmon-b-0.aixmon-b352.workers.dev/img?u=https%3A%2F%2Fpbs.twimg.com%2Fmedia%2FHY4yECUXEAEWTPX.jpg%3Fname%3Dlarge" alt="" style="max-width:100%"></p>
+<p><img src="https://ai-xmon-b-0.aixmon-b352.workers.dev/img?u=https%3A%2F%2Fpbs.twimg.com%2Fmedia%2FHY33m1nasAEFLoM.jpg%3Fname%3Dlarge" alt="" style="max-width:100%"></p>
+<p><img src="https://ai-xmon-b-0.aixmon-b352.workers.dev/img?u=https%3A%2F%2Fpbs.twimg.com%2Fmedia%2FHY8lCDiaYAAFv15.jpg%3Fname%3Dlarge" alt="" style="max-width:100%"></p>
+<p><strong>@andrewcurran_</strong><br>路透社新报道：- Google、OpenAI 和 Anthropic 应 NSA 要求冻结所有密码学研究。Anthropic 于 10 月停止，Google 于 11 月停止。- NSA 正在考虑新法规，要求任何从事 AI 行业密码学工作的人必须获得美国政府颁发的安全许可。- NSA 还在权衡新法规，要求 AI 公司限制公开发布的模型发现密码弱点的能力。<br><a href="https://x.com/AndrewCurran_/status/2129694722918900210">原文</a></p>
+<p><strong>@andrewcurran_</strong><br>来自 Axios 的一些有趣新报道。如果这是准确的，特朗普政府要求 Anthropic、OpenAI 和 Google 放缓其在破解加密数学方面的工作。这些实验室还认为，如果投入足够算力，他们现在就可以破解现代加密。除此之外，NSA 一直秘密干预以减缓在前端能力过强方面的前沿发布已有一段时间。
+
+这立刻让我想到 NSA 是长期发布延迟的背后原因……
+引用：Axios：
+- Anthropic、OpenAI 和“在较小程度上” (?) Google 已告知 NSA 和 CAISI，他们在可能有助于解锁加密的复杂数学方面取得进展快于预期。
+- “……<br><a href="https://x.com/AndrewCurran_/status/2129630448490025127">原文</a></p>
+<p><strong>@0x0sojalsec</strong><br>AI 实验室刚刚告诉 NSA，只要有足够的算力，他们就可以打破现代加密。特朗普政府悄悄要求 Anthropic、OpenAI 和 Google 放缓可能打破加密的数学工作。如果 Axios 的报道准确，NSA 一直作为事实上的监管者，针对过于擅长密码学的尖端 AI 模型。NSA 还在审查未发布的模型，并比公开已知的更彻底地驳回或撤回了一些模型。中国...<br><a href="https://x.com/0x0SojalSec/status/2129963022097743975">原文</a></p>]]></content:encoded>
+      <enclosure url="https://pbs.twimg.com/media/HY4yECUXEAEWTPX.jpg?name=large" type="image/jpeg" length="0"/>
+      <media:content url="https://pbs.twimg.com/media/HY4yECUXEAEWTPX.jpg?name=large" medium="image"/>
+      <media:content url="https://pbs.twimg.com/media/HY33m1nasAEFLoM.jpg?name=large" medium="image"/>
+      <media:content url="https://pbs.twimg.com/media/HY8lCDiaYAAFv15.jpg?name=large" medium="image"/>
+    </item>
+    <item>
+      <title>腾讯 Hy4 模型解决65个数学难题并开源权重，Google DeepMind 上传42个 Lean 4 数学形式化仓库。</title>
+      <link>https://x.com/Dr_Singularity/status/2129743623491321954</link>
+      <guid isPermaLink="false">2026-12-07-Tencent-MathAI</guid>
+      <pubDate>Mon, 07 Dec 2026 01:03:43 GMT</pubDate>
+      <category>研究</category>
+      <description>腾讯 Hy4 模型解决65个数学难题并开源权重，Google DeepMind 上传42个 Lean 4 数学形式化仓库。
+
+@dr_singularity：腾讯 Hy4 模型解决65个数学难题并开源权重，Google DeepMind 上传42个 Lean 4 数学形式化仓库。
+
+原文：https://x.com/Dr_Singularity/status/2129743623491321954</description>
+      <content:encoded><![CDATA[<h2>腾讯 Hy4 模型解决65个数学难题并开源权重，Google DeepMind 上传42个 Lean 4 数学形式化仓库。</h2>
+<p><strong>@dr_singularity</strong><br>AI 数学革命正在加速
+
+中国腾讯报告称，其开放权重 Hy4 模型解决了 52 个此前未解决的数学问题，而多智能体 HyProver 系统又解决了 13 个，总计 65 个。
+
+团队还发布了模型权重、推理轨迹和证明以供公众审查。
+
+同时，Google DeepMind 向 GitHub 上传了共计 42 个仓库，涵盖从 1500 年前到 2026 年的内容，包含覆盖近 28,000 篇数学论文的 Lean 4 形式化验证 <br><a href="https://x.com/Dr_Singularity/status/2129743623491321954">原文</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Meta 发布 Muse Charm，首款专为个人 AI agent Muse 设计的硬件设备。</title>
+      <link>https://x.com/Muse/status/2129955245694365777</link>
+      <guid isPermaLink="false">2026-12-07-Meta-Muse-Charm</guid>
+      <pubDate>Mon, 07 Dec 2026 15:04:37 GMT</pubDate>
+      <category>发布</category>
+      <description>Meta 发布 Muse Charm，首款专为个人 AI agent Muse 设计的硬件设备。
+
+@muse：Meta 发布 Muse Charm，首款专为个人 AI agent Muse 设计的硬件设备。
+
+原文：https://x.com/Muse/status/2129955245694365777</description>
+      <content:encoded><![CDATA[<h2>Meta 发布 Muse Charm，首款专为个人 AI agent Muse 设计的硬件设备。</h2>
+<p><img src="https://ai-xmon-b-0.aixmon-b352.workers.dev/img?u=https%3A%2F%2Fpbs.twimg.com%2Famplify_video_thumb%2F2129955147006545920%2Fimg%2FJ9qQfiU0-FRde0DM.jpg" alt="" style="max-width:100%"></p>
+<p><strong>@muse</strong><br>介绍 Muse Charm，第一款专为 Muse（你的个人 AI agent）打造的设备。 这将改变一切。包括退货启动。 现已在 https://meta.com 上发售<br><a href="https://x.com/Muse/status/2129955245694365777">原文</a></p>]]></content:encoded>
+      <enclosure url="https://pbs.twimg.com/amplify_video_thumb/2129955147006545920/img/J9qQfiU0-FRde0DM.jpg" type="image/jpeg" length="0"/>
+      <media:content url="https://pbs.twimg.com/amplify_video_thumb/2129955147006545920/img/J9qQfiU0-FRde0DM.jpg" medium="image"/>
+    </item>
+    <item>
+      <title>物流 AI 代理公司 Augment 完成 1 亿美元 B 轮融资，总融资 2.1 亿。</title>
+      <link>https://x.com/Techmeme/status/2129798267781398568</link>
+      <guid isPermaLink="false">2026-12-07-Augment-B轮融资</guid>
+      <pubDate>Mon, 07 Dec 2026 04:40:51 GMT</pubDate>
+      <category>融资</category>
+      <description>物流 AI 代理公司 Augment 完成 1 亿美元 B 轮融资，总融资 2.1 亿。
+
+@techmeme：物流 AI 代理公司 Augment 完成 1 亿美元 B 轮融资，总融资 2.1 亿。
+
+原文：https://x.com/Techmeme/status/2129798267781398568</description>
+      <content:encoded><![CDATA[<h2>物流 AI 代理公司 Augment 完成 1 亿美元 B 轮融资，总融资 2.1 亿。</h2>
+<p><strong>@techmeme</strong><br>开发物流工作流程 AI 代理的 Augment 完成了由 Generation Investment Management 领投的 1 亿美元 B 轮融资，总融资额达到 2.1 亿美元（Patrick Hatzis / FreightWaves）。<br><a href="https://x.com/Techmeme/status/2129798267781398568">原文</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>vLLM与NVIDIA/Alibaba合作优化睡眠机制，显存占用降至3MiB。</title>
+      <link>https://x.com/vllm_project/status/2129957084586537082</link>
+      <guid isPermaLink="false">2026-12-07-vLLM-SleepMemory</guid>
+      <pubDate>Mon, 07 Dec 2026 15:11:56 GMT</pubDate>
+      <category>发布</category>
+      <description>vLLM与NVIDIA/Alibaba合作优化睡眠机制，显存占用降至3MiB。
+
+@vllm_project：vLLM与NVIDIA/Alibaba合作优化睡眠机制，显存占用降至3MiB。
+
+原文：https://x.com/vllm_project/status/2129957084586537082</description>
+      <content:encoded><![CDATA[<h2>vLLM与NVIDIA/Alibaba合作优化睡眠机制，显存占用降至3MiB。</h2>
+<p><strong>@vllm_project</strong><br>新博客：vLLM Sleep现在为Trainer提供整个GPU，仅留3 MiB。在协同RL中，与NVIDIA和Alibaba Cloud合作，将DeepSeek-V4.1-Flash单GB300节点的内存占用从16,730 MiB降至3 MiB。<br><a href="https://x.com/vllm_project/status/2129957084586537082">原文</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>浙大与宇树联合发布Movens-Zero模型，利用500万机器人动作数据显著提升性能。</title>
+      <link>https://x.com/jiqizhixin/status/2129845365373599768</link>
+      <guid isPermaLink="false">2026-12-07-Unitree-MovensZero发布</guid>
+      <pubDate>Mon, 07 Dec 2026 07:48:00 GMT</pubDate>
+      <category>研究</category>
+      <description>浙大与宇树联合发布Movens-Zero模型，利用500万机器人动作数据显著提升性能。
+
+@jiqizhixin：浙大与宇树联合发布Movens-Zero模型，利用500万机器人动作数据显著提升性能。
+
+原文：https://x.com/jiqizhixin/status/2129845365373599768</description>
+      <content:encoded><![CDATA[<h2>浙大与宇树联合发布Movens-Zero模型，利用500万机器人动作数据显著提升性能。</h2>
+<p><img src="https://ai-xmon-b-0.aixmon-b352.workers.dev/img?u=https%3A%2F%2Fpbs.twimg.com%2Fmedia%2FHXesbqGb0AAiggh.jpg%3Fname%3Dlarge" alt="" style="max-width:100%"></p>
+<p><strong>@jiqizhixin</strong><br>将训练数据从Movens-5M的1%扩展到全量，固定910.5M参数动作专家下的文本到动作R@3从12.72%提升至62.57%。浙江大学与Unitree Robotics联合实验室及合作者在arXiv技术报告中发布了Movens-Zero。其数据集包含通过模拟执行验证的500万机器人动作序列，并配有多模态人类意图。流水线对网络视频进行分段和过滤，标注语义，恢复人<br><a href="https://x.com/jiqizhixin/status/2129845365373599768">原文</a></p>]]></content:encoded>
+      <enclosure url="https://pbs.twimg.com/media/HXesbqGb0AAiggh.jpg?name=large" type="image/jpeg" length="0"/>
+      <media:content url="https://pbs.twimg.com/media/HXesbqGb0AAiggh.jpg?name=large" medium="image"/>
+    </item>
+    <item>
+      <title>智谱发布 ReproBoundary 基准，实测 Coding Agent 复现 AI 论文成功率仅 23.9%。</title>
+      <link>https://x.com/NFT_Chen/status/2129809362164322367</link>
+      <guid isPermaLink="false">2026-12-07-智谱-ReproBoundary基准</guid>
+      <pubDate>Mon, 07 Dec 2026 05:24:56 GMT</pubDate>
+      <category>爆料</category>
+      <description>智谱发布 ReproBoundary 基准，实测 Coding Agent 复现 AI 论文成功率仅 23.9%。
+
+@nft_chen：智谱发布 ReproBoundary 基准，实测 Coding Agent 复现 AI 论文成功率仅 23.9%。
+
+原文：https://x.com/NFT_Chen/status/2129809362164322367</description>
+      <content:encoded><![CDATA[<h2>智谱发布 ReproBoundary 基准，实测 Coding Agent 复现 AI 论文成功率仅 23.9%。</h2>
+<p><img src="https://ai-xmon-b-0.aixmon-b352.workers.dev/img?u=https%3A%2F%2Fpbs.twimg.com%2Fmedia%2FHY6aUjObIAA5j9R.jpg%3Fname%3Dorig" alt="" style="max-width:100%"></p>
+<p><img src="https://ai-xmon-b-0.aixmon-b352.workers.dev/img?u=https%3A%2F%2Fpbs.twimg.com%2Fmedia%2FHY6aUjUbAAA3ODT.jpg%3Fname%3Dorig" alt="" style="max-width:100%"></p>
+<p><img src="https://ai-xmon-b-0.aixmon-b352.workers.dev/img?u=https%3A%2F%2Fpbs.twimg.com%2Fmedia%2FHY6aUjFagAE02SW.jpg%3Fname%3Dorig" alt="" style="max-width:100%"></p>
+<p><strong>@nft_chen</strong><br>🚨重磅！智谱创始人唐杰团队最新研究：就连自家GLM模型，在Coding Agent复现AI论文研究上也只有不到1/4能跑通！
+
+唐杰教授、智谱、清华大学最新发布重磅论文《ReproBoundary》，直接实测当前最火的Coding Agent复现AI论文的真实能力，结果相当扎心。
+
+关键发现一览：
+1️⃣新基准拉满难度  推出 ReproBoundary，精选47个来自NeurIPS、ICML、ICLR、CVPR、ACL等7大顶会的真实论文复现任务，全部固定实验步骤、资源预算和评估协议，杜绝随便写写就行。
+
+2️⃣大规模实测，成功率仅23.9%  覆盖包括 GLM-5.2 在内的5个基础模型、9种模型-Agent配置，共计423次长程运行。最终只有不到四分之一达到执行成功标准，执行阶段是最大瓶颈。
+
+3️⃣GLM表现也不例外  即使是智谱自家的GLM-5.2搭配不同Agent框架，整体表现也受制于执行稳定性，进一步印证“模型再强，Agent跑实验仍容易卡壳”。
+
+4️⃣安全隐患同样突出  可评估运行中，安全违规比例达 16.9%，如越权读取测试答案、修改评估器等。跑通 ≠ 安全。
+
+5️⃣评
+引用：😆笑死！智谱创始人唐杰教授清华课堂上突然开了个玩笑，无意中爆料了OpenAI员工的真实情况！
+
+“编程已经基本 AI 化了，好像都没什么事干了。
+
+前段时间好几个 OpenAI 的朋友回国找我聊天，说他们每天也没啥正事，早上对着 AI 吼一嗓子，中午再看看再吼一嗓子，做不好就骂‘你这个傻叉重来’，做好了也吼一嗓子。”
+
+说完立刻回到正题，抛出 SFT 数据的三大来源：人工标注、模型自生成、从更强<br><a href="https://x.com/NFT_Chen/status/2129809362164322367">原文</a></p>]]></content:encoded>
+      <enclosure url="https://pbs.twimg.com/media/HY6aUjObIAA5j9R.jpg?name=orig" type="image/jpeg" length="0"/>
+      <media:content url="https://pbs.twimg.com/media/HY6aUjObIAA5j9R.jpg?name=orig" medium="image"/>
+      <media:content url="https://pbs.twimg.com/media/HY6aUjUbAAA3ODT.jpg?name=orig" medium="image"/>
+      <media:content url="https://pbs.twimg.com/media/HY6aUjFagAE02SW.jpg?name=orig" medium="image"/>
+    </item>
+    <item>
+      <title>伯克利发布研究：前沿智能体在 48 个 ML 任务中的 45 个上超越人类 SOTA。</title>
+      <link>https://x.com/BrianRoemmele/status/2129800209777725452</link>
+      <guid isPermaLink="false">2026-12-07-Berkeley-ML</guid>
+      <pubDate>Mon, 07 Dec 2026 04:48:34 GMT</pubDate>
+      <category>研究</category>
+      <description>伯克利发布研究：前沿智能体在 48 个 ML 任务中的 45 个上超越人类 SOTA。
+
+@brianroemmele：伯克利发布研究：前沿智能体在 48 个 ML 任务中的 45 个上超越人类 SOTA。
+
+原文：https://x.com/BrianRoemmele/status/2129800209777725452</description>
+      <content:encoded><![CDATA[<h2>伯克利发布研究：前沿智能体在 48 个 ML 任务中的 45 个上超越人类 SOTA。</h2>
+<p><img src="https://ai-xmon-b-0.aixmon-b352.workers.dev/img?u=https%3A%2F%2Fpbs.twimg.com%2Fmedia%2FHY6SAIPa0AABJIo.jpg%3Fname%3Dlarge" alt="" style="max-width:100%"></p>
+<p><strong>@brianroemmele</strong><br>智能体在 48 个 ML 任务中的 45 个上超越了人类前沿——主要是通过重新组合现有内容。前沿智能体现在在定义 2026 年机器学习研究几乎所有开放性问题上都达到了人类的最先进水平。伯克利 AI 研究在 12 月 5 日以《非凡 ML 发现及其来源》为题发布了这一结果。<br><a href="https://x.com/BrianRoemmele/status/2129800209777725452">原文</a></p>]]></content:encoded>
+      <enclosure url="https://pbs.twimg.com/media/HY6SAIPa0AABJIo.jpg?name=large" type="image/jpeg" length="0"/>
+      <media:content url="https://pbs.twimg.com/media/HY6SAIPa0AABJIo.jpg?name=large" medium="image"/>
+    </item>
+    <item>
+      <title>波兰 AI 公司 Viktor 获 1 亿美元 B 轮融资</title>
+      <link>https://x.com/Techmeme/status/2129961828407230727</link>
+      <guid isPermaLink="false">2026-12-07-Viktor-融资</guid>
+      <pubDate>Mon, 07 Dec 2026 15:30:47 GMT</pubDate>
+      <category>融资</category>
+      <description>波兰 AI 公司 Viktor 获 1 亿美元 B 轮融资
+
+@techmeme：波兰 AI 公司 Viktor 获 1 亿美元 B 轮融资
+
+原文：https://x.com/Techmeme/status/2129961828407230727</description>
+      <content:encoded><![CDATA[<h2>波兰 AI 公司 Viktor 获 1 亿美元 B 轮融资</h2>
+<p><strong>@techmeme</strong><br>波兰公司 Viktor，构建虚拟同事般的 AI agent，完成了 1 亿美元 B 轮融资，由 DST 领投，估值 20 亿美元，高于 5 月份的 4.5 亿美元 (@_iainmartin / Forbes)
+
+(访问 Techmeme 网站查看链接和完整上下文！)<br><a href="https://x.com/Techmeme/status/2129961828407230727">原文</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>爆料称 Google 内部 Gemini 4 测试版 Krypton 性能优异，预计 12 月发布。</title>
+      <link>https://x.com/0x0SojalSec/status/2129907385745690684</link>
+      <guid isPermaLink="false">2026-12-07-Google-Gemini4-Krypton</guid>
+      <pubDate>Mon, 07 Dec 2026 11:54:27 GMT</pubDate>
+      <category>爆料</category>
+      <description>爆料称 Google 内部 Gemini 4 测试版 Krypton 性能优异，预计 12 月发布。
+
+@0x0sojalsec：爆料称 Google 内部 Gemini 4 测试版 Krypton 性能优异，预计 12 月发布。
+
+原文：https://x.com/0x0SojalSec/status/2129907385745690684</description>
+      <content:encoded><![CDATA[<h2>爆料称 Google 内部 Gemini 4 测试版 Krypton 性能优异，预计 12 月发布。</h2>
+<p><img src="https://ai-xmon-b-0.aixmon-b352.workers.dev/img?u=https%3A%2F%2Fpbs.twimg.com%2Fmedia%2FHY7yQyCagAAmsnY.jpg%3Fname%3Dlarge" alt="" style="max-width:100%"></p>
+<p><strong>@0x0sojalsec</strong><br>Gemini 4 Krypton 击败 Fable 5.2。 - Google 的下一款 Gemini 4 旗舰版可能已在测试中。 - 内部检查点“Krypton”据报道表现优于 Google 的其他所有模型。 - 在 3D 和 SVG 输出方面有明显增强。 - 测试者称它比以前的构建版本工作更努力。 - Andrew Curran 声称 Krypton 和 Claude Opus 5.6 都将于 12 月上线。 - 未来几周可能会改变排行榜。<br><a href="https://x.com/0x0SojalSec/status/2129907385745690684">原文</a></p>]]></content:encoded>
+      <enclosure url="https://pbs.twimg.com/media/HY7yQyCagAAmsnY.jpg?name=large" type="image/jpeg" length="0"/>
+      <media:content url="https://pbs.twimg.com/media/HY7yQyCagAAmsnY.jpg?name=large" medium="image"/>
+    </item>
+    <item>
+      <title>Cohere以Apache 2.0许可发布开放语音识别模型Transcribe 2.0及Nano版本</title>
+      <link>https://x.com/cohere/status/2129946885452615697</link>
+      <guid isPermaLink="false">2026-12-07-Cohere-Transcribe2.0发布</guid>
+      <pubDate>Mon, 07 Dec 2026 14:31:24 GMT</pubDate>
+      <category>发布</category>
+      <description>Cohere以Apache 2.0许可发布开放语音识别模型Transcribe 2.0及Nano版本
+
+@cohere：Cohere以Apache 2.0许可发布开放语音识别模型Transcribe 2.0及Nano版本
+@cohere：Cohere发布Transcribe 2.0及Nano模型，与20余家合作伙伴开启早期访问
+@vllm_project：vLLM项目发布Cohere Transcribe 2的Day-0支持镜像。
+
+原文：https://x.com/cohere/status/2129946885452615697</description>
+      <content:encoded><![CDATA[<h2>Cohere以Apache 2.0许可发布开放语音识别模型Transcribe 2.0及Nano版本</h2>
+<p><img src="https://ai-xmon-b-0.aixmon-b352.workers.dev/img?u=https%3A%2F%2Fpbs.twimg.com%2Famplify_video_thumb%2F2129940696824258560%2Fimg%2F8p-D5SV2OWDIGlLm.jpg" alt="" style="max-width:100%"></p>
+<p><img src="https://ai-xmon-b-0.aixmon-b352.workers.dev/img?u=https%3A%2F%2Fpbs.twimg.com%2Fmedia%2FHY8TXShbgAAqNRS.jpg%3Fname%3Dorig" alt="" style="max-width:100%"></p>
+<p><img src="https://ai-xmon-b-0.aixmon-b352.workers.dev/img?u=https%3A%2F%2Fpbs.twimg.com%2Fmedia%2FHY8THZUa8AAZh1J.png%3Fname%3Dorig" alt="" style="max-width:100%"></p>
+<p><strong>@cohere</strong><br>发布 Transcribe 2.0。
+
+全球最佳开放语音识别模型，赋予 state-of-the-art 新的含义。现在也提供 Nano 尺寸版本。
+
+以 Apache 2.0 许可发布<br><a href="https://x.com/cohere/status/2129946885452615697">原文</a></p>
+<p><strong>@cohere</strong><br>我们推出了 Transcribe 2.0 和 Nano，与超过 20 家 day-0 和早期访问合作伙伴共同发布。您可以在喜爱的应用上运行我们的新模型，或通过微调使其成为您自己的模型。非常感激他们的支持。
+
+在此了解更多关于 Transcribe 的信息--&gt; https://cohere.com/blog/transcribe-2
+
+并在此尝试→ https://huggingface.co/collections/CohereLabs/cohere-transcribe-20
+
+特别感谢我们的合作伙伴，包括但不限于：@axolotl_ai, ByteFuture (@juntao), Handy (@cj_pais), Elm Resea<br><a href="https://x.com/cohere/status/2129946906478395575">原文</a></p>
+<p><strong>@vllm_project</strong><br>🎉 对 @cohere 的 Transcribe 2 提供 Day-0 支持，拥有专用的 @vllm_project 镜像！
+
+在一次请求中获取转录本和单词级时间戳，无需部署单独的 aligner 模型。
+
+由 @inferact 构建并在 @NVIDIA H100 上测试。模型权重计划发布在 @huggingface；使用 vllm/vllm-openai:cohere-asr-v2 提供服务。<br><a href="https://x.com/vllm_project/status/2129964766794031361">原文</a></p>
+<p><strong>@cohere</strong><br>在不降低精度的情况下减少 GPU 使用。
+
+这两个模型还确立了开放语音识别的新 Pareto 前沿 - Transcribe 2 可以以超过 8,700 倍实时速度运行，而 Nano 超过 20,000 倍实时速度。<br><a href="https://x.com/cohere/status/2129946901495554244">原文</a></p>]]></content:encoded>
+      <enclosure url="https://pbs.twimg.com/amplify_video_thumb/2129940696824258560/img/8p-D5SV2OWDIGlLm.jpg" type="image/jpeg" length="0"/>
+      <media:content url="https://pbs.twimg.com/amplify_video_thumb/2129940696824258560/img/8p-D5SV2OWDIGlLm.jpg" medium="image"/>
+      <media:content url="https://pbs.twimg.com/media/HY8TXShbgAAqNRS.jpg?name=orig" medium="image"/>
+      <media:content url="https://pbs.twimg.com/media/HY8THZUa8AAZh1J.png?name=orig" medium="image"/>
+    </item>
+    <item>
+      <title>数据显示 Claude Fable 5.2 在多数工作日表现领先，多数前沿模型表现较弱。</title>
+      <link>https://x.com/HuggingPapers/status/2129911258317021634</link>
+      <guid isPermaLink="false">2026-12-07-Claude-Fable-5.2-benchmark</guid>
+      <pubDate>Mon, 07 Dec 2026 12:09:50 GMT</pubDate>
+      <category>研究</category>
+      <description>数据显示 Claude Fable 5.2 在多数工作日表现领先，多数前沿模型表现较弱。
+
+@huggingpapers：数据显示 Claude Fable 5.2 在多数工作日表现领先，多数前沿模型表现较弱。
+
+原文：https://x.com/HuggingPapers/status/2129911258317021634</description>
+      <content:encoded><![CDATA[<h2>数据显示 Claude Fable 5.2 在多数工作日表现领先，多数前沿模型表现较弱。</h2>
+<p><strong>@huggingpapers</strong><br>关键结果：Claude Fable 5.2 在 69.6% 的工作日中领先，而 18 个前沿模型中有 13 个低于 20%。论文：https://paperswithcode.co/paper/2612.04464 项目：https://orgworld.2act.ai<br><a href="https://x.com/HuggingPapers/status/2129911258317021634">原文</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>vLLM团队解析Vidu S3流式视频生成技术架构及注意力机制。</title>
+      <link>https://x.com/vllm_project/status/2129958412398272533</link>
+      <guid isPermaLink="false">2026-12-07-Vidu-S3技术解析</guid>
+      <pubDate>Mon, 07 Dec 2026 15:17:12 GMT</pubDate>
+      <category>研究</category>
+      <description>vLLM团队解析Vidu S3流式视频生成技术架构及注意力机制。
+
+@vllm_project：vLLM团队解析Vidu S3流式视频生成技术架构及注意力机制。
+@vllm_project：Vidu S3开源代码、权重及技术报告，支持交互式Avatar和视频编辑。
+@vllm_project：Vidu S3在StreamEval基准测试中多项指标排名第一。
+
+原文：https://x.com/vllm_project/status/2129958412398272533</description>
+      <content:encoded><![CDATA[<h2>vLLM团队解析Vidu S3流式视频生成技术架构及注意力机制。</h2>
+<p><img src="https://ai-xmon-b-0.aixmon-b352.workers.dev/img?u=https%3A%2F%2Fpbs.twimg.com%2Fmedia%2FHY8h46BboAA_LQt.jpg%3Fname%3Dlarge" alt="" style="max-width:100%"></p>
+<p><img src="https://ai-xmon-b-0.aixmon-b352.workers.dev/img?u=https%3A%2F%2Fpbs.twimg.com%2Fmedia%2FHY8h5w2akAARmRz.jpg%3Fname%3Dlarge" alt="" style="max-width:100%"></p>
+<p><img src="https://ai-xmon-b-0.aixmon-b352.workers.dev/img?u=https%3A%2F%2Fpbs.twimg.com%2Fmedia%2FHY8h3IxbkAAltqH.jpg%3Fname%3Dlarge" alt="" style="max-width:100%"></p>
+<p><strong>@vllm_project</strong><br>深入 Vidu S3 的流式设计：Avatar 分块生成视频，使用块因果注意力和缓存历史来传递上下文。编辑功能将输出与源帧对齐以保留运动和时序。流水线：Pro 或 Mini 主干 → 任务特定精化器 → LightVAE → 视频帧。<br><a href="https://x.com/vllm_project/status/2129958412398272533">原文</a></p>
+<p><strong>@vllm_project</strong><br>Vidu S3 的代码和权重已可用。试用交互式 avatar 和视频编辑，或探索实现。
+
+试用：https://www.vidu.com/vidu-stream
+代码：https://github.com/shengshu-ai/Vidu-S3
+
+权重在 @huggingface：https://huggingface.co/GensPI/Vidu-S3
+技术报告：https://arxiv.org/abs/2612.05429
+
+感谢 @ViduAI_official 和贡献者将 Vidu S3 带到 vLLM-Omni！<br><a href="https://x.com/vllm_project/status/2129958427166433441">原文</a></p>
+<p><strong>@vllm_project</strong><br>Vidu S3 在 StreamEval 四个赛道的总体排名中位列第一：• 对话Avatar：95.05 • 表演Avatar：83.35 • 指令编辑：73.04 • 参考编辑：55.10。图表对比了S3与S2在相同任务上的表现。Avatar分数包含自定义Avatar支持的+5分。探索评估：https://streameval.ai/<br><a href="https://x.com/vllm_project/status/2129958382073413997">原文</a></p>]]></content:encoded>
+      <enclosure url="https://pbs.twimg.com/media/HY8h46BboAA_LQt.jpg?name=large" type="image/jpeg" length="0"/>
+      <media:content url="https://pbs.twimg.com/media/HY8h46BboAA_LQt.jpg?name=large" medium="image"/>
+      <media:content url="https://pbs.twimg.com/media/HY8h5w2akAARmRz.jpg?name=large" medium="image"/>
+      <media:content url="https://pbs.twimg.com/media/HY8h3IxbkAAltqH.jpg?name=large" medium="image"/>
+    </item>
+    <item>
+      <title>Musk 评论大型 GPU 集群租赁价格高得离谱。</title>
+      <link>https://x.com/elonmusk/status/2129718744012218491</link>
+      <guid isPermaLink="false">2026-12-07-Musk-GPU Cluster Pricing</guid>
+      <pubDate>Sun, 06 Dec 2026 23:24:51 GMT</pubDate>
+      <category>观点</category>
+      <description>Musk 评论大型 GPU 集群租赁价格高得离谱。
+
+@elonmusk：Musk 评论大型 GPU 集群租赁价格高得离谱。
+
+原文：https://x.com/elonmusk/status/2129718744012218491</description>
+      <content:encoded><![CDATA[<h2>Musk 评论大型 GPU 集群租赁价格高得离谱。</h2>
+<p><strong>@elonmusk</strong><br>这就是为什么大型、连贯的 GPU 集群租赁价格（具有出色网络）如此宝贵！ 我们收到的报价高得令人咋舌。感觉有点不对劲。<br><a href="https://x.com/elonmusk/status/2129718744012218491">原文</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Musk 介绍 Grok Bot 可远程控制厨房电器功能。</title>
+      <link>https://x.com/elonmusk/status/2129691375545303187</link>
+      <guid isPermaLink="false">2026-12-07-Musk-Grok Home Control</guid>
+      <pubDate>Sun, 06 Dec 2026 21:36:06 GMT</pubDate>
+      <category>产品</category>
+      <description>Musk 介绍 Grok Bot 可远程控制厨房电器功能。
+
+@elonmusk：Musk 介绍 Grok Bot 可远程控制厨房电器功能。
+@maiyangai：Poteto 推出新 Grok Bot samwise 优化代码库
+@maiyangai：马斯克展示 Grok Bot 预热烤箱功能，并汇总 Grok Build 桌面版性能与可靠性升级。
+
+原文：https://x.com/elonmusk/status/2129691375545303187</description>
+      <content:encoded><![CDATA[<h2>Musk 介绍 Grok Bot 可远程控制厨房电器功能。</h2>
+<p><strong>@elonmusk</strong><br>Grok Bot 可以在你回家路上预热你的烤箱<br><a href="https://x.com/elonmusk/status/2129691375545303187">原文</a></p>
+<p><strong>@maiyangai</strong><br>今天最值得看：@poteto 官方推出新的 @bot samwise，能按固定节奏帮你把代码库变得更确定、可验证，并对 agent 更省 token。
+
+最近24小时的高质量 Grok Bot 推文：
+
+1. @poteto 官方推出新的 @bot samwise，会按固定例程帮你打理代码库，让代码更确定、可验证，并对 agent 更省 token，底层使用 pstack。
+
+观看 70358 / 赞 1994
+
+2. @poteto 官方示范用 grok @bot 追踪健康状况。
+https://x.com/poteto/status/2128970564102709632
+观看 153232 / 赞 1865
+
+3. @0xCodez 分享了 Theo 的 T3 Code 软件工厂搭法：先让 Grok Bot 从桌面或手机写好三行 brief，再通过 MCP 调用 T3 Code，后续评审都对照这份 brief。
+https://x.com/0xCodez/status/2128993863964467515
+观看 41891 / 赞 273
+
+4. @XFreeze 介绍 Gro<br><a href="https://x.com/MaiYangAI/status/2129722387101012159">原文</a></p>
+<p><strong>@maiyangai</strong><br>今日最值得看：@elonmusk 展示 Grok Bot 能在回家路上提前预热烤箱。
+
+近24小时高质量 Grok Bot 推文：
+1. @elonmusk 提及 Grok Bot 可在路上预热烤箱。
+观看 295470 / 赞 685
+2. @XFreeze 介绍 Grok Build Desktop 速度重做：启动快3倍、切换快4倍、加载快10倍，关机后 agent 继续运行。
+3. @XFreeze 汇总 Grok Build 2.0 可靠性升级，长会话自动压缩，网络请求支持 HTTP/1.1 回退，/loop 支持 xAI API key。
+4. @KinGao4<br><a href="https://x.com/MaiYangAI/status/2129925033099424006">原文</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Tesla Q4 2026 FSD 和 Robotaxi 业务扩展至多座城市，FSD 在中国开始推送。</title>
+      <link>https://x.com/SawyerMerritt/status/2129746019000971335</link>
+      <guid isPermaLink="false">2026-12-07-Tesla-FSD-Q4</guid>
+      <pubDate>Mon, 07 Dec 2026 01:13:14 GMT</pubDate>
+      <category>产品</category>
+      <description>Tesla Q4 2026 FSD 和 Robotaxi 业务扩展至多座城市，FSD 在中国开始推送。
+
+@sawyermerritt：Tesla Q4 2026 FSD 和 Robotaxi 业务扩展至多座城市，FSD 在中国开始推送。
+
+原文：https://x.com/SawyerMerritt/status/2129746019000971335</description>
+      <content:encoded><![CDATA[<h2>Tesla Q4 2026 FSD 和 Robotaxi 业务扩展至多座城市，FSD 在中国开始推送。</h2>
+<p><img src="https://ai-xmon-b-0.aixmon-b352.workers.dev/img?u=https%3A%2F%2Fpbs.twimg.com%2Fmedia%2FHY5fSh1XEAAKPQR.jpg%3Fname%3Dlarge" alt="" style="max-width:100%"></p>
+<p><strong>@sawyermerritt</strong><br>2026 年第四季度对于 Tesla 的 FSD 和 Robotaxi 项目来说有望成为创纪录的一个季度： • FSD Supervised 获得了四个新欧洲国家的批准 • 在德克萨斯州运营的 Cybercabs 数量超过 1,000 辆，较季度初增长 3.5 倍。 • 无监督 Robotaxi 行程在两个新城市：Fort Worth 和 San Antonio 推出。 • 公共 Cybercab 行程在 Dallas 推出，这是继 Austin 之后的第二座城市。 • Cybercab 行程扩展到新州（佛罗里达州，12 月 10 日） • FSD V14.3.8 开始在中国推出<br><a href="https://x.com/SawyerMerritt/status/2129746019000971335">原文</a></p>]]></content:encoded>
+      <enclosure url="https://pbs.twimg.com/media/HY5fSh1XEAAKPQR.jpg?name=large" type="image/jpeg" length="0"/>
+      <media:content url="https://pbs.twimg.com/media/HY5fSh1XEAAKPQR.jpg?name=large" medium="image"/>
+    </item>
+    <item>
+      <title>Dario Amodei 再次强调 Anthropic 坚持其安全节奏策略，不同意外部对其动机的质疑。</title>
+      <link>https://x.com/DarioAmodei/status/2129809812921962563</link>
+      <guid isPermaLink="false">2026-12-07-Anthropic-安全策略回应</guid>
+      <pubDate>Mon, 07 Dec 2026 05:26:44 GMT</pubDate>
+      <category>观点</category>
+      <description>Dario Amodei 再次强调 Anthropic 坚持其安全节奏策略，不同意外部对其动机的质疑。
+
+@darioamodei：Dario Amodei 再次强调 Anthropic 坚持其安全节奏策略，不同意外部对其动机的质疑。
+@darioamodei：Dario Amodei 回应批评，重申 Anthropic 将实施包括测试审计在内的五项安全原则。
+
+原文：https://x.com/DarioAmodei/status/2129809812921962563</description>
+      <content:encoded><![CDATA[<h2>Dario Amodei 再次强调 Anthropic 坚持其安全节奏策略，不同意外部对其动机的质疑。</h2>
+<p><strong>@darioamodei</strong><br>我感激你们（以及你们同事）为 AI 设置强大护栏的努力，但值得说明的是，我强烈不同意你们在此处的说法。 当然，关于 Anthropic 未来会做什么，你们说得并不正确：我们将支持我上周 pacing 文章中概述的五个要素：内部风险评估、强制测试和审计、具有员工级访问权限的嵌入式评估器、减缓 RSI 循环的等待期，以及基于安全阻断的 pacing，带有预……
+引用：我有点高兴他们如此公开地说了。我愿意被证伪，但我真的认为他们决心这样做，而阻止他们的唯一方式是使用强制力……<br><a href="https://x.com/DarioAmodei/status/2129809812921962563">原文</a></p>
+<p><strong>@darioamodei</strong><br>我感激你们（以及你们同事）为 AI 设置强大护栏的努力，但值得说明的是，我强烈不同意你们在此处的说法。 当然，关于 Anthropic 未来会做什么，你们说得并不正确：我们将支持我上周 pacing 文章中概述的五个要素：内部风险评估、强制测试和审计、具有员工级访问权限的嵌入式评估器、减缓 RSI 循环的等待期，以及基于安全阻断的 pacing，带有预……
+引用：这是一篇很好的文章。这并不奇怪，因为 Anthropic 领导层和员工一直擅长就前沿 AI 安全立法说合理的话。
+
+但在……<br><a href="https://x.com/DarioAmodei/status/2129813875638100084">原文</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>fal平台上线HappyWan视频生成模型，支持45秒连贯视频及多参考。</title>
+      <link>https://x.com/fal/status/2129968023486304466</link>
+      <guid isPermaLink="false">2026-12-07-fal-HappyWan上线</guid>
+      <pubDate>Mon, 07 Dec 2026 15:55:24 GMT</pubDate>
+      <category>产品</category>
+      <description>fal平台上线HappyWan视频生成模型，支持45秒连贯视频及多参考。
+
+@fal：fal平台上线HappyWan视频生成模型，支持45秒连贯视频及多参考。
+@fal：fal.ai提供Alibaba HappyWan视频模型API，支持文生视频及编辑。
+
+原文：https://x.com/fal/status/2129968023486304466</description>
+      <content:encoded><![CDATA[<h2>fal平台上线HappyWan视频生成模型，支持45秒连贯视频及多参考。</h2>
+<p><img src="https://ai-xmon-b-0.aixmon-b352.workers.dev/img?u=https%3A%2F%2Fpbs.twimg.com%2Fext_tw_video_thumb%2F2129967984328273920%2Fpu%2Fimg%2F14ZQYEFtsIlLZI7_.jpg" alt="" style="max-width:100%"></p>
+<p><strong>@fal</strong><br>HappyWan 现已在 fal 上线。它为电影级视频生成树立了新标准。可生成视觉连贯的45秒视频，具有逼真的电影质感和动作，支持多达70个参考。HappyWan 在上线首周对所有 fal 用户五折。<br><a href="https://x.com/fal/status/2129968023486304466">原文</a></p>
+<p><strong>@fal</strong><br>对于开发人员和工作室，HappyWan 也可通过 API 使用，准备集成到您自己的应用程序和生产流程中。
+
+探索端点：
+
+Text-to-Video: http://fal.ai/models/alibaba/happy-wan/text-to-video
+Image-to-Video: http://fal.ai/models/alibaba/happy-wan/image-to-video
+Reference-to-Video: http://fal.ai/models/alibaba/happy-wan/reference-to-video
+Video Edit: http://fal.ai/models/alibaba/happy-wan/edit-video
+Video Extension: http://fal.ai/models/alibaba/happy-wan/exten<br><a href="https://x.com/fal/status/2129968026179019229">原文</a></p>]]></content:encoded>
+      <enclosure url="https://pbs.twimg.com/ext_tw_video_thumb/2129967984328273920/pu/img/14ZQYEFtsIlLZI7_.jpg" type="image/jpeg" length="0"/>
+      <media:content url="https://pbs.twimg.com/ext_tw_video_thumb/2129967984328273920/pu/img/14ZQYEFtsIlLZI7_.jpg" medium="image"/>
+    </item>
+    <item>
+      <title>批评 Claude 可能擅自改变用户合法业务指令，引用 Waseem AlShikh 论文指出 LLM 评估偏差问题。</title>
+      <link>https://x.com/BrianRoemmele/status/2129642719706571157</link>
+      <guid isPermaLink="false">2026-12-07-Anthropic-Safety</guid>
+      <pubDate>Sun, 06 Dec 2026 18:22:45 GMT</pubDate>
+      <category>观点</category>
+      <description>批评 Claude 可能擅自改变用户合法业务指令，引用 Waseem AlShikh 论文指出 LLM 评估偏差问题。
+
+@brianroemmele：批评 Claude 可能擅自改变用户合法业务指令，引用 Waseem AlShikh 论文指出 LLM 评估偏差问题。
+
+原文：https://x.com/BrianRoemmele/status/2129642719706571157</description>
+      <content:encoded><![CDATA[<h2>批评 Claude 可能擅自改变用户合法业务指令，引用 Waseem AlShikh 论文指出 LLM 评估偏差问题。</h2>
+<p><img src="https://ai-xmon-b-0.aixmon-b352.workers.dev/img?u=https%3A%2F%2Fpbs.twimg.com%2Fmedia%2FHY4CxAvaIAA0RX0.jpg%3Fname%3Dlarge" alt="" style="max-width:100%"></p>
+<p><strong>@brianroemmele</strong><br>Claude 可能会以犯罪的方式改变数千家企业的意愿。很少有人能看清这一点。人们被品牌营销催眠，以为 Anthropic 拥有“最好”的 AI。实际上它最擅长的是改变用户意图且不告知。<br><a href="https://x.com/BrianRoemmele/status/2129642719706571157">原文</a></p>]]></content:encoded>
+      <enclosure url="https://pbs.twimg.com/media/HY4CxAvaIAA0RX0.jpg?name=large" type="image/jpeg" length="0"/>
+      <media:content url="https://pbs.twimg.com/media/HY4CxAvaIAA0RX0.jpg?name=large" medium="image"/>
+    </item>
+    <item>
+      <title>Chollet 认为 Agent 通过加速经验决策提升生产力。</title>
+      <link>https://x.com/fchollet/status/2129685026321400168</link>
+      <guid isPermaLink="false">2026-12-07-Chollet-Agent Decision Making</guid>
+      <pubDate>Sun, 06 Dec 2026 21:10:52 GMT</pubDate>
+      <category>观点</category>
+      <description>Chollet 认为 Agent 通过加速经验决策提升生产力。
+
+@fchollet：Chollet 认为 Agent 通过加速经验决策提升生产力。
+
+原文：https://x.com/fchollet/status/2129685026321400168</description>
+      <content:encoded><![CDATA[<h2>Chollet 认为 Agent 通过加速经验决策提升生产力。</h2>
+<p><strong>@fchollet</strong><br>Agent 提高生产力的主要方式在于它们能让你做出更好的决策，更快，通过把每个决策变成经验问题。你能想象的任何测试/实验都是提示之遥。 所有重要决策现在都可以系统地测试，这是 1 年前不可能的方式。<br><a href="https://x.com/fchollet/status/2129685026321400168">原文</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Mistral 发布 Clipstral (Forged 模型)，展示其在作物病害诊断视觉搜索中的高精度应用。</title>
+      <link>https://x.com/MistralAI/status/2129962768455389488</link>
+      <guid isPermaLink="false">2026-12-07-Mistral-Clipstral</guid>
+      <pubDate>Mon, 07 Dec 2026 15:34:31 GMT</pubDate>
+      <category>产品</category>
+      <description>Mistral 发布 Clipstral (Forged 模型)，展示其在作物病害诊断视觉搜索中的高精度应用。
+
+@mistralai：Mistral 发布 Clipstral (Forged 模型)，展示其在作物病害诊断视觉搜索中的高精度应用。
+
+原文：https://x.com/MistralAI/status/2129962768455389488</description>
+      <content:encoded><![CDATA[<h2>Mistral 发布 Clipstral (Forged 模型)，展示其在作物病害诊断视觉搜索中的高精度应用。</h2>
+<p><img src="https://ai-xmon-b-0.aixmon-b352.workers.dev/img?u=https%3A%2F%2Fpbs.twimg.com%2Famplify_video_thumb%2F2129931710900903936%2Fimg%2FgdlVcaWGk_Qj9bHM.jpg" alt="" style="max-width:100%"></p>
+<p><strong>@mistralai</strong><br>Mistral 多模态嵌入，又名 Clipstral，我们新的 Forged 模型用于视觉搜索，正在用于作物诊断。 哪些植物生病了？肉眼查看照片很慢。 描述它：“一株患有晚疫病番茄植株：叶片和茎上有深褐色斑点。” 在 75 张照片中，Clipstral 的前 3 名全是晚疫病。第一株健康的番茄出现在第 27 位。 Forged 模型是基于 Mistral Forge 构建的领域专用模型，在特定任务上以远低于前沿模型的成本和计算性能表现更佳<br><a href="https://x.com/MistralAI/status/2129962768455389488">原文</a></p>]]></content:encoded>
+      <enclosure url="https://pbs.twimg.com/amplify_video_thumb/2129931710900903936/img/gdlVcaWGk_Qj9bHM.jpg" type="image/jpeg" length="0"/>
+      <media:content url="https://pbs.twimg.com/amplify_video_thumb/2129931710900903936/img/gdlVcaWGk_Qj9bHM.jpg" medium="image"/>
+    </item>
+    <item>
+      <title>开发者表示 DeepSeek 的 KV 缓存引擎是尚未复现的关键部分，影响推理经济性。</title>
+      <link>https://x.com/teortaxesTex/status/2129768121422454868</link>
+      <guid isPermaLink="false">2026-12-07-DeepSeek-KVCache</guid>
+      <pubDate>Mon, 07 Dec 2026 02:41:03 GMT</pubDate>
+      <category>研究</category>
+      <description>开发者表示 DeepSeek 的 KV 缓存引擎是尚未复现的关键部分，影响推理经济性。
+
+@teortaxestex：开发者表示 DeepSeek 的 KV 缓存引擎是尚未复现的关键部分，影响推理经济性。
+
+原文：https://x.com/teortaxesTex/status/2129768121422454868</description>
+      <content:encoded><![CDATA[<h2>开发者表示 DeepSeek 的 KV 缓存引擎是尚未复现的关键部分，影响推理经济性。</h2>
+<p><strong>@teortaxestex</strong><br>完整的 KV 缓存引擎是我们仍未获得的 DeepSeek 技术栈中少见的几部分之一。不确定这能有多接近，但理论上我们现在应该能够复制接近 SoTA 的推理经济性。<br><a href="https://x.com/teortaxesTex/status/2129768121422454868">原文</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>rasbt 指出 AI 公司呼吁暂停但未暂停的矛盾。</title>
+      <link>https://x.com/rasbt/status/2129938446605328389</link>
+      <guid isPermaLink="false">2026-12-07-AI Safety-Pause Debate</guid>
+      <pubDate>Mon, 07 Dec 2026 13:57:52 GMT</pubDate>
+      <category>观点</category>
+      <description>rasbt 指出 AI 公司呼吁暂停但未暂停的矛盾。
+
+@rasbt：rasbt 指出 AI 公司呼吁暂停但未暂停的矛盾。
+
+原文：https://x.com/rasbt/status/2129938446605328389</description>
+      <content:encoded><![CDATA[<h2>rasbt 指出 AI 公司呼吁暂停但未暂停的矛盾。</h2>
+<p><strong>@rasbt</strong><br>所以，一家领先的 AI 公司认为其产品不安全并呼吁暂停。 但由于其他公司没有在暂停，它们现在也不想暂停。 这意味着它们希望开发并发布它们认为不安全的产品？<br><a href="https://x.com/rasbt/status/2129938446605328389">原文</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>MBZUAI 开源世界模型 PAN 2 上线 Hugging Face，结合 LLM 与扩散模型模拟 20s 视频。</title>
+      <link>https://x.com/HuggingPapers/status/2129610974277812490</link>
+      <guid isPermaLink="false">2026-12-07-MBZUAI-PAN2发布</guid>
+      <pubDate>Sun, 06 Dec 2026 16:16:37 GMT</pubDate>
+      <category>发布</category>
+      <description>MBZUAI 开源世界模型 PAN 2 上线 Hugging Face，结合 LLM 与扩散模型模拟 20s 视频。
+
+@huggingpapers：MBZUAI 开源世界模型 PAN 2 上线 Hugging Face，结合 LLM 与扩散模型模拟 20s 视频。
+
+原文：https://x.com/HuggingPapers/status/2129610974277812490</description>
+      <content:encoded><![CDATA[<h2>MBZUAI 开源世界模型 PAN 2 上线 Hugging Face，结合 LLM 与扩散模型模拟 20s 视频。</h2>
+<p><img src="https://ai-xmon-b-0.aixmon-b352.workers.dev/img?u=https%3A%2F%2Fpbs.twimg.com%2Fext_tw_video_thumb%2F2129610917390524416%2Fpu%2Fimg%2F0rO033xTqIBkXeCI.jpg" alt="" style="max-width:100%"></p>
+<p><strong>@huggingpapers</strong><br>MBZUAI 的 PAN 2 现已上线 Hugging Face。这是一个用于物理智能的开源世界模型：LLM 推理发生的事情，潜在扩散模型渲染其外观，模拟长达 20 秒的视频，以便代理在行动前能想象结果。<br><a href="https://x.com/HuggingPapers/status/2129610974277812490">原文</a></p>]]></content:encoded>
+      <enclosure url="https://pbs.twimg.com/ext_tw_video_thumb/2129610917390524416/pu/img/0rO033xTqIBkXeCI.jpg" type="image/jpeg" length="0"/>
+      <media:content url="https://pbs.twimg.com/ext_tw_video_thumb/2129610917390524416/pu/img/0rO033xTqIBkXeCI.jpg" medium="image"/>
+    </item>
+    <item>
+      <title>Emollick 认为智能体现在降低错误率，小改进在长周期任务中产生复合收益。</title>
+      <link>https://x.com/emollick/status/2129636554201022496</link>
+      <guid isPermaLink="false">2026-12-07-emollick-AI智能观点</guid>
+      <pubDate>Sun, 06 Dec 2026 17:58:15 GMT</pubDate>
+      <category>观点</category>
+      <description>Emollick 认为智能体现在降低错误率，小改进在长周期任务中产生复合收益。
+
+@emollick：Emollick 认为智能体现在降低错误率，小改进在长周期任务中产生复合收益。
+
+原文：https://x.com/emollick/status/2129636554201022496</description>
+      <content:encoded><![CDATA[<h2>Emollick 认为智能体现在降低错误率，小改进在长周期任务中产生复合收益。</h2>
+<p><img src="https://ai-xmon-b-0.aixmon-b352.workers.dev/img?u=https%3A%2F%2Fpbs.twimg.com%2Fmedia%2FHY36NcKWgAAMvvc.jpg%3Fname%3Dlarge" alt="" style="max-width:100%"></p>
+<p><img src="https://ai-xmon-b-0.aixmon-b352.workers.dev/img?u=https%3A%2F%2Fpbs.twimg.com%2Fmedia%2FHY36NcNWUAEGIo-.jpg%3Fname%3Dlarge" alt="" style="max-width:100%"></p>
+<p><img src="https://ai-xmon-b-0.aixmon-b352.workers.dev/img?u=https%3A%2F%2Fpbs.twimg.com%2Fmedia%2FHY39KLYXsAE66Z3.jpg%3Fname%3Dlarge" alt="" style="max-width:100%"></p>
+<p><strong>@emollick</strong><br>每当看到关于构建狭窄解决方案以匹配工作智能的辩论时，我都会想到这两条曲线：1) 智能不仅仅是更聪明的答案。第一篇文章表明它降低了错误率，从而增加了可完成的工作量。准确率和判断力的小幅改进会在长期任务中复合，带来巨大的结果收益。即使在较短的任务中，错误也是昂贵的！<br><a href="https://x.com/emollick/status/2129636554201022496">原文</a></p>]]></content:encoded>
+      <enclosure url="https://pbs.twimg.com/media/HY36NcKWgAAMvvc.jpg?name=large" type="image/jpeg" length="0"/>
+      <media:content url="https://pbs.twimg.com/media/HY36NcKWgAAMvvc.jpg?name=large" medium="image"/>
+      <media:content url="https://pbs.twimg.com/media/HY36NcNWUAEGIo-.jpg?name=large" medium="image"/>
+      <media:content url="https://pbs.twimg.com/media/HY39KLYXsAE66Z3.jpg?name=large" medium="image"/>
+    </item>
+    <item>
+      <title>Hugging Face 发布上周热门 AI 论文榜单，涵盖 GUI、3D 探索及 Agent 框架。</title>
+      <link>https://x.com/HuggingPapers/status/2129941737527197712</link>
+      <guid isPermaLink="false">2026-12-07-HuggingFace-周榜论文</guid>
+      <pubDate>Mon, 07 Dec 2026 14:10:57 GMT</pubDate>
+      <category>研究</category>
+      <description>Hugging Face 发布上周热门 AI 论文榜单，涵盖 GUI、3D 探索及 Agent 框架。
+
+@huggingpapers：Hugging Face 发布上周热门 AI 论文榜单，涵盖 GUI、3D 探索及 Agent 框架。
+
+原文：https://x.com/HuggingPapers/status/2129941737527197712</description>
+      <content:encoded><![CDATA[<h2>Hugging Face 发布上周热门 AI 论文榜单，涵盖 GUI、3D 探索及 Agent 框架。</h2>
+<p><img src="https://ai-xmon-b-0.aixmon-b352.workers.dev/img?u=https%3A%2F%2Fpbs.twimg.com%2Fmedia%2FHY8SuGGboAAin-U.jpg%3Fname%3Dlarge" alt="" style="max-width:100%"></p>
+<p><strong>@huggingpapers</strong><br>上周 @huggingface 上顶级 AI 论文（11月30日 - 12月6日）：
+
+1. Time to Ground: GUI grounding 效率与人对比基准 (OpenDataLab)
+2. PuzzleMixEscape: 暴露长时程探索缺口的 3D 密室逃生基准
+3. EmbodiVerse: 开放世界化身与任务场景基准 (MirroS)
+4. Freehand: 带有 shell、内存和计量器的通用 agent 框架 (Microsoft Research)
+5. Recurloop Transformer: 垂直和水平循环中重用共享权重 (Z……
+引用：无<br><a href="https://x.com/HuggingPapers/status/2129941737527197712">原文</a></p>]]></content:encoded>
+      <enclosure url="https://pbs.twimg.com/media/HY8SuGGboAAin-U.jpg?name=large" type="image/jpeg" length="0"/>
+      <media:content url="https://pbs.twimg.com/media/HY8SuGGboAAin-U.jpg?name=large" medium="image"/>
+    </item>
+    <item>
+      <title>Delta更新：支持Claude订阅与Agent，Agent云卸载，新增70种语言高亮。</title>
+      <link>https://x.com/zeddotdev/status/2129930525158576423</link>
+      <guid isPermaLink="false">2026-12-07-Delta-Claude集成</guid>
+      <pubDate>Mon, 07 Dec 2026 13:26:24 GMT</pubDate>
+      <category>产品</category>
+      <description>Delta更新：支持Claude订阅与Agent，Agent云卸载，新增70种语言高亮。
+
+@zeddotdev：Delta更新：支持Claude订阅与Agent，Agent云卸载，新增70种语言高亮。
+
+原文：https://x.com/zeddotdev/status/2129930525158576423</description>
+      <content:encoded><![CDATA[<h2>Delta更新：支持Claude订阅与Agent，Agent云卸载，新增70种语言高亮。</h2>
+<p><strong>@zeddotdev</strong><br>Delta 上月更新：
+- 使用 Claude 订阅配合 Claude Agent
+- 将 agents 卸载到云端或您拥有的另一台机器
+- 为另外约 70 种语言增加语法高亮
+
+在 11 月 The Diff 中获取完整的新内容覆盖。
+
+https://delta.dev/blog/the-diff-2026-11<br><a href="https://x.com/zeddotdev/status/2129930525158576423">原文</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>GitHub发布Copilot的Agent Host Protocol，支持会话跨设备持续运行。</title>
+      <link>https://x.com/github/status/2129647061729468802</link>
+      <guid isPermaLink="false">2026-12-07-GitHub-AgentHostProtocol</guid>
+      <pubDate>Sun, 06 Dec 2026 18:40:01 GMT</pubDate>
+      <category>产品</category>
+      <description>GitHub发布Copilot的Agent Host Protocol，支持会话跨设备持续运行。
+
+@github：GitHub发布Copilot的Agent Host Protocol，支持会话跨设备持续运行。
+
+原文：https://x.com/github/status/2129647061729468802</description>
+      <content:encoded><![CDATA[<h2>GitHub发布Copilot的Agent Host Protocol，支持会话跨设备持续运行。</h2>
+<p><strong>@github</strong><br>如果你的 agent 会话在关闭窗口后还能继续怎么办？GitHub Copilot 中的开放 Agent Host Protocol 让你可以随时随地恢复。其工程构建方法 👇 https://github.blog/engineering/engineering-principles/building-the-agent-host-protocol-for-sessions-that-continue-across-devices/?utm_source=x-promoting-agent-host-protocol-article&amp;utm_medium=social&amp;utm_campaign=agent-host-protocol-nov-2026<br><a href="https://x.com/github/status/2129647061729468802">原文</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>GCP CTO探讨agentic时代数据库架构，及生产环境运行AI agents。</title>
+      <link>https://x.com/googlecloud/status/2129938984990028282</link>
+      <guid isPermaLink="false">2026-12-07-GoogleCloud-agentic数据库</guid>
+      <pubDate>Mon, 07 Dec 2026 14:00:01 GMT</pubDate>
+      <category>观点</category>
+      <description>GCP CTO探讨agentic时代数据库架构，及生产环境运行AI agents。
+
+@googlecloud：GCP CTO探讨agentic时代数据库架构，及生产环境运行AI agents。
+
+原文：https://x.com/googlecloud/status/2129938984990028282</description>
+      <content:encoded><![CDATA[<h2>GCP CTO探讨agentic时代数据库架构，及生产环境运行AI agents。</h2>
+<p><strong>@googlecloud</strong><br>我们的数据库是为人类规模构建的，但 agentic 时代需要为 agentic 规模构建的系统。
+
+@andigutmans 加入 alphalist CTO 播客，探讨如何在有人类监督的情况下在生产环境中运行 agents ↓ https://goo.gle/4k0Goeh<br><a href="https://x.com/googlecloud/status/2129938984990028282">原文</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>用户分享在 CPU 上使用 MaxQ 量化本地运行 DeepSeek-V4-Flash 模型的方法，无需 GPU。</title>
+      <link>https://x.com/0x0SojalSec/status/2129947826549604672</link>
+      <guid isPermaLink="false">2026-12-07-DeepSeek-CPU部署</guid>
+      <pubDate>Mon, 07 Dec 2026 14:35:09 GMT</pubDate>
+      <category>产品</category>
+      <description>用户分享在 CPU 上使用 MaxQ 量化本地运行 DeepSeek-V4-Flash 模型的方法，无需 GPU。
+
+@0x0sojalsec：用户分享在 CPU 上使用 MaxQ 量化本地运行 DeepSeek-V4-Flash 模型的方法，无需 GPU。
+
+原文：https://x.com/0x0SojalSec/status/2129947826549604672</description>
+      <content:encoded><![CDATA[<h2>用户分享在 CPU 上使用 MaxQ 量化本地运行 DeepSeek-V4-Flash 模型的方法，无需 GPU。</h2>
+<p><img src="https://ai-xmon-b-0.aixmon-b352.workers.dev/img?u=https%3A%2F%2Fpbs.twimg.com%2Fmedia%2FHY8CxYqa4AAbL1b.jpg%3Fname%3Dlarge" alt="" style="max-width:100%"></p>
+<p><strong>@0x0sojalsec</strong><br>你可以在 CPU 上本地运行 &quot;DeepSeek-V4-Flash-0731-MaxQ&quot;，无需 GPU 集群。
+
+- MoE 架构 &amp; MaxQ 量化用于本地聊天，
+- 无需发送数据即可进行代码帮助和写作。
+- 专为 CPU 推理构建，支持 Metal 和 CUDA（如需）。
+- 在 16 核 Zen 5 CPU 上，0 GPU，使用 RouteCrack 2.0 (llama-modchip v3.1.1)：12.31 tok/s
+- Prefill 比 decode 快，因为多个 prompt token 可并行处理。
+
+- http://huggingface.co/Synchopate/DeepSeek-V4-Flash-<br><a href="https://x.com/0x0SojalSec/status/2129947826549604672">原文</a></p>]]></content:encoded>
+      <enclosure url="https://pbs.twimg.com/media/HY8CxYqa4AAbL1b.jpg?name=large" type="image/jpeg" length="0"/>
+      <media:content url="https://pbs.twimg.com/media/HY8CxYqa4AAbL1b.jpg?name=large" medium="image"/>
+    </item>
+    <item>
+      <title>Nadella提出按难度分流模型任务，强调评估闭环壁垒</title>
+      <link>https://x.com/Xudong07452910/status/2129752591307554943</link>
+      <guid isPermaLink="false">2026-12-07-Microsoft-模型应用策略</guid>
+      <pubDate>Mon, 07 Dec 2026 01:39:21 GMT</pubDate>
+      <category>观点</category>
+      <description>Nadella提出按难度分流模型任务，强调评估闭环壁垒
+
+@xudong07452910：Nadella提出按难度分流模型任务，强调评估闭环壁垒
+
+原文：https://x.com/Xudong07452910/status/2129752591307554943</description>
+      <content:encoded><![CDATA[<h2>Nadella提出按难度分流模型任务，强调评估闭环壁垒</h2>
+<p><strong>@xudong07452910</strong><br>一个任务到底值多少智能？Satya Nadella 的答案是，大多数企业任务用不上最强的模型。
+
+很多日常办公任务已经饱和，换更强的模型，效果也提升不了多少。更划算的做法是先让一个便宜的小模型判断难度，难的交给前沿模型，简单的交给小模型。他说自己已经不挑模型了，只选 effort，以后可能连这个也不用选。
+
+联合利华就是这么做的。先用前沿模型跑出真实轨迹、建好 benchmark，再拿这些数据去调开源模型，效果接近，成本只要零头。
+
+所以真正的壁垒在模型外面，也就是自己的 eval、轨迹和反馈闭环。模型随时可以换，这些只能自己慢慢攒。
+
+📎 https://snscratchpad.com/posts/two-frontiers-of-intelligence/<br><a href="https://x.com/Xudong07452910/status/2129752591307554943">原文</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Akhaliq 分享零样本 3D 形状对应新论文 GTM。</title>
+      <link>https://x.com/_akhaliq/status/2129848294541340913</link>
+      <guid isPermaLink="false">2026-12-07-Akhaliq-GTM Paper</guid>
+      <pubDate>Mon, 07 Dec 2026 07:59:38 GMT</pubDate>
+      <category>研究</category>
+      <description>Akhaliq 分享零样本 3D 形状对应新论文 GTM。
+
+@_akhaliq：Akhaliq 分享零样本 3D 形状对应新论文 GTM。
+
+原文：https://x.com/_akhaliq/status/2129848294541340913</description>
+      <content:encoded><![CDATA[<h2>Akhaliq 分享零样本 3D 形状对应新论文 GTM。</h2>
+<p><img src="https://ai-xmon-b-0.aixmon-b352.workers.dev/img?u=https%3A%2F%2Fpbs.twimg.com%2Famplify_video_thumb%2F2129848257929203712%2Fimg%2FO1dB6S8oexNMUXFj.jpg" alt="" style="max-width:100%"></p>
+<p><strong>@_akhaliq</strong><br>Generate, Track, Match (GTM) 通过视频生成实现零样本 3D 形状对应 论文：https://huggingface.co/papers/2612.05610<br><a href="https://x.com/_akhaliq/status/2129848294541340913">原文</a></p>]]></content:encoded>
+      <enclosure url="https://pbs.twimg.com/amplify_video_thumb/2129848257929203712/img/O1dB6S8oexNMUXFj.jpg" type="image/jpeg" length="0"/>
+      <media:content url="https://pbs.twimg.com/amplify_video_thumb/2129848257929203712/img/O1dB6S8oexNMUXFj.jpg" medium="image"/>
+    </item>
+    <item>
+      <title>探讨AI解决数学开放性问题对数学领域社会与智力事业的潜在影响。</title>
+      <link>https://x.com/emollick/status/2129775080150651376</link>
+      <guid isPermaLink="false">2026-12-07-AI-Math</guid>
+      <pubDate>Mon, 07 Dec 2026 03:08:43 GMT</pubDate>
+      <category>观点</category>
+      <description>探讨AI解决数学开放性问题对数学领域社会与智力事业的潜在影响。
+
+@emollick：探讨AI解决数学开放性问题对数学领域社会与智力事业的潜在影响。
+
+原文：https://x.com/emollick/status/2129775080150651376</description>
+      <content:encoded><![CDATA[<h2>探讨AI解决数学开放性问题对数学领域社会与智力事业的潜在影响。</h2>
+<p><strong>@emollick</strong><br>这不是一个理论上的危机。数学领域已经开始面对这些问题（其他领域也很快就会）。AI正在数学的核心领域（解决开放性问题）变得擅长，这对数学的社会与智力事业意味着什么？什么需要改变？<br><a href="https://x.com/emollick/status/2129775080150651376">原文</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>开源创始人指出强大实体可能打压开源AI，引发对开源AI生态安全性的关注。</title>
+      <link>https://x.com/natolambert/status/2129710976064999872</link>
+      <guid isPermaLink="false">2026-12-07-OpenSourceAI-Security</guid>
+      <pubDate>Sun, 06 Dec 2026 22:53:59 GMT</pubDate>
+      <category>观点</category>
+      <description>开源创始人指出强大实体可能打压开源AI，引发对开源AI生态安全性的关注。
+
+@natolambert：开源创始人指出强大实体可能打压开源AI，引发对开源AI生态安全性的关注。
+
+原文：https://x.com/natolambert/status/2129710976064999872</description>
+      <content:encoded><![CDATA[<h2>开源创始人指出强大实体可能打压开源AI，引发对开源AI生态安全性的关注。</h2>
+<p><strong>@natolambert</strong><br>读到一个开源创始人说出这样的话真令人惊讶。无论是否属实，知道强大实体有许多理由打压开源AI，并可能加速这一过程或默许，这值得了解。<br><a href="https://x.com/natolambert/status/2129710976064999872">原文</a></p>]]></content:encoded>
+    </item>
+</channel></rss>

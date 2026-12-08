@@ -99,12 +99,14 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
   <a class="n" href="./raw.html">原始推文</a>
   <a class="n" href="./zh.html">只看中文</a>
   <a class="n" href="./bili.html">B站快讯</a>
+  <a class="n" href="./agent.html">Agent 接入</a>
+  <a class="n" href="./feed.xml">RSS</a>
   <a class="arc" href="./archive.html">历史日报 →</a>
 </div></nav>
 <div class="topbar"><div class="topbar-in">
   <div class="brand">AI 日报 · <span>2026-12-05</span></div>
-  <div class="stats">40 个事件 · 1357 条推文 · <span class="tk">本次 43,262 tokens</span></div>
-  <div class="chips"><button class="chip" data-cat="发布">发布 <span>7</span></button><button class="chip" data-cat="融资">融资 <span>1</span></button><button class="chip" data-cat="研究">研究 <span>11</span></button><button class="chip" data-cat="产品">产品 <span>13</span></button><button class="chip" data-cat="生态">生态 <span>3</span></button><button class="chip" data-cat="观点">观点 <span>2</span></button><button class="chip" data-cat="__all">全部</button></div>
+  <div class="stats">35 个事件 · 1359 条推文 · <span class="tk">本次 39,822 tokens</span></div>
+  <div class="chips"><button class="chip" data-cat="发布">发布 <span>5</span></button><button class="chip" data-cat="研究">研究 <span>11</span></button><button class="chip" data-cat="产品">产品 <span>11</span></button><button class="chip" data-cat="生态">生态 <span>2</span></button><button class="chip" data-cat="观点">观点 <span>3</span></button><button class="chip" data-cat="__all">全部</button></div>
 </div></div>
 
 <div class="layout">
@@ -112,78 +114,36 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
     <div class="toc-title" onclick="document.getElementById('toc').classList.toggle('open')">
       <span>目录</span><a href="#" onclick="event.stopPropagation();window.scrollTo({top:0});return false">↑ 顶部</a>
     </div>
-    <div class="toc-body"><div class="toc-group" data-cat="发布"><div class="toc-head">发布 <span>7</span></div><a class="toc-item" href="#e2" data-cat="发布"><b>2</b>阿里云将在 GITEX 峰会展示全栈 AI 技术及智能体</a><a class="toc-item" href="#e6" data-cat="发布"><b>6</b>GitHub Copilot 11月更新：Fusion 模型终端基准第一，新增 Azure DevOps 集成</a><a class="toc-item" href="#e7" data-cat="发布"><b>7</b>GLM-5.4发布，支持图像视频输入，AA指数得分42，性能超GLM-5.3。</a><a class="toc-item" href="#e9" data-cat="发布"><b>9</b>Black Forest Labs 发布 8B 参数语言流模型 FLUNG</a><a class="toc-item" href="#e13" data-cat="发布"><b>13</b>Amazon 开源模型 Ergo 上线 Databricks，编码性能优异。</a><a class="toc-item" href="#e16" data-cat="发布"><b>16</b>Salesforce 发布开源语音推理模型 SOV-Omni-1-Mini。</a><a class="toc-item" href="#e38" data-cat="发布"><b>38</b>fal 发布 Image SR 2.0，支持 4 倍超分至 8192 像素</a></div><div class="toc-group" data-cat="融资"><div class="toc-head">融资 <span>1</span></div><a class="toc-item" href="#e14" data-cat="融资"><b>14</b>Latent Space 播客发布新节目，讲述 AI 服务商 Ode 获 15 亿美元融资及 FDE 岗位兴起。</a></div><div class="toc-group" data-cat="研究"><div class="toc-head">研究 <span>11</span></div><a class="toc-item" href="#e3" data-cat="研究"><b>3</b>OpenAI 称内部模型证伪了光滑 4D Poincaré 猜想</a><a class="toc-item" href="#e12" data-cat="研究"><b>12</b>多机构提出 SkillMaster 框架，获 NeurIPS 2026 接收，智能体可自学习技能。</a><a class="toc-item" href="#e15" data-cat="研究"><b>15</b>ARC Prize 2026 颁奖，Yi-Chia Chen 获 ARC-AGI-2 大奖</a><a class="toc-item" href="#e25" data-cat="研究"><b>25</b>多机构发布 Axion 1.0 预印本，探讨智能体训练设施与复现瓶颈。</a><a class="toc-item" href="#e27" data-cat="研究"><b>27</b>分享HarnessTax实验结果，分析不同AI编码代理成本与效率差异。</a><a class="toc-item" href="#e28" data-cat="研究"><b>28</b>Nebius 评测 19 个开源模型配合 Droid Agent 修复代码能力。</a><a class="toc-item" href="#e29" data-cat="研究"><b>29</b>说明通过 llama.cpp lazy 模式将 n-gram 表卸载至 SSD 可节省内存且性能损失小。</a><a class="toc-item" href="#e33" data-cat="研究"><b>33</b>比较 Qwen 系列模型，指出 Qwen4-35B 比 Qwen3.8-35B 多消耗约 12 GB 内存。</a><a class="toc-item" href="#e34" data-cat="研究"><b>34</b>清华与港中研提出 AKV 缓存引擎，降低智能体成本 27.7% 并提升基准分数。</a><a class="toc-item" href="#e36" data-cat="研究"><b>36</b>vLLM 团队发布 PaddleOCR-VL-1.8 技术报告，强调其在 OCR 领域的 SOTA 性能及工程洞察。</a><a class="toc-item" href="#e39" data-cat="研究"><b>39</b>发布 USDCraft v2 论文，涉及物理类型化程序化建模</a></div><div class="toc-group" data-cat="产品"><div class="toc-head">产品 <span>13</span></div><a class="toc-item" href="#e1" data-cat="产品"><b>1</b>MiniMax M4 登陆腾讯云 Miora，支持 3D 及多模态创作。</a><a class="toc-item" href="#e4" data-cat="产品"><b>4</b>Sundar Pichai 称 Gemini 4 Neon 处理 100T tokens，Ultra 订阅翻倍。</a><a class="toc-item" href="#e8" data-cat="产品"><b>8</b>Cognition 推出 Security Bot，通过 AI 自动化处理安全漏洞修复计划、Slack 跟进及 PR 合并。</a><a class="toc-item" href="#e11" data-cat="产品"><b>11</b>AWS 宣布 Bedrock 支持智能体预算管理功能</a><a class="toc-item" href="#e18" data-cat="产品"><b>18</b>Google Flow 正在测试新 Flow Agent，支持全屏聊天和长视频创作</a><a class="toc-item" href="#e19" data-cat="产品"><b>19</b>Meta 向欧盟区 Meta 眼镜推送 Muse Spark 支持，取代 Llama 4</a><a class="toc-item" href="#e21" data-cat="产品"><b>21</b>发布CUA-Bench Work基准，Claude Opus 5.5以43.6%成绩居首。</a><a class="toc-item" href="#e22" data-cat="产品"><b>22</b>Grok Bot 在 iOS 上更新功能，支持连接 Apple Health 以追踪锻炼和同步健康数据。</a><a class="toc-item" href="#e23" data-cat="产品"><b>23</b>xAI 推出 Grok for Builders 计划，向开发者提供早期访问和 Ultra 订阅。</a><a class="toc-item" href="#e24" data-cat="产品"><b>24</b>Nebius 推出单提示词安装 AI Cloud agent 连接功能，支持自定义虚拟机配置</a><a class="toc-item" href="#e30" data-cat="产品"><b>30</b>Databricks 发布 Genie One 工作流技能创建指南，支持测试与分享</a><a class="toc-item" href="#e31" data-cat="产品"><b>31</b>Keras 社区通话展示 TF 到 JAX 迁移案例，实现 2.6 倍推理加速和 80% 训练成本降低。</a><a class="toc-item" href="#e40" data-cat="产品"><b>40</b>Salesforce展示AI集成能力、Agent交接机制及合作伙伴AI应用案例。</a></div><div class="toc-group" data-cat="生态"><div class="toc-head">生态 <span>3</span></div><a class="toc-item" href="#e26" data-cat="生态"><b>26</b>vLLM 团队感谢 PyTorch 及社区对开放推理加速的贡献，强调生态协作</a><a class="toc-item" href="#e32" data-cat="生态"><b>32</b>NVIDIA 发布博客，探讨无线网络在物理 AI 中的应用。</a><a class="toc-item" href="#e35" data-cat="生态"><b>35</b>CVPR 2026 论文投稿量超 34,000 篇，同比增长翻倍，体现 AI 研究热度。</a></div><div class="toc-group" data-cat="观点"><div class="toc-head">观点 <span>2</span></div><a class="toc-item" href="#e17" data-cat="观点"><b>17</b>CAIS 研究员估测 Anthropic 内部模型领先 OpenAI 约两个月</a><a class="toc-item" href="#e37" data-cat="观点"><b>37</b>adaption联创Sara Hooker强调2026年企业需掌握AI自主权，开源权重是关键。</a></div></div>
+    <div class="toc-body"><div class="toc-group" data-cat="发布"><div class="toc-head">发布 <span>5</span></div><a class="toc-item" href="#e7" data-cat="发布"><b>7</b>Copilot Fusion 在 Agent Index 排名居首</a><a class="toc-item" href="#e8" data-cat="发布"><b>8</b>BFL 发布 8B 语言流模型 FLUNG，性能对标同规模模型。</a><a class="toc-item" href="#e10" data-cat="发布"><b>10</b>亚马逊开源模型 Ergo 上线 Databricks，编码性能领先</a><a class="toc-item" href="#e11" data-cat="发布"><b>11</b>Salesforce 发布开源语音理解模型 SOV-Omni-1-Mini</a><a class="toc-item" href="#e32" data-cat="发布"><b>32</b>fal 发布 Image SR 2.0 模型，支持 4 倍放大至 8192 像素</a></div><div class="toc-group" data-cat="研究"><div class="toc-head">研究 <span>11</span></div><a class="toc-item" href="#e2" data-cat="研究"><b>2</b>OpenAI称其模型推翻4D光滑庞加莱猜想并附形式化证明。</a><a class="toc-item" href="#e5" data-cat="研究"><b>5</b>Qwen4-35B-A3B 在 Agent Arena 表现优异，成本大幅低于对标模型。</a><a class="toc-item" href="#e9" data-cat="研究"><b>9</b>多所高校研究 SkillMaster，让 Agent 自提升技能，被 NeurIPS 2026 接收。</a><a class="toc-item" href="#e12" data-cat="研究"><b>12</b>ARC Prize 2026 公布 ARC-AGI-2 大奖得主 Yi-Chia Chen。</a><a class="toc-item" href="#e23" data-cat="研究"><b>23</b>多机构发布 Axion 1.0，研究 Agent 在解决科学问题时的训练机制。</a><a class="toc-item" href="#e25" data-cat="研究"><b>25</b>介绍UC Berkeley研究，对比Claude Code、Codex、Pi等Harness的性能与成本</a><a class="toc-item" href="#e27" data-cat="研究"><b>27</b>fchollet 分享 Keras 3 迁移案例的性能提升数据。</a><a class="toc-item" href="#e29" data-cat="研究"><b>29</b>清华港大提出 AKV 缓存引擎，降低 Agent 成本并提升基准测试得分。</a><a class="toc-item" href="#e30" data-cat="研究"><b>30</b>PaddleOCR-VL-1.8技术报告发布，VLLM提供推理支持。</a><a class="toc-item" href="#e33" data-cat="研究"><b>33</b>发布 USDCraft v2 模拟建模论文</a><a class="toc-item" href="#e35" data-cat="研究"><b>35</b>Sakana AI论文CoffeeBench入选NeurIPS2026，测试多智能体经济</a></div><div class="toc-group" data-cat="产品"><div class="toc-head">产品 <span>11</span></div><a class="toc-item" href="#e1" data-cat="产品"><b>1</b>阶跃 StepThesis 科研计划上线首日通过用户破千，覆盖计算机、物理、生命科学等多学科。</a><a class="toc-item" href="#e3" data-cat="产品"><b>3</b>谷歌 CEO 发布 Gemini 4 Neon 两周使用数据：Token 量破 100T，订阅翻倍。</a><a class="toc-item" href="#e15" data-cat="产品"><b>15</b>Grok Build 提供低成本安全评估</a><a class="toc-item" href="#e16" data-cat="产品"><b>16</b>Google Flow正在测试新的Agent及UI更新。</a><a class="toc-item" href="#e17" data-cat="产品"><b>17</b>Meta Glasses在欧洲地区开始支持Muse Spark。</a><a class="toc-item" href="#e18" data-cat="产品"><b>18</b>Grok Bot iOS版接入Apple Health，支持健康数据查询。</a><a class="toc-item" href="#e20" data-cat="产品"><b>20</b>Cognition推出Security Bot，自动聚类漏洞并跟进代码修复。</a><a class="toc-item" href="#e22" data-cat="产品"><b>22</b>Nebius 发布单行 Prompt 工具，支持 Agent 自动连接其云平台启动 VM</a><a class="toc-item" href="#e24" data-cat="产品"><b>24</b>AWS 宣布 Bedrock 预算功能，用于控制智能体成本。</a><a class="toc-item" href="#e26" data-cat="产品"><b>26</b>GitHub Copilot 11月更新：Terminal-Bench第一，集成Azure DevOps，新增模型</a><a class="toc-item" href="#e34" data-cat="产品"><b>34</b>展示 Harvey 法律 AI 智能体处理 M&amp;A 尽调任务的工作流。</a></div><div class="toc-group" data-cat="生态"><div class="toc-head">生态 <span>2</span></div><a class="toc-item" href="#e19" data-cat="生态"><b>19</b>xAI发布Grok for Builders计划，提供早期访问、Ultra订阅及直接沟通渠道</a><a class="toc-item" href="#e28" data-cat="生态"><b>28</b>swyx 发布播客讨论 FDE 领域及 OdeDevs 融资故事。</a></div><div class="toc-group" data-cat="观点"><div class="toc-head">观点 <span>3</span></div><a class="toc-item" href="#e4" data-cat="观点"><b>4</b>研究者估算Anthropic内部模型性能领先OpenAI两个月。</a><a class="toc-item" href="#e14" data-cat="观点"><b>14</b>分析 Anthropic 与 OpenAI 模型效率差异，指出 Anthropic 单位损失改进带来的能力提升更高。</a><a class="toc-item" href="#e31" data-cat="观点"><b>31</b>adaption 联创谈开放权重对企业自主掌控 AI 的重要性</a></div></div>
   </aside>
   <main>
     <h1>AI 日报 · 2026-12-05</h1>
     <div class="sub">采集窗口 2026-12-04T16:00:00.000Z → 2026-12-05T16:00:00.000Z（UTC+8）<br>
-    入库 1357 条推文 · 初筛保留 100 条 · 剔除噪音 43 个 · 收录 40 个事件<br><a class="rawlink" href="https://ai-xmon-0.352388732.workers.dev/raw?date=2026-12-05" target="_blank">查看全部 1357 条原始推文（未筛选）→</a></div>
-    <div class="digest"><div class="digest-h">今日摘要</div>今日最值得关注的是 <b>OpenAI</b> 内部模型证伪光滑 4D Poincaré 猜想，标志着 AI 在纯数学推理领域取得实质性突破，不再局限于统计预测。云厂商方面，<b>AWS</b> Bedrock 新增智能体预算管理，结合 <b>Amazon</b> 开源模型 <b>Ergo</b> 上线 Databricks，显示其正加速构建从基础设施到开源模型的闭环生态，以降低企业部署成本。竞争格局上，<b>Anthropic</b> 虽被曝训练算力低于 $1e26$ FLOPs 且内部模型领先 <b>OpenAI</b> 约两个月，但其未发布模型密集预告及 <b>Claude Opus 5.5</b> 在 CUA-Bench 居首，表明其在效率与代理能力上保持优势。<b>Google</b> 披露 <b>Gemini</b> 处理 100T tokens 且 Ultra 订阅翻倍，反映消费级流量激增。整体趋势显示，行业正从单纯拼算力转向比拼推理深度、工程效率及代理落地能力。</div>
-    <article class="card" id="e1" data-cat="产品" data-imp="4">
+    入库 1359 条推文 · 初筛保留 100 条 · 剔除噪音 45 个 · 收录 35 个事件<br><a class="rawlink" href="https://ai-xmon-0.352388732.workers.dev/raw?date=2026-12-05" target="_blank">查看全部 1359 条原始推文（未筛选）→</a></div>
+    <div class="digest"><div class="digest-h">今日摘要</div>今日AI行业焦点集中在顶级模型突破与开源生态竞争。<b>OpenAI</b>宣称其模型推翻4D光滑庞加莱猜想，标志着AI在复杂数学推理与形式化证明领域取得实质性突破。竞争格局方面，多项研究指出<b>Anthropic</b>内部模型性能领先<b>OpenAI</b>约两个月，且单位算力效率更高，显示其在模型优化上的优势。在开源赛道，<b>阿里</b>的<b>Qwen4</b>在Agent场景中表现优异且成本大幅降低，同时<b>亚马逊</b>开源的<b>Ergo</b>模型在编码性能上领先，加剧了闭源与开源模型的界限模糊。此外，<b>谷歌</b>发布的<b>Gemini 4</b>使用数据表明，大模型正通过高频订阅和Token消耗加速商业化落地，行业竞争已从单纯参数规模转向效率、Agent能力及成本控制的综合比拼。</div>
+    <article class="card" id="e1" data-cat="产品" data-imp="3">
         <header><span class="rank">1</span>
-          <h2><a class="anchor" href="#e1">MiniMax M4 登陆腾讯云 Miora，支持 3D 及多模态创作。</a></h2></header>
+          <h2><a class="anchor" href="#e1">阶跃 StepThesis 科研计划上线首日通过用户破千，覆盖计算机、物理、生命科学等多学科。</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
-          <span class="imp imp-4">重要度 4/5</span>
-          </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/tencentcloud/status/2129182503173025903" target="_blank">@tencentcloud</a>
-              <span class="tier">S</span>
-              <span class="time">2026-12-05 19:54</span></div>
-            <p class="zh">MiniMax M4 在腾讯云 Miora 平台上线，展示 3D 与多模态创意工作流，该模型总参数 2.74T，每 token 激活 66B 参数，支持 1M 上下文。</p>
-            <p class="sum">MiniMax M4 登陆腾讯云 Miora，支持 3D 及多模态创作。</p>
-            
-            <div class="meta">赞 1 · 转 0 · 评 1 · 阅 152</div>
-          </div><div class="src">
-            <div class="src-head"><a href="https://x.com/NFT_Chen/status/2128938207584878883" target="_blank">@nft_chen</a>
-              <span class="tier"></span>
-              <span class="time">2026-12-05 03:43</span></div>
-            <p class="zh">🔥了不起！MiniMax M4 AA榜正式落地！与 Kimi K3.1 Pro 并列开源第一！已拉开与DeepSeek、Qwen、GLM的差距！正式跨入开源最前沿！
-
-对比主流开源：
-🔹vs Kimi K3.1 Pro：AA 并列第一，但 M4 在自家 30 项基准中拿下 27 项开源最佳
-🔹vs DeepSeek V4.1 / GLM-5.3：全面领先，尤其代码、Agent、金融场景差距明显
-
-🔹vs Qwen4 Max 等：开源侧已明显甩开
-
-2.74T MoE（66B 激活）+ 1M 上下文，金融、代码、Agent 全面爆发，体感远超分数。
-
-开源权重即将放出，真正的中国开源旗舰来了！
-
-#MiniMaxM4 #开源AI #ArtificialAnalysis #Kimi #DeepSeek #GLM #AI开源 #闫俊杰</p>
-            <p class="sum">MiniMax M4 登上 AA 榜，与 Kimi K3.1 Pro 并列开源第一，性能领先。</p>
-            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128938207584878883/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128938207584878883/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128938207584878883/image_0.jpg" alt=""></a></div>
-            <div class="meta">赞 42 · 转 0 · 评 8 · 阅 3954</div>
-          </div><div class="src">
-            <div class="src-head"><a href="https://x.com/ArtificialAnlys/status/2128949346867843393" target="_blank">@artificialanlys</a>
-              <span class="tier"></span>
-              <span class="time">2026-12-05 04:27</span></div>
-            <p class="zh">MiniMax M4 在 Artificial Analysis Intelligence Index 上得分 47，智能水平匹配 Kimi K3.1 Pro，但每任务成本不到后者的一半
-
-@MiniMax_AI 的最新旗舰是一个混合专家模型，总参数 2.74T，每 token 激活 66B，高于 M3 的 428B 总参数和 23B 激活。MiniMax M4 在所有 68 个注意力层中使用了 MiniMax 新的稀疏注意力机制。MiniMax M4 发布时权重封闭。MiniMax 计划在内部和第三方安全[测试后发布权重]</p>
-            <p class="sum">MiniMax发布M4模型，参数规模2.74T，智能对标Kimi K3.1 Pro且成本减半</p>
-            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128949346867843393/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128949346867843393/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128949346867843393/image_0.jpg" alt=""></a></div>
-            <div class="meta">赞 6 · 转 0 · 评 2 · 阅 1475</div>
-          </div>
-      </article>
-<article class="card" id="e2" data-cat="发布" data-imp="3">
-        <header><span class="rank">2</span>
-          <h2><a class="anchor" href="#e2">阿里云将在 GITEX 峰会展示全栈 AI 技术及智能体</a></h2></header>
-        <div class="tags"><span class="cat">发布</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
         <div class="src">
-            <div class="src-head"><a href="https://x.com/alibaba_cloud/status/2129150298560004343" target="_blank">@alibaba_cloud</a>
-              <span class="tier">A</span>
-              <span class="time">2026-12-05 17:46</span></div>
-            <p class="zh">GITEX 主舞台三小时。完整 AI 技术栈——从基础模型到构建在其上的智能体。12 月 10 日，阿里云峰会将客户、合作伙伴及 AI 平台团队汇聚一堂，战略伙伴 Intel 同台。</p>
-            <p class="sum">阿里云将在 GITEX 峰会展示全栈 AI 技术及智能体</p>
-            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129150298560004343/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129150298560004343/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129150298560004343/image_0.jpg" alt=""></a></div>
-            <div class="meta">赞 19 · 转 1 · 评 8 · 阅 16554</div>
+            <div class="src-head"><a href="https://x.com/sheriyuo/status/2129157896059638214" target="_blank">@sheriyuo</a>
+              <span class="tier">C</span>
+              <span class="time">2026-12-05 18:16</span></div>
+            <p class="zh">StepThesis 上线首日审批通过用户正式破千 🥳
+
+欢迎大家踊跃申请，计划持续维护中！我们大力支持来自科研一线的 senior 同学，也鼓励积极尝试用 AI 解决 frontier 开放问题的 junior 同学，希望我们能帮助你的研究！
+
+目前已经触达的学科：计算机 / AI / 安全、工程技术 / 芯片、物理 / 化学 / 材料、生命科学 / 医学、数学 / 统计、地学 / 环境 / 农林、经管 / 定量社科 ……</p>
+            <p class="sum">阶跃 StepThesis 科研计划上线首日通过用户破千，覆盖计算机、物理、生命科学等多学科。</p>
+            
+            <div class="meta">赞 105 · 转 3 · 评 32 · 阅 9248</div>
           </div>
       </article>
-<article class="card" id="e3" data-cat="研究" data-imp="5">
-        <header><span class="rank">3</span>
-          <h2><a class="anchor" href="#e3">OpenAI 称内部模型证伪了光滑 4D Poincaré 猜想</a></h2></header>
+<article class="card" id="e2" data-cat="研究" data-imp="5">
+        <header><span class="rank">2</span>
+          <h2><a class="anchor" href="#e2">OpenAI称其模型推翻4D光滑庞加莱猜想并附形式化证明。</a></h2></header>
         <div class="tags"><span class="cat">研究</span>
           <span class="imp imp-5">重要度 5/5</span>
           </div>
@@ -191,15 +151,15 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
             <div class="src-head"><a href="https://x.com/kimmonismus/status/2129156257462333833" target="_blank">@kimmonismus</a>
               <span class="tier">C</span>
               <span class="time">2026-12-05 18:09</span></div>
-            <p class="zh">天哪，突破接二连来：OpenAI 表示一个内部模型刚刚证明了光滑 4D Poincaré 猜想是错误的。这个问题开放了 60 多年：是否存在“虚假”的 4D 球面，它们通过所有球面的拓扑测试但不能被平滑地转换为球面？OpenAI 说存在，无限多，并且随论文附带了 Lean 形式化验证。</p>
-            <p class="sum">OpenAI 称内部模型证伪了光滑 4D Poincaré 猜想</p>
+            <p class="zh">天哪，突破接二连来：OpenAI称其内部模型刚刚推翻了光滑4D庞加莱猜想。这个问题悬而未决已超过60年：是否存在通过所有拓扑球体测试但无法平滑转换为球体的“假”4D球体？OpenAI说存在无穷多个，并随论文发布了Lean形式化证明。</p>
+            <p class="sum">OpenAI称其模型推翻4D光滑庞加莱猜想并附形式化证明。</p>
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129156257462333833/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129156257462333833/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129156257462333833/image_0.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129156257462333833/image_1.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129156257462333833/image_1.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129156257462333833/image_1.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129156257462333833/image_2.png" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129156257462333833/image_2.png"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129156257462333833/image_2.png" alt=""></a></div>
             <div class="meta">赞 1016 · 转 75 · 评 67 · 阅 45210</div>
           </div>
       </article>
-<article class="card" id="e4" data-cat="产品" data-imp="4">
-        <header><span class="rank">4</span>
-          <h2><a class="anchor" href="#e4">Sundar Pichai 称 Gemini 4 Neon 处理 100T tokens，Ultra 订阅翻倍。</a></h2></header>
+<article class="card" id="e3" data-cat="产品" data-imp="4">
+        <header><span class="rank">3</span>
+          <h2><a class="anchor" href="#e3">谷歌 CEO 发布 Gemini 4 Neon 两周使用数据：Token 量破 100T，订阅翻倍。</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
@@ -207,10 +167,26 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
             <div class="src-head"><a href="https://x.com/sundarpichai/status/2129009868380279120" target="_blank">@sundarpichai</a>
               <span class="tier">B</span>
               <span class="time">2026-12-05 08:28</span></div>
-            <p class="zh">自两周前推出 Gemini 4 Neon 以来，势头惊人。Neon 在我们的 API 上累计处理了 100T tokens，速度比我们要之前的模型快 50%，@Antigravity 日活跃用户数已增长超过 60% 且仍在增长！自 Gemini 4 推出以来，Google AI Ultra 付费订阅用户已翻倍，Gemini 应用使用量达到历史新高。很高兴看到大家喜欢这些模型，感谢反馈，还有更多惊喜;)。</p>
-            <p class="sum">Sundar Pichai 称 Gemini 4 Neon 处理 100T tokens，Ultra 订阅翻倍。</p>
+            <p class="zh">Sundar Pichai 表示，自两周前发布 Gemini 4 Neon 以来势头强劲。Neon 在 API 上累计处理 100T tokens，速度比之前模型快 50%；@Antigravity 日活增长超 60%。Gemini AI Ultra 付费订阅翻倍，应用使用量创历史新高。</p>
+            <p class="sum">谷歌 CEO 发布 Gemini 4 Neon 两周使用数据：Token 量破 100T，订阅翻倍。</p>
             
             <div class="meta">赞 233 · 转 18 · 评 32 · 阅 9673</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/kimmonismus/status/2129230312878326197" target="_blank">@kimmonismus</a>
+              <span class="tier">C</span>
+              <span class="time">2026-12-05 23:04</span></div>
+            <p class="zh">看起来下周又将是个大日子。大家已经注意到了大个子，Gemini 4 Krypton，也就是大型Gemini 4（记得他们叫Neon是“小”的那个）。Krypton旁边可能有Sonnet 5.6甚至Opus 5.6，但我对那个发布没有洞察。不过目前的输出看起来非常有希望！</p>
+            <p class="sum">传闻Gemini 4 Krypton即将发布，性能预期良好。</p>
+            
+            <div class="meta">赞 1389 · 转 46 · 评 77 · 阅 52133</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/testingcatalog/status/2129207672251543903" target="_blank">@testingcatalog</a>
+              <span class="tier">C</span>
+              <span class="time">2026-12-05 21:34</span></div>
+            <p class="zh">GOOGLE 🔥: 在某个与Google相关的VS Code扩展中发现了Gemini 4 Cobalt和Gemini 4 Krypton的模型名称。&gt; 两者都被归类为Pro模型。Cobalt之前在Google AI Studio代码中也被发现过。那里没有Helium，但预计12月会很有意思。很快 👀</p>
+            <p class="sum">在VS Code扩展中发现Gemini 4 Cobalt和Krypton模型名。</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129207672251543903/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129207672251543903/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129207672251543903/image_0.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129207672251543903/image_1.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129207672251543903/image_1.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129207672251543903/image_1.jpg" alt=""></a></div>
+            <div class="meta">赞 1330 · 转 52 · 评 92 · 阅 73436</div>
           </div><div class="src">
             <div class="src-head"><a href="https://x.com/NFT_Chen/status/2129239938671710418" target="_blank">@nft_chen</a>
               <span class="tier"></span>
@@ -234,170 +210,156 @@ Google 相关 VS Code 扩展代码显示：
 12 月 Google 还有大动作？Soon ！
 
 #Gemini4Cobalt #Gemini4Krypton #GoogleAI #Gemini4 #AI模型 #VSCode</p>
-            <p class="sum">泄露代码显示Gemini 4 Cobalt和Krypton现身VS Code扩展，标记为Pro级别。</p>
+            <p class="sum">Gemini 4 Cobalt和Krypton模型代号在VS Code扩展中现身，官方尚未确认。</p>
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129239938671710418/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129239938671710418/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129239938671710418/image_0.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129239938671710418/image_1.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129239938671710418/image_1.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129239938671710418/image_1.jpg" alt=""></a></div>
             <div class="meta">赞 36 · 转 2 · 评 4 · 阅 3327</div>
-          </div><div class="src">
-            <div class="src-head"><a href="https://x.com/testingcatalog/status/2129207672251543903" target="_blank">@testingcatalog</a>
-              <span class="tier">C</span>
-              <span class="time">2026-12-05 21:34</span></div>
-            <p class="zh">GOOGLE 🔥：Gemini 4 Cobalt 和 Gemini 4 Krypton 被发现在与 Google 相关的某个 VS Code 扩展中的模型名称中。两者均被归类为 Pro 模型。Cobalt 此前也在 Google AI Studio 代码中被发现。那里没有 Helium，但十二月预计会很有趣。很快 👀</p>
-            <p class="sum">Gemini 4 Cobalt 和 Krypton 被发现在 VS Code 扩展中，均为 Pro 模型</p>
-            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129207672251543903/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129207672251543903/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129207672251543903/image_0.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129207672251543903/image_1.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129207672251543903/image_1.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129207672251543903/image_1.jpg" alt=""></a></div>
-            <div class="meta">赞 1330 · 转 52 · 评 92 · 阅 73436</div>
-          </div><div class="src">
-            <div class="src-head"><a href="https://x.com/kimmonismus/status/2129230312878326197" target="_blank">@kimmonismus</a>
-              <span class="tier">C</span>
-              <span class="time">2026-12-05 23:04</span></div>
-            <p class="zh">看起来下周又会是大事。大家伙被发现了，Gemini 4 Krypton，即大型 Gemini 4（记住，他们把 Neon 称为“小型”的）。Krypton Sonnet 5.6 甚至 Opus 5.6 也很可能，但我对那个发布没有内部消息。不过输出看起来非常有希望！</p>
-            <p class="sum">泄露称 Gemini 4 Krypton 及 Sonnet/Opus 5.6 可能即将发布</p>
-            
-            <div class="meta">赞 1389 · 转 46 · 评 77 · 阅 52133</div>
-          </div><div class="src">
-            <div class="src-head"><a href="https://x.com/swyx/status/2128934495512584298" target="_blank">@swyx</a>
-              <span class="tier">B</span>
-              <span class="time">2026-12-05 03:28</span></div>
-            <p class="zh">Neon 是第一个让我对其他模型和自己过去低标准感到后悔的模型，这种倒退感让人觉得之前对前沿模型的可接受性标准太低了。</p>
-            <p class="sum">用户感叹 Neon 模型性能优异，使其反思以往对前沿模型标准过低的经历。</p>
-            
-            <div class="meta">赞 6 · 转 0 · 评 9 · 阅 774</div>
           </div>
       </article>
-<article class="card" id="e5" data-cat="爆料" data-imp="4">
-        <header><span class="rank">5</span>
-          <h2><a class="anchor" href="#e5">分析称 Anthropic 图表显示 3 个未发布模型，预计 12 月底至 1 月发布</a></h2></header>
-        <div class="tags"><span class="cat">爆料</span>
+<article class="card" id="e4" data-cat="观点" data-imp="4">
+        <header><span class="rank">4</span>
+          <h2><a class="anchor" href="#e4">研究者估算Anthropic内部模型性能领先OpenAI两个月。</a></h2></header>
+        <div class="tags"><span class="cat">观点</span>
           <span class="imp imp-4">重要度 4/5</span>
-          <span class="rumor">未经证实</span></div>
+          </div>
         <div class="src">
+            <div class="src-head"><a href="https://x.com/kimmonismus/status/2129124465187405895" target="_blank">@kimmonismus</a>
+              <span class="tier">C</span>
+              <span class="time">2026-12-05 16:03</span></div>
+            <p class="zh">CAIS研究员兼Humanity&#39;s Last Exam基准测试创建者估计，根据Anthropic昨天发布的数据，Anthropic在内部比OpenAI领先两个月。那是相当大的差距，我没想到会这样。</p>
+            <p class="sum">研究者估算Anthropic内部模型性能领先OpenAI两个月。</p>
+            
+            <div class="meta">赞 400 · 转 17 · 评 61 · 阅 24588</div>
+          </div><div class="src">
             <div class="src-head"><a href="https://x.com/testingcatalog/status/2128959500719997331" target="_blank">@testingcatalog</a>
               <span class="tier">C</span>
               <span class="time">2026-12-05 05:07</span></div>
-            <p class="zh">Anthropic 的图表隐藏了 3 个未发布的模型，最高得分在能力指数上为 186.3，而 Fable 5.2 为 179.4。领先 3.8%，6.9 分的跳跃比从 Opus 5.5 到 Fable 5.2 的整个步骤都大。内部日期显示，如果他们保持 Fable 5.2 的七周间隔，公开发布可能在 12 月底到 1 月左右。是早还是晚？👀</p>
-            <p class="sum">分析称 Anthropic 图表显示 3 个未发布模型，预计 12 月底至 1 月发布</p>
+            <p class="zh">Anthropic的图表隐藏了3个未发布的模型，最高分者在能力指数上得分为186.3，而Fable 5.2为179.4。&gt; 这是一个3.8%的领先优势，6.9分的跳跃比从Opus 5.5到Fable 5.2的整个步骤都大。&gt; 内部日期表明，如果保持Fable 5.2的七周间隔，公开发布将在12月底到1月间。</p>
+            <p class="sum">分析指出Anthropic图表暗示有未发布模型即将上线。</p>
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128959500719997331/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128959500719997331/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128959500719997331/image_0.jpg" alt=""></a></div>
             <div class="meta">赞 118 · 转 5 · 评 14 · 阅 9504</div>
-          </div>
-      </article>
-<article class="card" id="e6" data-cat="发布" data-imp="4">
-        <header><span class="rank">6</span>
-          <h2><a class="anchor" href="#e6">GitHub Copilot 11月更新：Fusion 模型终端基准第一，新增 Azure DevOps 集成</a></h2></header>
-        <div class="tags"><span class="cat">发布</span>
-          <span class="imp imp-4">重要度 4/5</span>
-          </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/github/status/2128918241187934511" target="_blank">@github</a>
-              <span class="tier">A</span>
-              <span class="time">2026-12-05 02:23</span></div>
-            <p class="zh">别忘了：Copilot Fusion 在 Terminal-Bench 4.1 排名第一，Copilot 应用中集成 Azure DevOps，Copilot 新模型等。11月发布日志在此 ⬇️ https://x.com/i/article/2128610026847977472</p>
-            <p class="sum">GitHub Copilot 11月更新：Fusion 模型终端基准第一，新增 Azure DevOps 集成</p>
-            
-            <div class="meta">赞 6 · 转 0 · 评 2 · 阅 3065</div>
           </div><div class="src">
-            <div class="src-head"><a href="https://x.com/satyanadella/status/2128913324612219128" target="_blank">@satyanadella</a>
-              <span class="tier">B</span>
-              <span class="time">2026-12-05 02:04</span></div>
-            <p class="zh">Copilot Fusion 现在是 @ArtificialAnlys 智能体指数的第一名，提供所有受测编码智能体中最高质量，成本每任务低至 67%。</p>
-            <p class="sum">Satya Nadella 称 Copilot Fusion 在编码智能体榜单居首</p>
+            <div class="src-head"><a href="https://x.com/kimmonismus/status/2128935408071254017" target="_blank">@kimmonismus</a>
+              <span class="tier">C</span>
+              <span class="time">2026-12-05 03:32</span></div>
+            <p class="zh">Anthropic 的内部模型与已发布模型相比是*重大*飞跃。更有趣的是，他们有 3 个内部未发布模型，分别来自 8 月、9 月和 11 月。其内部模型在预训练损失方面大致是从 Opus 4.6 到 Claude Mythos 的一次飞跃。在 Anthropic 的能力指数上，其 11 月最佳内部模型得分为 186.3。最佳公开模型得分 179.4 (Fable 5.2) 和 176.4 (GPT-6.2)。</p>
+            <p class="sum">详述 Anthropic 内部未发布模型能力远超已发布模型，引用具体分数对比。</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128935408071254017/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128935408071254017/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128935408071254017/image_0.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128935408071254017/image_1.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128935408071254017/image_1.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128935408071254017/image_1.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128935408071254017/image_2.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128935408071254017/image_2.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128935408071254017/image_2.jpg" alt=""></a></div>
+            <div class="meta">赞 1258 · 转 63 · 评 70 · 阅 121904</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/kimmonismus/status/2129207944239521900" target="_blank">@kimmonismus</a>
+              <span class="tier">C</span>
+              <span class="time">2026-12-05 21:35</span></div>
+            <p class="zh">昨天 Anthropic 发布了其内部能力指数（AECI）图表，其中包含尚未发布的模型。最佳内部模型约 187，最佳已发布 Claude 约 181，最佳 OpenAI 模型约 179。Anthropic 掌握的模型比当前可用的最佳 Claude 领先约 6 分。</p>
+            <p class="sum">解析 Anthropic 内部能力指数，显示未发布模型领先已发布模型约 6 分。</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129207944239521900/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129207944239521900/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129207944239521900/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 942 · 转 69 · 评 112 · 阅 53391</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/lyraxana/status/2128934654505877930" target="_blank">@lyraxana</a>
+              <span class="tier">C</span>
+              <span class="time">2026-12-05 03:29</span></div>
+            <p class="zh">Anthropic 图表中最低的非标注点是一个 2026 年 11 月的内部模型，损失值为 0.2246，在 Anthropic ECI 上得分为 186.3。
+
+这使其比 7 周前的 Fable 5.2（179.4）高 6.9 分，差距大于 Fable 5.1 到 5.2（+4.8）的差距。</p>
+            <p class="sum">分析指出 Anthropic 图表未标注点为 2026 年内部模型，其进步幅度超 Fable 5.1 至 5.2。</p>
             
-            <div class="meta">赞 62 · 转 7 · 评 6 · 阅 6537</div>
+            <div class="meta">赞 395 · 转 5 · 评 9 · 阅 16890</div>
           </div>
       </article>
-<article class="card" id="e7" data-cat="发布" data-imp="4">
-        <header><span class="rank">7</span>
-          <h2><a class="anchor" href="#e7">GLM-5.4发布，支持图像视频输入，AA指数得分42，性能超GLM-5.3。</a></h2></header>
-        <div class="tags"><span class="cat">发布</span>
+<article class="card" id="e5" data-cat="研究" data-imp="4">
+        <header><span class="rank">5</span>
+          <h2><a class="anchor" href="#e5">Qwen4-35B-A3B 在 Agent Arena 表现优异，成本大幅低于对标模型。</a></h2></header>
+        <div class="tags"><span class="cat">研究</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
         <div class="src">
+            <div class="src-head"><a href="https://x.com/arena/status/2128919818762121567" target="_blank">@arena</a>
+              <span class="tier">C</span>
+              <span class="time">2026-12-05 02:30</span></div>
+            <p class="zh">最新小模型 Qwen4-35B-A3B 在 Agent Arena 开源模型中排名第 11（总排名第 46），在 4.5k 真实世界智能体会话中得分 1087。它在 Code Arena 和 Agent 的开源帕累托前沿上。亮点是成本：它在 Agent Arena 匹配 Qwen3.8-Max，但中位成本降低约 94%。</p>
+            <p class="sum">Qwen4-35B-A3B 在 Agent Arena 表现优异，成本大幅低于对标模型。</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128919818762121567/image_0.png" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128919818762121567/image_0.png"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128919818762121567/image_0.png" alt=""></a></div>
+            <div class="meta">赞 284 · 转 21 · 评 21 · 阅 34481</div>
+          </div><div class="src">
             <div class="src-head"><a href="https://x.com/ArtificialAnlys/status/2128925339179221033" target="_blank">@artificialanlys</a>
               <span class="tier"></span>
               <span class="time">2026-12-05 02:52</span></div>
-            <p class="zh">GLM-5.4 在 Artificial Analysis Intelligence Index 上得分 42，比 GLM-5.3 高出 10 分，且单次任务成本几乎相同。
-
-@Zai_org 刚刚发布了 GLM-5.4，这是最新旗舰模型，新增了图像和视频输入支持。在最大推理力度下，GLM-5.4 得分 42，而 GLM-5.3 为 32。这使得其性能位于 Qwen4 Max（xhigh，43 分）和 Step 5（40 分）之间。第一方 API 已上线，目前权重仍为闭源状态。
-
-➤ 在两项使用图像的评估中，得分翻倍：GLM-5.4 可以检查 HLE-Di 中的图表...</p>
-            <p class="sum">GLM-5.4发布，支持图像视频输入，AA指数得分42，性能超GLM-5.3。</p>
+            <p class="zh">GLM-5.4在Artificial Analysis Intelligence Index上得分42，较GLM-5.3提升10分，成本相近。@Zai_org刚刚发布了GLM-5.4，最新旗舰增加图像和视频输入。在最大推理努力下，GLM-5.4得分为42，从GLM-5.3的32分提升。这使其介于Qwen4 Max（xhigh，43）和Step 5（40）之间。第一方API已上线，权重目前保持封闭。➤ 在使用图像的两次评估中得分翻倍：GLM-5.4可以检查HLE-Di中的图表</p>
+            <p class="sum">GLM-5.4发布，AA指数得分42分，提升10分且成本相近，支持多模态输入</p>
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128925339179221033/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128925339179221033/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128925339179221033/image_0.jpg" alt=""></a></div>
             <div class="meta">赞 11 · 转 1 · 评 2 · 阅 1318</div>
           </div><div class="src">
             <div class="src-head"><a href="https://x.com/TheTuringPost/status/2129002834486002088" target="_blank">@theturingpost</a>
               <span class="tier"></span>
               <span class="time">2026-12-05 08:00</span></div>
-            <p class="zh">AI领域过去48小时的数据盘点：
-
-1. Qwen4-35B-A3B (@Alibaba_Qwen): 3B 激活参数（外加 35B 之上的 20B n-gram 表），1M 上下文，Apache 2.0。DeepSWE 得分 61.8，GPQA Diamond 得分 86.9。首日支持 llama.cpp、vLLM、MLX 等
-
-2. MiniMax M4 (@MiniMax_AI): 2.74T 总参数，66B 激活。OSWorld v2.1 得分 80.0，对比 Claude Opus 5.5 的 81.8。Arena Agent Arena 开源模型第一（1,194 分）。@ArtificialAnlys Intelligence Index 得分 47，与 Kimi K3.1 Pro 持平，但单次任务成本不到一半</p>
-            <p class="sum">盘点Qwen4-35B-A3B与MiniMax M4最新性能数据及开源支持情况。</p>
+            <p class="zh">过去 48 小时的 AI 大事，用数字说话： 1. Qwen4-35B-A3B (@Alibaba_Qwen)：3B 活跃参数（基于 35B 模型外加 20B n-gram 表），1M 上下文，Apache 2.0。DeepSWE 得分 61.8，GPQA Diamond 得分 86.9。Day-0 支持 llama.cpp, vLLM, MLX 等 2. MiniMax M4 (@MiniMax_AI)：总参数 2.74T，活跃 66B。OSWorld v2.1 得分 80.0，对比 Claude Opus 5.5 的 81.8。#1 开放模型在 Arena 的 Agent Arena（1,194）。@ArtificialAnlys 智能指数得分 47，匹配 Kimi K3.1 Pro 但成本不到一半，每任务</p>
+            <p class="sum">总结过去48小时AI动态：Qwen4-35B-A3B和MiniMax M4发布及评测数据</p>
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129002834486002088/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129002834486002088/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129002834486002088/image_0.jpg" alt=""></a></div>
             <div class="meta">赞 12 · 转 0 · 评 6 · 阅 859</div>
           </div><div class="src">
             <div class="src-head"><a href="https://x.com/NFT_Chen/status/2129108823323644062" target="_blank">@nft_chen</a>
               <span class="tier"></span>
               <span class="time">2026-12-05 15:01</span></div>
-            <p class="zh">🤯炸了！GLM-5.4的Loop Transformer直接搬进Qwen4-35B-A3B，输出质量比原版暴涨15%-20%！
-
-Strata 0.2.27 已支持Qwen4-35B-A3B，并加入可选Looped Transformer，借鉴GLM-5.4循环层架构，中间层权重共享、二次迭代加深推理，不增加参数量，输出质量直接提升约15%，最高可达20%，轻微速度换质量，完全可选开启。
-
-核心亮点：
-🔹35B总参 / ~3B激活MoE，原生1M上下文，Apache 2.0开源
-
-🔹支持Unsloth Q4/Q3 + .strata量化，消费级硬件即可跑
-
-🔹下一波还有性能优化与harness adapter
-
-快速上手：
-1️⃣下载最新版：https://github.com/Niko1221/Strata/releases/latest
-
-2️⃣安装桌面App或终端运行 strata launch
-
-3️⃣选择Qwen4-35B-A3B，加载对应量化包
-
-4️⃣在设置中开启 Loop（2 steps），直接享受质量提升
-
-本地直接对标旗舰深度推理，还免费开源！
-
-#Stra</p>
-            <p class="sum">Strata 0.2.27 引入GLM-5.4架构优化Qwen4-35B-A3B，提升输出质量。</p>
+            <p class="zh">🤯炸了！GLM-5.4的Loop Transformer直接搬进Qwen4-35B-A3B，输出质量比原版暴涨15%-20%！ Strata 0.2.27 已支持Qwen4-35B-A3B，并加入可选Looped Transformer，借鉴GLM-5.4循环层架构，中间层权重共享、二次迭代加深推理，不增加参数量，输出质量直接提升约15%，最高可达20%，轻微速度换质量，完全可选开启。 核心亮点： 🔹35B总参 / ~3B激活MoE，原生1M上下文，Apache 2.0开源 🔹支持Unsloth Q4/Q3 + .strata量化，消费级硬件即可跑 🔹下一波还有性能优化与harness adapter 快速上手： 1️⃣下载最新版：https://github.com/Niko1221/Strata/releases/latest 2️⃣安装桌面App或终端运行 strata launch 3️⃣选择Qwen4-35B-A3B，加载对应量化包 4️⃣在设置中开启 Loop（2 steps），直接享受质量提升 本地直接对标旗舰深度推理，还免费开源！ #Stra</p>
+            <p class="sum">Strata工具支持Qwen4-35B-A3B，引入GLM-5.4架构提升输出质量15-20%</p>
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129108823323644062/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129108823323644062/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129108823323644062/image_0.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129108823323644062/image_1.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129108823323644062/image_1.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129108823323644062/image_1.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129108823323644062/image_2.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129108823323644062/image_2.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129108823323644062/image_2.jpg" alt=""></a></div>
             <div class="meta">赞 35 · 转 2 · 评 10 · 阅 2157</div>
           </div><div class="src">
             <div class="src-head"><a href="https://x.com/lmstudio/status/2128886385926914152" target="_blank">@lmstudio</a>
               <span class="tier">A</span>
               <span class="time">2026-12-05 00:17</span></div>
-            <p class="zh">@Alibaba_Qwen 的 Qwen4-35B-A3B 现已在 LM Studio 上线！本地运行约占 22GB。请先更新运行时。</p>
-            <p class="sum">Qwen4-35B-A3B 模型支持 LM Studio 本地运行</p>
+            <p class="zh">Alibaba_Qwen 的 Qwen4-35B-A3B 现已在 LM Studio 上线！⚡️🚀 本地运行约需 22GB。请确保先更新运行时：&gt; lms runtime update --all https://lmstudio.ai/models/qwen4</p>
+            <p class="sum">LM Studio 上线 Qwen4-35B-A3B 模型，本地运行需 22GB。</p>
             
             <div class="meta">赞 7 · 转 1 · 评 0 · 阅 312</div>
           </div>
       </article>
-<article class="card" id="e8" data-cat="产品" data-imp="4">
-        <header><span class="rank">8</span>
-          <h2><a class="anchor" href="#e8">Cognition 推出 Security Bot，通过 AI 自动化处理安全漏洞修复计划、Slack 跟进及 PR 合并。</a></h2></header>
-        <div class="tags"><span class="cat">产品</span>
+<article class="card" id="e6" data-cat="爆料" data-imp="4">
+        <header><span class="rank">6</span>
+          <h2><a class="anchor" href="#e6">爆料称阿里 Wan 4.0 以 Black Falcon 代号在 Higgsfield 平台秘密测试，性能超 Seedance 2.5。</a></h2></header>
+        <div class="tags"><span class="cat">爆料</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          <span class="rumor">未经证实</span></div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/testingcatalog/status/2129001323773178073" target="_blank">@testingcatalog</a>
+              <span class="tier">C</span>
+              <span class="time">2026-12-05 07:54</span></div>
+            <p class="zh">ALIBABA 🔥: Wan 4.0 正在以“Black Falcon”的名义在 Higgsfield Arena 上进行秘密测试。
+
+据报道，该视频模型以 1173 Elo 的分数表现优于 Seedance 2.5，胜率为 61.7%。
+
+即将发布 👀</p>
+            <p class="sum">爆料称阿里 Wan 4.0 以 Black Falcon 代号在 Higgsfield 平台秘密测试，性能超 Seedance 2.5。</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2129001323773178073/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2129001323773178073/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2129001323773178073/image_0.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2129001323773178073/image_1.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2129001323773178073/image_1.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2129001323773178073/image_1.jpg" alt=""></a></div>
+            <div class="meta">赞 100 · 转 9 · 评 15 · 阅 5020</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/lyraxana/status/2128978560492650812" target="_blank">@lyraxana</a>
+              <span class="tier">C</span>
+              <span class="time">2026-12-05 06:23</span></div>
+            <p class="zh">一个未公开身份的 AI 实验室正在 Higgsfield Arena 上秘密测试 `black-falcon`，支持 45 秒 1080p 视频生成，预计下周发布</p>
+            <p class="sum">未名 AI 实验室在 Higgsfield 测试 Black Falcon，支持 45 秒 1080p 视频，预计下周发布。</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128978560492650812/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128978560492650812/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128978560492650812/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 163 · 转 9 · 评 16 · 阅 7068</div>
+          </div>
+      </article>
+<article class="card" id="e7" data-cat="发布" data-imp="4">
+        <header><span class="rank">7</span>
+          <h2><a class="anchor" href="#e7">Copilot Fusion 在 Agent Index 排名居首</a></h2></header>
+        <div class="tags"><span class="cat">发布</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
         <div class="src">
-            <div class="src-head"><a href="https://x.com/cognition/status/2128964649962156146" target="_blank">@cognition</a>
-              <span class="tier">A</span>
-              <span class="time">2026-12-05 05:28</span></div>
-            <p class="zh">安全团队正被未解决的发现淹没。今天，我们推出 Security Bot，帮助团队最终清理积压。
-‣ 创建修复计划，将相关发现聚类，并按严重程度和复杂性进行优先级排序。
-‣ Bot 在 Slack 中联系代码所有者，并跟进直到每个修复被合并。
-‣ Bot 通过解决冲突和关闭重复工作保持修复的可合并状态。
-‣ 它随时间记住你的反馈，并将其应用到每个未来的 PR。
-
-今天开始在 获取启动</p>
-            <p class="sum">Cognition 推出 Security Bot，通过 AI 自动化处理安全漏洞修复计划、Slack 跟进及 PR 合并。</p>
+            <div class="src-head"><a href="https://x.com/satyanadella/status/2128913324612219128" target="_blank">@satyanadella</a>
+              <span class="tier">B</span>
+              <span class="time">2026-12-05 02:04</span></div>
+            <p class="zh">Copilot Fusion 目前在 @ArtificialAnlys 的 Agent Index 上排名第一，提供测试过的任何编码智能体中最高质量，且每任务成本最高降低 67%。</p>
+            <p class="sum">Copilot Fusion 在 Agent Index 排名居首</p>
             
-            <div class="meta">赞 19 · 转 3 · 评 2 · 阅 1134</div>
+            <div class="meta">赞 62 · 转 7 · 评 6 · 阅 6537</div>
           </div>
       </article>
-<article class="card" id="e9" data-cat="发布" data-imp="4">
-        <header><span class="rank">9</span>
-          <h2><a class="anchor" href="#e9">Black Forest Labs 发布 8B 参数语言流模型 FLUNG</a></h2></header>
+<article class="card" id="e8" data-cat="发布" data-imp="4">
+        <header><span class="rank">8</span>
+          <h2><a class="anchor" href="#e8">BFL 发布 8B 语言流模型 FLUNG，性能对标同规模模型。</a></h2></header>
         <div class="tags"><span class="cat">发布</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
@@ -405,17 +367,236 @@ Strata 0.2.27 已支持Qwen4-35B-A3B，并加入可选Looped Transformer，借�
             <div class="src-head"><a href="https://x.com/bfl_ai/status/2128910226787344455" target="_blank">@bfl_ai</a>
               <span class="tier">A</span>
               <span class="time">2026-12-05 01:52</span></div>
-            <p class="zh">FLUX + 语言 = FLUNG。一个 8B 参数语言流模型，在约 1T 开源 token 上从头训练，使用交叉熵目标。在数学、代码和指令遵循方面匹配同等规模的开源离散扩散模型。</p>
-            <p class="sum">Black Forest Labs 发布 8B 参数语言流模型 FLUNG</p>
+            <p class="zh">FLUX + 语言 = FLUNG 🌲 一个 8B 语言流模型，从零开始在约 1T 开源 token 上训练，采用交叉熵目标。→ 在数学、代码和指令遵循方面与同规模的开源离散扩散模型相当 → 64 步内 2 次推理，提前停止可达 6.5 → 比教师模型少多达 13 次前向传播 → 像自回归和离散语言扩散模型一样通过 RL (DPO &amp; GRPO) 进行后训练</p>
+            <p class="sum">BFL 发布 8B 语言流模型 FLUNG，性能对标同规模模型。</p>
             
             <div class="meta">赞 13 · 转 2 · 评 1 · 阅 416</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/bfl_ai/status/2128910230293746046" target="_blank">@bfl_ai</a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-05 01:52</span></div>
+            <p class="zh">博客：https://bfl.ai/research/flung
+论文：https://arxiv.org/abs/2612.06003
+权重：https://huggingface.co/black-forest-labs/flung-8b</p>
+            <p class="sum">Black Forest Labs发布FLUNG-8B模型，提供论文与权重。</p>
+            
+            <div class="meta">赞 1 · 转 0 · 评 0 · 阅 56</div>
           </div>
       </article>
-<article class="card" id="e10" data-cat="爆料" data-imp="4">
-        <header><span class="rank">10</span>
-          <h2><a class="anchor" href="#e10">Anthropic联创透露今年多款Claude模型训练算力低于1e26 FLOPs。</a></h2></header>
-        <div class="tags"><span class="cat">爆料</span>
+<article class="card" id="e9" data-cat="研究" data-imp="4">
+        <header><span class="rank">9</span>
+          <h2><a class="anchor" href="#e9">多所高校研究 SkillMaster，让 Agent 自提升技能，被 NeurIPS 2026 接收。</a></h2></header>
+        <div class="tags"><span class="cat">研究</span>
           <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/jiqizhixin/status/2129029992747274488" target="_blank">@jiqizhixin</a>
+              <span class="tier">B</span>
+              <span class="time">2026-12-05 09:48</span></div>
+            <p class="zh">来自山东大学、中关村学院、清华大学、东南大学和 USTC 的研究者介绍了 SkillMaster，据机器之心报道已被 NeurIPS 2026 接收。该研究让 Agent 在学习任务的同时提升自身技能，通过回顾目标、检索技能等提出、更新或保留程序性知识。</p>
+            <p class="sum">多所高校研究 SkillMaster，让 Agent 自提升技能，被 NeurIPS 2026 接收。</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129029992747274488/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129029992747274488/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129029992747274488/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 7 · 转 0 · 评 2 · 阅 448</div>
+          </div>
+      </article>
+<article class="card" id="e10" data-cat="发布" data-imp="4">
+        <header><span class="rank">10</span>
+          <h2><a class="anchor" href="#e10">亚马逊开源模型 Ergo 上线 Databricks，编码性能领先</a></h2></header>
+        <div class="tags"><span class="cat">发布</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/databricks/status/2129011885563387909" target="_blank">@databricks</a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-05 08:36</span></div>
+            <p class="zh">Amazon Ergo，亚马逊的新开源权重模型，现已登陆 Databricks。专为编码智能体和长期运行任务构建，Ergo 在 1M token 上下文窗口内规划、调用工具并检查其自身结果。在我们的内部评估中，Ergo 在日常编码任务上领先于我们测试过的开源权重模型。它在长期任务、文档 QA 和搜索方面表现更像高效层模型，在我们基准测试组合的六个开源权重模型中排名第五，仅次于 Kimi K3。使用 Ergo 构建</p>
+            <p class="sum">亚马逊开源模型 Ergo 上线 Databricks，编码性能领先</p>
+            
+            <div class="meta">赞 1 · 转 1 · 评 0 · 阅 148</div>
+          </div>
+      </article>
+<article class="card" id="e11" data-cat="发布" data-imp="4">
+        <header><span class="rank">11</span>
+          <h2><a class="anchor" href="#e11">Salesforce 发布开源语音理解模型 SOV-Omni-1-Mini</a></h2></header>
+        <div class="tags"><span class="cat">发布</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/salesforce/status/2128945306309988731" target="_blank">@salesforce</a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-05 04:11</span></div>
+            <p class="zh">语音正在成为人们与 AI 协作的方式。真实的对话是混乱的。人们会打断、在句子中途更正自己、在三轮对话后添加约束条件，并在背景噪音中交谈。模型必须仅从语音中理解所有这些信息。我们刚刚发布了 SOV-Omni-1-Mini，这是一个开源权重（Apache 2.0）语音理解和推理模型。它理解人们说的话，实时对对话进行推理并付诸行动。一个模型同时完成语音识别和推</p>
+            <p class="sum">Salesforce 发布开源语音理解模型 SOV-Omni-1-Mini</p>
+            
+            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 332</div>
+          </div>
+      </article>
+<article class="card" id="e12" data-cat="研究" data-imp="4">
+        <header><span class="rank">12</span>
+          <h2><a class="anchor" href="#e12">ARC Prize 2026 公布 ARC-AGI-2 大奖得主 Yi-Chia Chen。</a></h2></header>
+        <div class="tags"><span class="cat">研究</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/arcprize/status/2128934871607214359" target="_blank">@arcprize</a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-05 03:30</span></div>
+            <p class="zh">宣布 ARC Prize 2026 最佳得分与论文奖获奖者。ARC-AGI-2 大奖授予 Yi-Chia Chen。我们的分析标志着 2026 年象征着符号建模的 AGI 进步之年。</p>
+            <p class="sum">ARC Prize 2026 公布 ARC-AGI-2 大奖得主 Yi-Chia Chen。</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128934871607214359/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128934871607214359/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128934871607214359/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 0 · 转 0 · 评 1 · 阅 173</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/arcprize/status/2128934887189045283" target="_blank">@arcprize</a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-05 03:30</span></div>
+            <p class="zh">ARC Prize 2026 论文奖 - 荣誉提名（每人 $2,500）- Tufa Labs - Null Hypothesis Enthusiasts - Hazem Lashen - Yi-Chia Chen。</p>
+            <p class="sum">ARC Prize 2026 公布论文奖荣誉提名名单。</p>
+            
+            <div class="meta">赞 0 · 转 0 · 评 1 · 阅 17</div>
+          </div>
+      </article>
+<article class="card" id="e13" data-cat="爆料" data-imp="3">
+        <header><span class="rank">13</span>
+          <h2><a class="anchor" href="#e13">传闻 Anthropic 新一代模型 Sonnet Next 和 Opus Next 表现优异，或于 12 月发布。</a></h2></header>
+        <div class="tags"><span class="cat">爆料</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          <span class="rumor">未经证实</span></div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/testingcatalog/status/2129223221987647889" target="_blank">@testingcatalog</a>
+              <span class="tier">C</span>
+              <span class="time">2026-12-05 22:35</span></div>
+            <p class="zh">初步结果：Anthropic 的 Sonnet Next 和 Opus Next 有望成为重大飞跃，特别是许多近期输出中的创意火花。现在的问题是它们是否将在全球范围内发布。如果它们在 12 月落地，那将是 Anthropic 的巨大胜利！</p>
+            <p class="sum">传闻 Anthropic 新一代模型 Sonnet Next 和 Opus Next 表现优异，或于 12 月发布。</p>
+            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129223221987647889/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="meta">赞 657 · 转 25 · 评 45 · 阅 27978</div>
+          </div>
+      </article>
+<article class="card" id="e14" data-cat="观点" data-imp="3">
+        <header><span class="rank">14</span>
+          <h2><a class="anchor" href="#e14">分析 Anthropic 与 OpenAI 模型效率差异，指出 Anthropic 单位损失改进带来的能力提升更高。</a></h2></header>
+        <div class="tags"><span class="cat">观点</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/kimmonismus/status/2128938380654256215" target="_blank">@kimmonismus</a>
+              <span class="tier">C</span>
+              <span class="time">2026-12-05 03:43</span></div>
+            <p class="zh">这是对 Anthropic 开发和即将推出的模型的有趣且令人兴奋的洞察。最重要的事实：- 与 OpenAI 相比，Anthropic 似乎从每单位损失改进中提取了更大的能力。根据 METR，自 2026 年初以来，OpenAI 的损失减少速度快了 4 到 10 倍，但 ECI 并未看到相应加速。这表明 OpenAI 正在付出巨大努力...</p>
+            <p class="sum">分析 Anthropic 与 OpenAI 模型效率差异，指出 Anthropic 单位损失改进带来的能力提升更高。</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128938380654256215/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128938380654256215/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128938380654256215/image_0.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128938380654256215/image_1.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128938380654256215/image_1.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128938380654256215/image_1.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128938380654256215/image_2.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128938380654256215/image_2.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128938380654256215/image_2.jpg" alt=""></a></div>
+            <div class="meta">赞 352 · 转 22 · 评 23 · 阅 27318</div>
+          </div>
+      </article>
+<article class="card" id="e15" data-cat="产品" data-imp="3">
+        <header><span class="rank">15</span>
+          <h2><a class="anchor" href="#e15">Grok Build 提供低成本安全评估</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/elonmusk/status/2129028018085810201" target="_blank">@elonmusk</a>
+              <span class="tier">B</span>
+              <span class="time">2026-12-05 09:40</span></div>
+            <p class="zh">Grok Build 可以帮助评估和改进您的安全，且成本极低。</p>
+            <p class="sum">Grok Build 提供低成本安全评估</p>
+            
+            <div class="meta">赞 140 · 转 27 · 评 13 · 阅 199875</div>
+          </div>
+      </article>
+<article class="card" id="e16" data-cat="产品" data-imp="3">
+        <header><span class="rank">16</span>
+          <h2><a class="anchor" href="#e16">Google Flow正在测试新的Agent及UI更新。</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/testingcatalog/status/2129235044203962757" target="_blank">@testingcatalog</a>
+              <span class="tier">C</span>
+              <span class="time">2026-12-05 23:22</span></div>
+            <p class="zh">GOOGLE 🔥: 一个新的Flow Agent正在Google Flow上测试，同时还有更新的agent UI。隐藏通知提到“更强大的Flow Agent，全屏聊天，以及长视频创作”。它会随着Gemini Omni Pro一起上线吗？ 👀</p>
+            <p class="sum">Google Flow正在测试新的Agent及UI更新。</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129235044203962757/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129235044203962757/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129235044203962757/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 255 · 转 18 · 评 35 · 阅 15129</div>
+          </div>
+      </article>
+<article class="card" id="e17" data-cat="产品" data-imp="3">
+        <header><span class="rank">17</span>
+          <h2><a class="anchor" href="#e17">Meta Glasses在欧洲地区开始支持Muse Spark。</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/testingcatalog/status/2129181186702328254" target="_blank">@testingcatalog</a>
+              <span class="tier">C</span>
+              <span class="time">2026-12-05 19:48</span></div>
+            <p class="zh">Meta终于开始在欧洲地区向Meta Glasses推送Muse Spark支持，并附带安全更新。直到目前，Meta Glasses用户不得不使用Llama 4。假设我们很快也能在欧洲得到Muse agent！</p>
+            <p class="sum">Meta Glasses在欧洲地区开始支持Muse Spark。</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129181186702328254/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129181186702328254/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129181186702328254/image_0.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129181186702328254/image_1.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129181186702328254/image_1.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129181186702328254/image_1.jpg" alt=""></a></div>
+            <div class="meta">赞 180 · 转 7 · 评 27 · 阅 11706</div>
+          </div>
+      </article>
+<article class="card" id="e18" data-cat="产品" data-imp="3">
+        <header><span class="rank">18</span>
+          <h2><a class="anchor" href="#e18">Grok Bot iOS版接入Apple Health，支持健康数据查询。</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/bot/status/2128962106926243931" target="_blank">@bot</a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-05 05:18</span></div>
+            <p class="zh">Grok Bot在iOS上现在可以连接Apple Health。
+
+使用它来跟踪锻炼、从其他应用同步数据，并询问关于你的健康的问题。</p>
+            <p class="sum">Grok Bot iOS版接入Apple Health，支持健康数据查询。</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128962106926243931/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128962106926243931/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128962106926243931/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 94 · 转 6 · 评 22 · 阅 4648</div>
+          </div>
+      </article>
+<article class="card" id="e19" data-cat="生态" data-imp="3">
+        <header><span class="rank">19</span>
+          <h2><a class="anchor" href="#e19">xAI发布Grok for Builders计划，提供早期访问、Ultra订阅及直接沟通渠道</a></h2></header>
+        <div class="tags"><span class="cat">生态</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/BrianRoemmele/status/2128915080981221781" target="_blank">@brianroemmele</a>
+              <span class="tier"></span>
+              <span class="time">2026-12-05 02:11</span></div>
+            <p class="zh">今天 xAI 发布了 Grok for Builders。该项目面向旨在使用 Grok 模型和工具进行构建的开发者和开源维护者开放。参与者将获得三项明确权益。他们能在正式发布前早期访问新模型和功能，并明确期望反馈将塑造这些发布。每位被接受的参与者都会获得 Ultra 订阅。他们还能获得与构建 Grok 的团队直接沟通的渠道，用于提问和反馈。Ultra 下 t</p>
+            <p class="sum">xAI发布Grok for Builders计划，提供早期访问、Ultra订阅及直接沟通渠道</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128915080981221781/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128915080981221781/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128915080981221781/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 74 · 转 9 · 评 14 · 阅 6730</div>
+          </div>
+      </article>
+<article class="card" id="e20" data-cat="产品" data-imp="3">
+        <header><span class="rank">20</span>
+          <h2><a class="anchor" href="#e20">Cognition推出Security Bot，自动聚类漏洞并跟进代码修复。</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/cognition/status/2128964649962156146" target="_blank">@cognition</a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-05 05:28</span></div>
+            <p class="zh">安全团队被未处理的漏洞淹没。今天，我们推出Security Bot，帮助团队最终清除积压。
+
+‣ 创建修复计划，对相关的发现进行聚类，并根据严重性和复杂性进行优先级排序。
+‣ Bot在Slack中ping代码所有者，并跟进直到每个修复被合并。
+‣ Bot通过解决冲突和关闭重复工作使修复保持可合并状态。
+‣ 它记住你的反馈并应用于所有未来的PR。  
+
+现在开始使用，</p>
+            <p class="sum">Cognition推出Security Bot，自动聚类漏洞并跟进代码修复。</p>
+            
+            <div class="meta">赞 19 · 转 3 · 评 2 · 阅 1134</div>
+          </div>
+      </article>
+<article class="card" id="e21" data-cat="爆料" data-imp="3">
+        <header><span class="rank">21</span>
+          <h2><a class="anchor" href="#e21">Sam Altman透露Claude模型训练算力低于1e26 FLOPs，外界高估其算力投入。</a></h2></header>
+        <div class="tags"><span class="cat">爆料</span>
+          <span class="imp imp-3">重要度 3/5</span>
           </div>
         <div class="src">
             <div class="src-head"><a href="https://x.com/NFT_Chen/status/2128896450939724082" target="_blank">@nft_chen</a>
@@ -437,264 +618,14 @@ Claude今年很多模型都卡在这个线以下，能力却照样推前沿，�
 外界普遍高估了他们用的算力。
 
 #Claude #Anthropic #AI算力 #FLOPs #AI训练 #人工智能 #Fable52 #Opus55</p>
-            <p class="sum">Anthropic联创透露今年多款Claude模型训练算力低于1e26 FLOPs。</p>
+            <p class="sum">Sam Altman透露Claude模型训练算力低于1e26 FLOPs，外界高估其算力投入。</p>
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128896450939724082/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128896450939724082/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128896450939724082/image_0.jpg" alt=""></a></div>
             <div class="meta">赞 14 · 转 0 · 评 1 · 阅 455</div>
           </div>
       </article>
-<article class="card" id="e11" data-cat="产品" data-imp="4">
-        <header><span class="rank">11</span>
-          <h2><a class="anchor" href="#e11">AWS 宣布 Bedrock 支持智能体预算管理功能</a></h2></header>
-        <div class="tags"><span class="cat">产品</span>
-          <span class="imp imp-4">重要度 4/5</span>
-          </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/awscloud/status/2128955775145963570" target="_blank">@awscloud</a>
-              <span class="tier">A</span>
-              <span class="time">2026-12-05 04:53</span></div>
-            <p class="zh">扩展智能体不应意味着意外账单。在 AWS re:Invent 上宣布，您可以设置 Amazon Bedrock 预算以在限额处停止支出，将提示路由到正确的模型，查看每个智能体会话的成本，并以 1/10 的成本运行评估。</p>
-            <p class="sum">AWS 宣布 Bedrock 支持智能体预算管理功能</p>
-            
-            <div class="meta">赞 3 · 转 2 · 评 2 · 阅 1330</div>
-          </div>
-      </article>
-<article class="card" id="e12" data-cat="研究" data-imp="4">
-        <header><span class="rank">12</span>
-          <h2><a class="anchor" href="#e12">多机构提出 SkillMaster 框架，获 NeurIPS 2026 接收，智能体可自学习技能。</a></h2></header>
-        <div class="tags"><span class="cat">研究</span>
-          <span class="imp imp-4">重要度 4/5</span>
-          </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/jiqizhixin/status/2129029992747274488" target="_blank">@jiqizhixin</a>
-              <span class="tier">B</span>
-              <span class="time">2026-12-05 09:48</span></div>
-            <p class="zh">山东中医药大学、清华大学等机构提出 SkillMaster，被 Jiqizhixin 报道已获 NeurIPS 2026 接收。该智能体可同时学习提升自身技能与解决任务。1. 将完成的轨迹转化为技能决策，同一策略通过工具调用回顾目标、检索的技能、行动及结果，从而提出、更新或保留程序性知识。2. 奖励下游实用性...</p>
-            <p class="sum">多机构提出 SkillMaster 框架，获 NeurIPS 2026 接收，智能体可自学习技能。</p>
-            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129029992747274488/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129029992747274488/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129029992747274488/image_0.jpg" alt=""></a></div>
-            <div class="meta">赞 7 · 转 0 · 评 2 · 阅 448</div>
-          </div>
-      </article>
-<article class="card" id="e13" data-cat="发布" data-imp="4">
-        <header><span class="rank">13</span>
-          <h2><a class="anchor" href="#e13">Amazon 开源模型 Ergo 上线 Databricks，编码性能优异。</a></h2></header>
-        <div class="tags"><span class="cat">发布</span>
-          <span class="imp imp-4">重要度 4/5</span>
-          </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/databricks/status/2129011885563387909" target="_blank">@databricks</a>
-              <span class="tier">A</span>
-              <span class="time">2026-12-05 08:36</span></div>
-            <p class="zh">Amazon 新开源模型 Ergo 登陆 Databricks，支持 1M 上下文及编码代理，内部评测显示其在日常编码任务领先，长程任务性能接近高效层级。</p>
-            <p class="sum">Amazon 开源模型 Ergo 上线 Databricks，编码性能优异。</p>
-            
-            <div class="meta">赞 1 · 转 1 · 评 0 · 阅 148</div>
-          </div>
-      </article>
-<article class="card" id="e14" data-cat="融资" data-imp="4">
-        <header><span class="rank">14</span>
-          <h2><a class="anchor" href="#e14">Latent Space 播客发布新节目，讲述 AI 服务商 Ode 获 15 亿美元融资及 FDE 岗位兴起。</a></h2></header>
-        <div class="tags"><span class="cat">融资</span>
-          <span class="imp imp-4">重要度 4/5</span>
-          </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/swyx/status/2128964891298144590" target="_blank">@swyx</a>
-              <span class="tier">B</span>
-              <span class="time">2026-12-05 05:29</span></div>
-            <p class="zh">Forward Deployed Engineering 是增长最快的技术岗位，我们兴奋地在 @latentspacepod 推出新 FDE 节目。这是 @OdeDevs 团队（与 Anthropic 合作）首次做的播客，揭秘从创立到获得 Ant、Blackstone 等机构 15 亿美元融资的全过程，探讨高质量 FDE 为何困难且极具价值。</p>
-            <p class="sum">Latent Space 播客发布新节目，讲述 AI 服务商 Ode 获 15 亿美元融资及 FDE 岗位兴起。</p>
-            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128964891298144590/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128964891298144590/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128964891298144590/image_0.jpg" alt=""></a></div>
-            <div class="meta">赞 3 · 转 0 · 评 3 · 阅 664</div>
-          </div>
-      </article>
-<article class="card" id="e15" data-cat="研究" data-imp="4">
-        <header><span class="rank">15</span>
-          <h2><a class="anchor" href="#e15">ARC Prize 2026 颁奖，Yi-Chia Chen 获 ARC-AGI-2 大奖</a></h2></header>
-        <div class="tags"><span class="cat">研究</span>
-          <span class="imp imp-4">重要度 4/5</span>
-          </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/arcprize/status/2128934871607214359" target="_blank">@arcprize</a>
-              <span class="tier">A</span>
-              <span class="time">2026-12-05 03:30</span></div>
-            <p class="zh">公布 ARC Prize 2026 最高分与论文奖得主。Yi-Chia Chen 获得 ARC-AGI-2 大奖。我们对 AGI 进度的分析标志着 2026 年将成为符号建模的一年。</p>
-            <p class="sum">ARC Prize 2026 颁奖，Yi-Chia Chen 获 ARC-AGI-2 大奖</p>
-            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128934871607214359/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128934871607214359/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128934871607214359/image_0.jpg" alt=""></a></div>
-            <div class="meta">赞 0 · 转 0 · 评 1 · 阅 173</div>
-          </div><div class="src">
-            <div class="src-head"><a href="https://x.com/arcprize/status/2128934887189045283" target="_blank">@arcprize</a>
-              <span class="tier">A</span>
-              <span class="time">2026-12-05 03:30</span></div>
-            <p class="zh">ARC Prize 2026 论文奖 - 荣誉提名（各 $2,500）：Tufa Labs、Null Hypothesis Enthusiasts、Hazem Lashen、Yi-Chia Chen。</p>
-            <p class="sum">ARC Prize 2026 公布论文奖荣誉提名名单</p>
-            
-            <div class="meta">赞 0 · 转 0 · 评 1 · 阅 17</div>
-          </div><div class="src">
-            <div class="src-head"><a href="https://x.com/fchollet/status/2128938189507440925" target="_blank">@fchollet</a>
-              <span class="tier">B</span>
-              <span class="time">2026-12-05 03:43</span></div>
-            <p class="zh">热烈祝贺 Yi-Chia Chen、Tufa Labs 和 Fox 等人！宣布 2026 年 ARC Prize 最高分和论文奖得主。ARC-AGI-2 大奖授予 Yi-Chia Chen。我们对 AGI 进展的分析标志着 2026 年...（截断）</p>
-            <p class="sum">宣布 ARC Prize 2026 获奖者，Yi-Chia Chen 获 ARC-AGI-2 大奖。</p>
-            
-            <div class="meta">赞 2 · 转 0 · 评 0 · 阅 1145</div>
-          </div>
-      </article>
-<article class="card" id="e16" data-cat="发布" data-imp="4">
-        <header><span class="rank">16</span>
-          <h2><a class="anchor" href="#e16">Salesforce 发布开源语音推理模型 SOV-Omni-1-Mini。</a></h2></header>
-        <div class="tags"><span class="cat">发布</span>
-          <span class="imp imp-4">重要度 4/5</span>
-          </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/salesforce/status/2128945306309988731" target="_blank">@salesforce</a>
-              <span class="tier">A</span>
-              <span class="time">2026-12-05 04:11</span></div>
-            <p class="zh">Salesforce 发布 SOV-Omni-1-Mini，开源语音理解与推理模型，支持实时对话处理、中断纠正及背景噪声过滤。</p>
-            <p class="sum">Salesforce 发布开源语音推理模型 SOV-Omni-1-Mini。</p>
-            
-            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 332</div>
-          </div>
-      </article>
-<article class="card" id="e17" data-cat="观点" data-imp="3">
-        <header><span class="rank">17</span>
-          <h2><a class="anchor" href="#e17">CAIS 研究员估测 Anthropic 内部模型领先 OpenAI 约两个月</a></h2></header>
-        <div class="tags"><span class="cat">观点</span>
-          <span class="imp imp-3">重要度 3/5</span>
-          </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/kimmonismus/status/2129124465187405895" target="_blank">@kimmonismus</a>
-              <span class="tier">C</span>
-              <span class="time">2026-12-05 16:03</span></div>
-            <p class="zh">一位 CAIS 研究人员，也是 Humanity&#39;s Last Exam 基准的创造者，根据 Anthropic 昨天发布的数据估算，Anthropic 在内部比 OpenAI 领先两个月。那将是一大优势，我没想到会是这样。</p>
-            <p class="sum">CAIS 研究员估测 Anthropic 内部模型领先 OpenAI 约两个月</p>
-            
-            <div class="meta">赞 400 · 转 17 · 评 61 · 阅 24588</div>
-          </div><div class="src">
-            <div class="src-head"><a href="https://x.com/lyraxana/status/2128934654505877930" target="_blank">@lyraxana</a>
-              <span class="tier">C</span>
-              <span class="time">2026-12-05 03:29</span></div>
-            <p class="zh">Anthropic 图表中最下方的未标记点是内部 2026 年 11 月模型，损失为 0.2246，Anthropic ECI 得分为 186.3。
-
-这比 7 周前的 Fable 5.2（179.4）高出 6.9 分，增幅超过了 Fable 5.1 到 5.2 的提升（+4.8）。</p>
-            <p class="sum">分析指出Anthropic内部模型ECI得分186.3，性能超Fable 5.2达6.9分</p>
-            
-            <div class="meta">赞 395 · 转 5 · 评 9 · 阅 16890</div>
-          </div>
-      </article>
-<article class="card" id="e18" data-cat="产品" data-imp="3">
-        <header><span class="rank">18</span>
-          <h2><a class="anchor" href="#e18">Google Flow 正在测试新 Flow Agent，支持全屏聊天和长视频创作</a></h2></header>
-        <div class="tags"><span class="cat">产品</span>
-          <span class="imp imp-3">重要度 3/5</span>
-          </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/testingcatalog/status/2129235044203962757" target="_blank">@testingcatalog</a>
-              <span class="tier">C</span>
-              <span class="time">2026-12-05 23:22</span></div>
-            <p class="zh">GOOGLE 🔥：Google Flow 上正在测试一个新的 Flow Agent，并附带更新的 agent UI。隐藏的通知提到“更强大的 Flow Agent、全屏聊天和长视频创作”。它会和 Gemini Omni Pro 一起落地吗？👀</p>
-            <p class="sum">Google Flow 正在测试新 Flow Agent，支持全屏聊天和长视频创作</p>
-            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129235044203962757/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129235044203962757/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129235044203962757/image_0.jpg" alt=""></a></div>
-            <div class="meta">赞 255 · 转 18 · 评 35 · 阅 15129</div>
-          </div>
-      </article>
-<article class="card" id="e19" data-cat="产品" data-imp="3">
-        <header><span class="rank">19</span>
-          <h2><a class="anchor" href="#e19">Meta 向欧盟区 Meta 眼镜推送 Muse Spark 支持，取代 Llama 4</a></h2></header>
-        <div class="tags"><span class="cat">产品</span>
-          <span class="imp imp-3">重要度 3/5</span>
-          </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/testingcatalog/status/2129181186702328254" target="_blank">@testingcatalog</a>
-              <span class="tier">C</span>
-              <span class="time">2026-12-05 19:48</span></div>
-            <p class="zh">Meta 终于开始向欧盟地区的 Meta 眼镜推送 Muse Spark 支持，以及一项安全更新。到目前为止，Meta 眼镜用户一直在使用 Llama 4。假设我们要很快在欧盟得到 Muse agent 了！</p>
-            <p class="sum">Meta 向欧盟区 Meta 眼镜推送 Muse Spark 支持，取代 Llama 4</p>
-            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129181186702328254/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129181186702328254/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129181186702328254/image_0.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129181186702328254/image_1.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129181186702328254/image_1.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129181186702328254/image_1.jpg" alt=""></a></div>
-            <div class="meta">赞 180 · 转 7 · 评 27 · 阅 11706</div>
-          </div>
-      </article>
-<article class="card" id="e20" data-cat="爆料" data-imp="3">
-        <header><span class="rank">20</span>
-          <h2><a class="anchor" href="#e20">爆料称某实验室在Arena秘密测试Black Falcon视频模型，支持45秒1080p生成</a></h2></header>
-        <div class="tags"><span class="cat">爆料</span>
-          <span class="imp imp-3">重要度 3/5</span>
-          <span class="rumor">未经证实</span></div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/lyraxana/status/2128978560492650812" target="_blank">@lyraxana</a>
-              <span class="tier">C</span>
-              <span class="time">2026-12-05 06:23</span></div>
-            <p class="zh">一家未公开的 AI 实验室正在 Higgsfield Arena 上秘密测试 `black-falcon`，可生成 45 秒 1080p 视频，计划下周发布</p>
-            <p class="sum">爆料称某实验室在Arena秘密测试Black Falcon视频模型，支持45秒1080p生成</p>
-            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128978560492650812/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128978560492650812/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128978560492650812/image_0.jpg" alt=""></a></div>
-            <div class="meta">赞 163 · 转 9 · 评 16 · 阅 7068</div>
-          </div><div class="src">
-            <div class="src-head"><a href="https://x.com/testingcatalog/status/2129001323773178073" target="_blank">@testingcatalog</a>
-              <span class="tier">C</span>
-              <span class="time">2026-12-05 07:54</span></div>
-            <p class="zh">ALIBABA 🔥：Wan 4.0 正在以“Black Falcon”的身份在 Higgsfield Arena 进行秘密测试。该视频模型据称在 1173 Elo 的评分下超过了 Seedance 2.5，胜率为 61.7%。即将上线 👀</p>
-            <p class="sum">爆料称阿里Wan 4.0以Black Falcon代号在Arena测试，性能据称超Seedance 2.5</p>
-            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2129001323773178073/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2129001323773178073/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2129001323773178073/image_0.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2129001323773178073/image_1.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2129001323773178073/image_1.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2129001323773178073/image_1.jpg" alt=""></a></div>
-            <div class="meta">赞 100 · 转 9 · 评 15 · 阅 5020</div>
-          </div>
-      </article>
-<article class="card" id="e21" data-cat="产品" data-imp="3">
-        <header><span class="rank">21</span>
-          <h2><a class="anchor" href="#e21">发布CUA-Bench Work基准，Claude Opus 5.5以43.6%成绩居首。</a></h2></header>
-        <div class="tags"><span class="cat">产品</span>
-          <span class="imp imp-3">重要度 3/5</span>
-          </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/ValsAI/status/2128916731691429914" target="_blank">@valsai</a>
-              <span class="tier"></span>
-              <span class="time">2026-12-05 02:17</span></div>
-            <p class="zh">我们发布了一个涵盖专业工作的新计算机使用基准测试：介绍 CUA-Bench Work。
-
-智能体完成了大部分工作，但未能交付最终成果。Claude Opus 5.5 以 43.6% 的成绩位居第一，且 40 项任务中有 20 项没有任何模型通过。</p>
-            <p class="sum">发布CUA-Bench Work基准，Claude Opus 5.5以43.6%成绩居首。</p>
-            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128916731691429914/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128916731691429914/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128916731691429914/image_0.jpg" alt=""></a></div>
-            <div class="meta">赞 116 · 转 8 · 评 17 · 阅 4741</div>
-          </div>
-      </article>
 <article class="card" id="e22" data-cat="产品" data-imp="3">
         <header><span class="rank">22</span>
-          <h2><a class="anchor" href="#e22">Grok Bot 在 iOS 上更新功能，支持连接 Apple Health 以追踪锻炼和同步健康数据。</a></h2></header>
-        <div class="tags"><span class="cat">产品</span>
-          <span class="imp imp-3">重要度 3/5</span>
-          </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/bot/status/2128962106926243931" target="_blank">@bot</a>
-              <span class="tier">A</span>
-              <span class="time">2026-12-05 05:18</span></div>
-            <p class="zh">iOS 上的 Grok Bot 现在可以连接 Apple Health。
-
-用它来追踪锻炼，从其他应用同步数据，并询问有关你健康的问题。</p>
-            <p class="sum">Grok Bot 在 iOS 上更新功能，支持连接 Apple Health 以追踪锻炼和同步健康数据。</p>
-            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128962106926243931/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128962106926243931/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128962106926243931/image_0.jpg" alt=""></a></div>
-            <div class="meta">赞 94 · 转 6 · 评 22 · 阅 4648</div>
-          </div>
-      </article>
-<article class="card" id="e23" data-cat="产品" data-imp="3">
-        <header><span class="rank">23</span>
-          <h2><a class="anchor" href="#e23">xAI 推出 Grok for Builders 计划，向开发者提供早期访问和 Ultra 订阅。</a></h2></header>
-        <div class="tags"><span class="cat">产品</span>
-          <span class="imp imp-3">重要度 3/5</span>
-          </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/BrianRoemmele/status/2128915080981221781" target="_blank">@brianroemmele</a>
-              <span class="tier"></span>
-              <span class="time">2026-12-05 02:11</span></div>
-            <p class="zh">今天 xAI 推出了 Grok for Builders。该项目面向旨在使用 Grok 模型和工具进行构建的开发者和开源维护者。
-
-参与者将获得三项明确的好处。他们能比正式发布更早接触新模型和功能，并明确期望他们的反馈将塑造这些发布。每位被接受的参与者将获得一个 Ultra 订阅。他们还可以获得一条直接联系构建 Grok 的团队以询问和反馈的渠道。
-
-Ultra under t</p>
-            <p class="sum">xAI 推出 Grok for Builders 计划，向开发者提供早期访问和 Ultra 订阅。</p>
-            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128915080981221781/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128915080981221781/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128915080981221781/image_0.jpg" alt=""></a></div>
-            <div class="meta">赞 74 · 转 9 · 评 14 · 阅 6730</div>
-          </div>
-      </article>
-<article class="card" id="e24" data-cat="产品" data-imp="3">
-        <header><span class="rank">24</span>
-          <h2><a class="anchor" href="#e24">Nebius 推出单提示词安装 AI Cloud agent 连接功能，支持自定义虚拟机配置</a></h2></header>
+          <h2><a class="anchor" href="#e22">Nebius 发布单行 Prompt 工具，支持 Agent 自动连接其云平台启动 VM</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
@@ -702,15 +633,21 @@ Ultra under t</p>
             <div class="src-head"><a href="https://x.com/nebiusai/status/2128987965691252900" target="_blank">@nebiusai</a>
               <span class="tier">A</span>
               <span class="time">2026-12-05 07:01</span></div>
-            <p class="zh">单行提示词安装 Nebius AI Cloud 到任意 harness？正好赶在非高峰周末，让 spot 硬件跑起来。复制/粘贴一条提示词，你的 agent 就能直接连接 Nebius AI Cloud，按指定大小、预算和软件启动虚拟机：读取 https://github.com/nebius/mcp-server/blob/main/AGENT_SETUP.md 并遵循其所有步骤来设置 N...</p>
-            <p class="sum">Nebius 推出单提示词安装 AI Cloud agent 连接功能，支持自定义虚拟机配置</p>
+            <p class="zh">单行提示词即可将 Nebius AI Cloud 安装到您选择的 harness 中？
+
+刚好在周末非高峰时段，让现货硬件飞速运转起来。
+
+复制/粘贴一个提示词，您的 agent 就可以直接连接到 Nebius AI Cloud，启动具有您指定大小、预算和软件的虚拟机：
+
+𝚁𝚎𝚊𝚍 `𝚑𝚝𝚝𝚙𝚜://𝚐𝚒𝚝𝚑𝚞𝚋.𝚌𝚘𝚖/𝚗𝚎𝚋𝚒𝚞𝚜/𝚖𝚌𝚙-𝚜𝚎𝚛𝚟𝚎𝚛/𝚋𝚕𝚘𝚋/𝚖𝚊𝚒𝚗/𝙰𝙶𝙴𝙽𝚃_𝚂𝙴𝚃𝚄𝙿.𝚖𝚍` 并遵循其所有步骤来设置 N...</p>
+            <p class="sum">Nebius 发布单行 Prompt 工具，支持 Agent 自动连接其云平台启动 VM</p>
             
             <div class="meta">赞 7 · 转 2 · 评 1 · 阅 702</div>
           </div>
       </article>
-<article class="card" id="e25" data-cat="研究" data-imp="3">
-        <header><span class="rank">25</span>
-          <h2><a class="anchor" href="#e25">多机构发布 Axion 1.0 预印本，探讨智能体训练设施与复现瓶颈。</a></h2></header>
+<article class="card" id="e23" data-cat="研究" data-imp="3">
+        <header><span class="rank">23</span>
+          <h2><a class="anchor" href="#e23">多机构发布 Axion 1.0，研究 Agent 在解决科学问题时的训练机制。</a></h2></header>
         <div class="tags"><span class="cat">研究</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
@@ -718,31 +655,31 @@ Ultra under t</p>
             <div class="src-head"><a href="https://x.com/jiqizhixin/status/2129193067232256203" target="_blank">@jiqizhixin</a>
               <span class="tier">B</span>
               <span class="time">2026-12-05 20:36</span></div>
-            <p class="zh">Duke University、ByteDance 等机构发布 Axion 1.0 预印本，探讨智能体应对复杂科学问题所需的训练设施。瓶颈在于复杂流水线难以复现，仅发布权重隐藏了大量过程。机制包括第一阶段的强化...</p>
-            <p class="sum">多机构发布 Axion 1.0 预印本，探讨智能体训练设施与复现瓶颈。</p>
+            <p class="zh">Duke University、ByteDance、University of Maryland 和 University at Buffalo 推出了名为 Axion 1.0 的 arXiv 预印本。该研究围绕三个阶段构建，旨在解决复杂管道导致 Agent 难以复现及能力来源不清的瓶颈问题。</p>
+            <p class="sum">多机构发布 Axion 1.0，研究 Agent 在解决科学问题时的训练机制。</p>
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129193067232256203/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129193067232256203/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129193067232256203/image_0.jpg" alt=""></a></div>
             <div class="meta">赞 12 · 转 0 · 评 1 · 阅 638</div>
           </div>
       </article>
-<article class="card" id="e26" data-cat="生态" data-imp="3">
-        <header><span class="rank">26</span>
-          <h2><a class="anchor" href="#e26">vLLM 团队感谢 PyTorch 及社区对开放推理加速的贡献，强调生态协作</a></h2></header>
-        <div class="tags"><span class="cat">生态</span>
+<article class="card" id="e24" data-cat="产品" data-imp="3">
+        <header><span class="rank">24</span>
+          <h2><a class="anchor" href="#e24">AWS 宣布 Bedrock 预算功能，用于控制智能体成本。</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
         <div class="src">
-            <div class="src-head"><a href="https://x.com/vllm_project/status/2128980207050871035" target="_blank">@vllm_project</a>
+            <div class="src-head"><a href="https://x.com/awscloud/status/2128955775145963570" target="_blank">@awscloud</a>
               <span class="tier">A</span>
-              <span class="time">2026-12-05 06:30</span></div>
-            <p class="zh">更快的开放推理是社区共同努力。感谢 @PyTorch 以及所有构建和贡献 vLLM 的人。期待继续共同推进我们能做到的极限。https://x.com/PyTorch/status/2128927428751900994</p>
-            <p class="sum">vLLM 团队感谢 PyTorch 及社区对开放推理加速的贡献，强调生态协作</p>
+              <span class="time">2026-12-05 04:53</span></div>
+            <p class="zh">扩展智能体不应意味着账单惊喜。在 AWS re:Invent 上宣布，您可以设置 Amazon Bedrock 预算以在达到限制时停止支出，将提示路由到正确的模型，查看每个智能体会话的成本，并以 1/10 的成本运行评估。</p>
+            <p class="sum">AWS 宣布 Bedrock 预算功能，用于控制智能体成本。</p>
             
-            <div class="meta">赞 3 · 转 3 · 评 0 · 阅 232</div>
+            <div class="meta">赞 3 · 转 2 · 评 2 · 阅 1330</div>
           </div>
       </article>
-<article class="card" id="e27" data-cat="研究" data-imp="3">
-        <header><span class="rank">27</span>
-          <h2><a class="anchor" href="#e27">分享HarnessTax实验结果，分析不同AI编码代理成本与效率差异。</a></h2></header>
+<article class="card" id="e25" data-cat="研究" data-imp="3">
+        <header><span class="rank">25</span>
+          <h2><a class="anchor" href="#e25">介绍UC Berkeley研究，对比Claude Code、Codex、Pi等Harness的性能与成本</a></h2></header>
         <div class="tags"><span class="cat">研究</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
@@ -750,139 +687,71 @@ Ultra under t</p>
             <div class="src-head"><a href="https://x.com/Xudong07452910/status/2129065293485928480" target="_blank">@xudong07452910</a>
               <span class="tier"></span>
               <span class="time">2026-12-05 12:08</span></div>
-            <p class="zh">Claude Code、Codex、Pi 到底怎么选？原厂 Harness 有优势吗？开 Subagent 真的能提升效果吗？
-
-UC Berkeley 的 HarnessTax 给出了一些很有参考价值的实验结果。
-
-1. 模型一定要搭配原厂 Harness 吗？
-
-在 72 组同模型对比中，有 36 组任务成功率相差不到或等于 5 个百分点，成本却最高相差 5.1 倍。
-
-比如使用 Claude Fable 5 完成 Terminal-Bench 4.0 任务，Claude Code 的成本是 Pi 的 2.1 倍，成功率却没有统计显著差异。
-
-仅有 read、write、edit、bash 四个工具的 Pi，在四项 Benchmark 中均进入成本与成功率的帕累托前沿。
-
-2. 多出来的 Token 花在哪了？
-
-短任务主要消耗在 System Prompt 和工具定义上，长任务则更多消耗在不断累积的 Context 和模型输出上。
-
-甚至那些从未被调用的工具，也可能因为定义被反复发送给模型而产生大量成本。
-
-3. Subagent 开得越多越好吗？
-
-Codex 启用 Subag</p>
-            <p class="sum">分享HarnessTax实验结果，分析不同AI编码代理成本与效率差异。</p>
+            <p class="zh">Claude Code、Codex、Pi 到底怎么选？原厂 Harness 有优势吗？开 Subagent 真的能提升效果吗？ UC Berkeley 的 HarnessTax 给出了一些很有参考价值的实验结果。 1. 模型一定要搭配原厂 Harness 吗？ 在 72 组同模型对比中，有 36 组任务成功率相差不到或等于 5 个百分点，成本却最高相差 5.1 倍。 比如使用 Claude Fable 5 完成 Terminal-Bench 4.0 任务，Claude Code 的成本是 Pi 的 2.1 倍，成功率却没有统计显著差异。 仅有 read、write、edit、bash 四个工具的 Pi，在四项 Benchmark 中均进入成本与成功率的帕累托前沿。 2. 多出来的 Token 花在哪了？ 短任务主要消耗在 System Prompt 和工具定义上，长任务则更多消耗在不断累积的 Context 和模型输出上。 甚至那些从未被调用的工具，也可能因为定义被反复发送给模型而产生大量成本。 3. Subagent 开得越多越好吗？ Codex 启用 Subag</p>
+            <p class="sum">介绍UC Berkeley研究，对比Claude Code、Codex、Pi等Harness的性能与成本</p>
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129065293485928480/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129065293485928480/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129065293485928480/image_0.jpg" alt=""></a></div>
             <div class="meta">赞 3 · 转 2 · 评 0 · 阅 92</div>
           </div>
       </article>
-<article class="card" id="e28" data-cat="研究" data-imp="3">
-        <header><span class="rank">28</span>
-          <h2><a class="anchor" href="#e28">Nebius 评测 19 个开源模型配合 Droid Agent 修复代码能力。</a></h2></header>
-        <div class="tags"><span class="cat">研究</span>
+<article class="card" id="e26" data-cat="产品" data-imp="3">
+        <header><span class="rank">26</span>
+          <h2><a class="anchor" href="#e26">GitHub Copilot 11月更新：Terminal-Bench第一，集成Azure DevOps，新增模型</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
         <div class="src">
-            <div class="src-head"><a href="https://x.com/nebiusai/status/2128964058040934491" target="_blank">@nebiusai</a>
+            <div class="src-head"><a href="https://x.com/github/status/2128918241187934511" target="_blank">@github</a>
               <span class="tier">A</span>
-              <span class="time">2026-12-05 05:26</span></div>
-            <p class="zh">Nebius 测试 19 个开源模型使用 Factory Droid 修复 Python 缺陷，该 Agent 连接 Nebius Token Factory，提供文件读取、代码编辑及测试工具。</p>
-            <p class="sum">Nebius 评测 19 个开源模型配合 Droid Agent 修复代码能力。</p>
+              <span class="time">2026-12-05 02:23</span></div>
+            <p class="zh">您错过了：Copilot Fusion 在 Terminal-Bench 4.1 上排名第一，Copilot 应用中集成 Azure DevOps，Copilot 中的新模型，等等。11 月份的发布日志在这里 ⬇️ https://x.com/i/article/2128610026847977472</p>
+            <p class="sum">GitHub Copilot 11月更新：Terminal-Bench第一，集成Azure DevOps，新增模型</p>
             
-            <div class="meta">赞 6 · 转 0 · 评 2 · 阅 468</div>
+            <div class="meta">赞 6 · 转 0 · 评 2 · 阅 3065</div>
           </div>
       </article>
-<article class="card" id="e29" data-cat="研究" data-imp="3">
-        <header><span class="rank">29</span>
-          <h2><a class="anchor" href="#e29">说明通过 llama.cpp lazy 模式将 n-gram 表卸载至 SSD 可节省内存且性能损失小。</a></h2></header>
+<article class="card" id="e27" data-cat="研究" data-imp="3">
+        <header><span class="rank">27</span>
+          <h2><a class="anchor" href="#e27">fchollet 分享 Keras 3 迁移案例的性能提升数据。</a></h2></header>
         <div class="tags"><span class="cat">研究</span>
-          <span class="imp imp-3">重要度 3/5</span>
-          </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/rasbt/status/2128927958647926911" target="_blank">@rasbt</a>
-              <span class="tier">B</span>
-              <span class="time">2026-12-05 03:02</span></div>
-            <p class="zh">后续说明 2：那 12 GB 内存大部分是 20B n-gram 表占用的，我们可以将其卸载到 SSD 而不显著降低 token/sec 性能。我刚通过 llama.cpp 的 --lazy-mode 设置试过了。</p>
-            <p class="sum">说明通过 llama.cpp lazy 模式将 n-gram 表卸载至 SSD 可节省内存且性能损失小。</p>
-            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128927958647926911/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128927958647926911/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128927958647926911/image_0.jpg" alt=""></a></div>
-            <div class="meta">赞 5 · 转 0 · 评 1 · 阅 589</div>
-          </div>
-      </article>
-<article class="card" id="e30" data-cat="产品" data-imp="3">
-        <header><span class="rank">30</span>
-          <h2><a class="anchor" href="#e30">Databricks 发布 Genie One 工作流技能创建指南，支持测试与分享</a></h2></header>
-        <div class="tags"><span class="cat">产品</span>
-          <span class="imp imp-3">重要度 3/5</span>
-          </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/databricks/status/2128937641294876707" target="_blank">@databricks</a>
-              <span class="tier">A</span>
-              <span class="time">2026-12-05 03:41</span></div>
-            <p class="zh">你们团队的工作方式可以变成可复用的 Genie One 技能。描述你需要的步骤、检查和输出，Genie 构建技能，你可以通过 Unity Gateway 测试、完善和分享它。一个工作流，随时可再使用。了解方法：https://www.databricks.com/blog/teach-genie-one-your-workflows-ultimate-guide-skills-genie-one?utm_source=twitter&amp;utm_medium=organic-social</p>
-            <p class="sum">Databricks 发布 Genie One 工作流技能创建指南，支持测试与分享</p>
-            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128937641294876707/image_0.png" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128937641294876707/image_0.png"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128937641294876707/image_0.png" alt=""></a></div>
-            <div class="meta">赞 2 · 转 1 · 评 0 · 阅 221</div>
-          </div>
-      </article>
-<article class="card" id="e31" data-cat="产品" data-imp="3">
-        <header><span class="rank">31</span>
-          <h2><a class="anchor" href="#e31">Keras 社区通话展示 TF 到 JAX 迁移案例，实现 2.6 倍推理加速和 80% 训练成本降低。</a></h2></header>
-        <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
         <div class="src">
             <div class="src-head"><a href="https://x.com/fchollet/status/2128915936073957815" target="_blank">@fchollet</a>
               <span class="tier">B</span>
               <span class="time">2026-12-05 02:14</span></div>
-            <p class="zh">特邀嘉宾 Kannappan 正在展示一个从 TF 迁移到使用 Keras 3 的 JAX 的大型生产系统案例研究。观察结果：推理速度提升 2.6 倍，训练成本降低 80%！</p>
-            <p class="sum">Keras 社区通话展示 TF 到 JAX 迁移案例，实现 2.6 倍推理加速和 80% 训练成本降低。</p>
+            <p class="zh">fchollet 介绍嘉宾展示从 TF 迁移到 Keras 3/JAX 的案例，推理速度提升 2.6 倍，训练成本降低 80%。</p>
+            <p class="sum">fchollet 分享 Keras 3 迁移案例的性能提升数据。</p>
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128915936073957815/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128915936073957815/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128915936073957815/image_0.jpg" alt=""></a></div>
             <div class="meta">赞 3 · 转 0 · 评 0 · 阅 954</div>
           </div><div class="src">
             <div class="src-head"><a href="https://x.com/fchollet/status/2128914467874566364" target="_blank">@fchollet</a>
               <span class="tier">B</span>
               <span class="time">2026-12-05 02:08</span></div>
-            <p class="zh">此版本中一项重要新功能：基于张量布局的 Keras 分布式 API（最初为 JAX 和 TF 创建）现在支持 torch。</p>
-            <p class="sum">Keras 分布式 API 新增对 torch 的支持</p>
+            <p class="zh">这个版本的一个重要新特性：基于张量布局的 Keras 分布式 API（最初为 JAX 和 TF 创建）现在支持 torch。</p>
+            <p class="sum">Keras 分布式 API 新增 torch 支持</p>
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128914467874566364/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128914467874566364/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128914467874566364/image_0.jpg" alt=""></a></div>
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 127</div>
           </div>
       </article>
-<article class="card" id="e32" data-cat="生态" data-imp="3">
-        <header><span class="rank">32</span>
-          <h2><a class="anchor" href="#e32">NVIDIA 发布博客，探讨无线网络在物理 AI 中的应用。</a></h2></header>
+<article class="card" id="e28" data-cat="生态" data-imp="3">
+        <header><span class="rank">28</span>
+          <h2><a class="anchor" href="#e28">swyx 发布播客讨论 FDE 领域及 OdeDevs 融资故事。</a></h2></header>
         <div class="tags"><span class="cat">生态</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
         <div class="src">
-            <div class="src-head"><a href="https://x.com/nvidia/status/2128929750450098670" target="_blank">@nvidia</a>
-              <span class="tier">S</span>
-              <span class="time">2026-12-05 03:09</span></div>
-            <p class="zh">NVIDIA 与合作伙伴利用无线网络赋能物理世界 AI，如机器人导航、工厂灵活操作及停车寻找。</p>
-            <p class="sum">NVIDIA 发布博客，探讨无线网络在物理 AI 中的应用。</p>
-            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128929750450098670/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128929750450098670/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128929750450098670/image_0.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128929750450098670/image_1.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128929750450098670/image_1.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128929750450098670/image_1.jpg" alt=""></a></div><div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128929750450098670/video_0.mp4" target="_blank">▶ 视频</a><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128929750450098670/video_1.mp4" target="_blank">▶ 视频</a><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128929750450098670/video_2.mp4" target="_blank">▶ 视频</a></div>
-            <div class="meta">赞 1 · 转 0 · 评 0 · 阅 2546</div>
-          </div>
-      </article>
-<article class="card" id="e33" data-cat="研究" data-imp="3">
-        <header><span class="rank">33</span>
-          <h2><a class="anchor" href="#e33">比较 Qwen 系列模型，指出 Qwen4-35B 比 Qwen3.8-35B 多消耗约 12 GB 内存。</a></h2></header>
-        <div class="tags"><span class="cat">研究</span>
-          <span class="imp imp-3">重要度 3/5</span>
-          </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/rasbt/status/2128889828884250926" target="_blank">@rasbt</a>
+            <div class="src-head"><a href="https://x.com/swyx/status/2128964891298144590" target="_blank">@swyx</a>
               <span class="tier">B</span>
-              <span class="time">2026-12-05 00:31</span></div>
-            <p class="zh">另一个有趣的后续细节：具体而言，当比较 Qwen3.8-35B-A3B（无 n-gram）与 Qwen4-35B-A3B 时，后者多使用了约 12 GB 内存。</p>
-            <p class="sum">比较 Qwen 系列模型，指出 Qwen4-35B 比 Qwen3.8-35B 多消耗约 12 GB 内存。</p>
-            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128889828884250926/image_0.png" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128889828884250926/image_0.png"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128889828884250926/image_0.png" alt=""></a></div>
-            <div class="meta">赞 0 · 转 1 · 评 0 · 阅 385</div>
+              <span class="time">2026-12-05 05:29</span></div>
+            <p class="zh">swyx 发布新播客，邀请 Anthropic 的 OdeDevs 团队谈论 FDE（前置部署工程）的机遇与挑战。</p>
+            <p class="sum">swyx 发布播客讨论 FDE 领域及 OdeDevs 融资故事。</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128964891298144590/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128964891298144590/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128964891298144590/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 3 · 转 0 · 评 3 · 阅 664</div>
           </div>
       </article>
-<article class="card" id="e34" data-cat="研究" data-imp="3">
-        <header><span class="rank">34</span>
-          <h2><a class="anchor" href="#e34">清华与港中研提出 AKV 缓存引擎，降低智能体成本 27.7% 并提升基准分数。</a></h2></header>
+<article class="card" id="e29" data-cat="研究" data-imp="3">
+        <header><span class="rank">29</span>
+          <h2><a class="anchor" href="#e29">清华港大提出 AKV 缓存引擎，降低 Agent 成本并提升基准测试得分。</a></h2></header>
         <div class="tags"><span class="cat">研究</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
@@ -890,31 +759,15 @@ Codex 启用 Subag</p>
             <div class="src-head"><a href="https://x.com/jiqizhixin/status/2129111529945743591" target="_blank">@jiqizhixin</a>
               <span class="tier">B</span>
               <span class="time">2026-12-05 15:12</span></div>
-            <p class="zh">清华大学与中国香港中文大学研究人员提出“缓存工程”方法，其 arXiv 预印本介绍了名为 AKV 的服务引擎，允许智能体直接管理活跃键值状态。在三种语言模型和四个智能体基准测试中，该智能体缓存策略将平均成本降低 27.7%，同时使基准分数提高 1.7 个百分点，优于传统阈值触发的摘要方法。</p>
-            <p class="sum">清华与港中研提出 AKV 缓存引擎，降低智能体成本 27.7% 并提升基准分数。</p>
+            <p class="zh">清华大学和香港大学的研究者提出“缓存工程”方法，其 arXiv 预印本介绍了服务引擎 AKV。该方法允许 Agent 直接管理活跃的键值状态，在三个语言模型和四个基准测试中，比常规摘要策略降低平均成本 27.7%，提高得分 1.7 个百分点。</p>
+            <p class="sum">清华港大提出 AKV 缓存引擎，降低 Agent 成本并提升基准测试得分。</p>
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129111529945743591/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129111529945743591/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129111529945743591/image_0.jpg" alt=""></a></div>
             <div class="meta">赞 3 · 转 0 · 评 0 · 阅 379</div>
           </div>
       </article>
-<article class="card" id="e35" data-cat="生态" data-imp="3">
-        <header><span class="rank">35</span>
-          <h2><a class="anchor" href="#e35">CVPR 2026 论文投稿量超 34,000 篇，同比增长翻倍，体现 AI 研究热度。</a></h2></header>
-        <div class="tags"><span class="cat">生态</span>
-          <span class="imp imp-3">重要度 3/5</span>
-          </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/giffmana/status/2128944101064110367" target="_blank">@giffmana</a>
-              <span class="tier">B</span>
-              <span class="time">2026-12-05 04:06</span></div>
-            <p class="zh">CVPR 论文投稿量远远超过我长大的那个小镇的人口！CVPR 快速更新：目前有超过 34,000 篇有效论文投稿，比去年翻了一倍多，反映了 AI 和计算机视觉研究领域的巨大增长。</p>
-            <p class="sum">CVPR 2026 论文投稿量超 34,000 篇，同比增长翻倍，体现 AI 研究热度。</p>
-            
-            <div class="meta">赞 2 · 转 0 · 评 0 · 阅 328</div>
-          </div>
-      </article>
-<article class="card" id="e36" data-cat="研究" data-imp="3">
-        <header><span class="rank">36</span>
-          <h2><a class="anchor" href="#e36">vLLM 团队发布 PaddleOCR-VL-1.8 技术报告，强调其在 OCR 领域的 SOTA 性能及工程洞察。</a></h2></header>
+<article class="card" id="e30" data-cat="研究" data-imp="3">
+        <header><span class="rank">30</span>
+          <h2><a class="anchor" href="#e30">PaddleOCR-VL-1.8技术报告发布，VLLM提供推理支持。</a></h2></header>
         <div class="tags"><span class="cat">研究</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
@@ -922,19 +775,19 @@ Codex 启用 Subag</p>
             <div class="src-head"><a href="https://x.com/vllm_project/status/2128920538513125605" target="_blank">@vllm_project</a>
               <span class="tier">A</span>
               <span class="time">2026-12-05 02:33</span></div>
-            <p class="zh">🚀 PaddleOCR 持续设定 OCR 的 SOTA 标准 🔍
+            <p class="zh">🚀 PaddleOCR继续设定OCR的SOTA标准🔍
 
-PaddleOCR-VL-1.8 的技术报告非常值得一读。它包含了 @Baidu_Inc 团队所有出色的工程洞察！
+PaddleOCR-VL-1.8技术报告非常值得一读。它包含来自@Baidu_Inc团队的绝佳工程洞见！
 
-@vllm_project 很荣幸成为推荐推理栈的动力！</p>
-            <p class="sum">vLLM 团队发布 PaddleOCR-VL-1.8 技术报告，强调其在 OCR 领域的 SOTA 性能及工程洞察。</p>
+@vllm_project很荣幸提供推荐的推理支持！</p>
+            <p class="sum">PaddleOCR-VL-1.8技术报告发布，VLLM提供推理支持。</p>
             
             <div class="meta">赞 2 · 转 0 · 评 0 · 阅 172</div>
           </div>
       </article>
-<article class="card" id="e37" data-cat="观点" data-imp="3">
-        <header><span class="rank">37</span>
-          <h2><a class="anchor" href="#e37">adaption联创Sara Hooker强调2026年企业需掌握AI自主权，开源权重是关键。</a></h2></header>
+<article class="card" id="e31" data-cat="观点" data-imp="3">
+        <header><span class="rank">31</span>
+          <h2><a class="anchor" href="#e31">adaption 联创谈开放权重对企业自主掌控 AI 的重要性</a></h2></header>
         <div class="tags"><span class="cat">观点</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
@@ -942,15 +795,15 @@ PaddleOCR-VL-1.8 的技术报告非常值得一读。它包含了 @Baidu_Inc 团
             <div class="src-head"><a href="https://x.com/togethercompute/status/2128958441612058725" target="_blank">@togethercompute</a>
               <span class="tier">A</span>
               <span class="time">2026-12-05 05:03</span></div>
-            <p class="zh">Sara Hooker（adaption联合创始人）认为在2026年，掌握自主AI能力对所有公司至关重要。他强调开源权重的关键性，认为这是确保AI服务于用户而非反客为主的必要基础。</p>
-            <p class="sum">adaption联创Sara Hooker强调2026年企业需掌握AI自主权，开源权重是关键。</p>
+            <p class="zh">让 AI 真正属于自己，过去是政府需要回答的问题，到 2026 年，每家公司都必须面对。adaption 联合创始人 Sara Hooker 谈开放权重为何比以往更重要，以及如何让 AI 为你服务而非相反。</p>
+            <p class="sum">adaption 联创谈开放权重对企业自主掌控 AI 的重要性</p>
             
             <div class="meta">赞 1 · 转 0 · 评 1 · 阅 204</div>
           </div>
       </article>
-<article class="card" id="e38" data-cat="发布" data-imp="3">
-        <header><span class="rank">38</span>
-          <h2><a class="anchor" href="#e38">fal 发布 Image SR 2.0，支持 4 倍超分至 8192 像素</a></h2></header>
+<article class="card" id="e32" data-cat="发布" data-imp="3">
+        <header><span class="rank">32</span>
+          <h2><a class="anchor" href="#e32">fal 发布 Image SR 2.0 模型，支持 4 倍放大至 8192 像素</a></h2></header>
         <div class="tags"><span class="cat">发布</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
@@ -958,15 +811,15 @@ PaddleOCR-VL-1.8 的技术报告非常值得一读。它包含了 @Baidu_Inc 团
             <div class="src-head"><a href="https://x.com/fal/status/2128975442791035259" target="_blank">@fal</a>
               <span class="tier">A</span>
               <span class="time">2026-12-05 06:11</span></div>
-            <p class="zh">Image SR 2.0 将图像放大最多 4 倍，输出最高达 8192 像素。</p>
-            <p class="sum">fal 发布 Image SR 2.0，支持 4 倍超分至 8192 像素</p>
+            <p class="zh">Image SR 2.0 可将图像放大最多 4 倍，输出分辨率最高 8192 像素。</p>
+            <p class="sum">fal 发布 Image SR 2.0 模型，支持 4 倍放大至 8192 像素</p>
             
             <div class="meta">赞 1 · 转 0 · 评 1 · 阅 74</div>
           </div>
       </article>
-<article class="card" id="e39" data-cat="研究" data-imp="3">
-        <header><span class="rank">39</span>
-          <h2><a class="anchor" href="#e39">发布 USDCraft v2 论文，涉及物理类型化程序化建模</a></h2></header>
+<article class="card" id="e33" data-cat="研究" data-imp="3">
+        <header><span class="rank">33</span>
+          <h2><a class="anchor" href="#e33">发布 USDCraft v2 模拟建模论文</a></h2></header>
         <div class="tags"><span class="cat">研究</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
@@ -974,26 +827,42 @@ PaddleOCR-VL-1.8 的技术报告非常值得一读。它包含了 @Baidu_Inc 团
             <div class="src-head"><a href="https://x.com/_akhaliq/status/2128906109482082545" target="_blank">@_akhaliq</a>
               <span class="tier">B</span>
               <span class="time">2026-12-05 01:35</span></div>
-            <p class="zh">USDCraft v2：用于模拟的日常物品自我改进物理类型化程序化建模</p>
-            <p class="sum">发布 USDCraft v2 论文，涉及物理类型化程序化建模</p>
+            <p class="zh">USDCraft v2：用于模拟日常物体的自改进物理类型化程序化建模。论文：https://huggingface.co/papers/2612.03411</p>
+            <p class="sum">发布 USDCraft v2 模拟建模论文</p>
             
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 601</div>
           </div>
       </article>
-<article class="card" id="e40" data-cat="产品" data-imp="3">
-        <header><span class="rank">40</span>
-          <h2><a class="anchor" href="#e40">Salesforce展示AI集成能力、Agent交接机制及合作伙伴AI应用案例。</a></h2></header>
+<article class="card" id="e34" data-cat="产品" data-imp="3">
+        <header><span class="rank">34</span>
+          <h2><a class="anchor" href="#e34">展示 Harvey 法律 AI 智能体处理 M&amp;A 尽调任务的工作流。</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
         <div class="src">
-            <div class="src-head"><a href="https://x.com/salesforce/status/2128912338384240672" target="_blank">@salesforce</a>
-              <span class="tier">A</span>
-              <span class="time">2026-12-05 02:00</span></div>
-            <p class="zh">Salesforce 纽约活动回顾：展示24种以上将Salesforce融入AI工具的方法；AI Agent可无缝接管工作；Adecco、Cars.com及Cognition展示了AI实际应用场景。</p>
-            <p class="sum">Salesforce展示AI集成能力、Agent交接机制及合作伙伴AI应用案例。</p>
-            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128912338384240672/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128912338384240672/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128912338384240672/image_0.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128912338384240672/image_1.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128912338384240672/image_1.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128912338384240672/image_1.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128912338384240672/image_2.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128912338384240672/image_2.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128912338384240672/image_2.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128912338384240672/image_3.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128912338384240672/image_3.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128912338384240672/image_3.jpg" alt=""></a></div>
-            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 412</div>
+            <div class="src-head"><a href="https://x.com/harvey/status/2128957515866296590" target="_blank">@harvey</a>
+              <span class="tier">B</span>
+              <span class="time">2026-12-05 05:00</span></div>
+            <p class="zh">法律 AI 智能体如何决定搜索什么并运行哪个工作流？追踪一个 M&amp;A 尽职调查提示通过 Harvey，从选择正确的 Vault 并运行公司的自定义智能体到引用每个发现背后的条款。</p>
+            <p class="sum">展示 Harvey 法律 AI 智能体处理 M&amp;A 尽调任务的工作流。</p>
+            
+            <div class="meta">赞 0 · 转 0 · 评 1 · 阅 84</div>
+          </div>
+      </article>
+<article class="card" id="e35" data-cat="研究" data-imp="3">
+        <header><span class="rank">35</span>
+          <h2><a class="anchor" href="#e35">Sakana AI论文CoffeeBench入选NeurIPS2026，测试多智能体经济</a></h2></header>
+        <div class="tags"><span class="cat">研究</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/SakanaAILabs/status/2129184929766621459" target="_blank">@sakanaailabs</a>
+              <span class="tier"></span>
+              <span class="time">2026-12-05 20:03</span></div>
+            <p class="zh">“CoffeeBench: Benchmarking Long-Horizon LLM Agents in Heterogeneous Multi-Agent Economies”将在12月10日于悉尼举行的#NeurIPS2026的评估与数据集赛道上展示 论文：https://arxiv.org/abs/2606.16613 博客：https://pub.sakana.ai/coffeebench/ LLM 智能体能在多智能体经济中诚实经营一家公司吗？在 CoffeeBench 中，六个编程智能体各自经营一家咖啡店，在 90 天的模拟期内进行交易和谈判。Cl</p>
+            <p class="sum">Sakana AI论文CoffeeBench入选NeurIPS2026，测试多智能体经济</p>
+            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129184929766621459/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="meta">赞 0 · 转 0 · 评 1 · 阅 43</div>
           </div>
       </article>
     <footer>由 ai-daily-xmon 自动生成 · 图片来源 X，已归档至 Cloudflare R2</footer>

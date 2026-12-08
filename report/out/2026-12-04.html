@@ -98,6 +98,9 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
   <a class="n" href="./live.html">实时快讯</a>
   <a class="n" href="./raw.html">原始推文</a>
   <a class="n" href="./zh.html">只看中文</a>
+  <a class="n" href="./bili.html">B站快讯</a>
+  <a class="n" href="./agent.html">Agent 接入</a>
+  <a class="n" href="./feed.xml">RSS</a>
   <a class="arc" href="./archive.html">历史日报 →</a>
 </div></nav>
 <div class="topbar"><div class="topbar-in">
@@ -939,7 +942,8 @@ Wan 3.0 领先 40 Elo，并且是唯一在所有能力组前三中的模型</p>
   lb.querySelector('.close').addEventListener('click', hide);
   lb.querySelector('.prev').addEventListener('click', function(e){ e.stopPropagation(); show(cur-1); });
   lb.querySelector('.next').addEventListener('click', function(e){ e.stopPropagation(); show(cur+1); });
-  lb.addEventListener('click', function(e){ if(e.target === lb) hide(); });
+  // 点灯箱任意位置都关闭（上一张/下一张按钮已 stopPropagation）。之前只判 e.target===lb，图一大就没有空白可点。
+  lb.addEventListener('click', function(){ hide(); });
   document.addEventListener('keydown', function(e){
     if(!lb.classList.contains('on')) return;
     if(e.key === 'Escape') hide();
