@@ -1,4 +1,4 @@
-﻿// 生成 GitHub Pages 的索引页（列出所有日期）
+// 生成 GitHub Pages 的索引页（列出所有日期）
 import fs from "node:fs";
 
 const OUT = "_site";
@@ -15,6 +15,11 @@ if (fs.existsSync("web/live.html")) {
   fs.copyFileSync("web/live.html", `${OUT}/live.html`);
   console.log("已复制 live.html");
 }
+// Agent 接入说明页（MCP + RSS）
+if (fs.existsSync("web/agent.html")) {
+  fs.copyFileSync("web/agent.html", `${OUT}/agent.html`);
+  console.log("已复制 agent.html");
+}
 
 const files = fs
   .readdirSync("report/out")
@@ -29,6 +34,8 @@ const navHtml = (active) => `<nav class="nav4"><div class="nav4-in">
   <a class="n${active === "raw.html" ? " on" : ""}" href="./raw.html">原始推文</a>
   <a class="n${active === "zh.html" ? " on" : ""}" href="./zh.html">只看中文</a>
   <a class="n${active === "bili.html" ? " on" : ""}" href="./bili.html">B站快讯</a>
+  <a class="n${active === "agent.html" ? " on" : ""}" href="./agent.html">Agent 接入</a>
+  <a class="n" href="./feed.xml">RSS</a>
   <a class="arc" href="./archive.html">历史日报 →</a>
 </div></nav>`;
 

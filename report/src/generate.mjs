@@ -1,4 +1,4 @@
-﻿// 每日 AI 日报生成：D1 取当日推文 → 规则初筛 → LLM 翻译/摘要/评分/聚类 → 跨期去重 → JSON + Markdown
+// 每日 AI 日报生成：D1 取当日推文 → 规则初筛 → LLM 翻译/摘要/评分/聚类 → 跨期去重 → JSON + Markdown
 // 用法：
 //   node report/src/generate.mjs --date 2026-12-03
 //   node report/src/generate.mjs --local --no-llm     # 用本地 .local-run/state.json，不调模型
@@ -1004,6 +1004,8 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
   <a class="n" href="./raw.html">原始推文</a>
   <a class="n" href="./zh.html">只看中文</a>
   <a class="n${opts.nav === "bili" ? " on" : ""}" href="./bili.html">B站快讯</a>
+  <a class="n" href="./agent.html">Agent 接入</a>
+  <a class="n" href="./feed.xml">RSS</a>
   <a class="arc" href="./archive.html">历史日报 →</a>
 </div></nav>
 <div class="topbar"><div class="topbar-in">

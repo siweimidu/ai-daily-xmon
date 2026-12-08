@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent 接入 · AI 日报 X 监控</title>
+<link rel="alternate" type="application/rss+xml" title="AI 日报 RSS" href="./feed.xml">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7f9;color:#16181d;font:16px/1.75 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+a{color:#2563eb;text-decoration:none}a:hover{text-decoration:underline}
+.nav4{position:sticky;top:0;z-index:60;background:#fff;border-bottom:1px solid #e5e7eb}
+.nav4-in{max-width:1000px;margin:0 auto;padding:0 20px;display:flex;gap:4px;align-items:center;overflow-x:auto}
+.nav4 .n{padding:11px 14px;font-size:14px;color:#4b5563;white-space:nowrap;border-bottom:2px solid transparent}
+.nav4 .n.on{color:#2563eb;border-bottom-color:#2563eb;font-weight:600}
+.nav4 .arc{margin-left:auto;font-size:12.5px;color:#9ca3af;padding:11px 6px;white-space:nowrap}
+.wrap{max-width:1000px;margin:0 auto;padding:30px 20px 90px}
+h1{font-size:28px;margin:0 0 6px}
+.sub{color:#6b7280;font-size:14px;margin:0 0 30px}
+h2{font-size:19px;margin:38px 0 12px;padding-bottom:8px;border-bottom:2px solid #e5e7eb}
+h3{font-size:15px;margin:22px 0 8px;color:#374151}
+p{color:#374151;font-size:14.5px}
+code{background:#f3f4f6;padding:2px 6px;border-radius:5px;font-size:13px;color:#b91c1c;font-family:ui-monospace,Menlo,Consolas,monospace}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 18px;overflow-x:auto;font-size:13px;line-height:1.6;position:relative}
+pre code{background:none;color:inherit;padding:0}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:18px 20px;margin:0 0 14px}
+.endpoint{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:12px 16px;margin:10px 0}
+.endpoint code{background:none;color:#1d4ed8;font-size:14px;font-weight:600}
+.copy{border:1px solid #93c5fd;background:#fff;color:#1d4ed8;border-radius:999px;padding:3px 12px;font-size:12.5px;cursor:pointer}
+.copy:hover{background:#dbeafe}
+table{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border:1px solid #e5e7eb;border-radius:10px;overflow:hidden}
+th{background:#f9fafb;text-align:left;padding:10px 14px;font-weight:600;color:#374151;border-bottom:1px solid #e5e7eb;font-size:13px}
+td{padding:10px 14px;border-bottom:1px solid #f3f4f6;vertical-align:top}
+tr:last-child td{border-bottom:none}
+td code{font-size:12.5px}
+.tip{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:12px 16px;font-size:13.5px;color:#92400e;margin:14px 0}
+ul{color:#374151;font-size:14.5px;padding-left:22px}
+li{margin:5px 0}
+</style>
+
+<nav class="nav4"><div class="nav4-in">
+  <a class="n" href="./">今天的日报</a>
+  <a class="n" href="./live.html">实时快讯</a>
+  <a class="n" href="./raw.html">原始推文</a>
+  <a class="n" href="./zh.html">只看中文</a>
+  <a class="n" href="./bili.html">B站快讯</a>
+  <a class="n on" href="./agent.html">Agent 接入</a>
+  <a class="n" href="./feed.xml">RSS</a>
+  <a class="arc" href="./archive.html">历史日报 →</a>
+</div></nav>
+
+<div class="wrap">
+  <h1>Agent 接入</h1>
+  <p class="sub">本站所有数据都可以被 AI 智能体通过标准 MCP 协议读取，也可以订阅 RSS。</p>
+
+  <h2>一、MCP 接口（推荐）</h2>
+  <p>标准 <b>Model Context Protocol</b>，Streamable HTTP 传输，JSON-RPC 2.0。支持 Claude Desktop、Cursor、Cline、Continue 等所有兼容 MCP 的客户端。</p>
+
+  <div class="endpoint">
+    <span style="font-size:13px;color:#1e40af">端点</span>
+    <code id="mcp">https://ai-xmon-b-0.aixmon-b352.workers.dev/mcp</code>
+    <button class="copy" onclick="navigator.clipboard.writeText(document.getElementById('mcp').textContent).then(()=>{this.textContent='已复制';setTimeout(()=>this.textContent='复制',1500)})">复制</button>
+  </div>
+
+  <h3>可用工具</h3>
+  <table>
+    <tr><th style="width:230px">工具名</th><th>说明</th></tr>
+    <tr><td><code>get_daily_report</code></td><td>取某一天的中文 AI 日报：事件标题、重要度、类目、中文摘要、配图、原文链接。不传 date 取最新一期。</td></tr>
+    <tr><td><code>search_tweets</code></td><td>在已采集的推文里全文搜索（中英文均可），返回原文、中文译文、作者、时间、链接、配图。</td></tr>
+    <tr><td><code>get_account_timeline</code></td><td>获取某个 X 账号最近的推文（含中文译文）。</td></tr>
+    <tr><td><code>get_live</code></td><td>实时快讯流：官方号 + 爆料号 + 命中 AI 关键词的推文，按时间倒序。</td></tr>
+    <tr><td><code>list_accounts</code></td><td>列出被监控的 356 个 X 账号，可按 S/A/B/C 档位过滤。</td></tr>
+    <tr><td><code>get_collection_stats</code></td><td>某天的采集统计：入库推文数、转发/回复/引用/带图数、按账号档位分布、发推最多的账号。</td></tr>
+  </table>
+
+  <h3>Claude Desktop 配置</h3>
+  <p>编辑 <code>~/Library/Application Support/Claude/claude_desktop_config.json</code>（macOS）或 <code>%APPDATA%\Claude\claude_desktop_config.json</code>（Windows）：</p>
+<pre><code>{
+  "mcpServers": {
+    "ai-daily-xmon": {
+      "url": "https://ai-xmon-b-0.aixmon-b352.workers.dev/mcp"
+    }
+  }
+}</code></pre>
+
+  <h3>Cursor 配置</h3>
+  <p>在项目根目录新建 <code>.cursor/mcp.json</code>：</p>
+<pre><code>{
+  "mcpServers": {
+    "ai-daily-xmon": {
+      "url": "https://ai-xmon-b-0.aixmon-b352.workers.dev/mcp"
+    }
+  }
+}</code></pre>
+
+  <h3>Cline / Continue（VS Code）</h3>
+  <p>在 MCP 设置里添加一个 <b>HTTP</b> 类型的服务器，URL 填上面的端点即可。</p>
+
+  <h3>cURL 测试</h3>
+  <p>不需要任何客户端，命令行就能验证：</p>
+<pre><code># 1) 看一下有哪些工具
+curl -X POST https://ai-xmon-b-0.aixmon-b352.workers.dev/mcp \
+  -H "content-type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+
+# 2) 搜一下 Qwen 相关的推文
+curl -X POST https://ai-xmon-b-0.aixmon-b352.workers.dev/mcp \
+  -H "content-type: application/json" \
+  -d '{"jsonrpc":"2.0","id":2,"method":"tools/call",
+       "params":{"name":"search_tweets",
+                 "arguments":{"query":"Qwen","days":3,"limit":10}}}'
+
+# 3) 取最新一期日报
+curl -X POST https://ai-xmon-b-0.aixmon-b352.workers.dev/mcp \
+  -H "content-type: application/json" \
+  -d '{"jsonrpc":"2.0","id":3,"method":"tools/call",
+       "params":{"name":"get_daily_report","arguments":{}}}'</code></pre>
+
+  <div class="tip">
+    <b>所有时间都是北京时间（UTC+8）。</b> 接口只读，不需要 API Key。
+  </div>
+
+  <h2>二、RSS 订阅</h2>
+  <p>不想写代码的话，用任意 RSS 阅读器订阅即可（Feedly、Inoreader、Reeder、FreshRSS、NetNewsWire…）。</p>
+
+  <div class="endpoint">
+    <span style="font-size:13px;color:#1e40af">总订阅</span>
+    <code id="rss">https://siweimidu.github.io/ai-daily-xmon/feed.xml</code>
+    <button class="copy" onclick="navigator.clipboard.writeText(document.getElementById('rss').textContent).then(()=>{this.textContent='已复制';setTimeout(()=>this.textContent='复制',1500)})">复制</button>
+  </div>
+
+  <p>每条事件包含：</p>
+  <ul>
+    <li><code>&lt;description&gt;</code> 纯文本摘要（老阅读器兼容）</li>
+    <li><code>&lt;content:encoded&gt;</code> HTML 全文，里面直接有 <code>&lt;img&gt;</code> 标签</li>
+    <li><code>&lt;enclosure&gt;</code> 首图（Feedly / Inoreader 会显示缩略图）</li>
+    <li><code>&lt;media:content&gt;</code> 每张配图（Media RSS）</li>
+    <li><code>&lt;pubDate&gt;</code> 发布时间</li>
+  </ul>
+
+  <p>每一期日报还有独立的 RSS，把日期拼上去就行：</p>
+<pre><code>https://siweimidu.github.io/ai-daily-xmon/2026-12-06.xml</code></pre>
+
+  <h2>三、数据说明</h2>
+  <table>
+    <tr><th style="width:180px">项</th><th>说明</th></tr>
+    <tr><td>数据来源</td><td>356 个 AI 相关 X 账号（官方号、高管、研究员、媒体、爆料号）+ 30 个 B 站 AI 日报类 UP 主的置顶评论</td></tr>
+    <tr><td>采集频率</td><td>X 账号每分钟；B 站置顶评论每天 10:00 / 16:00</td></tr>
+    <tr><td>日报生成</td><td>每天 09:00（北京时间）</td></tr>
+    <tr><td>时区</td><td>全部为 UTC+8</td></tr>
+    <tr><td>限制</td><td>只读接口；不提供写操作；不需要登录</td></tr>
+  </table>
+
+  <p style="margin-top:34px;color:#9ca3af;font-size:13px">
+    返回 <a href="./">← 今天的日报</a> · <a href="./archive.html">历史日报</a> · <a href="./feed.xml">RSS</a>
+  </p>
+</div>
+</html>
