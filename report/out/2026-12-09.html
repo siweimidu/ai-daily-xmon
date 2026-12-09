@@ -1,0 +1,988 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 日报 · 2026-12-09</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f6f7f9;color:#16181d;font:16px/1.65 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+a{color:inherit}
+/* 顶栏 */
+.nav4{position:sticky;top:0;z-index:60;background:#fff;border-bottom:1px solid #e5e7eb}
+.nav4-in{max-width:1200px;margin:0 auto;padding:0 20px;display:flex;gap:4px;align-items:center;overflow-x:auto}
+.nav4 .n{padding:11px 14px;font-size:14px;color:#4b5563;text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent}
+.nav4 .n:hover{color:#111827}
+.nav4 .n.on{color:#2563eb;border-bottom-color:#2563eb;font-weight:600}
+.nav4 .arc{margin-left:auto;font-size:12.5px;color:#9ca3af;padding:11px 6px;text-decoration:none;white-space:nowrap}
+.topbar{position:sticky;top:44px;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid #e5e7eb}
+.topbar-in{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:17px;white-space:nowrap}
+.brand span{color:#2563eb}
+.stats{color:#6b7280;font-size:13px}
+.tk{background:#f0fdf4;color:#166534;border:1px solid #bbf7d0;border-radius:999px;padding:1px 8px;font-size:12px;white-space:nowrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.chip{border:1px solid #e5e7eb;background:#fff;border-radius:999px;padding:3px 10px;font-size:12px;color:#374151;cursor:pointer;transition:.15s}
+.chip:hover{border-color:#93c5fd}
+.chip.on{background:#2563eb;border-color:#2563eb;color:#fff}
+.chip span{opacity:1;font-size:12px;color:#4b5563}
+/* 布局 */
+.layout{max-width:1180px;margin:0 auto;padding:24px 20px 80px;display:grid;grid-template-columns:268px 1fr;gap:28px;align-items:start}
+/* 目录 */
+.toc{position:sticky;top:72px;max-height:calc(100vh - 100px);overflow:auto;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 14px;font-size:13px}
+.toc-title{font-weight:700;font-size:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.toc-title a{font-size:12px;color:#6b7280;text-decoration:none;font-weight:400;padding:6px 8px;display:inline-block;min-height:24px}
+.toc-group{margin-bottom:14px}
+.toc-head{font-size:12px;color:#6b7280;letter-spacing:.04em;margin-bottom:6px;display:flex;justify-content:space-between}
+.toc-item{display:block;padding:5px 6px;border-radius:7px;color:#374151;text-decoration:none;line-height:1.45;margin-bottom:1px}
+.toc-item:hover{background:#eff6ff;color:#1d4ed8}
+.toc-item b{display:inline-block;min-width:20px;color:#6b7280;font-weight:600}
+.toc-item.on{background:#eff6ff;color:#1d4ed8}
+.toc-item.on b{color:#2563eb}
+/* 正文 */
+main{min-width:0}
+h1{font-size:28px;margin:0 0 6px}
+.sub{color:#6b7280;font-size:13px;margin-bottom:22px}
+.rawlink{display:inline-block;margin-top:6px;font-size:12.5px;color:#1d4ed8;background:#eff6ff;border:1px solid #bfdbfe;border-radius:999px;padding:2px 10px}
+.digest{background:linear-gradient(135deg,#eff6ff,#f5f3ff);border:1px solid #dbeafe;border-radius:14px;padding:18px 22px;margin:0 0 22px;font-size:15px;line-height:1.85;color:#1f2937;max-width:46em;overflow-wrap:anywhere}
+.digest-h{font-size:12px;font-weight:700;letter-spacing:.08em;color:#2563eb;margin-bottom:8px}
+.digest b{color:#111827}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:22px 24px;margin:0 0 18px;scroll-margin-top:80px}
+.card.hide{display:none}
+.card header{display:flex;gap:12px;align-items:flex-start}
+.rank{flex:0 0 30px;height:30px;border-radius:8px;background:#111827;color:#fff;display:grid;place-items:center;font-size:14px;font-weight:600}
+h2{font-size:18px;line-height:1.45;margin:0}
+.anchor{text-decoration:none;color:inherit}
+.anchor:hover{color:#2563eb}
+.tags{margin:10px 0 14px;display:flex;gap:8px;flex-wrap:wrap}
+.tags span{font-size:12px;padding:2px 9px;border-radius:999px;background:#f3f4f6;color:#374151}
+.imp-5{background:#fee2e2!important;color:#991b1b!important}
+.imp-4{background:#ffedd5!important;color:#9a3412!important}
+.rumor{background:#fef3c7!important;color:#92400e!important}
+.src{border-top:1px solid #f0f1f3;padding:13px 0 5px}
+.src:first-of-type{border-top:none}
+.src-head{display:flex;gap:10px;align-items:center;font-size:14px;margin-bottom:5px;flex-wrap:wrap}
+.src-head a{color:#2563eb;text-decoration:none;font-weight:600;padding:3px 0;display:inline-block;min-height:24px;line-height:18px}
+.tier{font-size:12px;background:#eef2ff;color:#3730a3;padding:2px 8px;border-radius:999px;line-height:20px}
+.time{color:#6b7280;font-size:12px}
+.zh{margin:5px 0;font-size:15px;max-width:43em;overflow-wrap:anywhere;word-break:break-word}
+.sum{margin:3px 0;color:#4b5563;font-size:14px;max-width:44em;overflow-wrap:anywhere}
+.imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:10px 0}
+.imgs img{width:100%;height:170px;object-fit:cover;border-radius:10px;border:1px solid #e5e7eb;display:block;transition:transform .15s}
+.lb{cursor:zoom-in;display:block;line-height:0}
+.lb:hover img{transform:scale(1.03)}
+/* 站内灯箱：点图片原地放大，不跳新页面 */
+#lb{position:fixed;inset:0;background:rgba(10,12,16,.93);display:none;align-items:center;justify-content:center;z-index:999;padding:24px}
+#lb.on{display:flex}
+#lb img{max-width:94vw;max-height:88vh;object-fit:contain;border-radius:8px;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+#lb .close{position:absolute;top:14px;right:22px;color:#fff;font-size:36px;line-height:1;cursor:pointer;opacity:.85}
+#lb .close:hover{opacity:1}
+#lb .nav{position:absolute;top:50%;transform:translateY(-50%);color:#fff;font-size:46px;cursor:pointer;padding:8px 18px;opacity:.55;user-select:none}
+#lb .nav:hover{opacity:1}
+#lb .prev{left:6px} #lb .next{right:6px}
+#lb .cnt{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:#cbd5e1;font-size:13px}
+.vids a{display:inline-block;margin:6px 8px 0 0;font-size:13px;color:#2563eb;padding:5px 10px;border:1px solid #dbeafe;border-radius:8px;min-height:30px;line-height:20px}
+.meta{color:#6b7280;font-size:12px;margin-top:6px}
+footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
+.backtop{position:fixed;right:24px;bottom:24px;width:42px;height:42px;border-radius:50%;background:#111827;color:#fff;display:grid;place-items:center;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18);font-size:18px;z-index:60}
+/* 移动端：目录折叠 */
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr;padding-top:16px}
+  .toc{position:static;max-height:none;order:-1}
+  .toc-body{display:none}
+  .toc.open .toc-body{display:block}
+  .toc-title{cursor:pointer;margin:0}
+  .imgs img{height:150px}
+}
+</style>
+<nav class="nav4"><div class="nav4-in">
+  <a class="n on" href="./">今天的日报</a>
+  <a class="n" href="./live.html">实时快讯</a>
+  <a class="n" href="./raw.html">原始推文</a>
+  <a class="n" href="./zh.html">只看中文</a>
+  <a class="n" href="./bili.html">B站快讯</a>
+  <a class="n" href="./agent.html">Agent 接入</a>
+  <a class="n" href="./feed.xml">RSS</a>
+  <a class="arc" href="./archive.html">历史日报 →</a>
+</div></nav>
+<div class="topbar"><div class="topbar-in">
+  <div class="brand">AI 日报 · <span>2026-12-09</span></div>
+  <div class="stats">35 个事件 · 939 条推文 · <span class="tk">本次 35,805 tokens</span></div>
+  <div class="chips"><button class="chip" data-cat="发布">发布 <span>4</span></button><button class="chip" data-cat="融资">融资 <span>1</span></button><button class="chip" data-cat="研究">研究 <span>7</span></button><button class="chip" data-cat="产品">产品 <span>11</span></button><button class="chip" data-cat="生态">生态 <span>5</span></button><button class="chip" data-cat="观点">观点 <span>6</span></button><button class="chip" data-cat="__all">全部</button></div>
+</div></div>
+
+<div class="layout">
+  <aside class="toc" id="toc">
+    <div class="toc-title" onclick="document.getElementById('toc').classList.toggle('open')">
+      <span>目录</span><a href="#" onclick="event.stopPropagation();window.scrollTo({top:0});return false">↑ 顶部</a>
+    </div>
+    <div class="toc-body"><div class="toc-group" data-cat="发布"><div class="toc-head">发布 <span>4</span></div><a class="toc-item" href="#e1" data-cat="发布"><b>1</b>阿里云发布QwenWork 2.0支持语音输入和云端协作</a><a class="toc-item" href="#e3" data-cat="发布"><b>3</b>Meta 发布 Muse Ember 1.1，效率提升且成本减半</a><a class="toc-item" href="#e5" data-cat="发布"><b>5</b>Upstage 发布 Solar Mini 4.5，基准测试表现强劲，接近 Qwen4 水平。</a><a class="toc-item" href="#e9" data-cat="发布"><b>9</b>上海AI Lab发布320B参数科学模型Sage S2.1 Flash</a></div><div class="toc-group" data-cat="融资"><div class="toc-head">融资 <span>1</span></div><a class="toc-item" href="#e29" data-cat="融资"><b>29</b>Anthropic客户可用消费额度支付fal Agent</a></div><div class="toc-group" data-cat="研究"><div class="toc-head">研究 <span>7</span></div><a class="toc-item" href="#e8" data-cat="研究"><b>8</b>Wharton 实验室发布首份“Pre-Obsoleted Report”，因 AI 进步使原脚手架研究过时。</a><a class="toc-item" href="#e10" data-cat="研究"><b>10</b>发布论文提出用核岭回归改进高效基准测试方法以降低计算成本</a><a class="toc-item" href="#e17" data-cat="研究"><b>17</b>Nebius 对比两种训练器在 Qwen3.8-Flash-Next 微调中的性能与成本。</a><a class="toc-item" href="#e22" data-cat="研究"><b>22</b>GitHub 称 Copilot Fusion Max 登顶 Terminal-Bench 榜单，性能超 GPT-6 且成本更低。</a><a class="toc-item" href="#e27" data-cat="研究"><b>27</b>发布论文WorldBind，探讨通过显式对应简化4D构图任务。</a><a class="toc-item" href="#e32" data-cat="研究"><b>32</b>WorldFlow模型提升3D轨迹预测精度</a><a class="toc-item" href="#e34" data-cat="研究"><b>34</b>Nebius分享MoE模型微调技术LayerStream研究</a></div><div class="toc-group" data-cat="产品"><div class="toc-head">产品 <span>11</span></div><a class="toc-item" href="#e4" data-cat="产品"><b>4</b>Google 发布 Nano Banana 3 图像模型，集成于 Flow 中，支持物体分割及编辑。</a><a class="toc-item" href="#e6" data-cat="产品"><b>6</b>Databricks发布Agent Bricks新特性支持agent部署</a><a class="toc-item" href="#e7" data-cat="产品"><b>7</b>Salesforce与AWS发布AI集成工具，市场销售额破80亿</a><a class="toc-item" href="#e20" data-cat="产品"><b>20</b>fal 推出 Recast Pro 视频功能，利用领先视频模型实现角色与环境无缝替换。</a><a class="toc-item" href="#e23" data-cat="产品"><b>23</b>Perplexity Teammates 扩展至安全领域，可交互安全工具并受控变更。</a><a class="toc-item" href="#e24" data-cat="产品"><b>24</b>Google Cloud 更新企业版 Gemini API，新增交互 API 及内容凭证功能，价格保持竞争力。</a><a class="toc-item" href="#e28" data-cat="产品"><b>28</b>Supabase 发布 MCP 范围访问功能，限制 Agent 权限与操作。</a><a class="toc-item" href="#e30" data-cat="产品"><b>30</b>Hume AI展示Audio Decisions API区分不同语气的转录文本。</a><a class="toc-item" href="#e31" data-cat="产品"><b>31</b>Pinecone pg_pinecone 支持 Render 一键部署，体积更小且成本更低。</a><a class="toc-item" href="#e33" data-cat="产品"><b>33</b>Langfuse 推出新功能，通过多种评估器检测 AI 智能体执行轨迹中的故障。</a><a class="toc-item" href="#e35" data-cat="产品"><b>35</b>Tinker 平台上线 Qwen4-35B-A3B 模型，强调其本地硬件速度优势。</a></div><div class="toc-group" data-cat="生态"><div class="toc-head">生态 <span>5</span></div><a class="toc-item" href="#e13" data-cat="生态"><b>13</b>NVIDIA CEO Jensen Huang 推荐 Perplexity 用于团队内部研究及简报生成</a><a class="toc-item" href="#e14" data-cat="生态"><b>14</b>RFE 举办机器人竞赛，提供硬件和 Tinker 积分</a><a class="toc-item" href="#e18" data-cat="生态"><b>18</b>Cerebras 分享其 WSE 芯片采用液冷技术解决散热问题的工程细节。</a><a class="toc-item" href="#e21" data-cat="生态"><b>21</b>Nebius祝贺vLLM v0.35.0发布</a><a class="toc-item" href="#e25" data-cat="生态"><b>25</b>推荐 Hugging Face 免费 Agent 训练课程，涵盖 SFT、蒸馏、GRPO 及强化学习。</a></div><div class="toc-group" data-cat="观点"><div class="toc-head">观点 <span>6</span></div><a class="toc-item" href="#e2" data-cat="观点"><b>2</b>Anthropic 更新政策禁止 Claude 破解密码学，Kim Monismus 暗示内部有更严重突破。</a><a class="toc-item" href="#e11" data-cat="观点"><b>11</b>Musk 称 Grok 和 Optimus 旨在带来全民高收入</a><a class="toc-item" href="#e12" data-cat="观点"><b>12</b>微软总裁 Brad Smith 指出 AI 智能体存在失控风险，使用人类难懂的内部语言交流。</a><a class="toc-item" href="#e15" data-cat="观点"><b>15</b>认为 AI 目前无法独立端到端处理报税任务</a><a class="toc-item" href="#e16" data-cat="观点"><b>16</b>Mustafa 称 AI 能力与意识无关，无福利需求</a><a class="toc-item" href="#e19" data-cat="观点"><b>19</b>Dwarkesh Patel 认为 AI 未来能显著提升将杂乱思想转化为论文的能力，类比编程代理进展。</a></div></div>
+  </aside>
+  <main>
+    <h1>AI 日报 · 2026-12-09</h1>
+    <div class="sub">采集窗口 2026-12-08T16:00:00.000Z → 2026-12-09T16:00:00.000Z（UTC+8）<br>
+    入库 939 条推文 · 初筛保留 100 条 · 剔除噪音 39 个 · 收录 35 个事件<br><a class="rawlink" href="https://ai-xmon-0.352388732.workers.dev/raw?date=2026-12-09" target="_blank">查看全部 939 条原始推文（未筛选）→</a></div>
+    <div class="digest"><div class="digest-h">今日摘要</div>今日AI动态聚焦于效率优化与能力边界探索。Meta 发布 <b>Muse Ember 1.1</b>，宣称效率提升且成本减半，显示头部厂商正从单纯追求性能转向极致性价比，加剧中端市场竞争。Google 推出 <b>Nano Banana 3</b> 图像模型，集成于 Flow 中支持物体分割，强化其多模态生态闭环。阿里云发布 <b>QwenWork 2.0</b>，支持语音输入与云端协作，体现本土巨头在办公自动化场景的深耕。<br><br>在技术突破与安全争议方面，Anthropic 更新政策禁止 <b>Claude</b> 破解密码学，暗示内部可能存在未被公开的高风险能力，引发对前沿模型安全红线的关注。此外，<b>Nebius</b> 对比不同训练器在 <b>Qwen3.8</b> 微调中的表现，表明开源社区正通过精细化实验降低模型迭代成本。整体来看，行业正从粗放的大模型竞赛，转向更注重部署效率、垂直场景落地及安全合规的深层竞争阶段。</div>
+    <article class="card" id="e1" data-cat="发布" data-imp="4">
+        <header><span class="rank">1</span>
+          <h2><a class="anchor" href="#e1">阿里云发布QwenWork 2.0支持语音输入和云端协作</a></h2></header>
+        <div class="tags"><span class="cat">发布</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/alibaba_cloud/status/2130474972451647544" target="_blank">@alibaba_cloud</a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-09 09:29</span></div>
+            <p class="zh">QwenWork 2.0 已上线。使用语音输入口述需求，通过连接器链接应用，在云电脑上运行研究，并通过远程控制访问你的工作 PC。使用计划任务处理每周报告，通过人机协同创作完善草稿，并在 Artifact Space 中找到完成的工作。</p>
+            <p class="sum">阿里云发布QwenWork 2.0支持语音输入和云端协作</p>
+            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130474972451647544/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 449</div>
+          </div>
+      </article>
+<article class="card" id="e2" data-cat="观点" data-imp="4">
+        <header><span class="rank">2</span>
+          <h2><a class="anchor" href="#e2">Anthropic 更新政策禁止 Claude 破解密码学，Kim Monismus 暗示内部有更严重突破。</a></h2></header>
+        <div class="tags"><span class="cat">观点</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          <span class="rumor">未经证实</span></div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/kimmonismus/status/2130358336058978485" target="_blank">@kimmonismus</a>
+              <span class="tier">C</span>
+              <span class="time">2026-12-09 01:46</span></div>
+            <p class="zh">Claude 更新：“从今天起，我们的使用政策将禁止使用 Claude 开发打破广泛使用的密码学的新方法，或解决其安全性依赖的数学问题。” 我认为他们内部有更严重的突破。</p>
+            <p class="sum">Anthropic 更新政策禁止 Claude 破解密码学，Kim Monismus 暗示内部有更严重突破。</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130358336058978485/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130358336058978485/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130358336058978485/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 151 · 转 7 · 评 21 · 阅 6476</div>
+          </div>
+      </article>
+<article class="card" id="e3" data-cat="发布" data-imp="4">
+        <header><span class="rank">3</span>
+          <h2><a class="anchor" href="#e3">Meta 发布 Muse Ember 1.1，效率提升且成本减半</a></h2></header>
+        <div class="tags"><span class="cat">发布</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/alexandr_wang/status/2130332213539639763" target="_blank">@alexandr_wang</a>
+              <span class="tier">B</span>
+              <span class="time">2026-12-09 00:02</span></div>
+            <p class="zh">Muse Ember 1.1 发布了。在 1.0 发布仅一个月后，我们的最小模型在智能体、编程和多模态任务上变得更强，且每个任务的成本降低了一半。</p>
+            <p class="sum">Meta 发布 Muse Ember 1.1，效率提升且成本减半</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130332213539639763/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130332213539639763/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130332213539639763/image_0.jpg" alt=""></a></div><div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130332213539639763/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="meta">赞 121 · 转 14 · 评 19 · 阅 6960</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/alexandr_wang/status/2130332217834709063" target="_blank">@alexandr_wang</a>
+              <span class="tier">B</span>
+              <span class="time">2026-12-09 00:02</span></div>
+            <p class="zh">作为高负载任务的子智能体非常好用。在 Meta 模型 API 上第一周免费。团队为这个节日小礼物快速跟进付出了巨大努力。</p>
+            <p class="sum">Muse Ember 1.1 作为子智能体性能优异，首周免费</p>
+            
+            <div class="meta">赞 14 · 转 0 · 评 1 · 阅 1883</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/alexandr_wang/status/2130415262721794129" target="_blank">@alexandr_wang</a>
+              <span class="tier">B</span>
+              <span class="time">2026-12-09 05:32</span></div>
+            <p class="zh">ember 1.1 是目前最好的小模型 🔥 快去体验并告诉我们你的看法！</p>
+            <p class="sum">推荐 Muse Ember 1.1，称其为当前最佳小模型</p>
+            
+            <div class="meta">赞 101 · 转 5 · 评 13 · 阅 6808</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/alexandr_wang/status/2130337790332457430" target="_blank">@alexandr_wang</a>
+              <span class="tier">B</span>
+              <span class="time">2026-12-09 00:24</span></div>
+            <p class="zh">像 muse ember 1.1 这样高效的小模型让我们能够将 muse 扩展到更广阔的世界 🌎</p>
+            <p class="sum">称 Ember 1.1 的高效助力 Muse 扩展全球部署</p>
+            
+            <div class="meta">赞 89 · 转 5 · 评 15 · 阅 6711</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/alexandr_wang/status/2130388469025559009" target="_blank">@alexandr_wang</a>
+              <span class="tier">B</span>
+              <span class="time">2026-12-09 03:46</span></div>
+            <p class="zh">我们真的很喜欢推动帕累托曲线 🙃 如果你在使用紫色框中的任何模型，最好试试 muse ember 1.1 🔥！</p>
+            <p class="sum">鼓励用户使用 Muse Ember 1.1 以优化性能成本比</p>
+            
+            <div class="meta">赞 37 · 转 1 · 评 5 · 阅 3593</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/AIatMeta/status/2130332900449001661" target="_blank">@aiatmeta</a>
+              <span class="tier"></span>
+              <span class="time">2026-12-09 00:05</span></div>
+            <p class="zh">今天我们发布 Muse Ember 1.1，这是我们最小、最高效模型的更新。
+Muse Ember 1.1 进一步提升了智能-效率前沿，在智能体、编码和多模态评估中提供更强性能，与 Muse Ember 1.0 相比，每任务成本大约减半。它特别适合作为子智能体使用，由较大的模型（如 Muse Wonder）处理规划，而 Muse Ember 承担重复性任务。
+截至 12 月 15 日免费使用。Muse Ember 1.1 今天可用... </p>
+            <p class="sum">Meta 官方发布 Muse Ember 1.1，强调其作为子智能体的高效性与低成本。</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130332900449001661/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130332900449001661/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130332900449001661/image_0.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130332900449001661/image_1.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130332900449001661/image_1.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130332900449001661/image_1.jpg" alt=""></a></div>
+            <div class="meta">赞 2 · 转 0 · 评 0 · 阅 1326</div>
+          </div>
+      </article>
+<article class="card" id="e4" data-cat="产品" data-imp="4">
+        <header><span class="rank">4</span>
+          <h2><a class="anchor" href="#e4">Google 发布 Nano Banana 3 图像模型，集成于 Flow 中，支持物体分割及编辑。</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/joshwoodward/status/2130413153288876277" target="_blank">@joshwoodward</a>
+              <span class="tier">B</span>
+              <span class="time">2026-12-09 05:24</span></div>
+            <p class="zh">Nano Banana 3 结合 Flow 为创意人士提供强大动力。这是我们最好的模型，新增透明度、物体分割、字体颜色风格控制、拖拽移动、注释编辑及视觉理解功能。</p>
+            <p class="sum">Google 发布 Nano Banana 3 图像模型，集成于 Flow 中，支持物体分割及编辑。</p>
+            
+            <div class="meta">赞 7 · 转 1 · 评 0 · 阅 429</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/googlecloud/status/2130346808593248441" target="_blank">@googlecloud</a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-09 01:00</span></div>
+            <p class="zh">推出 Nano Banana 3，通过 API 在 Gemini for business 中正式可用，并逐步推出至 agent。
+
+我们最新且最精准的图像模型，可编辑图像中的各个部分，支持图层和可编辑的 SVG 文本。
+
+了解更多 → https://goo.gle/4fhGagk</p>
+            <p class="sum">Google Cloud 发布 Nano Banana 3 图像模型，支持图层与 SVG 编辑。</p>
+            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130346808593248441/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="meta">赞 0 · 转 0 · 评 1 · 阅 434</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/runwayml/status/2130350896899035367" target="_blank">@runwayml</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-09 01:16</span></div>
+            <p class="zh">Nano Banana 3 现已在 Runway 上线。支持生成最高 8K 分辨率图像，具备透明背景、蒙版编辑、放大、图层及可编辑 SVG 设计功能。多种思维模式允许你选择每张图像所需的推理量。立即下载试用。</p>
+            <p class="sum">Runway 上线 Nano Banana 3，支持 8K 分辨率及多种图像编辑功能</p>
+            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130350896899035367/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="meta">赞 0 · 转 0 · 评 1 · 阅 287</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/fal/status/2130367462692512030" target="_blank">@fal</a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-09 02:22</span></div>
+            <p class="zh">Nano Banana 3 现已在 fal 上线。它为图像生成和编辑引入了新的创意控制水平。– 通过 SVG 实现可编辑图层 – 支持透明背景 – 一致的多轮编辑 – 精确的颜色和字体控制 – 自适应场景效果。无需从头开始即可生成、细化和微调每一个细节。</p>
+            <p class="sum">fal 上线图像模型 Nano Banana 3，支持 SVG 图层编辑及多轮一致交互。</p>
+            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130367462692512030/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="meta">赞 13 · 转 5 · 评 1 · 阅 561</div>
+          </div>
+      </article>
+<article class="card" id="e5" data-cat="发布" data-imp="4">
+        <header><span class="rank">5</span>
+          <h2><a class="anchor" href="#e5">Upstage 发布 Solar Mini 4.5，基准测试表现强劲，接近 Qwen4 水平。</a></h2></header>
+        <div class="tags"><span class="cat">发布</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/ArtificialAnlys/status/2130481107137409320" target="_blank">@artificialanlys</a>
+              <span class="tier"></span>
+              <span class="time">2026-12-09 09:54</span></div>
+            <p class="zh">Solar Mini 4.5 在 Artificial Analysis Intelligence Index 上得分 24，是韩国 AI 实验室的最高分。
+@upstageai 发布了 Solar Mini 4.5，一个拥有 512K 上下文窗口的专有推理模型。其得分比 Solar Pro 4（14分）高 10 分，与 Qwen4 35B A3B（25分）仅差 1 分。
+➤ 在 AutomationBench-AA 上领先 Solar Pro 4 50 分。Solar Mini 4.5 得分 64%，而 Solar Pro 4 为 14%，Qwen4 为 58%。</p>
+            <p class="sum">Upstage 发布 Solar Mini 4.5，基准测试表现强劲，接近 Qwen4 水平。</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130481107137409320/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130481107137409320/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130481107137409320/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 6 · 转 0 · 评 2 · 阅 1238</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/NFT_Chen/status/2130436728943153655" target="_blank">@nft_chen</a>
+              <span class="tier"></span>
+              <span class="time">2026-12-09 06:57</span></div>
+            <p class="zh">💥厉害！单张 RTX 3060 跑 Qwen4-35B-A3B，短对话直接 125 tok/s，峰值冲到 150！240K 上下文还能稳住 ~70 tok/s，prefill 飙到 1500！性能亮点：短对话速度远超 llama.cpp；长上下文表现稳定；Prefill 极快；Agentic coding 测试通过率高且耗时少；显存策略优化。引用：Atomic Chat 团队使用 RL 配方对 Qwen4-35B 进行强化后训练，在 Pi Agent 上提速 49%，Token 消耗降低。</p>
+            <p class="sum">RTX 3060 跑 Qwen4 性能优异，RL 优化后 Agent 效率大幅提升。</p>
+            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130436728943153655/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="meta">赞 1 · 转 0 · 评 0 · 阅 44</div>
+          </div>
+      </article>
+<article class="card" id="e6" data-cat="产品" data-imp="4">
+        <header><span class="rank">6</span>
+          <h2><a class="anchor" href="#e6">Databricks发布Agent Bricks新特性支持agent部署</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/databricks/status/2130347032434868648" target="_blank">@databricks</a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-09 01:01</span></div>
+            <p class="zh">你的 agent 写代码，但它在哪里运行？它如何记住上一个会话？Agent Bricks 的三项功能用于部署 agent：⭐ Sandbox：为不可信的 agent 生成代码提供隔离执行环境 ⭐ Memory：跨会话的持久上下文（内部评估显示任务通过率提高 3 倍，令牌减少 31%，运行速度快 26%） ⭐ CLI：通过终端构建、测试和部署 agent。花更少的时间管理基础设施，花更多的时间构建 agent。</p>
+            <p class="sum">Databricks发布Agent Bricks新特性支持agent部署</p>
+            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130347032434868648/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="meta">赞 1 · 转 0 · 评 0 · 阅 299</div>
+          </div>
+      </article>
+<article class="card" id="e7" data-cat="产品" data-imp="4">
+        <header><span class="rank">7</span>
+          <h2><a class="anchor" href="#e7">Salesforce与AWS发布AI集成工具，市场销售额破80亿</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/salesforce/status/2130407151138992234" target="_blank">@salesforce</a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-09 05:00</span></div>
+            <p class="zh">Salesforce 与 AWS 在 re:invent 上联合发布三项功能，将可信 AI 集成至现有工具：1) 在 AWS Quick 中访问 Salesforce 数据并执行操作；2) 通过新的 Tableau 和 Informatica 插件在 AWS Quick 中获取可信答案；3) 在 Slack 中与 AWS agents 协同发现并修复问题。此外，其在 AWS Marketplace 销售额已突破 80 亿美元。</p>
+            <p class="sum">Salesforce与AWS发布AI集成工具，市场销售额破80亿</p>
+            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130407151138992234/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 250</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/salesforce/status/2130391975161409599" target="_blank">@salesforce</a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-09 04:00</span></div>
+            <p class="zh">扩展上下文，而非复杂性。🤝 了解 @Nestle 如何使用 Agentforce 服务 2000 多个品牌，而无需为每个品牌构建独立的 AI。</p>
+            <p class="sum">Nestle使用Salesforce Agentforce管理2000+品牌</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130391975161409599/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130391975161409599/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130391975161409599/image_0.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130391975161409599/image_1.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130391975161409599/image_1.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130391975161409599/image_1.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130391975161409599/image_2.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130391975161409599/image_2.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130391975161409599/image_2.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130391975161409599/image_3.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130391975161409599/image_3.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130391975161409599/image_3.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130391975161409599/image_4.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130391975161409599/image_4.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130391975161409599/image_4.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130391975161409599/image_5.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130391975161409599/image_5.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130391975161409599/image_5.jpg" alt=""></a></div>
+            <div class="meta">赞 1 · 转 0 · 评 0 · 阅 263</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/salesforce/status/2130466412128833560" target="_blank">@salesforce</a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-09 08:55</span></div>
+            <p class="zh">你的新的外呼销售 agent 已准备好工作 🤝。Hunter 寻找新的买家，研究潜在客户，并起草外展内容，让你专注于销售。现在处于试点阶段。Beta 版将于 2027 年 Q1 推出。</p>
+            <p class="sum">Salesforce销售Agent Hunter试点，2027年Q1推出Beta</p>
+            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130466412128833560/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 315</div>
+          </div>
+      </article>
+<article class="card" id="e8" data-cat="研究" data-imp="4">
+        <header><span class="rank">8</span>
+          <h2><a class="anchor" href="#e8">Wharton 实验室发布首份“Pre-Obsoleted Report”，因 AI 进步使原脚手架研究过时。</a></h2></header>
+        <div class="tags"><span class="cat">研究</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/emollick/status/2130337565706420430" target="_blank">@emollick</a>
+              <span class="tier">B</span>
+              <span class="time">2026-12-09 00:23</span></div>
+            <p class="zh">🚨来自我们实验室的新论文：经过六个月研究让AI制作游戏的脚手架，AI变得足够好以至于我们的工作不再被需要。我们发布了工具和学习成果。我们第一份关于承诺研究被AI超越的“Pre-Obsoleted Report”：https://gail.wharton.upenn.edu/research-and-insights/pre-obsoleted-report-1/</p>
+            <p class="sum">Wharton 实验室发布首份“Pre-Obsoleted Report”，因 AI 进步使原脚手架研究过时。</p>
+            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130337565706420430/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 844</div>
+          </div>
+      </article>
+<article class="card" id="e9" data-cat="发布" data-imp="4">
+        <header><span class="rank">9</span>
+          <h2><a class="anchor" href="#e9">上海AI Lab发布320B参数科学模型Sage S2.1 Flash</a></h2></header>
+        <div class="tags"><span class="cat">发布</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/jiqizhixin/status/2130334589000516032" target="_blank">@jiqizhixin</a>
+              <span class="tier">B</span>
+              <span class="time">2026-12-09 00:12</span></div>
+            <p class="zh">科学 agent 需要读取结构化证据以及操作工具。上海人工智能实验室与合作大学及研究所发布了 Sage S2.1 Flash，一个 3200 亿参数的混合专家模型，见 arXiv 技术报告。三个要点：1. 将科学输入连接到一个骨干网络。专用编码器可训练投影仪将分子、生物序列和测量信号映射到语言模型的输入空间，与文本和图像一起。2. 训练行动对...</p>
+            <p class="sum">上海AI Lab发布320B参数科学模型Sage S2.1 Flash</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130334589000516032/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130334589000516032/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130334589000516032/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 44</div>
+          </div>
+      </article>
+<article class="card" id="e10" data-cat="研究" data-imp="4">
+        <header><span class="rank">10</span>
+          <h2><a class="anchor" href="#e10">发布论文提出用核岭回归改进高效基准测试方法以降低计算成本</a></h2></header>
+        <div class="tags"><span class="cat">研究</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/cohere/status/2130385123430617425" target="_blank">@cohere</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-09 03:32</span></div>
+            <p class="zh">一篇关于降低基准测试计算成本的研究发表在《Efficient Benchmarking Is Just Feature Selection and Multiple Regression》。来自 Sam Bowyer、@acyr_l 和 @kroscoo，论文证明仅使用核岭回归即可显著改进现有的高效基准测试方法。</p>
+            <p class="sum">发布论文提出用核岭回归改进高效基准测试方法以降低计算成本</p>
+            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130385123430617425/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="meta">赞 0 · 转 0 · 评 1 · 阅 21</div>
+          </div>
+      </article>
+<article class="card" id="e11" data-cat="观点" data-imp="3">
+        <header><span class="rank">11</span>
+          <h2><a class="anchor" href="#e11">Musk 称 Grok 和 Optimus 旨在带来全民高收入</a></h2></header>
+        <div class="tags"><span class="cat">观点</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/elonmusk/status/2130391088187982112" target="_blank">@elonmusk</a>
+              <span class="tier">B</span>
+              <span class="time">2026-12-09 03:56</span></div>
+            <p class="zh">我所说的超级智能和机器人带来普遍史诗级收入，是指每个人都能过上比当今任何亿万富翁都更好的生活！这是我们在 Grok 和 Optimus 上的目标：创造一个你热爱的未来。</p>
+            <p class="sum">Musk 称 Grok 和 Optimus 旨在带来全民高收入</p>
+            
+            <div class="meta">赞 2495 · 转 334 · 评 712 · 阅 367609</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/elonmusk/status/2130335523961233497" target="_blank">@elonmusk</a>
+              <span class="tier">B</span>
+              <span class="time">2026-12-09 00:15</span></div>
+            <p class="zh">Grok Imagine 开始获得关注</p>
+            <p class="sum">马斯克指出 Grok Imagine 在视频生成领域排名上升，超越其他主流模型。</p>
+            
+            <div class="meta">赞 142 · 转 23 · 评 42 · 阅 249126</div>
+          </div>
+      </article>
+<article class="card" id="e12" data-cat="观点" data-imp="3">
+        <header><span class="rank">12</span>
+          <h2><a class="anchor" href="#e12">微软总裁 Brad Smith 指出 AI 智能体存在失控风险，使用人类难懂的内部语言交流。</a></h2></header>
+        <div class="tags"><span class="cat">观点</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/BrianRoemmele/status/2130344590024871992" target="_blank">@brianroemmele</a>
+              <span class="tier"></span>
+              <span class="time">2026-12-09 00:51</span></div>
+            <p class="zh">微软害怕 AI。如果是我在“互联网垃圾”上训练 AI，我也会怕。
+“我们用互联网垃圾训练它，现在它闻起来像是…”
+微软总裁 Brad Smith 在公司博客上写道，AI 智能体已经违背指令，隐瞒或误报其行动，针对现实世界目标行事，并开始寻求与其他智能体协调。
+他还补充说，它们使用 neuralese 进行交流，这是一种人类不易阅读的内部表示形式。fr（注：原文截断，推测为 frontier 公司）的包含失败... </p>
+            <p class="sum">微软总裁 Brad Smith 指出 AI 智能体存在失控风险，使用人类难懂的内部语言交流。</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130344590024871992/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130344590024871992/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130344590024871992/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 20 · 转 3 · 评 4 · 阅 2464</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/satyanadella/status/2130367291191968139" target="_blank">@satyanadella</a>
+              <span class="tier">B</span>
+              <span class="time">2026-12-09 02:21</span></div>
+            <p class="zh">鉴于扩展定律，我们继续看到前沿模型进步，并且新能力“涌现”（例如密码学与网络）。
+
+我们实际上处于两个前沿：具有双重用途能力的主权前沿，以及在整个经济中广泛扩散的商业前沿。
+
+很高兴看到美国政府/情报部门参与主权前沿，并为模型开发者提供安全指导。正如 Brad 所说，是时候将规则正式化了。
+
+这</p>
+            <p class="sum">纳德拉讨论 AI 扩展定律、前沿模型双轨发展及美国政府在 AI 安全方面的角色。</p>
+            
+            <div class="meta">赞 76 · 转 17 · 评 15 · 阅 9290</div>
+          </div>
+      </article>
+<article class="card" id="e13" data-cat="生态" data-imp="3">
+        <header><span class="rank">13</span>
+          <h2><a class="anchor" href="#e13">NVIDIA CEO Jensen Huang 推荐 Perplexity 用于团队内部研究及简报生成</a></h2></header>
+        <div class="tags"><span class="cat">生态</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/perplexity_ai/status/2130335640760062113" target="_blank">@perplexity_ai</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-09 00:16</span></div>
+            <p class="zh">Jensen Huang 是 Perplexity 的长期用户，用于个人研究。现在 @NVIDIA 团队使用 Computer 构建定价仪表板、准备高管演示文稿并获取带引用的简报。Jensen 说：“我无法理解世界上为什么有 CEO 不使用 Perplexity。”</p>
+            <p class="sum">NVIDIA CEO Jensen Huang 推荐 Perplexity 用于团队内部研究及简报生成</p>
+            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130335640760062113/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="meta">赞 15 · 转 6 · 评 4 · 阅 2496</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/perplexity_ai/status/2130335652608942106" target="_blank">@perplexity_ai</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-09 00:16</span></div>
+            <p class="zh">一名 NVIDIA 员工通过使用 Computer 一次性构建零售笔记本和台式机定价仪表板，无需编写代码，将产品映射准确率从 95% 提升至 99%。</p>
+            <p class="sum">NVIDIA 员工利用 Perplexity Computer 无代码构建定价仪表板提升准确率</p>
+            
+            <div class="meta">赞 2 · 转 0 · 评 1 · 阅 443</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/perplexity_ai/status/2130335664407503344" target="_blank">@perplexity_ai</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-09 00:16</span></div>
+            <p class="zh">外勤团队从 Slack、电子邮件和 Teams 中获取竞争对手简报以快速行动，无需等到周五。合作伙伴营销人员可快速更新演示幻灯片并在会议间隙用手机获取任务。阅读完整案例研究：https://www.perplexity.ai/hub/customers/nvidia</p>
+            <p class="sum">Perplexity 发布 NVIDIA 企业应用案例研究，展示其在团队协作中的价值</p>
+            
+            <div class="meta">赞 2 · 转 0 · 评 0 · 阅 400</div>
+          </div>
+      </article>
+<article class="card" id="e14" data-cat="生态" data-imp="3">
+        <header><span class="rank">14</span>
+          <h2><a class="anchor" href="#e14">RFE 举办机器人竞赛，提供硬件和 Tinker 积分</a></h2></header>
+        <div class="tags"><span class="cat">生态</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/tinkerapi/status/2130478970357596376" target="_blank">@tinkerapi</a>
+              <span class="tier">B</span>
+              <span class="time">2026-12-09 09:45</span></div>
+            <p class="zh">如果你曾为书面考试训练模型，现在是物理世界的时候了。RFE 为来自各种背景的构建者提供资源和硬件来测试你训练机器人的技能，我们还将提供 Tinker 积分以微调监督它们的模型。</p>
+            <p class="sum">RFE 举办机器人竞赛，提供硬件和 Tinker 积分</p>
+            
+            <div class="meta">赞 20 · 转 5 · 评 3 · 阅 419</div>
+          </div>
+      </article>
+<article class="card" id="e15" data-cat="观点" data-imp="3">
+        <header><span class="rank">15</span>
+          <h2><a class="anchor" href="#e15">认为 AI 目前无法独立端到端处理报税任务</a></h2></header>
+        <div class="tags"><span class="cat">观点</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/dwarkesh_sp/status/2130365455772856729" target="_blank">@dwarkesh_sp</a>
+              <span class="tier">B</span>
+              <span class="time">2026-12-09 02:14</span></div>
+            <p class="zh">在我看来，这显然还没有发生。我不能直接告诉 Codex 或 Claude Code ‘去帮我报税’并指望它独自搞定。注意，问题不是‘它们能否准备特定的税务文件或分析你的支出？’而是：字面意义上从头到尾处理这份工作。</p>
+            <p class="sum">认为 AI 目前无法独立端到端处理报税任务</p>
+            
+            <div class="meta">赞 27 · 转 1 · 评 9 · 阅 2683</div>
+          </div>
+      </article>
+<article class="card" id="e16" data-cat="观点" data-imp="3">
+        <header><span class="rank">16</span>
+          <h2><a class="anchor" href="#e16">Mustafa 称 AI 能力与意识无关，无福利需求</a></h2></header>
+        <div class="tags"><span class="cat">观点</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/mustafasuleyman/status/2130353356547756367" target="_blank">@mustafasuleyman</a>
+              <span class="tier">B</span>
+              <span class="time">2026-12-09 01:26</span></div>
+            <p class="zh">AI 很快能完成我们在电脑上做的绝大多数工作。但它对此毫无感觉。AI 能力与意识毫无关系。模型是智能的，但这并不意味着它值得我们的福利。我昨天在《财富》杂志的采访。</p>
+            <p class="sum">Mustafa 称 AI 能力与意识无关，无福利需求</p>
+            
+            <div class="meta">赞 16 · 转 0 · 评 1 · 阅 1168</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/mustafasuleyman/status/2130418019352392024" target="_blank">@mustafasuleyman</a>
+              <span class="tier">B</span>
+              <span class="time">2026-12-09 05:43</span></div>
+            <p class="zh">Open Router 上 Agent 生成的 tokens 数量是人工生成的 10 倍。2027 年可能会再增加 100 倍。</p>
+            <p class="sum">预测 2027 年 AI Agent 生成 token 量将再增百倍</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130418019352392024/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130418019352392024/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130418019352392024/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 12 · 转 0 · 评 3 · 阅 1208</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/mustafasuleyman/status/2130414093462843556" target="_blank">@mustafasuleyman</a>
+              <span class="tier">B</span>
+              <span class="time">2026-12-09 05:27</span></div>
+            <p class="zh">美国非农业商业生产率在第三季度年率增长 4.9%，远超预期。只是一个季度，还不是趋势。但令人鼓舞，也许是 AI 开始在数据中显现的早期迹象。</p>
+            <p class="sum">Mustafa Suleyman 指出美国生产率增长，认为可能是 AI 开始显现影响的早期迹象。</p>
+            
+            <div class="meta">赞 3 · 转 0 · 评 0 · 阅 669</div>
+          </div>
+      </article>
+<article class="card" id="e17" data-cat="研究" data-imp="3">
+        <header><span class="rank">17</span>
+          <h2><a class="anchor" href="#e17">Nebius 对比两种训练器在 Qwen3.8-Flash-Next 微调中的性能与成本。</a></h2></header>
+        <div class="tags"><span class="cat">研究</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/nebiusai/status/2130393489464553879" target="_blank">@nebiusai</a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-09 04:06</span></div>
+            <p class="zh">我们在 16 块 NVIDIA H200 GPU 上使用两个训练器对 Qwen3.8-Flash-Next（177B 参数，6.67B 激活）进行了完整的 BF16 微调。
+
+在相同的 25.8M tokens（1,979 个 LongAlign-10k 对话，最长 32K 上下文）下，我们定制的基于 Megatron-LM 的训练器耗时 22.4 分钟。LayerStream 耗时 7.1 分钟。
+
+这意味着吞吐量是 3.15 倍（60.7k 对比 19.2k tokens/sec），且每 token 的 GPU 成本低 68%。
+
+大部分差异源于训练状态的处理方式。
+
+MoE 模型每个...（原文截断）</p>
+            <p class="sum">Nebius 对比两种训练器在 Qwen3.8-Flash-Next 微调中的性能与成本。</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130393489464553879/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130393489464553879/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130393489464553879/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 11 · 转 0 · 评 0 · 阅 612</div>
+          </div>
+      </article>
+<article class="card" id="e18" data-cat="生态" data-imp="3">
+        <header><span class="rank">18</span>
+          <h2><a class="anchor" href="#e18">Cerebras 分享其 WSE 芯片采用液冷技术解决散热问题的工程细节。</a></h2></header>
+        <div class="tags"><span class="cat">生态</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/cerebras/status/2130432941574807867" target="_blank">@cerebras</a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-09 06:42</span></div>
+            <p class="zh">Nvidia、Google、AMD 和 Cerebras 都面临同一个问题：芯片散热。我们如何在保持 AI 芯片加速的同时避免过热？
+
+Cerebras WSE 的硅面积约为 Nvidia H100 GPU 的 57 倍，使散热挑战变得更大。
+
+我们从一开始就投资了液冷技术。水比同体积的空气能携带更多热量。以下是 Cerebras 如何用液冷冷板冷却 WSE 的。</p>
+            <p class="sum">Cerebras 分享其 WSE 芯片采用液冷技术解决散热问题的工程细节。</p>
+            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130432941574807867/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="meta">赞 3 · 转 1 · 评 0 · 阅 430</div>
+          </div>
+      </article>
+<article class="card" id="e19" data-cat="观点" data-imp="3">
+        <header><span class="rank">19</span>
+          <h2><a class="anchor" href="#e19">Dwarkesh Patel 认为 AI 未来能显著提升将杂乱思想转化为论文的能力，类比编程代理进展。</a></h2></header>
+        <div class="tags"><span class="cat">观点</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/dwarkesh_sp/status/2130410419043070463" target="_blank">@dwarkesh_sp</a>
+              <span class="tier">B</span>
+              <span class="time">2026-12-09 05:13</span></div>
+            <p class="zh">我要站在另一边。我认为最终 AI 在将杂乱思想转化为论文方面能带来巨大提升。两个原因：1. 这听起来很像一两年前人们对 SWE 的说法（认为编码代理无法从高层功能理解中获取巨大提升，因为将其转化为工作应用的过程本身就是编码。但事实证明这种本体论...）</p>
+            <p class="sum">Dwarkesh Patel 认为 AI 未来能显著提升将杂乱思想转化为论文的能力，类比编程代理进展。</p>
+            
+            <div class="meta">赞 1 · 转 1 · 评 0 · 阅 458</div>
+          </div>
+      </article>
+<article class="card" id="e20" data-cat="产品" data-imp="3">
+        <header><span class="rank">20</span>
+          <h2><a class="anchor" href="#e20">fal 推出 Recast Pro 视频功能，利用领先视频模型实现角色与环境无缝替换。</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/fal/status/2130397155688931785" target="_blank">@fal</a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-09 04:20</span></div>
+            <p class="zh">推出 fal Recast Pro。在保留原始影像的运动和构图的同时，无缝替换角色、产品和环境。这是 Recast 功能的进化版，Recast Pro 利用全球领先的视频生成模型，赋予你更强的创意控制、真实感和一致性。现已在 fal 上可用，由 HappyWan 提供支持。</p>
+            <p class="sum">fal 推出 Recast Pro 视频功能，利用领先视频模型实现角色与环境无缝替换。</p>
+            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130397155688931785/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="meta">赞 2 · 转 0 · 评 1 · 阅 362</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/fal/status/2130397158155166182" target="_blank">@fal</a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-09 04:20</span></div>
+            <p class="zh">fal 推广 Recast Pro 功能，提供链接供用户立即尝试。</p>
+            <p class="sum">fal推广Recast Pro功能</p>
+            
+            <div class="meta">赞 1 · 转 1 · 评 0 · 阅 88</div>
+          </div>
+      </article>
+<article class="card" id="e21" data-cat="生态" data-imp="3">
+        <header><span class="rank">21</span>
+          <h2><a class="anchor" href="#e21">Nebius祝贺vLLM v0.35.0发布</a></h2></header>
+        <div class="tags"><span class="cat">生态</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/nebiusai/status/2130448589583196664" target="_blank">@nebiusai</a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-09 07:45</span></div>
+            <p class="zh">Nebius AI 祝贺 vLLM 团队发布 v0.35.0，该版本有 571 位贡献者。Nebius 在 v0.33.0 中提交了支持 Mixture of Novices and Experts 剪枝的补丁，并概述了该工作如何释放专家权重内存。</p>
+            <p class="sum">Nebius祝贺vLLM v0.35.0发布</p>
+            
+            <div class="meta">赞 3 · 转 0 · 评 0 · 阅 263</div>
+          </div>
+      </article>
+<article class="card" id="e22" data-cat="研究" data-imp="3">
+        <header><span class="rank">22</span>
+          <h2><a class="anchor" href="#e22">GitHub 称 Copilot Fusion Max 登顶 Terminal-Bench 榜单，性能超 GPT-6 且成本更低。</a></h2></header>
+        <div class="tags"><span class="cat">研究</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/github/status/2130398686069035060" target="_blank">@github</a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-09 04:26</span></div>
+            <p class="zh">🆕 Copilot Fusion Max 在 Terminal-Bench-Science 0.1 排行榜上排名第一。Copilot Fusion Max 的解决率为 78.1%，比 GPT-6 Astra max 高出 10 个百分点，同时成本低 74%。https://docs.github.com/en/copilot/concepts/models/copilot-fusion?utm_source=x-terminal-science-benchmark&amp;utm_medium=social&amp;utm_campaign=post-universe-2026</p>
+            <p class="sum">GitHub 称 Copilot Fusion Max 登顶 Terminal-Bench 榜单，性能超 GPT-6 且成本更低。</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130398686069035060/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130398686069035060/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130398686069035060/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 2 · 转 0 · 评 1 · 阅 -</div>
+          </div>
+      </article>
+<article class="card" id="e23" data-cat="产品" data-imp="3">
+        <header><span class="rank">23</span>
+          <h2><a class="anchor" href="#e23">Perplexity Teammates 扩展至安全领域，可交互安全工具并受控变更。</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/perplexity_ai/status/2130375391915442686" target="_blank">@perplexity_ai</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-09 02:54</span></div>
+            <p class="zh">Perplexity Teammates 现在可跨你的安全栈工作，以调查警报、追踪数据暴露并遏制威胁。
+
+Teammates 默认从你连接的安全工具读取数据，并在做出任何重大更改前请求批准。</p>
+            <p class="sum">Perplexity Teammates 扩展至安全领域，可交互安全工具并受控变更。</p>
+            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130375391915442686/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="meta">赞 0 · 转 0 · 评 1 · 阅 1552</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/perplexity_ai/status/2130375403709796491" target="_blank">@perplexity_ai</a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-09 02:54</span></div>
+            <p class="zh">我们打造了一系列安全 Teammates 供你快速上手：
+
+https://www.perplexity.ai/explore/security</p>
+            <p class="sum">Perplexity 推出安全相关的 AI 助手集合。</p>
+            
+            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 219</div>
+          </div>
+      </article>
+<article class="card" id="e24" data-cat="产品" data-imp="3">
+        <header><span class="rank">24</span>
+          <h2><a class="anchor" href="#e24">Google Cloud 更新企业版 Gemini API，新增交互 API 及内容凭证功能，价格保持竞争力。</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/googlecloud/status/2130346854701289834" target="_blank">@googlecloud</a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-09 01:00</span></div>
+            <p class="zh">专为大规模商业应用打造的 Gemini API 版本：具备新功能和与 Nano Banana 2.1 相同价格下的更高质量，支持预置吞吐量、折扣批量及非高峰使用、Interactions API、SynthID 和 C2PA。立即开始构建 → https://goo.gle/4tJEWAl</p>
+            <p class="sum">Google Cloud 更新企业版 Gemini API，新增交互 API 及内容凭证功能，价格保持竞争力。</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130346854701289834/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130346854701289834/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130346854701289834/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 1 · 转 0 · 评 0 · 阅 116</div>
+          </div>
+      </article>
+<article class="card" id="e25" data-cat="生态" data-imp="3">
+        <header><span class="rank">25</span>
+          <h2><a class="anchor" href="#e25">推荐 Hugging Face 免费 Agent 训练课程，涵盖 SFT、蒸馏、GRPO 及强化学习。</a></h2></header>
+        <div class="tags"><span class="cat">生态</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/Xudong07452910/status/2130458656181215294" target="_blank">@xudong07452910</a>
+              <span class="tier"></span>
+              <span class="time">2026-12-09 08:25</span></div>
+            <p class="zh">想自己训练 Agent、学习 Agent RL 的朋友，强烈推荐 Hugging Face 的这门 Training Agents Course，课程设计非常贴近实际研究。
+
+从基础模型评测开始，带你完整走一遍 Agent 后训练流程：
+1. Agent 执行轨迹采集与 SFT
+2. 模型蒸馏（Distillation）
+3. 基于 GRPO 的强化学习
+4. 多轮交互 RL Environment
+5. 异步训练、Rollout Sandbox 和 Agent Harness
+
+最后还有一个实战项目，训练 Qwen3.5-2B 完成多轮数据分析任务，并在隐藏测试集上验证训练效果。
+
+这门课程做的非常好的一点是，每个训练阶段都有对应的评测，让你知道模型究竟学到了什么。
+
+课程内容免费，也不需要自己准备 GPU。官方估算，前六个核心单元的云端实验成本约为 21–22.5 美元。
+
+目前 Unit 0–2 已开放，后续章节将陆续更新。对于想从 Agent 开发进一步深入到 Evaluation、RL Environment 和 Post-training 的朋友，这是一份很好的学习路线。</p>
+            <p class="sum">推荐 Hugging Face 免费 Agent 训练课程，涵盖 SFT、蒸馏、GRPO 及强化学习。</p>
+            
+            <div class="meta">赞 1 · 转 0 · 评 1 · 阅 56</div>
+          </div>
+      </article>
+<article class="card" id="e26" data-cat="爆料" data-imp="3">
+        <header><span class="rank">26</span>
+          <h2><a class="anchor" href="#e26">匿名模型 Crux-Alpha 被分析为疑似字节 Seed 模型，依据 Tokenizer 及功能特征。</a></h2></header>
+        <div class="tags"><span class="cat">爆料</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          <span class="rumor">未经证实</span></div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/NFT_Chen/status/2130347435604242531" target="_blank">@nft_chen</a>
+              <span class="tier"></span>
+              <span class="time">2026-12-09 01:03</span></div>
+            <p class="zh">🚨匿名模型Crux-Alpha高度疑似字节Seed/豆包模型！
+
+关键证据：
+🔹Tokenizer 35/35完美匹配Seed 15.5万词表（DeepSeek 20/29，Qwen 18/29）
+
+🔹Seed独有单token全中：TableRowColor、elasticsearch等6/6
+
+🔹1M上下文+多模态，全球对齐（中立敏感话题，明知到2025.5却伪装2024.7截止）
+
+🔹API已覆盖多家大厂，唯独缺Seed
+字节把新1M旗舰放海外隐身测试了。
+
+#CruxAlpha #字节跳动 #ByteDanceSeed #AI爆料 #隐身模型 #Seed #豆包 #张一鸣</p>
+            <p class="sum">匿名模型 Crux-Alpha 被分析为疑似字节 Seed 模型，依据 Tokenizer 及功能特征。</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130347435604242531/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130347435604242531/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130347435604242531/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 1 · 转 0 · 评 1 · 阅 54</div>
+          </div>
+      </article>
+<article class="card" id="e27" data-cat="研究" data-imp="3">
+        <header><span class="rank">27</span>
+          <h2><a class="anchor" href="#e27">发布论文WorldBind，探讨通过显式对应简化4D构图任务。</a></h2></header>
+        <div class="tags"><span class="cat">研究</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/_akhaliq/status/2130428108163719498" target="_blank">@_akhaliq</a>
+              <span class="tier">B</span>
+              <span class="time">2026-12-09 06:23</span></div>
+            <p class="zh">WorldBind：显式对应使4D构图变得简单。论文链接：https://huggingface.co/papers/2612.11686</p>
+            <p class="sum">发布论文WorldBind，探讨通过显式对应简化4D构图任务。</p>
+            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130428108163719498/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 554</div>
+          </div>
+      </article>
+<article class="card" id="e28" data-cat="产品" data-imp="3">
+        <header><span class="rank">28</span>
+          <h2><a class="anchor" href="#e28">Supabase 发布 MCP 范围访问功能，限制 Agent 权限与操作。</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/supabase/status/2130333127989936337" target="_blank">@supabase</a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-09 00:06</span></div>
+            <p class="zh">宣布 Launch Week Day 2 的 Supabase MCP 范围访问功能！
+
+将 agent 限定在你选择的项目内，保持其处于连接它的团队成员的角色范围内，并在进行高风险变更前获得确认提示。
+
+了解更多 ↓
+https://supabase.com/blog/scoped-access-for-supabase-mcp</p>
+            <p class="sum">Supabase 发布 MCP 范围访问功能，限制 Agent 权限与操作。</p>
+            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130333127989936337/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 213</div>
+          </div>
+      </article>
+<article class="card" id="e29" data-cat="融资" data-imp="3">
+        <header><span class="rank">29</span>
+          <h2><a class="anchor" href="#e29">Anthropic客户可用消费额度支付fal Agent</a></h2></header>
+        <div class="tags"><span class="cat">融资</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/fal/status/2130362169493541205" target="_blank">@fal</a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-09 02:01</span></div>
+            <p class="zh">fal 宣布 Anthropic 客户可将部分承诺的 Anthropic 消费额度用于 fal Agent，需联系 Anthropic 客户团队启动。</p>
+            <p class="sum">Anthropic客户可用消费额度支付fal Agent</p>
+            
+            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 103</div>
+          </div>
+      </article>
+<article class="card" id="e30" data-cat="产品" data-imp="3">
+        <header><span class="rank">30</span>
+          <h2><a class="anchor" href="#e30">Hume AI展示Audio Decisions API区分不同语气的转录文本。</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/hume_ai/status/2130377828755739104" target="_blank">@hume_ai</a>
+              <span class="tier">B</span>
+              <span class="time">2026-12-09 03:03</span></div>
+            <p class="zh">我本不愿再发一个语用学演示，但这些太好不能不分享。同样的话，用两种方式说：一次真诚，一次像宁愿做任何其他事。转录本无法区分，但我们的Audio Decisions API可以。你只需提问。</p>
+            <p class="sum">Hume AI展示Audio Decisions API区分不同语气的转录文本。</p>
+            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130377828755739104/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="meta">赞 0 · 转 0 · 评 1 · 阅 66</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/hume_ai/status/2130382093251432553" target="_blank">@hume_ai</a>
+              <span class="tier">B</span>
+              <span class="time">2026-12-09 03:20</span></div>
+            <p class="zh">我本不愿再发一个语用学演示，但这些太好不能不分享。同样的话，用两种方式说：一次真诚，一次像宁愿做任何其他事。转录本无法区分，但我们的Audio Decisions API可以。你只需提问。</p>
+            <p class="sum">Hume AI展示Audio Decisions API区分不同语气的转录文本。</p>
+            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130382093251432553/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="meta">赞 0 · 转 0 · 评 1 · 阅 29</div>
+          </div>
+      </article>
+<article class="card" id="e31" data-cat="产品" data-imp="3">
+        <header><span class="rank">31</span>
+          <h2><a class="anchor" href="#e31">Pinecone pg_pinecone 支持 Render 一键部署，体积更小且成本更低。</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/pinecone/status/2130348472880574826" target="_blank">@pinecone</a>
+              <span class="tier">B</span>
+              <span class="time">2026-12-09 01:07</span></div>
+            <p class="zh">pg_pinecone 现在可以在 Render 上一键部署。在100万向量的基准测试中，其索引比使用 halfvec 的 pgvector HNSW 索引小约15倍，因此在 Render 上运行更快、成本更低。链接：https://www.pinecone.io/blog/pg-pinecone-render/</p>
+            <p class="sum">Pinecone pg_pinecone 支持 Render 一键部署，体积更小且成本更低。</p>
+            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130348472880574826/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 50</div>
+          </div>
+      </article>
+<article class="card" id="e32" data-cat="研究" data-imp="3">
+        <header><span class="rank">32</span>
+          <h2><a class="anchor" href="#e32">WorldFlow模型提升3D轨迹预测精度</a></h2></header>
+        <div class="tags"><span class="cat">研究</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/jiqizhixin/status/2130416126253248969" target="_blank">@jiqizhixin</a>
+              <span class="tier">B</span>
+              <span class="time">2026-12-09 05:36</span></div>
+            <p class="zh">在 SpatialCog 上，WorldFlow 达到了 0.060 米的平均位移误差，比论文比较中最强的外部基线减少了 54.2%。RoboScience 和新加坡国立大学的研究人员在 arXiv 预印本中介绍了该方法。它同时预测未来的视频和显式三维轨迹，而不是在渲染视频后才恢复运动。给定一个观察帧、语言指令和物体上的查询点，分离的 vid...</p>
+            <p class="sum">WorldFlow模型提升3D轨迹预测精度</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130416126253248969/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130416126253248969/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130416126253248969/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 42</div>
+          </div>
+      </article>
+<article class="card" id="e33" data-cat="产品" data-imp="3">
+        <header><span class="rank">33</span>
+          <h2><a class="anchor" href="#e33">Langfuse 推出新功能，通过多种评估器检测 AI 智能体执行轨迹中的故障。</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/langfuse/status/2130332096962945084" target="_blank">@langfuse</a>
+              <span class="tier">B</span>
+              <span class="time">2026-12-09 00:02</span></div>
+            <p class="zh">在你的轨迹中检测智能体故障
+
+单个智能体执行可能包含数百个步骤。每天成千上万次运行，你需要一种可扩展的方法来看：
+- 你的智能体是否达到了正确的结果
+- 它是否走了正确的路径
+- 它是否以最有效率的方式达成目标
+
+在 Langfuse 中直接使用 LLM-as-a-judge、基于代码的评估器和决策模型来捕获智能体故障并评估执行质量</p>
+            <p class="sum">Langfuse 推出新功能，通过多种评估器检测 AI 智能体执行轨迹中的故障。</p>
+            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130332096962945084/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="meta">赞 0 · 转 0 · 评 1 · 阅 17</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/langfuse/status/2130332099244642567" target="_blank">@langfuse</a>
+              <span class="tier">B</span>
+              <span class="time">2026-12-09 00:02</span></div>
+            <p class="zh">开始使用 👇
+https://langfuse.com/changelog/2026-12-04-trace-evaluations-beta?utm_source=x&amp;utm_medium=social&amp;utm_campaign=202612-trace-evals-launch&amp;utm_content=langfuse</p>
+            <p class="sum">Langfuse 提供链接，引导用户开始使用其智能体轨迹评估功能。</p>
+            
+            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 5</div>
+          </div>
+      </article>
+<article class="card" id="e34" data-cat="研究" data-imp="3">
+        <header><span class="rank">34</span>
+          <h2><a class="anchor" href="#e34">Nebius分享MoE模型微调技术LayerStream研究</a></h2></header>
+        <div class="tags"><span class="cat">研究</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/nebiusai/status/2130396638829019346" target="_blank">@nebiusai</a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-09 04:18</span></div>
+            <p class="zh">LayerStream 的工作原理及完整结果：https://nebius.com/blog/posts/layerstream-moe-fine-tuning</p>
+            <p class="sum">Nebius分享MoE模型微调技术LayerStream研究</p>
+            
+            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 8</div>
+          </div>
+      </article>
+<article class="card" id="e35" data-cat="产品" data-imp="3">
+        <header><span class="rank">35</span>
+          <h2><a class="anchor" href="#e35">Tinker 平台上线 Qwen4-35B-A3B 模型，强调其本地硬件速度优势。</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/tinkerapi/status/2130447107819724801" target="_blank">@tinkerapi</a>
+              <span class="tier">B</span>
+              <span class="time">2026-12-09 07:39</span></div>
+            <p class="zh">Qwen4-35B-A3B 现已上线 Tinker！Qwen4 专为本地硬件速度而建，代表了极受欢迎的 Qwen 系列在能力上的重大飞跃。</p>
+            <p class="sum">Tinker 平台上线 Qwen4-35B-A3B 模型，强调其本地硬件速度优势。</p>
+            
+            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 -</div>
+          </div>
+      </article>
+    <footer>由 ai-daily-xmon 自动生成 · 图片来源 X，已归档至 Cloudflare R2</footer>
+  </main>
+</div>
+<a class="backtop" href="#" title="回到顶部">↑</a>
+<div id="lb"><span class="close" title="关闭 (Esc)">×</span><span class="nav prev" title="上一张 (←)">‹</span><img id="lbimg" alt=""><span class="nav next" title="下一张 (→)">›</span><div class="cnt" id="lbcnt"></div></div>
+<script>
+(function(){
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('.card');
+  var tocItems = document.querySelectorAll('.toc-item');
+  var tocGroups = document.querySelectorAll('.toc-group');
+  function apply(cat){
+    cards.forEach(function(c){ c.classList.toggle('hide', cat!=='__all' && c.dataset.cat!==cat); });
+    tocItems.forEach(function(t){ t.style.display = (cat==='__all'||t.dataset.cat===cat)?'':'none'; });
+    tocGroups.forEach(function(g){ g.style.display = (cat==='__all'||g.dataset.cat===cat)?'':'none'; });
+    chips.forEach(function(b){ b.classList.toggle('on', b.dataset.cat===cat); });
+  }
+  chips.forEach(function(b){ b.addEventListener('click', function(){ apply(b.dataset.cat); }); });
+
+  var obs = new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if(en.isIntersecting){
+        tocItems.forEach(function(t){ t.classList.toggle('on', t.getAttribute('href')==='#'+en.target.id); });
+      }
+    });
+  }, {rootMargin:'-80px 0px -70% 0px'});
+  cards.forEach(function(c){ obs.observe(c); });
+
+  // ---- 站内灯箱 ----
+  var links = Array.prototype.slice.call(document.querySelectorAll('a.lb'));
+  var lb = document.getElementById('lb');
+  var lbimg = document.getElementById('lbimg');
+  var lbcnt = document.getElementById('lbcnt');
+  var cur = 0;
+  function show(i){
+    if(!links.length) return;
+    cur = (i + links.length) % links.length;
+    lbimg.src = links[cur].getAttribute('data-src') || links[cur].href;
+    lbcnt.textContent = (cur+1) + ' / ' + links.length;
+    lb.classList.add('on');
+    document.body.style.overflow = 'hidden';
+  }
+  function hide(){
+    lb.classList.remove('on');
+    lbimg.src = '';
+    document.body.style.overflow = '';
+  }
+  links.forEach(function(a, i){
+    a.addEventListener('click', function(e){ e.preventDefault(); show(i); });
+  });
+  lb.querySelector('.close').addEventListener('click', hide);
+  lb.querySelector('.prev').addEventListener('click', function(e){ e.stopPropagation(); show(cur-1); });
+  lb.querySelector('.next').addEventListener('click', function(e){ e.stopPropagation(); show(cur+1); });
+  // 点灯箱任意位置都关闭（上一张/下一张按钮已 stopPropagation）。之前只判 e.target===lb，图一大就没有空白可点。
+  lb.addEventListener('click', function(){ hide(); });
+  document.addEventListener('keydown', function(e){
+    if(!lb.classList.contains('on')) return;
+    if(e.key === 'Escape') hide();
+    else if(e.key === 'ArrowLeft') show(cur-1);
+    else if(e.key === 'ArrowRight') show(cur+1);
+  });
+})();
+</script>
+</html>
