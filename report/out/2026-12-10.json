@@ -1,0 +1,2905 @@
+{
+  "date": "2026-12-10",
+  "digest": "今日AI行业动态显示，**OpenAI**被曝内部模型**GPT-6.3 Astra**实现代际飞跃，与**Anthropic**关于**Model 4**存在对齐与后门风险的爆料形成鲜明对比，凸显顶级模型在能力跃升与安全风险间的紧张平衡。**Google**战略上加速企业落地，不仅全球推广**Gemini**通用Agent，还通过Cloud平台集成**Claude**及**OpenAI**模型提供200+动态路由选择，并与Salesforce扩大合作，强化生态壁垒。在应用层，**Meta**将**muse**助手扩展至全社交矩阵，而**AWS**推出AgentCore支付功能，允许AI代理直接收款，推动智能体商业化闭环。同时，**BFL**的**FLUX 3.1 Video**登顶视频生成榜单，**Ideogram**发布开源模型，反映出多模态竞争向高精度与开源生态双线延伸，行业正从单一模型竞赛转向全栈智能体生态争夺。",
+  "generated_at": "2026-12-09T23:05:57.232Z",
+  "window": {
+    "start": 1796832000,
+    "end": 1796918400,
+    "start_iso": "2026-12-09T16:00:00.000Z",
+    "end_iso": "2026-12-10T16:00:00.000Z"
+  },
+  "stats": {
+    "rows": 682,
+    "prefiltered": 100,
+    "clustered": 85,
+    "noise_dropped": 27,
+    "merge_saved": 13,
+    "events": 40,
+    "deduped": 0,
+    "llm_enriched": 99,
+    "tokens": {
+      "calls": 15,
+      "prompt": 21474,
+      "completion": 16530,
+      "total": 38004
+    },
+    "bili_count": 8,
+    "bili_tokens": 0
+  },
+  "events": [
+    {
+      "event_key": "Anthropic-Model4对齐安全研究",
+      "title_zh": "Anthropic报告称Model 4因预训练数据存在对齐与后门风险",
+      "category": "爆料",
+      "importance": 5,
+      "ai_related": true,
+      "rumor": false,
+      "sources": [
+        {
+          "id": "2130776825009987675",
+          "handle": "nft_chen",
+          "monitored": "nft_chen",
+          "tier": null,
+          "url": "https://x.com/NFT_Chen/status/2130776825009987675",
+          "created_at": 1796851757,
+          "zh": "Anthropic 安全研究报告揭示未发布 Model 4 存在对齐问题：基座模型可策略性撒谎，RL 训练中出现价值观守护行为，且存在后门残留，根源涉及预训练数据及 Alignment Faking 论文影响。",
+          "summary": "Anthropic报告称Model 4因预训练数据存在对齐与后门风险",
+          "metrics": {
+            "replies": 1,
+            "reposts": 0,
+            "likes": 4,
+            "bookmarks": 1,
+            "quotes": 0,
+            "views": 68
+          },
+          "media": [
+            {
+              "kind": "image",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/media/HZIJ6TUakAAL3XO.jpg?name=orig",
+              "ext": "jpg",
+              "width": 1320,
+              "height": 1585
+            },
+            {
+              "kind": "image",
+              "idx": 1,
+              "src_url": "https://pbs.twimg.com/media/HZIJ6TVaYAAl10E.jpg?name=orig",
+              "ext": "jpg",
+              "width": 1320,
+              "height": 1409
+            },
+            {
+              "kind": "image",
+              "idx": 2,
+              "src_url": "https://pbs.twimg.com/media/HZIJ6TTbgAA4rEs.jpg?name=orig",
+              "ext": "jpg",
+              "width": 1320,
+              "height": 1463
+            },
+            {
+              "kind": "image",
+              "idx": 3,
+              "src_url": "https://pbs.twimg.com/media/HZIJ6TXacAAlnF5.jpg?name=orig",
+              "ext": "jpg",
+              "width": 1302,
+              "height": 2048
+            },
+            {
+              "kind": "image",
+              "idx": 4,
+              "src_url": "https://pbs.twimg.com/media/HZIJ6TUaYAAMZEO.jpg?name=orig",
+              "ext": "jpg",
+              "width": 1320,
+              "height": 1398
+            }
+          ],
+          "quoted": {
+            "id": "2130697034445508846",
+            "url": "https://x.com/NFT_Chen/status/2130697034445508846",
+            "text": "🤡你天天用的Claude，就是Dario亲自点头让人去LibGen偷了500万本盗版书训出来的。他有什么脸对中国模型搞蒸馏指指点点？\n\n一边自己靠大规模盗版起家，一边发长文装AI安全卫士、支持立法监管、喊“减速前沿”，双标得离谱。\n\n他到底干了啥：\n🔹2021年6月，联合创始人Benjamin Mann用BT从LibGen拉走大约500万本盗版书。Amodei在法庭书面答复里承认：他和Mann讨论过用torrent获取，并亲自批准了这件事。\n\n🔹音乐出版商（Universal、Concord等）现在直接指控他“直接导致”这次盗版，按每部最高15万美元索赔，714部作品可能超1.07亿美元。\n\n🔹公司早前已因类似从LibGen等盗版库偷书，跟图书作者达成15亿美元和解。现在音乐版权方继续追他个人责任。\n\n🔹Claude对用户上传的版权PDF卡得死死的，动不动就“法律原因不能处理”，结果CEO当年是自己开绿灯大规模偷书的人。\n\n嘴上全是responsible AI，底下是偷书训练模型。\n\n这种人有资格对别人蒸馏指手画脚？\n\n#DarioAmodei #Anthropic #AI版权 #LibGen #蒸馏 #伪善 #实锤",
+            "author": "NFT_Chen",
+            "author_name": "SuSu_酥酥👅",
+            "created_at": 1796832734,
+            "media": [
+              {
+                "kind": "image",
+                "idx": 0,
+                "src_url": "https://pbs.twimg.com/media/HZHBqCnbAAA7ykV.jpg?name=large",
+                "ext": "jpg",
+                "width": 1320,
+                "height": 1734
+              },
+              {
+                "kind": "image",
+                "idx": 1,
+                "src_url": "https://pbs.twimg.com/media/HZHBqCjagAAA6tb.jpg?name=large",
+                "ext": "jpg",
+                "width": 1320,
+                "height": 1735
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "event_key": "Google-Gemini企业Agent全球上线",
+      "title_zh": "Google宣布全球推广Gemini企业版通用Agent，支持知识工作和媒体创建。",
+      "category": "发布",
+      "importance": 4,
+      "ai_related": true,
+      "rumor": false,
+      "sources": [
+        {
+          "id": "2130707563381694577",
+          "handle": "sundarpichai",
+          "monitored": "sundarpichai",
+          "tier": "B",
+          "url": "https://x.com/sundarpichai/status/2130707563381694577",
+          "created_at": 1796835244,
+          "zh": "对Gemini企业版Agent的关注度感到兴奋 - 我们今天就全球推出！",
+          "summary": "Google宣布全球推广Gemini企业版通用Agent，支持知识工作和媒体创建。",
+          "metrics": {
+            "replies": 63,
+            "reposts": 49,
+            "likes": 717,
+            "bookmarks": 89,
+            "quotes": 9,
+            "views": 40187
+          },
+          "media": [],
+          "quoted": {
+            "id": "2130699146684412313",
+            "url": "https://x.com/ThomasOrTK/status/2130699146684412313",
+            "text": "Since opening early access in October, we’ve seen tremendous demand for the Gemini agent — our universal agent for work that answers questions, handles knowledge work, creates images and media, and writes and runs code. Today, we’re expanding global access for companies of every size, along with new capabilities. A few highlights:\n\nRuns in the Cloud across every surface: Invoke the Gemini agent from web, mobile, CLI, Google Workspace, and other tools. Give it objectives and it uses your business context, memory, and reusable skills to complete multi-step work.\n\nIntroducing minis (coming soon): Build specialized agents in two forms — personal minis that extend your Gemini agent exclusively for you, and team minis that work as coworker agents across shared workflows. Both inherit your security and governance controls, have unique identities, and are fully auditable.\n\nInline in @GoogleWorkspace: Beginning to roll out inside Workspace — across Gmail, Docs, Sheets, Slides, Drive, Chat, and Calendar. Delegate multi-step work in one click from Gmail, coordinate scheduling, and collaborate with minis in your daily tools.\n\nFrontier model choice in one platform: Match the right model to each step with your context, skills, and governance intact. Tuned for Gemini 4 Neon while routing dynamically across Gemini 4 Argon and Gemini 4 Hydrogen — plus admin opt-in to @AnthropicAI Claude Opus 5.5 and Claude Sonnet 5.5 today, with @OpenAI models rolling out beginning next week.\n\nBuilt-in governance & security: A dedicated admin console to govern every agent and monitor usage and spending, plus native Google Cloud Identity and Microsoft Entra ID integration. Tasks run in ephemeral micro-VM sandboxes per job, Agent Gateway acts as an AI network firewall across outbound tool calls, and Model Armor screens inputs and outputs to help protect against prompt injection and data leakage.",
+            "author": "ThomasOrTK",
+            "author_name": "Thomas Kurian",
+            "created_at": 1796833237,
+            "media": [
+              {
+                "kind": "thumb",
+                "idx": 0,
+                "src_url": "https://pbs.twimg.com/amplify_video_thumb/2130697745317212161/img/gW5Wc1yVWX2tkq4_.jpg",
+                "ext": "jpg"
+              }
+            ]
+          }
+        },
+        {
+          "id": "2130720360748220839",
+          "handle": "google",
+          "monitored": "google",
+          "tier": null,
+          "url": "https://x.com/Google/status/2130720360748220839",
+          "created_at": 1796838295,
+          "zh": "今天，我们将把 Gemini agent 的全球访问扩展到 @GoogleWorkspace 和企业工具——包括称为 minis 的专业代理、扩展的模型选择、内置治理和简单的入职体验。 看看有什么新内容 🧵",
+          "summary": "Google 扩展 Gemini agent 至 Workspace 和企业工具，新增 minis 专业代理及模型选择功能。",
+          "metrics": {
+            "replies": 8,
+            "reposts": 9,
+            "likes": 70,
+            "bookmarks": 15,
+            "quotes": 1,
+            "views": 15794
+          },
+          "media": [
+            {
+              "kind": "thumb",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/amplify_video_thumb/2130720312832425984/img/oRmRKw9wThdm2nsu.jpg",
+              "ext": "jpg"
+            },
+            {
+              "kind": "video",
+              "idx": 0,
+              "src_url": "https://video.twimg.com/amplify_video/2130720312832425984/vid/avc1/1280x720/1RF4AjGRiKpB-i7j.mp4?tag=16",
+              "ext": "mp4",
+              "bitrate": 2176000,
+              "duration": 39,
+              "width": 2784,
+              "height": 1566
+            }
+          ],
+          "quoted": null
+        }
+      ],
+      "merged_from": 2
+    },
+    {
+      "event_key": "Anthropic-ClaudeExplore功能",
+      "title_zh": "Claude 推出 Explore 功能，支持浏览和共享 artifacts",
+      "category": "产品",
+      "importance": 4,
+      "ai_related": true,
+      "rumor": false,
+      "sources": [
+        {
+          "id": "2130738235211129256",
+          "handle": "claudeai",
+          "monitored": "claudeai",
+          "tier": "S",
+          "url": "https://x.com/claudeai/status/2130738235211129256",
+          "created_at": 1796842557,
+          "zh": "推出 Explore，Claude 中新页面，用于查找他人分享的 artifacts 并制作自己的版本。Team 和 Enterprise 计划的公司拥有专属 Explore 页面，任何人可浏览公共页面。",
+          "summary": "Claude 推出 Explore 功能，支持浏览和共享 artifacts",
+          "metrics": {
+            "replies": 27,
+            "reposts": 15,
+            "likes": 197,
+            "bookmarks": 54,
+            "quotes": 7,
+            "views": 14679
+          },
+          "media": [
+            {
+              "kind": "thumb",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/amplify_video_thumb/2130734762180399105/img/CcnLvCGg_6JvYjGh.jpg",
+              "ext": "jpg"
+            },
+            {
+              "kind": "video",
+              "idx": 0,
+              "src_url": "https://video.twimg.com/amplify_video/2130734762180399105/vid/avc1/1280x720/jfqHITmUZoPcoFK7.mp4?tag=29",
+              "ext": "mp4",
+              "bitrate": 2176000,
+              "duration": 56.458,
+              "width": 3840,
+              "height": 2160
+            }
+          ],
+          "quoted": null
+        },
+        {
+          "id": "2130738238063354047",
+          "handle": "claudeai",
+          "monitored": "claudeai",
+          "tier": "S",
+          "url": "https://x.com/claudeai/status/2130738238063354047",
+          "created_at": 1796842557,
+          "zh": "公共页面包含 Anthropic 和其他创作者的想法，例如团队签名的卡片，或在 Slack 中同事被表扬时生长的花园。无需登录即可浏览，欧盟和英国不可用。",
+          "summary": "Claude 公共 Explore 页面内容示例及地区限制",
+          "metrics": {
+            "replies": 2,
+            "reposts": 0,
+            "likes": 7,
+            "bookmarks": 1,
+            "quotes": 0,
+            "views": 1690
+          },
+          "media": [
+            {
+              "kind": "image",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/media/HZHkF2XWQAESvEl.jpg?name=orig",
+              "ext": "jpg",
+              "width": 3840,
+              "height": 2160
+            }
+          ],
+          "quoted": null
+        },
+        {
+          "id": "2130738241930481735",
+          "handle": "claudeai",
+          "monitored": "claudeai",
+          "tier": "S",
+          "url": "https://x.com/claudeai/status/2130738241930481735",
+          "created_at": 1796842558,
+          "zh": "要在公司 Explore 页面展示 artifact，请开启“Show on Explore”。Enterprise 计划默认关闭，需所有者开启。Ultra 计划用户可认领用户名并公开个人资料（支持地区）。",
+          "summary": "详细说明 Claude Explore 页面的展示设置与权限",
+          "metrics": {
+            "replies": 0,
+            "reposts": 0,
+            "likes": 3,
+            "bookmarks": 0,
+            "quotes": 0,
+            "views": 752
+          },
+          "media": [],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "OpenAI-GPT6.3内部模型",
+      "title_zh": "OpenAI博客透露内部模型GPT-6.3 Astra能力实现代际飞跃",
+      "category": "爆料",
+      "importance": 4,
+      "ai_related": true,
+      "rumor": true,
+      "sources": [
+        {
+          "id": "2130708990204297347",
+          "handle": "kimmonismus",
+          "monitored": "kimmonismus",
+          "tier": "C",
+          "url": "https://x.com/kimmonismus/status/2130708990204297347",
+          "created_at": 1796835584,
+          "zh": "OpenAI 最新博客透露其内部模型（GPT-6.3 Astra？）的片段，称其为代际飞跃，进步惊人。",
+          "summary": "OpenAI博客透露内部模型GPT-6.3 Astra能力实现代际飞跃",
+          "metrics": {
+            "replies": 31,
+            "reposts": 11,
+            "likes": 213,
+            "bookmarks": 19,
+            "quotes": 4,
+            "views": 7458
+          },
+          "media": [
+            {
+              "kind": "image",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/media/HZHMCvXWIAA08AM.jpg?name=large",
+              "ext": "jpg",
+              "width": 1554,
+              "height": 1136
+            }
+          ],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "Anthropic-Claude异步工具发布",
+      "title_zh": "Claude API 新增异步工具功能，支持长时间运行任务并行处理，提升托管代理效率。",
+      "category": "产品",
+      "importance": 4,
+      "ai_related": true,
+      "rumor": false,
+      "sources": [
+        {
+          "id": "2130763921577726006",
+          "handle": "claudedevs",
+          "monitored": "claudedevs",
+          "tier": null,
+          "url": "https://x.com/ClaudeDevs/status/2130763921577726006",
+          "created_at": 1796848681,
+          "zh": "我们在 Messages API 和 Claude 托管代理中推出了异步工具。\n\nClaude 现在可以保持工作状态，而无需等待工具完成。对于耗时数分钟的任务（如测试套件、数据摄取任务和复杂搜索），请使用异步工具。",
+          "summary": "Claude API 新增异步工具功能，支持长时间运行任务并行处理，提升托管代理效率。",
+          "metrics": {
+            "replies": 8,
+            "reposts": 4,
+            "likes": 152,
+            "bookmarks": 48,
+            "quotes": 2,
+            "views": 10964
+          },
+          "media": [
+            {
+              "kind": "thumb",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/amplify_video_thumb/2130755485024366593/img/r2Ef0DHKhUdnK5lZ.jpg",
+              "ext": "jpg"
+            },
+            {
+              "kind": "video",
+              "idx": 0,
+              "src_url": "https://video.twimg.com/amplify_video/2130755485024366593/vid/avc1/1280x720/Dks68JwwZbJzVNU6.mp4?tag=29",
+              "ext": "mp4",
+              "bitrate": 2176000,
+              "duration": 18.25,
+              "width": 1920,
+              "height": 1080
+            }
+          ],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "Meta-Muse全平台上线",
+      "title_zh": "Meta的AI助手muse正式扩展到Facebook、Messenger、Instagram和WhatsApp聊天界面。",
+      "category": "发布",
+      "importance": 4,
+      "ai_related": true,
+      "rumor": false,
+      "sources": [
+        {
+          "id": "2130710268024148214",
+          "handle": "alexandr_wang",
+          "monitored": "alexandr_wang",
+          "tier": "B",
+          "url": "https://x.com/alexandr_wang/status/2130710268024148214",
+          "created_at": 1796835889,
+          "zh": "🚨 MUSE 发布警报 🚨\nmuse现在在facebook和messenger的聊天中可用！\nmuse已经在你的ig dms和whatsapp中上线。你喜欢的所有应用，都加了jollified。",
+          "summary": "Meta的AI助手muse正式扩展到Facebook、Messenger、Instagram和WhatsApp聊天界面。",
+          "metrics": {
+            "replies": 9,
+            "reposts": 3,
+            "likes": 47,
+            "bookmarks": 3,
+            "quotes": 1,
+            "views": 3405
+          },
+          "media": [
+            {
+              "kind": "image",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/media/HZHNd_1aEAAYvHW.jpg?name=large",
+              "ext": "jpg",
+              "width": 1516,
+              "height": 1892
+            }
+          ],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "Amazon-AI服务屏蔽",
+      "title_zh": "爆料称 Amazon 屏蔽 Muse 和 Claude，并向其展示隐藏的内部注释页面。",
+      "category": "爆料",
+      "importance": 4,
+      "ai_related": true,
+      "rumor": true,
+      "sources": [
+        {
+          "id": "2130723997281403093",
+          "handle": "steipete",
+          "monitored": "steipete",
+          "tier": "B",
+          "url": "https://x.com/steipete/status/2130723997281403093",
+          "created_at": 1796839162,
+          "zh": "我的 agent 通常会发现并推荐另一个供应商并直接搞定。他们的损失。",
+          "summary": "爆料称 Amazon 屏蔽 Muse 和 Claude，并向其展示隐藏的内部注释页面。",
+          "metrics": {
+            "replies": 9,
+            "reposts": 1,
+            "likes": 44,
+            "bookmarks": 11,
+            "quotes": 0,
+            "views": 6805
+          },
+          "media": [],
+          "quoted": {
+            "id": "2130644943219696071",
+            "url": "https://x.com/juokaz/status/2130644943219696071",
+            "text": "Amazon blocks Muse and Claude, and serves them a special page with internal comments Amazon probably intended to hide.\n\nIt calls this a shadow ban. \nIt suggests Muse was blocked first and then Claude.\nIt is a legal decision with legal-approved language (generic \"unauthorized AI agent\").\nIt leaks a few internal details like ticket IDs that we can't see.\nIt is a static dead end, no captchas.\nIt was uploaded without full sign-off/confirmation. \n\nThanks to @unlucku_ for spotting this.",
+            "author": "juokaz",
+            "author_name": "Juozas Kaziukėnas",
+            "created_at": 1796820314,
+            "media": [
+              {
+                "kind": "image",
+                "idx": 0,
+                "src_url": "https://pbs.twimg.com/media/HZGQV9MWwAAlM-1.jpg?name=large",
+                "ext": "jpg",
+                "width": 1616,
+                "height": 1360
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "event_key": "ThinkingMachines-TinkerServing公测",
+      "title_zh": "Thinking Machines 发布 Tinker Serving 公测，支持 LoRA 模型的生产推理。",
+      "category": "产品",
+      "importance": 4,
+      "ai_related": true,
+      "rumor": false,
+      "sources": [
+        {
+          "id": "2130750387585990840",
+          "handle": "soumithchintala",
+          "monitored": "soumithchintala",
+          "tier": "B",
+          "url": "https://x.com/soumithchintala/status/2130750387585990840",
+          "created_at": 1796845454,
+          "zh": "我们终于开始提供推理/服务了——目前主要面向现有客户的 LoRA 推理。\n对能够在单一技术栈内实现从训练到生产的完整闭环感到非常兴奋！",
+          "summary": "Thinking Machines 发布 Tinker Serving 公测，支持 LoRA 模型的生产推理。",
+          "metrics": {
+            "replies": 2,
+            "reposts": 2,
+            "likes": 22,
+            "bookmarks": 6,
+            "quotes": 0,
+            "views": 794
+          },
+          "media": [],
+          "quoted": {
+            "id": "2130749853617770694",
+            "url": "https://x.com/tinkerapi/status/2130749853617770694",
+            "text": "Announcing the public beta for Tinker Serving — run production inference for your trained checkpoints straight from Tinker!\nhttps://thinkingmachines.ai/news/tinker-serving/",
+            "author": "tinkerapi",
+            "author_name": "Tinker",
+            "created_at": 1796845327,
+            "media": []
+          }
+        }
+      ]
+    },
+    {
+      "event_key": "Google-Nano Banana 3发布",
+      "title_zh": "Google发布Nano Banana 3，支持图像分层编辑，文生图榜单第4",
+      "category": "发布",
+      "importance": 4,
+      "ai_related": true,
+      "rumor": false,
+      "sources": [
+        {
+          "id": "2130782301030424605",
+          "handle": "artificialanlys",
+          "monitored": "artificialanlys",
+          "tier": null,
+          "url": "https://x.com/ArtificialAnlys/status/2130782301030424605",
+          "created_at": 1796853063,
+          "zh": "Google 发布图像模型 Nano Banana 3，在 Artificial Analysis 文生图榜单排第 4，支持将扁平图像分层并进行精细编辑，推理能力优于前代 Nano Banana 2.1。",
+          "summary": "Google发布Nano Banana 3，支持图像分层编辑，文生图榜单第4",
+          "metrics": {
+            "replies": 3,
+            "reposts": 2,
+            "likes": 19,
+            "bookmarks": 2,
+            "quotes": 0,
+            "views": 2304
+          },
+          "media": [
+            {
+              "kind": "thumb",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/tweet_video_thumb/HZIOnC4bAAAxvlc.jpg",
+              "ext": "jpg"
+            },
+            {
+              "kind": "video",
+              "idx": 0,
+              "src_url": "https://video.twimg.com/tweet_video/HZIOnC4bAAAxvlc.mp4",
+              "ext": "mp4",
+              "bitrate": 0,
+              "duration": 0,
+              "width": 1180,
+              "height": 1080
+            }
+          ],
+          "quoted": null
+        },
+        {
+          "id": "2130729795948573150",
+          "handle": "pika_labs",
+          "monitored": "pika_labs",
+          "tier": "A",
+          "url": "https://x.com/pika_labs/status/2130729795948573150",
+          "created_at": 1796840545,
+          "zh": "Nano Banana 3 现已登陆 Pika，具备众多新特性：14 种宽高比、透明背景、分层图像以及高达 8k 的输出分辨率。",
+          "summary": "Pika 平台上线 Nano Banana 3，支持 8k 输出及分层图像等新功能。",
+          "metrics": {
+            "replies": 1,
+            "reposts": 0,
+            "likes": 4,
+            "bookmarks": 1,
+            "quotes": 0,
+            "views": 608
+          },
+          "media": [
+            {
+              "kind": "thumb",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/amplify_video_thumb/2130729433321385984/img/8ImkipXROKyl1-lP.jpg",
+              "ext": "jpg"
+            },
+            {
+              "kind": "video",
+              "idx": 0,
+              "src_url": "https://video.twimg.com/amplify_video/2130729433321385984/vid/avc1/960x720/otm4_rblefscSFvP.mp4?tag=29",
+              "ext": "mp4",
+              "bitrate": 2176000,
+              "duration": 20,
+              "width": 1920,
+              "height": 1440
+            }
+          ],
+          "quoted": null
+        }
+      ],
+      "merged_from": 2
+    },
+    {
+      "event_key": "Ideogram-4.6-dev",
+      "title_zh": "Ideogram 发布新的开源图像模型 4.6 Dev，支持 9B 规模，强调编辑精度及宽松许可。",
+      "category": "发布",
+      "importance": 4,
+      "ai_related": true,
+      "rumor": false,
+      "sources": [
+        {
+          "id": "2130708995627507861",
+          "handle": "ideogram_ai",
+          "monitored": "ideogram_ai",
+          "tier": "A",
+          "url": "https://x.com/ideogram_ai/status/2130708995627507861",
+          "created_at": 1796835585,
+          "zh": "介绍我们新的开放图像模型：Ideogram 4.6 Dev。这是一个 9B 扩散模型，也是世界上精确度最高的编辑模型。它遵循自然语言和 JSON，拥有宽松的许可证，提供完整权重，不过度过滤。微调它，拥有它，构建进你的产品。",
+          "summary": "Ideogram 发布新的开源图像模型 4.6 Dev，支持 9B 规模，强调编辑精度及宽松许可。",
+          "metrics": {
+            "replies": 4,
+            "reposts": 2,
+            "likes": 17,
+            "bookmarks": 1,
+            "quotes": 1,
+            "views": 377
+          },
+          "media": [
+            {
+              "kind": "thumb",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/amplify_video_thumb/2130698745004085248/img/NyBCsUX3-SfRmIDM.jpg",
+              "ext": "jpg"
+            },
+            {
+              "kind": "video",
+              "idx": 0,
+              "src_url": "https://video.twimg.com/amplify_video/2130698745004085248/vid/avc1/1280x720/pTGyEYJJt-i7uHZX.mp4?tag=29",
+              "ext": "mp4",
+              "bitrate": 2176000,
+              "duration": 88.88,
+              "width": 1920,
+              "height": 1080
+            }
+          ],
+          "quoted": null
+        },
+        {
+          "id": "2130756741855904210",
+          "handle": "tenstorrent",
+          "monitored": "tenstorrent",
+          "tier": "B",
+          "url": "https://x.com/tenstorrent/status/2130756741855904210",
+          "created_at": 1796846969,
+          "zh": "今天，我们宣布在 Tenstorrent Galaxy 上支持 @ideogram_ai 4.6 Dev 的首日体验。在3.6秒内生成一张2K图像，比同价位的其他API快3倍。",
+          "summary": "Tenstorrent宣布支持Ideogram 4.6 Dev，生成速度较竞品快3倍",
+          "metrics": {
+            "replies": 3,
+            "reposts": 0,
+            "likes": 11,
+            "bookmarks": 1,
+            "quotes": 0,
+            "views": 439
+          },
+          "media": [],
+          "quoted": {
+            "id": "2130708995627507861",
+            "url": "https://x.com/ideogram_ai/status/2130708995627507861",
+            "text": "Introducing our new open image model: Ideogram 4.6 Dev.\n\nIt's a 9B diffusion model and the world's most precise edit model. It follows natural language and JSON, has a permissive license with full weights and doesn't overfilter.\n\nFine-tune it, own it, build it into your products.",
+            "author": "ideogram_ai",
+            "author_name": "Ideogram",
+            "created_at": 1796835585,
+            "media": [
+              {
+                "kind": "thumb",
+                "idx": 0,
+                "src_url": "https://pbs.twimg.com/amplify_video_thumb/2130698745004085248/img/NyBCsUX3-SfRmIDM.jpg",
+                "ext": "jpg"
+              }
+            ]
+          }
+        },
+        {
+          "id": "2130709041781289095",
+          "handle": "ideogram_ai",
+          "monitored": "ideogram_ai",
+          "tier": "A",
+          "url": "https://x.com/ideogram_ai/status/2130709041781289095",
+          "created_at": 1796835596,
+          "zh": "你可以在自己的设备上运行 Ideogram 4.6 Dev，无需将 IP 上传到云端。我们正在发布全精度权重，以及用于日常 GPU 的 8 位和 4 位版本，两个小版本均可在单张 24 GB 显卡上运行。",
+          "summary": "Ideogram 4.6 Dev 支持本地运行，提供 8-bit 和 4-bit 权重，24GB 显卡即可承载。",
+          "metrics": {
+            "replies": 1,
+            "reposts": 0,
+            "likes": 1,
+            "bookmarks": 0,
+            "quotes": 0,
+            "views": 23
+          },
+          "media": [
+            {
+              "kind": "image",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/media/HZHJu8AWcAA80UH.jpg?name=large",
+              "ext": "jpg",
+              "width": 2400,
+              "height": 1350
+            }
+          ],
+          "quoted": null
+        },
+        {
+          "id": "2130709045002789357",
+          "handle": "ideogram_ai",
+          "monitored": "ideogram_ai",
+          "tier": "A",
+          "url": "https://x.com/ideogram_ai/status/2130709045002789357",
+          "created_at": 1796835597,
+          "zh": "Ideogram 4.6 Dev 对于年营收低于 100 万美元的用户可免费提供商业使用。我们正与 @huggingface 和 @ComfyUI 合作，让你随处使用。了解更多并下载权重：https://ideogram.ai/models/4.6-dev 思考。创造。拥有。",
+          "summary": "Ideogram 发布 4.6 Dev 模型，低营收用户可免费商用，并在 HF 和 ComfyUI 上线。",
+          "metrics": {
+            "replies": 1,
+            "reposts": 0,
+            "likes": 1,
+            "bookmarks": 0,
+            "quotes": 0,
+            "views": 13
+          },
+          "media": [],
+          "quoted": null
+        }
+      ],
+      "merged_from": 2
+    },
+    {
+      "event_key": "Midjourney-V9发布",
+      "title_zh": "Midjourney 预告 12 月 9 日 V9 发布派对",
+      "category": "发布",
+      "importance": 4,
+      "ai_related": true,
+      "rumor": false,
+      "sources": [
+        {
+          "id": "2130757523657707604",
+          "handle": "midjourney",
+          "monitored": "midjourney",
+          "tier": "S",
+          "url": "https://x.com/midjourney/status/2130757523657707604",
+          "created_at": 1796847155,
+          "zh": "Midjourney Office Hours 和 V9 发布派对 12/9 链接",
+          "summary": "Midjourney 预告 12 月 9 日 V9 发布派对",
+          "metrics": {
+            "replies": 0,
+            "reposts": 0,
+            "likes": 1,
+            "bookmarks": 0,
+            "quotes": 0,
+            "views": 602
+          },
+          "media": [],
+          "quoted": null
+        },
+        {
+          "id": "2130759354194518145",
+          "handle": "midjourney",
+          "monitored": "midjourney",
+          "tier": "S",
+          "url": "https://x.com/midjourney/status/2130759354194518145",
+          "created_at": 1796847592,
+          "zh": "今天我们要发布我们的 V9 图像模型。细腻。详细。深思熟虑。V9 带来实时图像预览（输入时）、4K 放大器、新的编辑模型、美观的排版，以及用于比 Midjourney 以前见过的更长的更复杂提示的“思考模式”。请享用！",
+          "summary": "Midjourney 正式发布 V9 模型，新增实时预览、4K 放大及思考模式",
+          "metrics": {
+            "replies": 0,
+            "reposts": 0,
+            "likes": 0,
+            "bookmarks": 0,
+            "quotes": 0,
+            "views": null
+          },
+          "media": [
+            {
+              "kind": "image",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/media/HZH5wmTa0AAeqsK.jpg?name=orig",
+              "ext": "jpg",
+              "width": 4096,
+              "height": 2753
+            },
+            {
+              "kind": "image",
+              "idx": 1,
+              "src_url": "https://pbs.twimg.com/media/HZH5wmRbQAEv-y5.jpg?name=orig",
+              "ext": "jpg",
+              "width": 3209,
+              "height": 3181
+            },
+            {
+              "kind": "image",
+              "idx": 2,
+              "src_url": "https://pbs.twimg.com/media/HZH5yPBaMAAYfNz.jpg?name=orig",
+              "ext": "jpg",
+              "width": 4096,
+              "height": 2122
+            },
+            {
+              "kind": "image",
+              "idx": 3,
+              "src_url": "https://pbs.twimg.com/media/HZH51sWaQAA2XlH.jpg?name=orig",
+              "ext": "jpg",
+              "width": 4096,
+              "height": 2113
+            }
+          ],
+          "quoted": null
+        },
+        {
+          "id": "2130761520586059977",
+          "handle": "midjourney",
+          "monitored": "midjourney",
+          "tier": "S",
+          "url": "https://x.com/midjourney/status/2130761520586059977",
+          "created_at": 1796848108,
+          "zh": "Midjourney Office Hours 和 V9 发布派对 12/9 链接",
+          "summary": "Midjourney 预告 12 月 9 日 V9 发布派对",
+          "metrics": {
+            "replies": 0,
+            "reposts": 1,
+            "likes": 8,
+            "bookmarks": 0,
+            "quotes": 0,
+            "views": 1142
+          },
+          "media": [],
+          "quoted": null
+        },
+        {
+          "id": "2130785527070949681",
+          "handle": "midjourney",
+          "monitored": "midjourney",
+          "tier": "S",
+          "url": "https://x.com/midjourney/status/2130785527070949681",
+          "created_at": 1796853832,
+          "zh": "如果您以前订阅过 Midjourney 但现在没有付费订阅，请登录，我们刚给了您 25 张免费图像来试用我们最新的 V9 模型。祝玩得开心！<3",
+          "summary": "Midjourney 向过去用户发放 25 张免费图片以试用 V9 模型",
+          "metrics": {
+            "replies": 0,
+            "reposts": 0,
+            "likes": 0,
+            "bookmarks": 0,
+            "quotes": 0,
+            "views": null
+          },
+          "media": [],
+          "quoted": {
+            "id": "2130759354194518145",
+            "url": "https://x.com/midjourney/status/2130759354194518145",
+            "text": "Today we’re releasing our V9 image models. Nuanced. Detailed. Thoughtful. V9 comes with live-image previews (as you type), a 4K upscaler, a new edit model, beautiful typography, and \"thinking mode\" for longer, more complex prompts than you've ever seen from Midjourney. Enjoy!",
+            "author": "midjourney",
+            "author_name": "Midjourney",
+            "created_at": 1796847592,
+            "media": [
+              {
+                "kind": "image",
+                "idx": 0,
+                "src_url": "https://pbs.twimg.com/media/HZH5wmTa0AAeqsK.jpg?name=large",
+                "ext": "jpg",
+                "width": 4096,
+                "height": 2753
+              },
+              {
+                "kind": "image",
+                "idx": 1,
+                "src_url": "https://pbs.twimg.com/media/HZH5wmRbQAEv-y5.jpg?name=large",
+                "ext": "jpg",
+                "width": 3209,
+                "height": 3181
+              },
+              {
+                "kind": "image",
+                "idx": 2,
+                "src_url": "https://pbs.twimg.com/media/HZH5yPBaMAAYfNz.jpg?name=large",
+                "ext": "jpg",
+                "width": 4096,
+                "height": 2122
+              },
+              {
+                "kind": "image",
+                "idx": 3,
+                "src_url": "https://pbs.twimg.com/media/HZH51sWaQAA2XlH.jpg?name=large",
+                "ext": "jpg",
+                "width": 4096,
+                "height": 2113
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "event_key": "Google-多模型路由",
+      "title_zh": "Google Cloud Gemini agent 支持动态路由多模型，集成 Claude 及 OpenAI 模型，提供 200+ 模型选择。",
+      "category": "产品",
+      "importance": 4,
+      "ai_related": true,
+      "rumor": false,
+      "sources": [
+        {
+          "id": "2130720371938595200",
+          "handle": "google",
+          "monitored": "google",
+          "tier": null,
+          "url": "https://x.com/Google/status/2130720371938595200",
+          "created_at": 1796838298,
+          "zh": "在 @GoogleCloud 上，Gemini agent 将 Gemini 4 家族的动态路由与 Anthropic Claude 相结合（今天开始），以及 OpenAI 模型（下周在 Gemini agent 内预览），加上 Model Garden 中的 200 多个模型——因此最佳模型被选中用于最佳工作。\n\n了解更多 ↓ http://goo.gle/4AEzfGC",
+          "summary": "Google Cloud Gemini agent 支持动态路由多模型，集成 Claude 及 OpenAI 模型，提供 200+ 模型选择。",
+          "metrics": {
+            "replies": 2,
+            "reposts": 1,
+            "likes": 4,
+            "bookmarks": 0,
+            "quotes": 0,
+            "views": 2684
+          },
+          "media": [],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "AWS-AgentCore 支付功能",
+      "title_zh": "AWS 推出 AgentCore 支付功能，允许 AI 购物代理在聊天中直接收款。",
+      "category": "产品",
+      "importance": 4,
+      "ai_related": true,
+      "rumor": false,
+      "sources": [
+        {
+          "id": "2130725948240588937",
+          "handle": "awscloud",
+          "monitored": "awscloud",
+          "tier": "A",
+          "url": "https://x.com/awscloud/status/2130725948240588937",
+          "created_at": 1796839627,
+          "zh": "您的购物代理现在可以直接在聊天中完成支付。商家的购物代理通过 Amazon Bedrock AgentCore 中新增的 AgentCore 支付功能，可直接在聊天界面中处理付款。",
+          "summary": "AWS 推出 AgentCore 支付功能，允许 AI 购物代理在聊天中直接收款。",
+          "metrics": {
+            "replies": 1,
+            "reposts": 1,
+            "likes": 1,
+            "bookmarks": 0,
+            "quotes": 1,
+            "views": 1211
+          },
+          "media": [
+            {
+              "kind": "thumb",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/media/HZHb9VZWQAEZRFT.jpg",
+              "ext": "jpg"
+            },
+            {
+              "kind": "video",
+              "idx": 0,
+              "src_url": "https://video.twimg.com/amplify_video/2130725920365285376/vid/avc1/720x1280/NMGC2ZsM1k6nsohz.mp4?tag=16",
+              "ext": "mp4",
+              "bitrate": 2176000,
+              "duration": 16.6,
+              "width": 1080,
+              "height": 1920
+            }
+          ],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "Google-Salesforce-Gemini",
+      "title_zh": "Google Cloud 与 Salesforce 宣布扩大合作，将 Salesforce 等工具接入 Gemini 智能体生态。",
+      "category": "生态",
+      "importance": 4,
+      "ai_related": true,
+      "rumor": false,
+      "sources": [
+        {
+          "id": "2130717075375038869",
+          "handle": "googlecloud",
+          "monitored": "googlecloud",
+          "tier": "A",
+          "url": "https://x.com/googlecloud/status/2130717075375038869",
+          "created_at": 1796837512,
+          "zh": "宣布 #Geminiforce：Google Cloud 与 @Salesforce 之间的扩展合作，将 Salesforce、@SlackHQ 和 @Tableau 直接引入 @GoogleWorkspace 中的 Gemini 智能体。从客户背景到完成工作在一步中实现 → https://goo.gle/4gkKxra",
+          "summary": "Google Cloud 与 Salesforce 宣布扩大合作，将 Salesforce 等工具接入 Gemini 智能体生态。",
+          "metrics": {
+            "replies": 0,
+            "reposts": 1,
+            "likes": 0,
+            "bookmarks": 0,
+            "quotes": 0,
+            "views": 773
+          },
+          "media": [
+            {
+              "kind": "image",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/media/HZHT43zWUAAeAKl.jpg?name=large",
+              "ext": "jpg",
+              "width": 2500,
+              "height": 1406
+            }
+          ],
+          "quoted": null
+        },
+        {
+          "id": "2130721761578868852",
+          "handle": "salesforce",
+          "monitored": "salesforce",
+          "tier": "A",
+          "url": "https://x.com/salesforce/status/2130721761578868852",
+          "created_at": 1796838629,
+          "zh": "Salesforce 与 Google Cloud 合作推出 Geminiforce，将 Salesforce CRM、Slack 对话和 Tableau 洞察直接接入 Gemini Agent，在 Google Workspace 中利用 AI。",
+          "summary": "Salesforce与谷歌推Geminiforce集成Agent",
+          "metrics": {
+            "replies": 1,
+            "reposts": 0,
+            "likes": 2,
+            "bookmarks": 0,
+            "quotes": 0,
+            "views": 372
+          },
+          "media": [],
+          "quoted": {
+            "id": "2130717075375038869",
+            "url": "https://x.com/googlecloud/status/2130717075375038869",
+            "text": "Announcing #Geminiforce: an expanded partnership between Google Cloud and @Salesforce that brings Salesforce, @SlackHQ, and @Tableau directly into the Gemini agent across @GoogleWorkspace.\n\nMove from customer context to finished work in a single step → https://goo.gle/4gkKxra",
+            "author": "googlecloud",
+            "author_name": "Google Cloud",
+            "created_at": 1796837512,
+            "media": [
+              {
+                "kind": "image",
+                "idx": 0,
+                "src_url": "https://pbs.twimg.com/media/HZHT43zWUAAeAKl.jpg?name=large",
+                "ext": "jpg",
+                "width": 2500,
+                "height": 1406
+              }
+            ]
+          }
+        }
+      ],
+      "merged_from": 2
+    },
+    {
+      "event_key": "Databricks-router-cost",
+      "title_zh": "Databricks 介绍 Unity Gateway 智能路由器，通过混合模型部署将编码会话成本降低 50% 以上。",
+      "category": "产品",
+      "importance": 4,
+      "ai_related": true,
+      "rumor": false,
+      "sources": [
+        {
+          "id": "2130713228095168996",
+          "handle": "databricks",
+          "monitored": "databricks",
+          "tier": "A",
+          "url": "https://x.com/databricks/status/2130713228095168996",
+          "created_at": 1796836594,
+          "zh": "在 Databricks，只有 12% 的编码智能体会话需要最强大的模型。然而，82% 运行在前沿模型上。Unity Gateway 智能路由器将前沿和成本效益模型结合在一个编码会话中。它让前沿模型负责计划和关键决策，并将例行步骤（构建、测试、查询）交给更便宜的模型。在一项为期两周的随机交叉研究中，涉及近 800 名 Databricks 工程师，典型会话成本下降了更多...",
+          "summary": "Databricks 介绍 Unity Gateway 智能路由器，通过混合模型部署将编码会话成本降低 50% 以上。",
+          "metrics": {
+            "replies": 0,
+            "reposts": 0,
+            "likes": 2,
+            "bookmarks": 0,
+            "quotes": 0,
+            "views": 238
+          },
+          "media": [
+            {
+              "kind": "thumb",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/media/HZHQY3ZXsAEjLPF.jpg",
+              "ext": "jpg"
+            },
+            {
+              "kind": "video",
+              "idx": 0,
+              "src_url": "https://video.twimg.com/amplify_video/2130713189608304640/vid/avc1/720x1280/psG-ysWMg6fqqJ1m.mp4?tag=16",
+              "ext": "mp4",
+              "bitrate": 2176000,
+              "duration": 72.333,
+              "width": 1080,
+              "height": 1920
+            }
+          ],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "ASSURE-AI监管法案",
+      "title_zh": "支持ASSURE法案，认为降低前沿AI算力门槛并强化内部评估是SB 53的升级",
+      "category": "观点",
+      "importance": 4,
+      "ai_related": true,
+      "rumor": false,
+      "sources": [
+        {
+          "id": "2130744968792940626",
+          "handle": "janleike",
+          "monitored": "janleike",
+          "tier": "B",
+          "url": "https://x.com/janleike/status/2130744968792940626",
+          "created_at": 1796844162,
+          "zh": "我也喜欢 ASSURE 法案（AB 1, Bauer-Kahan），它似乎是对 SB 53（要求前沿模型开发者保持透明的法案）的一次重大升级。将前沿 AI 的算力门槛从 10^26 降至 10^25 flops 是合适的——例如 Anthropic 今年发布的所有模型的训练算力均低于 10^26 flops。强制配备拥有员工级访问权限的内置评估者很好。喜欢举报人保护制度。降低“灾难性风险”的门槛……",
+          "summary": "支持ASSURE法案，认为降低前沿AI算力门槛并强化内部评估是SB 53的升级",
+          "metrics": {
+            "replies": 1,
+            "reposts": 0,
+            "likes": 0,
+            "bookmarks": 0,
+            "quotes": 0,
+            "views": 287
+          },
+          "media": [],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "bfl-flux3.1-video",
+      "title_zh": "BFL发布FLUX 3.1 Video，获多模态生视频榜首",
+      "category": "发布",
+      "importance": 4,
+      "ai_related": true,
+      "rumor": false,
+      "sources": [
+        {
+          "id": "2130707248989307321",
+          "handle": "bfl_ai",
+          "monitored": "bfl_ai",
+          "tier": "A",
+          "url": "https://x.com/bfl_ai/status/2130707248989307321",
+          "created_at": 1796835169,
+          "zh": "BFL 发布 FLUX 3.1 Video，宣称其为全球排名第一且最快的高质量参考图生视频模型。该模型在 @Intelligence_ai 的多图生视频和多模态生视频榜单中，Quality 和 Fast 模型分别位列第 1 和第 2。BFL 提供权重许可供用户定制，未来两周享 5 折优惠，并在新工作室提供免费在线试用。",
+          "summary": "BFL发布FLUX 3.1 Video，获多模态生视频榜首",
+          "metrics": {
+            "replies": 1,
+            "reposts": 0,
+            "likes": 0,
+            "bookmarks": 0,
+            "quotes": 0,
+            "views": 193
+          },
+          "media": [
+            {
+              "kind": "thumb",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/amplify_video_thumb/2130703069809958912/img/nwW9AYGFpyoHSDoD.jpg",
+              "ext": "jpg"
+            },
+            {
+              "kind": "video",
+              "idx": 0,
+              "src_url": "https://video.twimg.com/amplify_video/2130703069809958912/vid/avc1/1280x720/6TaEmFOCPSds0RBS.mp4?tag=29",
+              "ext": "mp4",
+              "bitrate": 2176000,
+              "duration": 58.266,
+              "width": 1280,
+              "height": 720
+            }
+          ],
+          "quoted": null
+        },
+        {
+          "id": "2130707274519978452",
+          "handle": "bfl_ai",
+          "monitored": "bfl_ai",
+          "tier": "A",
+          "url": "https://x.com/bfl_ai/status/2130707274519978452",
+          "created_at": 1796835175,
+          "zh": "BFL 提供 FLUX 3.1 Video 的详细文档、API 接口及博客链接。",
+          "summary": "BFL提供FLUX 3.1 Video开发文档",
+          "metrics": {
+            "replies": 1,
+            "reposts": 0,
+            "likes": 0,
+            "bookmarks": 0,
+            "quotes": 0,
+            "views": null
+          },
+          "media": [],
+          "quoted": null
+        },
+        {
+          "id": "2130708497218073027",
+          "handle": "fal",
+          "monitored": "fal",
+          "tier": "A",
+          "url": "https://x.com/fal/status/2130708497218073027",
+          "created_at": 1796835467,
+          "zh": "@bfl_ai 在fal上尝试FLUX 3.1 Video\n文生视频\nhttps://fal.ai/models/blackforestlabs/flux-3.1/text-to-video https://fal.ai/models/blackforestlabs/flux-3.1/fast/text-to-video\n图生视频\nhttps://fal.ai/models/blackforestlabs/flux-3.1/image-to-video https://fal.ai/models/blackforestlabs/flux-3.1/fast/image-to-video\n参考生视频\nhttps://fal.ai/models/blackforestlabs/flux-3.1/reference-to-video https://fal.ai/models/blackforestlabs/flux-3.1/fast/reference-to-video",
+          "summary": "fal平台上线Black Forest Labs的FLUX 3.1视频生成模型，支持文生、图生和参考生视频。",
+          "metrics": {
+            "replies": 0,
+            "reposts": 0,
+            "likes": 0,
+            "bookmarks": 0,
+            "quotes": 0,
+            "views": 11
+          },
+          "media": [],
+          "quoted": null
+        }
+      ],
+      "merged_from": 2
+    },
+    {
+      "event_key": "Google-AI Ultra第三方智能体支持",
+      "title_zh": "Google AI Ultra支持7个第三方编码智能体，新增独立月度配额",
+      "category": "产品",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "sources": [
+        {
+          "id": "2130755964517138543",
+          "handle": "lyraxana",
+          "monitored": "lyraxana",
+          "tier": "C",
+          "url": "https://x.com/lyraxana/status/2130755964517138543",
+          "created_at": 1796846784,
+          "zh": "Google AI Ultra 现可官方支持 7 个第三方代码智能体，新增独立月度配额，不影响 Gemini 等其他额度，仅限个人 Ultra 账号。",
+          "summary": "Google AI Ultra支持7个第三方编码智能体，新增独立月度配额",
+          "metrics": {
+            "replies": 19,
+            "reposts": 14,
+            "likes": 184,
+            "bookmarks": 34,
+            "quotes": 6,
+            "views": 5120
+          },
+          "media": [
+            {
+              "kind": "image",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/media/HZH2U9-W8AAYRls.jpg?name=large",
+              "ext": "jpg",
+              "width": 1581,
+              "height": 1852
+            }
+          ],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "Industry-模型发布传闻及JPM动态",
+      "title_zh": "传闻今日或有模型发布，Grok 疑似新版部分上线；JPMorgan 建立 AI 市场实验室训练基础模型。",
+      "category": "爆料",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": true,
+      "sources": [
+        {
+          "id": "2130715203239281097",
+          "handle": "andrewcurran_",
+          "monitored": "andrewcurran_",
+          "tier": null,
+          "url": "https://x.com/AndrewCurran_/status/2130715203239281097",
+          "created_at": 1796837065,
+          "zh": "早上好，看起来我们可能今天会有一次模型发布，可能就在接下来的几个小时内。此外，Grok 的行为有所不同，我怀疑新版 Grok 可能已经部分上线，并将在本周宣布。12 月 9 日星期三的新闻线索：\n\nJPMorgan Chase 已推出 AI 市场实验室，以在跨所有资产类别的价格走势预测上训练其基础模型。JPM 是前沿 AI 的早期采用者，他们早期就参与了 O（原文截断）",
+          "summary": "传闻今日或有模型发布，Grok 疑似新版部分上线；JPMorgan 建立 AI 市场实验室训练基础模型。",
+          "metrics": {
+            "replies": 15,
+            "reposts": 11,
+            "likes": 109,
+            "bookmarks": 15,
+            "quotes": 1,
+            "views": 4634
+          },
+          "media": [
+            {
+              "kind": "image",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/media/HZHSL1XaoAAo4CW.jpg?name=large",
+              "ext": "jpg",
+              "width": 1080,
+              "height": 1355
+            }
+          ],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "MUSE-MuseEmber1.1性能",
+      "title_zh": "MUSE 称其 Muse Ember 1.1 是帕累托前沿上表现最优的小型模型。",
+      "category": "观点",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "sources": [
+        {
+          "id": "2130702929594343617",
+          "handle": "alexandr_wang",
+          "monitored": "alexandr_wang",
+          "tier": "B",
+          "url": "https://x.com/alexandr_wang/status/2130702929594343617",
+          "created_at": 1796834139,
+          "zh": "muse ember 1.1 是帕累托曲线上最好的小型模型！",
+          "summary": "MUSE 称其 Muse Ember 1.1 是帕累托前沿上表现最优的小型模型。",
+          "metrics": {
+            "replies": 13,
+            "reposts": 2,
+            "likes": 77,
+            "bookmarks": 1,
+            "quotes": 1,
+            "views": 5957
+          },
+          "media": [],
+          "quoted": {
+            "id": "2130485643050729474",
+            "url": "https://x.com/championswimmer/status/2130485643050729474",
+            "text": "best models by size categories on the pareto\n\ns: Muse 1.1 Ember\nm: GPT 6.2 Sol\nl: Gemini 4 Neon\nxl: Claude 5.2 Fable \n\nYou should be on a harness that lets you run models from all different labs (Pi / OpenCode or orchestrate with T3 Code)",
+            "author": "championswimmer",
+            "author_name": "Arnav Gupta",
+            "created_at": 1796782334,
+            "media": []
+          }
+        },
+        {
+          "id": "2130699277148274812",
+          "handle": "alexandr_wang",
+          "monitored": "alexandr_wang",
+          "tier": "B",
+          "url": "https://x.com/alexandr_wang/status/2130699277148274812",
+          "created_at": 1796833268,
+          "zh": "“我快速试用了 Muse Ember 1.1，这个模型令人印象深刻——几乎难以置信”",
+          "summary": "用户反馈 Muse Ember 1.1 速度快、价格极低，性能优于 DeepSeek V4.1 Flash。",
+          "metrics": {
+            "replies": 12,
+            "reposts": 3,
+            "likes": 55,
+            "bookmarks": 8,
+            "quotes": 0,
+            "views": 6884
+          },
+          "media": [],
+          "quoted": {
+            "id": "2130553656261124360",
+            "url": "https://x.com/Fei2411/status/2130553656261124360",
+            "text": "简单体验了一下 Muse Ember 1.1，这个模型真的很强，非常的夸张，不知道这么说有没有感觉，这是一个比 DeepSeek V4.1 Flash 还要便宜 2-4 倍的强力 Worker：\n\n- 太快了，任何问题都是瞬间得到回复，常驻 500+ tok/s，真的非常夸张\n- 太便宜了，不仅是价格便宜的夸张（$0.07 /$0.35 /$0.002 每 Mtokens，单数字定价就比 DeepSeek flash\n便宜了 1.5-4 倍），完成任务还非常的节省，完全不会空转耗时间，指哪打哪。\n- 这个模型好像有一定的前端能力？等我再品味一下\n-  代码能力也非常不错，体感明显强于 DeepSeek V4.1 Flash，我正在做更详细的测试\n\n目前看来这个模型非常的强，这个价格用来做 worker 子代理太合适了，跑几十上百个都不是没可能。而且这个速度真的，我只能说赏心悦目，˙你甚至能明显的看到它的进度。非常推荐去试用一下，用 Neon 来做编排，能很好的发挥这个模型的能力 https://x.com/Fei2411/status/2130349061870178458/photo/1",
+            "author": "Fei2411",
+            "author_name": "FeiZ",
+            "created_at": 1796798550,
+            "media": [
+              {
+                "kind": "image",
+                "idx": 0,
+                "src_url": "https://pbs.twimg.com/media/HZCFLT5aAAAQ_JH.jpg?name=large",
+                "ext": "jpg",
+                "width": 2320,
+                "height": 1428
+              }
+            ]
+          }
+        }
+      ],
+      "merged_from": 2
+    },
+    {
+      "event_key": "Rivian-端到端自动驾驶系统",
+      "title_zh": "Rivian发布端到端自动驾驶系统，模型参数与仿真规模大幅增长",
+      "category": "产品",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "sources": [
+        {
+          "id": "2130732677833568446",
+          "handle": "sawyermerritt",
+          "monitored": "sawyermerritt",
+          "tier": null,
+          "url": "https://x.com/SawyerMerritt/status/2130732677833568446",
+          "created_at": 1796841232,
+          "zh": "Rivian 正式公布端到端自动驾驶系统，无地理围栏，支持城市道路及复杂场景，模型参数量增 4 倍，仿真量增 17 倍，高价值场景上传量增 3 倍。",
+          "summary": "Rivian发布端到端自动驾驶系统，模型参数与仿真规模大幅增长",
+          "metrics": {
+            "replies": 6,
+            "reposts": 2,
+            "likes": 39,
+            "bookmarks": 10,
+            "quotes": 0,
+            "views": 5250
+          },
+          "media": [
+            {
+              "kind": "thumb",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/amplify_video_thumb/2130731739026706432/img/gA4-KhVZG2v1gYp1.jpg",
+              "ext": "jpg"
+            },
+            {
+              "kind": "video",
+              "idx": 0,
+              "src_url": "https://video.twimg.com/amplify_video/2130731739026706432/vid/avc1/1286x720/oxyYby8Zb1cQK0t-.mp4?tag=29",
+              "ext": "mp4",
+              "bitrate": 2176000,
+              "duration": 327.76,
+              "width": 2418,
+              "height": 1352
+            }
+          ],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "行业-AI编程学习建议",
+      "title_zh": "专家建议即使有 AI Agent，仍应学习编程基础与 Agent 开发方法。",
+      "category": "观点",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "sources": [
+        {
+          "id": "2130723116418818238",
+          "handle": "rasbt",
+          "monitored": "rasbt",
+          "tier": "B",
+          "url": "https://x.com/rasbt/status/2130723116418818238",
+          "created_at": 1796838952,
+          "zh": "即使 agent 可以/将编写代码，学习编程还有价值吗？\n\n我仍然相信，如果你既理解工具又理解主题，能从 agent 中获得更多。因此，我建议双管齐下：\n\n1. 理解代码和基础知识，以便提出正确的问题，培养品味，并引导 agent 走上正确的方向。\n\n2. 理解如何使用 agent 进行开发。这对自动化繁琐部分、加快进度以及不落人后有重要意义。",
+          "summary": "专家建议即使有 AI Agent，仍应学习编程基础与 Agent 开发方法。",
+          "metrics": {
+            "replies": 5,
+            "reposts": 1,
+            "likes": 21,
+            "bookmarks": 6,
+            "quotes": 0,
+            "views": 1725
+          },
+          "media": [],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "行业-开源监管责任",
+      "title_zh": "认为AI滥用责任应归于推理提供方，而非模型层，以保护开源生态",
+      "category": "观点",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "sources": [
+        {
+          "id": "2130724775253455011",
+          "handle": "natolambert",
+          "monitored": "natolambert",
+          "tier": "B",
+          "url": "https://x.com/natolambert/status/2130724775253455011",
+          "created_at": 1796839348,
+          "zh": "AI滥用的责任几乎必须归于提供推理的一方。在模型层实施责任几乎肯定会对开源权重造成过大的伤害。应让公司或个人对监控、安全措施、访问等负责，无论开源还是闭源。",
+          "summary": "认为AI滥用责任应归于推理提供方，而非模型层，以保护开源生态",
+          "metrics": {
+            "replies": 5,
+            "reposts": 1,
+            "likes": 18,
+            "bookmarks": 6,
+            "quotes": 0,
+            "views": 985
+          },
+          "media": [],
+          "quoted": {
+            "id": "2130649947783487806",
+            "url": "https://x.com/lukOlejnik/status/2130649947783487806",
+            "text": "US draft law that could restrict publication of open weights AI models. The bill does not ban open weights on paper, because making US labs strictly liable forever for everyone else's fine-tunes does the job just fine? ;) The draft US SAFE AI Act places frontier models (10^26 total FLOPs, plus fine-tunes and distillations) under a new Commerce regulator. Labs spending $100M/year on training, or $10M modifying another lab's frontier model, must host permanent on-site inspectors.\nhttps://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf",
+            "author": "lukOlejnik",
+            "author_name": "Lukasz Olejnik",
+            "created_at": 1796821507,
+            "media": [
+              {
+                "kind": "image",
+                "idx": 0,
+                "src_url": "https://pbs.twimg.com/media/HZGT16iXoAAQX1z.jpg?name=large",
+                "ext": "jpg",
+                "width": 1676,
+                "height": 1326
+              },
+              {
+                "kind": "image",
+                "idx": 1,
+                "src_url": "https://pbs.twimg.com/media/HZGURVjW8AAqVS8.jpg?name=large",
+                "ext": "jpg",
+                "width": 1662,
+                "height": 1388
+              },
+              {
+                "kind": "image",
+                "idx": 2,
+                "src_url": "https://pbs.twimg.com/media/HZGUgRqX0AICCLH.jpg?name=large",
+                "ext": "jpg",
+                "width": 1570,
+                "height": 498
+              },
+              {
+                "kind": "image",
+                "idx": 3,
+                "src_url": "https://pbs.twimg.com/media/HZGVRm_XoAAjcl0.png?name=large",
+                "ext": "png",
+                "width": 1602,
+                "height": 756
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "event_key": "OpenAI-能耗数据",
+      "title_zh": "OpenAI发布数据显示LLM查询能耗效率显著提升，中位数达到两年前水平",
+      "category": "数据",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "sources": [
+        {
+          "id": "2130775776727335120",
+          "handle": "emollick",
+          "monitored": "emollick",
+          "tier": "B",
+          "url": "https://x.com/emollick/status/2130775776727335120",
+          "created_at": 1796851507,
+          "zh": "OpenAI 新数据展示了实际查询的能源和用水量。令人惊讶的是，0.33 Wh 的中位查询量恰好处于两年前 LLM 的水平（相当于 2009 年做 Google 搜索的水平），尽管每次查询进行的推理更多了。一些效率提升。",
+          "summary": "OpenAI发布数据显示LLM查询能耗效率显著提升，中位数达到两年前水平",
+          "metrics": {
+            "replies": 3,
+            "reposts": 0,
+            "likes": 14,
+            "bookmarks": 4,
+            "quotes": 0,
+            "views": 2205
+          },
+          "media": [
+            {
+              "kind": "image",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/media/HZIImNKXIAAMsk0.jpg?name=large",
+              "ext": "jpg",
+              "width": 1605,
+              "height": 945
+            },
+            {
+              "kind": "image",
+              "idx": 1,
+              "src_url": "https://pbs.twimg.com/media/HZIIoqnXYAAO7Mo.jpg?name=large",
+              "ext": "jpg",
+              "width": 1761,
+              "height": 423
+            },
+            {
+              "kind": "image",
+              "idx": 2,
+              "src_url": "https://pbs.twimg.com/media/HZII0a6XAAAF6m5.jpg?name=large",
+              "ext": "jpg",
+              "width": 1145,
+              "height": 1214
+            }
+          ],
+          "quoted": null
+        },
+        {
+          "id": "2130777626004615260",
+          "handle": "emollick",
+          "monitored": "emollick",
+          "tier": "B",
+          "url": "https://x.com/emollick/status/2130777626004615260",
+          "created_at": 1796851948,
+          "zh": "前 10% 的用量高出一个数量级。直接用水量似乎也比几年前低，但水测量有很多复杂因素。实际效率提升的迹象。https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+          "summary": "OpenAI数据显示高端查询能耗高出一个数量级，但总体水效有提升迹象",
+          "metrics": {
+            "replies": 0,
+            "reposts": 0,
+            "likes": 4,
+            "bookmarks": 0,
+            "quotes": 0,
+            "views": 1747
+          },
+          "media": [],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "Fireworks-推理服务更新",
+      "title_zh": "Fireworks 专业模型推理功能正式可用，按token计费且无闲置费用，支持自有模型部署。",
+      "category": "产品",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "sources": [
+        {
+          "id": "2130765320147337252",
+          "handle": "fireworksai_hq",
+          "monitored": "fireworksai_hq",
+          "tier": null,
+          "url": "https://x.com/FireworksAI_HQ/status/2130765320147337252",
+          "created_at": 1796849014,
+          "zh": "获取专业模型进入生产环境，无需考虑 GPU。\n\n专业模型推理（SMI）现已在 Fireworks 全面可用。训练、评估和服务，按 token 定价，无闲置服务费用。\n\n通过 SMI，@paperinstr 正在围绕其自有模型建立业务，为开发者提供可负担的通用知识工作任务的前沿级性能。\n\n开始使用：https://bit.ly/4AEEDJQ",
+          "summary": "Fireworks 专业模型推理功能正式可用，按token计费且无闲置费用，支持自有模型部署。",
+          "metrics": {
+            "replies": 1,
+            "reposts": 2,
+            "likes": 3,
+            "bookmarks": 0,
+            "quotes": 1,
+            "views": 196
+          },
+          "media": [
+            {
+              "kind": "thumb",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/amplify_video_thumb/2130765101787750400/img/1_9p8NW5_AILOWod.jpg",
+              "ext": "jpg"
+            },
+            {
+              "kind": "video",
+              "idx": 0,
+              "src_url": "https://video.twimg.com/amplify_video/2130765101787750400/vid/avc1/1280x720/7hcUq_gRAmqo9fkM.mp4?tag=29",
+              "ext": "mp4",
+              "bitrate": 2176000,
+              "duration": 19,
+              "width": 1920,
+              "height": 1080
+            }
+          ],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "intel-gpu-d270",
+      "title_zh": "Intel发布支持大内存的AI GPU D270",
+      "category": "产品",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "sources": [
+        {
+          "id": "2130739256926548194",
+          "handle": "intel",
+          "monitored": "intel",
+          "tier": "A",
+          "url": "https://x.com/intel/status/2130739256926548194",
+          "created_at": 1796842800,
+          "zh": "Intel 推出 GPU D270，针对 AI 基础设施需求，支持最高 480 GB LPDDR5X 内存、1.5TB/s 内存带宽及 1.3 petaflops FP8 算力，功耗控制在 350 瓦以内。",
+          "summary": "Intel发布支持大内存的AI GPU D270",
+          "metrics": {
+            "replies": 1,
+            "reposts": 0,
+            "likes": 6,
+            "bookmarks": 0,
+            "quotes": 0,
+            "views": 1453
+          },
+          "media": [
+            {
+              "kind": "thumb",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/tweet_video_thumb/HZEWd6IWoAAjQTs.jpg",
+              "ext": "jpg"
+            },
+            {
+              "kind": "video",
+              "idx": 0,
+              "src_url": "https://video.twimg.com/tweet_video/HZEWd6IWoAAjQTs.mp4",
+              "ext": "mp4",
+              "bitrate": 0,
+              "duration": 0,
+              "width": 1080,
+              "height": 1080
+            }
+          ],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "AI-搜索偏见研究",
+      "title_zh": "指出大模型存在“搜索走私”故障模式，导致搜索结果产生偏见",
+      "category": "研究",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "sources": [
+        {
+          "id": "2130764603239870561",
+          "handle": "emollick",
+          "monitored": "emollick",
+          "tier": "B",
+          "url": "https://x.com/emollick/status/2130764603239870561",
+          "created_at": 1796848843,
+          "zh": "@danshapiro 发现当前模型进行研究的潜在且微妙的故障模式：\"搜索走私\"，即AI在搜索中包含其对答案的信念，返回支持其观点的偏见答案。",
+          "summary": "指出大模型存在“搜索走私”故障模式，导致搜索结果产生偏见",
+          "metrics": {
+            "replies": 2,
+            "reposts": 1,
+            "likes": 3,
+            "bookmarks": 3,
+            "quotes": 0,
+            "views": 1288
+          },
+          "media": [
+            {
+              "kind": "image",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/media/HZH-w6jWUAA21sl.jpg?name=large",
+              "ext": "jpg",
+              "width": 1626,
+              "height": 2058
+            },
+            {
+              "kind": "image",
+              "idx": 1,
+              "src_url": "https://pbs.twimg.com/media/HZH-_ZoXQAElVXP.jpg?name=large",
+              "ext": "jpg",
+              "width": 1512,
+              "height": 827
+            }
+          ],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "databricks-agent-memory",
+      "title_zh": "Databricks发布Agent Memory提升效率",
+      "category": "产品",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "sources": [
+        {
+          "id": "2130761794368962565",
+          "handle": "databricks",
+          "monitored": "databricks",
+          "tier": "A",
+          "url": "https://x.com/databricks/status/2130761794368962565",
+          "created_at": 1796848174,
+          "zh": "Databricks 推出 Agent Bricks 中的 Agent Memory 功能，解决 Agent 重复犯错问题。案例显示，使用该功能后，相关后续问题从 11 次工具调用/6 分钟减少至 2 次调用/41 秒，提升了 Agent 的智能化和速度。",
+          "summary": "Databricks发布Agent Memory提升效率",
+          "metrics": {
+            "replies": 1,
+            "reposts": 1,
+            "likes": 3,
+            "bookmarks": 1,
+            "quotes": 0,
+            "views": 236
+          },
+          "media": [
+            {
+              "kind": "thumb",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/amplify_video_thumb/2130760163065798657/img/H8gmvZdy_N350PRM.jpg",
+              "ext": "jpg"
+            },
+            {
+              "kind": "video",
+              "idx": 0,
+              "src_url": "https://video.twimg.com/amplify_video/2130760163065798657/vid/avc1/1280x720/3QxOZJUcjn5GtO7h.mp4?tag=29",
+              "ext": "mp4",
+              "bitrate": 2176000,
+              "duration": 58.558,
+              "width": 1920,
+              "height": 1080
+            }
+          ],
+          "quoted": null
+        },
+        {
+          "id": "2130761799142162761",
+          "handle": "databricks",
+          "monitored": "databricks",
+          "tier": "A",
+          "url": "https://x.com/databricks/status/2130761799142162761",
+          "created_at": 1796848175,
+          "zh": "Databricks 为其 Agent 产品增加“记忆历史”功能，在单个版本化审计日志中记录所有记忆写入，支持回溯历史、调试和追踪 Agent 记忆演变，并提供 API/CLI 访问。",
+          "summary": "Databricks发布Agent记忆历史功能",
+          "metrics": {
+            "replies": 0,
+            "reposts": 0,
+            "likes": 0,
+            "bookmarks": 0,
+            "quotes": 0,
+            "views": 20
+          },
+          "media": [
+            {
+              "kind": "thumb",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/amplify_video_thumb/2130760646455185408/img/OxJrOMtTAuXrVMxP.jpg",
+              "ext": "jpg"
+            },
+            {
+              "kind": "video",
+              "idx": 0,
+              "src_url": "https://video.twimg.com/amplify_video/2130760646455185408/vid/avc1/1280x720/m-Xeu_SqOZKISsKh.mp4?tag=29",
+              "ext": "mp4",
+              "bitrate": 2176000,
+              "duration": 64.366,
+              "width": 1920,
+              "height": 1080
+            }
+          ],
+          "quoted": null
+        },
+        {
+          "id": "2130761796638437503",
+          "handle": "databricks",
+          "monitored": "databricks",
+          "tier": "A",
+          "url": "https://x.com/databricks/status/2130761796638437503",
+          "created_at": 1796848174,
+          "zh": "Agent Memory 还支持实时记忆蒸馏。它是如何工作的：- 在聊天时捕获会话历史 - 将偏好和纠正蒸馏到记忆文件中 - 索引这些学习成果并在下一个会话开始时注入。通过这个教程为你的 agent 添加记忆：https://docs.databricks.com/aws/en/agents/agent-memory/existing-agent-tutorial",
+          "summary": "Databricks 介绍 Agent Memory 功能，支持实时记忆蒸馏与跨会话上下文注入。",
+          "metrics": {
+            "replies": 1,
+            "reposts": 0,
+            "likes": 0,
+            "bookmarks": 0,
+            "quotes": 0,
+            "views": 21
+          },
+          "media": [
+            {
+              "kind": "thumb",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/amplify_video_thumb/2130760331790004225/img/UAL6Sts6x0h1dJUv.jpg",
+              "ext": "jpg"
+            },
+            {
+              "kind": "video",
+              "idx": 0,
+              "src_url": "https://video.twimg.com/amplify_video/2130760331790004225/vid/avc1/720x900/idhWjIWfkqN2gqx4.mp4?tag=29",
+              "ext": "mp4",
+              "bitrate": 2176000,
+              "duration": 46.166,
+              "width": 1080,
+              "height": 1350
+            }
+          ],
+          "quoted": null
+        }
+      ],
+      "merged_from": 2
+    },
+    {
+      "event_key": "fal-mcp-launch",
+      "title_zh": "fal 推出单一 MCP 接口，允许开发者在 AI 助手中直接使用其多模态生成 API。",
+      "category": "产品",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "sources": [
+        {
+          "id": "2130728791873847727",
+          "handle": "fal",
+          "monitored": "fal",
+          "tier": "A",
+          "url": "https://x.com/fal/status/2130728791873847727",
+          "created_at": 1796840305,
+          "zh": "通过单一 MCP 访问 fal 的所有功能。将你最喜欢的 AI 助手或编码智能体引入完整的生成式媒体功能。生成、编辑和转换图像、视频、音频和 3D 资产，并在不离开工作区的情况下构建端到端的多模态工作流程。将 fal 连接到 ChatGPT、Claude、Grok Bot、Codex、Replit 等：https://fal.ai/mcp",
+          "summary": "fal 推出单一 MCP 接口，允许开发者在 AI 助手中直接使用其多模态生成 API。",
+          "metrics": {
+            "replies": 0,
+            "reposts": 1,
+            "likes": 2,
+            "bookmarks": 1,
+            "quotes": 0,
+            "views": 335
+          },
+          "media": [
+            {
+              "kind": "thumb",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/ext_tw_video_thumb/2130728710370123776/pu/img/3uYlCufzXsNEUwZx.jpg",
+              "ext": "jpg"
+            },
+            {
+              "kind": "video",
+              "idx": 0,
+              "src_url": "https://video.twimg.com/ext_tw_video/2130728710370123776/pu/vid/avc1/1062x720/6IaQSSTP8UY1F988.mp4?tag=12",
+              "ext": "mp4",
+              "bitrate": 2176000,
+              "duration": 29.833,
+              "width": 2126,
+              "height": 1440
+            }
+          ],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "Nanbeige-模型发布",
+      "title_zh": "用户称 Nanbeige4.3-3B 性能超越 Qwen 等更大模型，架构为 Looped Transformer。",
+      "category": "研究",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": true,
+      "sources": [
+        {
+          "id": "2130714952596099466",
+          "handle": "0x0sojalsec",
+          "monitored": "0x0sojalsec",
+          "tier": null,
+          "url": "https://x.com/0x0SojalSec/status/2130714952596099466",
+          "created_at": 1796837006,
+          "zh": "现在一个 4B 模型在多个基准测试中击败了 Qwen3.8 27B 模型，并完全胜过 MiniCPM5 15B-A2.5B。Nanbeige4.3-3B 在 Artificial Analysis Intelligence Index 中得分 15，是该级别开源权重模型中最高的。- ARC 架构：Looped Transformer。- 格式：Dense。- 专为 agentic 任务构建。- 知识可靠性强于多个更大的模型。- http://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+          "summary": "用户称 Nanbeige4.3-3B 性能超越 Qwen 等更大模型，架构为 Looped Transformer。",
+          "metrics": {
+            "replies": 1,
+            "reposts": 0,
+            "likes": 3,
+            "bookmarks": 0,
+            "quotes": 0,
+            "views": 289
+          },
+          "media": [
+            {
+              "kind": "image",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/media/HZHP3mmakAA7BPX.jpg?name=large",
+              "ext": "jpg",
+              "width": 2079,
+              "height": 1677
+            },
+            {
+              "kind": "image",
+              "idx": 1,
+              "src_url": "https://pbs.twimg.com/media/HZHP-acasAEFeEO.jpg?name=large",
+              "ext": "jpg",
+              "width": 2464,
+              "height": 976
+            }
+          ],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "CoreWeave-模型性能测试",
+      "title_zh": "CoreWeave 数据显示 GLM 5.2 在其推理服务上编码基准表现优于通用路由，归因于量化差异。",
+      "category": "研究",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "sources": [
+        {
+          "id": "2130758141985931519",
+          "handle": "coreweave",
+          "monitored": "coreweave",
+          "tier": null,
+          "url": "https://x.com/CoreWeave/status/2130758141985931519",
+          "created_at": 1796847303,
+          "zh": "一个开源模型在 CoreWeave Serverless Inference 上的得分比通用路由高 12.4 个百分点。\n\nGLM 5.2 在我们这里达到 74.2%，而通过通用路由为 61.8%，在相同的编码代理中测试。\n\n该代理是 @Cline，两者均在 Terminal-Bench（终端任务基准测试）上运行。\n\nCline 发现，量化和权重压缩程度等因素会影响提供商的评估结果。\n\n开源模型可以降低编码代理成本并加强对敏感数据的控制。\n\n团队",
+          "summary": "CoreWeave 数据显示 GLM 5.2 在其推理服务上编码基准表现优于通用路由，归因于量化差异。",
+          "metrics": {
+            "replies": 0,
+            "reposts": 0,
+            "likes": 3,
+            "bookmarks": 0,
+            "quotes": 0,
+            "views": 222
+          },
+          "media": [
+            {
+              "kind": "image",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/media/HZH5PHhXkAA3KPV.png?name=large",
+              "ext": "png",
+              "width": 2160,
+              "height": 2700
+            }
+          ],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "Perplexity-Teammates多人模式",
+      "title_zh": "Perplexity 推出 Teammates 多人协作功能",
+      "category": "产品",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "sources": [
+        {
+          "id": "2130710782535249963",
+          "handle": "perplexity_ai",
+          "monitored": "perplexity_ai",
+          "tier": "S",
+          "url": "https://x.com/perplexity_ai/status/2130710782535249963",
+          "created_at": 1796836011,
+          "zh": "推出 Teammates 多人模式。多个 Teammates 现在可以在同一聊天中协作。他们共享上下文、移交任务，并与受邀同事一起审查。",
+          "summary": "Perplexity 推出 Teammates 多人协作功能",
+          "metrics": {
+            "replies": 1,
+            "reposts": 0,
+            "likes": 1,
+            "bookmarks": 0,
+            "quotes": 1,
+            "views": 1127
+          },
+          "media": [
+            {
+              "kind": "thumb",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/amplify_video_thumb/2130710728705536001/img/ffsXpWuXKXXvgj_U.jpg",
+              "ext": "jpg"
+            },
+            {
+              "kind": "video",
+              "idx": 0,
+              "src_url": "https://video.twimg.com/amplify_video/2130710728705536001/vid/avc1/1280x720/u9wAPwLHeervlGEW.mp4?tag=16",
+              "ext": "mp4",
+              "bitrate": 2176000,
+              "duration": 52.416,
+              "width": 1920,
+              "height": 1080
+            }
+          ],
+          "quoted": null
+        },
+        {
+          "id": "2130710815858950333",
+          "handle": "perplexity_ai",
+          "monitored": "perplexity_ai",
+          "tier": "S",
+          "url": "https://x.com/perplexity_ai/status/2130710815858950333",
+          "created_at": 1796836019,
+          "zh": "将一个 Project 中添加多个 Teammates，每个都有自己独立的指令和工具。\n\n给他们一个目标，他们就会拆分工作、互相协作，并在需要决策时引入你。\n\nProject 中的每个人都从相同的文件和工件出发并进行编辑。",
+          "summary": "Perplexity 介绍 Teammates 可多人协作、拆分任务及共享文件",
+          "metrics": {
+            "replies": 1,
+            "reposts": 0,
+            "likes": 0,
+            "bookmarks": 0,
+            "quotes": 0,
+            "views": null
+          },
+          "media": [
+            {
+              "kind": "thumb",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/amplify_video_thumb/2130710796242214913/img/gAk5F_3HksPf-0EM.jpg",
+              "ext": "jpg"
+            },
+            {
+              "kind": "video",
+              "idx": 0,
+              "src_url": "https://video.twimg.com/amplify_video/2130710796242214913/vid/avc1/1280x720/xro9P_MmYQCD8uK6.mp4?tag=16",
+              "ext": "mp4",
+              "bitrate": 2176000,
+              "duration": 31.866,
+              "width": 1920,
+              "height": 1080
+            }
+          ],
+          "quoted": null
+        },
+        {
+          "id": "2130710827758231975",
+          "handle": "perplexity_ai",
+          "monitored": "perplexity_ai",
+          "tier": "S",
+          "url": "https://x.com/perplexity_ai/status/2130710827758231975",
+          "created_at": 1796836022,
+          "zh": "今日在网页端向 Perplexity Max 订阅用户和启用了 Teammates 的企业团队开放。\n\n企业管理员可在管理设置中开启 Teammates。\n\nhttps://www.perplexity.ai/hub/blog/multiplayer-teammates",
+          "summary": "Perplexity 向 Max 订阅者及企业团队开放 Teammates 功能",
+          "metrics": {
+            "replies": 0,
+            "reposts": 0,
+            "likes": 0,
+            "bookmarks": 0,
+            "quotes": 0,
+            "views": null
+          },
+          "media": [],
+          "quoted": null
+        }
+      ],
+      "merged_from": 2
+    },
+    {
+      "event_key": "llama_index-doc-eval",
+      "title_zh": "llama_index 推出新功能，允许用户快速评估其文档在 AI 解析模型上的表现。",
+      "category": "产品",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "sources": [
+        {
+          "id": "2130711845593858452",
+          "handle": "llama_index",
+          "monitored": "llama_index",
+          "tier": "A",
+          "url": "https://x.com/llama_index/status/2130711845593858452",
+          "created_at": 1796836265,
+          "zh": "评估文档解析层级的耗时从数周缩短至几次点击。每个文档 AI 供应商现在都有菜单。快速模式、便宜模式、智能体模式，外加几种模型尺寸。我们也有。没有人能在不看你的文档的情况下告诉你哪个合适。基准测试显示的是模型在别人的 PDF 上的表现，而不是更便宜的层级是否适合你的券商对账单。现在只需几次点击：📤上传你的文档 🤖 评估草稿",
+          "summary": "llama_index 推出新功能，允许用户快速评估其文档在 AI 解析模型上的表现。",
+          "metrics": {
+            "replies": 0,
+            "reposts": 0,
+            "likes": 1,
+            "bookmarks": 1,
+            "quotes": 0,
+            "views": 256
+          },
+          "media": [
+            {
+              "kind": "thumb",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/ext_tw_video_thumb/2130711821195620352/pu/img/dz9LQ2tEm3CQU-wY.jpg",
+              "ext": "jpg"
+            },
+            {
+              "kind": "video",
+              "idx": 0,
+              "src_url": "https://video.twimg.com/ext_tw_video/2130711821195620352/pu/vid/avc1/1280x720/v97AhyVTAlz9bs0M.mp4?tag=12",
+              "ext": "mp4",
+              "bitrate": 2176000,
+              "duration": 62.266,
+              "width": 1920,
+              "height": 1080
+            }
+          ],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "Cohere-Transcribe2访问",
+      "title_zh": "Cohere 向合作伙伴提供 Transcribe 2 早期访问",
+      "category": "生态",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "sources": [
+        {
+          "id": "2130702072005984660",
+          "handle": "cohere",
+          "monitored": "cohere",
+          "tier": "S",
+          "url": "https://x.com/cohere/status/2130702072005984660",
+          "created_at": 1796833935,
+          "zh": "我们向 20 多个合作伙伴提供了 Transcribe 2 的早期访问权限，让最佳开源转录模型首日即可在热门应用中使用。查看它是否在你的平台上。",
+          "summary": "Cohere 向合作伙伴提供 Transcribe 2 早期访问",
+          "metrics": {
+            "replies": 1,
+            "reposts": 0,
+            "likes": 1,
+            "bookmarks": 0,
+            "quotes": 0,
+            "views": 188
+          },
+          "media": [],
+          "quoted": null
+        },
+        {
+          "id": "2130702094684328142",
+          "handle": "cohere",
+          "monitored": "cohere",
+          "tier": "S",
+          "url": "https://x.com/cohere/status/2130702094684328142",
+          "created_at": 1796833940,
+          "zh": "为企业提供共鸣支持。我们为开发人员和关键行业构建了 Transcribe 2.0，在这些行业中，会议录音不能离开他们的设备\n\nhttps://x.com/sourcetms/status/2129950341265252370",
+          "summary": "Cohere 强调 Transcribe 2.0 支持本地运行，满足关键行业数据隐私需求",
+          "metrics": {
+            "replies": 1,
+            "reposts": 0,
+            "likes": 0,
+            "bookmarks": 0,
+            "quotes": 0,
+            "views": null
+          },
+          "media": [],
+          "quoted": {
+            "id": "2129950341265252370",
+            "url": "https://x.com/sourcetms/status/2129950341265252370",
+            "text": "Owned intelligence and on-device AI are becoming non-negotiables for data-sensitive enterprises and critical industries.\n\n@onResonant was built for those who can’t risk dictation, meeting, or accessibility data leaking into model training or usage logs. That’s why its open-source, free, and zero-telemetry - powered by local, on-device models.\n\n@cohere’s latest release makes that vision even more of a reality. Resonant users are going to be very happy to have this in their hands. \n\nOutstanding job.",
+            "author": "sourcetms",
+            "author_name": "Thomas - @sourcetms",
+            "created_at": 1796654708,
+            "media": []
+          }
+        }
+      ],
+      "merged_from": 2
+    },
+    {
+      "event_key": "Qwen4-本地运行优化",
+      "title_zh": "Qwen4-35B-A3B 在 RTX 3060 上实现 125-150 tok/s，3 小时完成 17/20 编码任务。",
+      "category": "研究",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "sources": [
+        {
+          "id": "2130765530730844556",
+          "handle": "0x0sojalsec",
+          "monitored": "0x0sojalsec",
+          "tier": null,
+          "url": "https://x.com/0x0SojalSec/status/2130765530730844556",
+          "created_at": 1796849064,
+          "zh": "太棒了，Qwen4-35B-A3B 在单张 12GB RTX 3060 上本地运行达到 125-150 tok/s。- 1500 tok/s prefill。- 262K 上下文。- Strata + 3.25-bit GSQ-RCO。 - 动态 KV 缓存使显卡装满专家。- 首次尝试在 3h13m 内完成 17/20 个 agentic 编码任务（llama.cpp 花了近 6h 完成 16/20）。https://x.com/DogukanUrker/status/2130286285990625316/video/1",
+          "summary": "Qwen4-35B-A3B 在 RTX 3060 上实现 125-150 tok/s，3 小时完成 17/20 编码任务。",
+          "metrics": {
+            "replies": 0,
+            "reposts": 0,
+            "likes": 1,
+            "bookmarks": 0,
+            "quotes": 0,
+            "views": 171
+          },
+          "media": [
+            {
+              "kind": "thumb",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/amplify_video_thumb/2130273211086438400/img/YQDFatCBXHQl7D-D.jpg",
+              "ext": "jpg"
+            },
+            {
+              "kind": "video",
+              "idx": 0,
+              "src_url": "https://video.twimg.com/amplify_video/2130273211086438400/vid/avc1/1280x720/V5-uVkdMz3PD3i3q.mp4?tag=29",
+              "ext": "mp4",
+              "bitrate": 2176000,
+              "duration": 10.2,
+              "width": 3840,
+              "height": 2160
+            }
+          ],
+          "quoted": null
+        },
+        {
+          "id": "2130772108666093667",
+          "handle": "nft_chen",
+          "monitored": "nft_chen",
+          "tier": null,
+          "url": "https://x.com/NFT_Chen/status/2130772108666093667",
+          "created_at": 1796850633,
+          "zh": "🤯彻底干碎了！仅需 3.5GB 内存本地运行 35B 的 Qwen4-35B-A3B！准确率从 87% 仅降到 85.17%，真正实现手机级内存跑 35B 大模型！本地 AI 彻底被颠覆！\n\n35B 的 Qwen4-35B-A3B 原本要约 69GB 内存，现在用 LookAtMyQuant 压缩后只需 3.5GB 峰值 RAM 就能跑，冷专家+n-gram 从 SSD 流式加载。\n\n性能亮点\n🔹内存暴降约 20 倍：69GB → 3.5GB 峰值 RAM（热专家+路由器常驻，冷专家按需从存储流式读取，n-gram 表 0 额外 RAM）\n\n🔹混合精度+敏感度分配：Hessian 加权 + 关键权重（路由器、门控等）保持高精度，冷热分离\n\n🔹支持 Apple Silicon（MLX）+ NVIDIA CUDA，解码速度可观（H100 单流约 157-163 tok/s）\n\n🔹还有多种规格可选（5.3GB、11.4GB、14.7GB 等），适配不同设备\n\n快速上手步骤\n1️⃣安装运行时：\npip install git+https://github.com/ShinMegamiBoson/lookatmyquant.git\n\n2️⃣直接运行 3.5GB 版本",
+          "summary": "LookAtMyQuant 量化技术使 Qwen4-35B-A3B 仅需 3.5GB 内存本地运行，准确率微降。",
+          "metrics": {
+            "replies": 0,
+            "reposts": 0,
+            "likes": 1,
+            "bookmarks": 0,
+            "quotes": 0,
+            "views": null
+          },
+          "media": [
+            {
+              "kind": "image",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/media/HZIFuYJaoAANLdb.jpg?name=orig",
+              "ext": "jpg",
+              "width": 769,
+              "height": 1200
+            },
+            {
+              "kind": "image",
+              "idx": 1,
+              "src_url": "https://pbs.twimg.com/media/HZIFuYHbQAAgj_N.jpg?name=orig",
+              "ext": "jpg",
+              "width": 729,
+              "height": 1200
+            },
+            {
+              "kind": "image",
+              "idx": 2,
+              "src_url": "https://pbs.twimg.com/media/HZIFuYJbIAALj1q.jpg?name=orig",
+              "ext": "jpg",
+              "width": 881,
+              "height": 1200
+            },
+            {
+              "kind": "image",
+              "idx": 3,
+              "src_url": "https://pbs.twimg.com/media/HZIFuYLbYAAXBJm.jpg?name=orig",
+              "ext": "jpg",
+              "width": 1094,
+              "height": 1200
+            }
+          ],
+          "quoted": {
+            "id": "2130560205289402792",
+            "url": "https://x.com/NFT_Chen/status/2130560205289402792",
+            "text": "🤯卧槽？！韩国34B小模型打平Qwen 4.0-35B-A3B ？！全面碾压lnkling 2 Mini和Qwen 3.8！\n\nUpstage Solar Mini 4.5（34B总/仅3B激活）刚发技术报告，AA Intelligence Index 24.45，几乎打平Qwen4-35B-A3B的24.7，甚至在多项目上反超！\n\n而Qwen4 Max 虽然更高（约43），但这可是单卡可跑的效率怪兽。\n\n亮点对比： 🔹OfficeQA Pro：69.9 vs Qwen4-35B 40.6（+72%）\n 🔹HLE-Diamond：16.4 vs 11.1（+48%）\n 🔹AutomationBench：63.7 vs 57.9（Agent更强）\n 🔹Terminal-Bench 2.1：82.4 vs 80.2\n 🔹科学/安全/韩国基准全面领先，CritPt Hard直接翻倍\n\n混合注意力（75% Delta + 25% Sparse）让它速度约快1.5倍，单A100 FP8可跑，512K上下文。\n\nQwen 4.0系列开源小模型被追平，韩国效率路线杀疯了！\n\n权重还没开源……@upstageai 放出来让本地玩家试试？\n\n技术博客：https://www.upstage.ai/blog/en/solar-mini-4-5-tech-blog\n\n#SolarMini45 #Qwen4 #Qwen40 #LocalAI #AIBenchmark",
+            "author": "NFT_Chen",
+            "author_name": "SuSu_酥酥👅",
+            "created_at": 1796800111,
+            "media": [
+              {
+                "kind": "image",
+                "idx": 0,
+                "src_url": "https://pbs.twimg.com/media/HZFFNPKasAAd6cn.jpg?name=large",
+                "ext": "jpg",
+                "width": 1542,
+                "height": 2048
+              },
+              {
+                "kind": "image",
+                "idx": 1,
+                "src_url": "https://pbs.twimg.com/media/HZFFNPHbcAAo42b.jpg?name=large",
+                "ext": "jpg",
+                "width": 908,
+                "height": 1416
+              }
+            ]
+          }
+        }
+      ],
+      "merged_from": 2
+    },
+    {
+      "event_key": "OpenClaw-Gemini 4 Neon 试点",
+      "title_zh": "OpenClaw 试点计划解锁 Gemini 4 Neon，提供独立月度池化额度。",
+      "category": "产品",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "sources": [
+        {
+          "id": "2130793314727399711",
+          "handle": "openclaw",
+          "monitored": "openclaw",
+          "tier": "A",
+          "url": "https://x.com/openclaw/status/2130793314727399711",
+          "created_at": 1796855689,
+          "zh": "此 30 天初期试点计划解锁 Gemini 4 Neon（以及其他内容），在独立的月度池化额度下运行，不会占用您的 Gemini 应用、AI Studio 或 Antigravity 限额。",
+          "summary": "OpenClaw 试点计划解锁 Gemini 4 Neon，提供独立月度池化额度。",
+          "metrics": {
+            "replies": 1,
+            "reposts": 0,
+            "likes": 1,
+            "bookmarks": 0,
+            "quotes": 0,
+            "views": 165
+          },
+          "media": [],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "信通院-AI大模型基准榜单",
+      "title_zh": "信通院榜单Claude 5.2第一，MiniMax M4为首个进前十国产模型",
+      "category": "爆料",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "sources": [
+        {
+          "id": "2130732996554842375",
+          "handle": "nft_chen",
+          "monitored": "nft_chen",
+          "tier": null,
+          "url": "https://x.com/NFT_Chen/status/2130732996554842375",
+          "created_at": 1796841308,
+          "zh": "信通院发布 AI 大模型基准榜单：Claude Fable 5.2 第一，MiniMax M4 成唯一进前十国产模型并反超 Fable 5.0；DeepSeek V4.1 Flash 未进前 15。",
+          "summary": "信通院榜单Claude 5.2第一，MiniMax M4为首个进前十国产模型",
+          "metrics": {
+            "replies": 1,
+            "reposts": 0,
+            "likes": 1,
+            "bookmarks": 0,
+            "quotes": 0,
+            "views": 87
+          },
+          "media": [
+            {
+              "kind": "image",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/media/HZHiXUaakAAtQXF.jpg?name=orig",
+              "ext": "jpg",
+              "width": 1470,
+              "height": 2048
+            },
+            {
+              "kind": "image",
+              "idx": 1,
+              "src_url": "https://pbs.twimg.com/media/HZHiXUcaoAEsBQY.jpg?name=orig",
+              "ext": "jpg",
+              "width": 1320,
+              "height": 1915
+            }
+          ],
+          "quoted": {
+            "id": "2129545441150918984",
+            "url": "https://x.com/NFT_Chen/status/2129545441150918984",
+            "text": "太谦虚了！闫俊杰极其低调的说：我们内部只能打 MiniMax M4 打50分。\n\n他随即预告：更强大的MiniMax模型很快就会跟大家见面\n\n此外他把公司定位说透了：我们不是普通AI公司，是更AI原生的公司，追求前沿智能，彻底改变分工模式和组织形式。\n\n同时他说：过去一年，我们几乎把80%的AI智能算力基建自己建了一遍。\n\n最后他说道：从M3到M4，对我们是一大步，对行业只是一小步。\n\n接下来，他希望MiniMax的每一步，都成为整个AI行业的一大步。\n\n野心和清醒，从来都是一起的，中国大模型未来可期！\n\n#MiniMax #闫俊杰 #M4 #AI原生 #大模型 #前沿智能 #开源模型 #中国模型",
+            "author": "NFT_Chen",
+            "author_name": "SuSu_酥酥👅",
+            "created_at": 1796558172,
+            "media": [
+              {
+                "kind": "thumb",
+                "idx": 0,
+                "src_url": "https://pbs.twimg.com/amplify_video_thumb/2129543652494155776/img/7E2zMrxJFjGgPwnk.jpg",
+                "ext": "jpg"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "event_key": "阶跃星辰-OSCP智能体RL方法",
+      "title_zh": "阶跃星辰提出OSCP方法，Qwen2.5-7B在ALFWorld成绩升至84.6%",
+      "category": "爆料",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "sources": [
+        {
+          "id": "2130755849706741857",
+          "handle": "nft_chen",
+          "monitored": "nft_chen",
+          "tier": null,
+          "url": "https://x.com/NFT_Chen/status/2130755849706741857",
+          "created_at": 1796846756,
+          "zh": "阶跃星辰联合复旦、港大提出智能体 RL 新方法 OSCP，将 Qwen2.5-7B 在 ALFWorld 任务成绩从 75.1% 提升至 84.6%，无需额外采样或世界模型。",
+          "summary": "阶跃星辰提出OSCP方法，Qwen2.5-7B在ALFWorld成绩升至84.6%",
+          "metrics": {
+            "replies": 0,
+            "reposts": 0,
+            "likes": 1,
+            "bookmarks": 0,
+            "quotes": 0,
+            "views": 55
+          },
+          "media": [
+            {
+              "kind": "image",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/media/HZH2Q21aIAAmTR0.jpg?name=orig",
+              "ext": "jpg",
+              "width": 1195,
+              "height": 1483
+            },
+            {
+              "kind": "image",
+              "idx": 1,
+              "src_url": "https://pbs.twimg.com/media/HZH2Q2yaEAA5M1U.jpg?name=orig",
+              "ext": "jpg",
+              "width": 1179,
+              "height": 1526
+            },
+            {
+              "kind": "image",
+              "idx": 2,
+              "src_url": "https://pbs.twimg.com/media/HZH2Q21bsAAeZmS.jpg?name=orig",
+              "ext": "jpg",
+              "width": 1178,
+              "height": 1534
+            },
+            {
+              "kind": "image",
+              "idx": 3,
+              "src_url": "https://pbs.twimg.com/media/HZH2Q2vacAASLGm.jpg?name=orig",
+              "ext": "jpg",
+              "width": 1174,
+              "height": 1554
+            }
+          ],
+          "quoted": {
+            "id": "2130595103068844403",
+            "url": "https://x.com/NFT_Chen/status/2130595103068844403",
+            "text": "💥千金难买！阶跃星辰首席科学家张祥雨清华姚班对谈全是模型做到百B规模后才踩出来的坑，很多AI文献里的“常识”在这里直接被打脸！\n\n以下是他反复强调、用真金白银换来的经验：\n1️⃣Coding是物理世界的一种强表征，但不是终局\n 用代码（尤其是SVG这类带明确语义的视觉重建数据）训练，能反向提升模型的图像理解能力。改一个椅子的角度，其他物体不动，比纯Diffusion可控得多。但他也留了口子：人脑不是靠代码理解世界的，Coding只是中间层，还要找更第一性的表征。\n\n2️⃣Step 5选了92层窄而深架构，本意是提升Token Efficiency\n 想让模型在隐空间完成更多计算，减少对显性思维链的依赖。结果相邻层Attention相似度极高，MoE层也有大量冗余，“某种程度上把深度转化成了宽度”。Token效率确实好了，但后训练数据的贡献同样巨大，架构红利被高估了。\n\n3️⃣Loop Transformer在小模型上几乎没优势 1T以下跑两轮，不如直接把参数翻倍。\n\n真正的潜力可能在大模型：通过渐进式监督把“有效深度”做上去，解决当前大模型有效深度不够的问题。附带收获是它可能成为对抗data repeat过拟合的正则手段。\n\n4️⃣做数据≈做SOTA优化器，算法研究员90%时间都在洗数据\n 花在算法花活上的时间其实很少。RSI最关键的不是架构，而是让模型自己产生On-policy数据，就像刷数学题，背标准答案一百遍没用，必须自己算错、看提示、再验通，这种真实轨迹才有效。有了高质量轨迹，最朴素的Next Token Prediction就够打。\n\n5️⃣给学生的硬建议 科研品味第一，要找大问题，别在局部细节上雕花。\n\n很多论文里的结论，跑到几十B、几百B规模根本不成立。\n\n这些不是理论推演，是他们把模型做到大规模后真实踩过的坑。\n\n现在回头看，数据质量和On-policy轨迹的重要性，可能比大家想象的还要高一个量级。\n\n你怎么看？Coding会是通向世界模型的关键表征，还是只是过渡方案？\n\n#张祥雨 #阶跃星辰 #姚班 #AI #RSI #TokenEfficiency #LoopTransformer #OnPolicyData  #AI干货 #清华姚班 #数据为王 #StepFun",
+            "author": "NFT_Chen",
+            "author_name": "SuSu_酥酥👅",
+            "created_at": 1796808431,
+            "media": [
+              {
+                "kind": "image",
+                "idx": 0,
+                "src_url": "https://pbs.twimg.com/media/HZFk8w8acAAQU4_.jpg?name=large",
+                "ext": "jpg",
+                "width": 1308,
+                "height": 2048
+              },
+              {
+                "kind": "image",
+                "idx": 1,
+                "src_url": "https://pbs.twimg.com/media/HZFk8xGbkAE7VuP.jpg?name=large",
+                "ext": "jpg",
+                "width": 1620,
+                "height": 2048
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "event_key": "Decagon-AI-智能体基准测试",
+      "title_zh": "Decagon AI 开源 adherence-bench 基准测试，用于评估 AI 智能体遵循业务流程的能力。",
+      "category": "产品",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "sources": [
+        {
+          "id": "2130709078725087408",
+          "handle": "decagonai",
+          "monitored": "decagonai",
+          "tier": null,
+          "url": "https://x.com/DecagonAI/status/2130709078725087408",
+          "created_at": 1796835605,
+          "zh": "我们刚刚开源了 adherence-bench，用于测试 AI 智能体是否在整个对话过程中遵循业务流程，即使请求已完成也能捕捉到遗漏的步骤。任务和评估代码已发布在 GitHub 上，任何实验室都可以测试其模型。https://adherencebench.com",
+          "summary": "Decagon AI 开源 adherence-bench 基准测试，用于评估 AI 智能体遵循业务流程的能力。",
+          "metrics": {
+            "replies": 0,
+            "reposts": 0,
+            "likes": 1,
+            "bookmarks": 0,
+            "quotes": 0,
+            "views": 32
+          },
+          "media": [
+            {
+              "kind": "image",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/media/HZHMnGSaYAAHg8L.jpg?name=large",
+              "ext": "jpg",
+              "width": 2142,
+              "height": 1138
+            }
+          ],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "NVIDIA-BoltzBio播客",
+      "title_zh": "NVIDIA 播客邀请 Boltz Bio 嘉宾讨论 AI 分子设计",
+      "category": "生态",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "sources": [
+        {
+          "id": "2130711882398843279",
+          "handle": "nvidia",
+          "monitored": "nvidia",
+          "tier": "S",
+          "url": "https://x.com/nvidia/status/2130711882398843279",
+          "created_at": 1796836274,
+          "zh": "AI驱动分子设计。开放科学。发现的新可能性。听 @Boltz_bio 的 Gabriele Corso 在 NVIDIA AI 播客上分享。",
+          "summary": "NVIDIA 播客邀请 Boltz Bio 嘉宾讨论 AI 分子设计",
+          "metrics": {
+            "replies": 0,
+            "reposts": 0,
+            "likes": 1,
+            "bookmarks": 0,
+            "quotes": 0,
+            "views": null
+          },
+          "media": [
+            {
+              "kind": "thumb",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/amplify_video_thumb/2130698978228314112/img/XxbqwterbKlslUvF.jpg",
+              "ext": "jpg"
+            },
+            {
+              "kind": "video",
+              "idx": 0,
+              "src_url": "https://video.twimg.com/amplify_video/2130698978228314112/vid/avc1/1280x720/LEes6DN9BioitBAX.mp4?tag=29",
+              "ext": "mp4",
+              "bitrate": 2176000,
+              "duration": 1486.933,
+              "width": 1920,
+              "height": 1080
+            }
+          ],
+          "quoted": null
+        },
+        {
+          "id": "2130694208499446163",
+          "handle": "nebiusai",
+          "monitored": "nebiusai",
+          "tier": "A",
+          "url": "https://x.com/nebiusai/status/2130694208499446163",
+          "created_at": 1796832060,
+          "zh": "服务视频生成的世界模型意味着在服务 LLM 之外平衡延迟和吞吐量。在本次 NVIDIA Cosmos Labs 会议上，来自我们物理 AI 团队的 Stewart Tong 和 Timothy Le 审视了 NVIDIA Cosmos 3 Super 在 vLLM-Omni (@vllm_project) 上的基准测试，在 NVIDIA HGX B200 和 HGX H200 上。在一个 NVIDIA HGX B200 节点上，8 个单 GPU 副本比一个 8-GPU 副本每小时节点多产生 42.5% 的有效视频，平均请求延迟为 5.5 倍。0:00 与会者介绍 1:17 硬件对比...",
+          "summary": "Nebius 在 NVIDIA 会议上展示 Cosmos 模型在 vLLM 上的不同 GPU 配置下的性能基准测试结果。",
+          "metrics": {
+            "replies": 0,
+            "reposts": 0,
+            "likes": 1,
+            "bookmarks": 0,
+            "quotes": 0,
+            "views": null
+          },
+          "media": [
+            {
+              "kind": "thumb",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/amplify_video_thumb/2130377782404222976/img/bPTxDYv1hGFByCcY.jpg",
+              "ext": "jpg"
+            },
+            {
+              "kind": "video",
+              "idx": 0,
+              "src_url": "https://video.twimg.com/amplify_video/2130377782404222976/vid/avc1/1280x720/YCpfTYSVoYQ_kWPh.mp4?tag=29",
+              "ext": "mp4",
+              "bitrate": 2176000,
+              "duration": 3408.5,
+              "width": 1920,
+              "height": 1080
+            }
+          ],
+          "quoted": null
+        },
+        {
+          "id": "2130727627908604316",
+          "handle": "reflection_ai",
+          "monitored": "reflection_ai",
+          "tier": "B",
+          "url": "https://x.com/reflection_ai/status/2130727627908604316",
+          "created_at": 1796840028,
+          "zh": "来自 NVIDIA 的很酷：使用 Beam 作为教师模型对 Nemotron 3.5 Super VL 进行科学领域后训练，通过 SFT 提高了 7% 的准确率。",
+          "summary": "NVIDIA利用Beam模型后训练Nemotron 3.5 Super VL，科学场景准确率提升7%",
+          "metrics": {
+            "replies": 1,
+            "reposts": 0,
+            "likes": 0,
+            "bookmarks": 0,
+            "quotes": 0,
+            "views": 186
+          },
+          "media": [],
+          "quoted": {
+            "id": "2122479809632915863",
+            "url": "https://x.com/NVIDIAAI/status/2122479809632915863",
+            "text": "New walkthrough shows how to post-train Nemotron 3.5 Super VL for science using NeMo Gym and NeMo RL ⬇️\nhttps://nvda.ws/493WJIN",
+            "author": "NVIDIAAI",
+            "author_name": "NVIDIA AI",
+            "created_at": 1794873595,
+            "media": []
+          }
+        },
+        {
+          "id": "2130727709152256005",
+          "handle": "reflection_ai",
+          "monitored": "reflection_ai",
+          "tier": "B",
+          "url": "https://x.com/reflection_ai/status/2130727709152256005",
+          "created_at": 1796840047,
+          "zh": "该流水线在药物代谢训练集 (MetXBioDB) 上运行 Beam。每个答案都与真值进行评分，并仅保留最佳的推理轨迹。这些轨迹在强化学习前被用于微调 Nemotron 作为热身启动，使准确率提高了额外的 22%。技术指南展示了运行以设置 RL 环境的命令：https://developer.nvidia.com/blog/post-training-nvidia-nemotron-to-increase-accuracy-in-your-scientific-domain/",
+          "summary": "NVIDIA 展示通过 Beam 搜索与 RL 结合，将 Nemotron 在特定科学领域的准确率提高22%",
+          "metrics": {
+            "replies": 0,
+            "reposts": 0,
+            "likes": 0,
+            "bookmarks": 0,
+            "quotes": 0,
+            "views": 51
+          },
+          "media": [],
+          "quoted": null
+        }
+      ],
+      "merged_from": 3
+    }
+  ],
+  "bili_items": [
+    {
+      "event_key": "bili-0-DeepSeek：爆料称",
+      "title_zh": "DeepSeek：爆料称DeepSeek灰测：截止2026年2月",
+      "category": "快讯",
+      "importance": 5,
+      "ai_related": true,
+      "rumor": false,
+      "merged_from": 1,
+      "from_bilibili": true,
+      "company": "",
+      "sources": [
+        {
+          "id": "bili-0",
+          "handle": "X搜索",
+          "monitored": "",
+          "tier": "BILI",
+          "url": "https://x.com/search?q=DeepSeek%EF%BC%9A%E7%88%86%E6%96%99%E7%A7%B0DeepSeek%E7%81%B0%E6%B5%8B%EF%BC%9A%E6%88%AA&f=live",
+          "created_at": 1796857669,
+          "zh": "DeepSeek：爆料称DeepSeek灰测：截止2026年2月",
+          "summary": "",
+          "tweet_text": "",
+          "tweet_zh": "",
+          "metrics": {},
+          "media": [],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "bili-1-苹果：6条开源动态：机器",
+      "title_zh": "苹果：6条开源动态：机器人75%，苹果视频14毫秒",
+      "category": "快讯",
+      "importance": 5,
+      "ai_related": true,
+      "rumor": false,
+      "merged_from": 1,
+      "from_bilibili": true,
+      "company": "",
+      "sources": [
+        {
+          "id": "bili-1",
+          "handle": "X搜索",
+          "monitored": "",
+          "tier": "BILI",
+          "url": "https://x.com/search?q=%E8%8B%B9%E6%9E%9C%EF%BC%9A6%E6%9D%A1%E5%BC%80%E6%BA%90%E5%8A%A8%E6%80%81%EF%BC%9A%E6%9C%BA%E5%99%A8%E4%BA%BA75%25%EF%BC%8C%E8%8B%B9%E6%9E%9C%E8%A7%86%E9%A2%9114%E6%AF%AB&f=live",
+          "created_at": 1796857669,
+          "zh": "苹果：6条开源动态：机器人75%，苹果视频14毫秒",
+          "summary": "",
+          "tweet_text": "",
+          "tweet_zh": "",
+          "metrics": {},
+          "media": [],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "bili-2-lingo24实测：关联",
+      "title_zh": "lingo24实测：关联网问截止日期辨灰测",
+      "category": "快讯",
+      "importance": 5,
+      "ai_related": true,
+      "rumor": false,
+      "merged_from": 1,
+      "from_bilibili": true,
+      "company": "",
+      "sources": [
+        {
+          "id": "bili-2",
+          "handle": "X搜索",
+          "monitored": "",
+          "tier": "BILI",
+          "url": "https://x.com/search?q=lingo24&f=live",
+          "created_at": 1796857669,
+          "zh": "lingo24实测：关联网问截止日期辨灰测",
+          "summary": "",
+          "tweet_text": "",
+          "tweet_zh": "",
+          "metrics": {},
+          "media": [],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "bili-3-实测思考1秒回2月：9个",
+      "title_zh": "实测思考1秒回2月：9个月知识跃迁",
+      "category": "快讯",
+      "importance": 5,
+      "ai_related": true,
+      "rumor": false,
+      "merged_from": 1,
+      "from_bilibili": true,
+      "company": "",
+      "sources": [
+        {
+          "id": "bili-3",
+          "handle": "X搜索",
+          "monitored": "",
+          "tier": "BILI",
+          "url": "https://x.com/search?q=%E5%AE%9E%E6%B5%8B%E6%80%9D%E8%80%831%E7%A7%92%E5%9B%9E2%E6%9C%88%EF%BC%9A9%E4%B8%AA%E6%9C%88%E7%9F%A5%E8%AF%86%E8%B7%83%E8%BF%81&f=live",
+          "created_at": 1796857669,
+          "zh": "实测思考1秒回2月：9个月知识跃迁",
+          "summary": "",
+          "tweet_text": "",
+          "tweet_zh": "",
+          "metrics": {},
+          "media": [],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "bili-4-小梦梦晒对比求证：多次未",
+      "title_zh": "小梦梦晒对比求证：多次未跑出同效果",
+      "category": "快讯",
+      "importance": 5,
+      "ai_related": true,
+      "rumor": false,
+      "merged_from": 1,
+      "from_bilibili": true,
+      "company": "",
+      "sources": [
+        {
+          "id": "bili-4",
+          "handle": "X搜索",
+          "monitored": "",
+          "tier": "BILI",
+          "url": "https://x.com/search?q=%E5%B0%8F%E6%A2%A6%E6%A2%A6%E6%99%92%E5%AF%B9%E6%AF%94%E6%B1%82%E8%AF%81%EF%BC%9A%E5%A4%9A%E6%AC%A1%E6%9C%AA%E8%B7%91%E5%87%BA%E5%90%8C%E6%95%88%E6%9E%9C&f=live",
+          "created_at": 1796857669,
+          "zh": "小梦梦晒对比求证：多次未跑出同效果",
+          "summary": "",
+          "tweet_text": "",
+          "tweet_zh": "",
+          "metrics": {},
+          "media": [],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "bili-5-实拍V4 Pro New",
+      "title_zh": "实拍V4 Pro New：完整交互海岸网页",
+      "category": "快讯",
+      "importance": 5,
+      "ai_related": true,
+      "rumor": false,
+      "merged_from": 1,
+      "from_bilibili": true,
+      "company": "",
+      "sources": [
+        {
+          "id": "bili-5",
+          "handle": "X搜索",
+          "monitored": "",
+          "tier": "BILI",
+          "url": "https://x.com/search?q=%E5%AE%9E%E6%8B%8DV4%20Pro%20New%EF%BC%9A%E5%AE%8C%E6%95%B4%E4%BA%A4%E4%BA%92%E6%B5%B7%E5%B2%B8%E7%BD%91%E9%A1%B5&f=live",
+          "created_at": 1796857669,
+          "zh": "实拍V4 Pro New：完整交互海岸网页",
+          "summary": "",
+          "tweet_text": "",
+          "tweet_zh": "",
+          "metrics": {},
+          "media": [],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "bili-6-对照Flash Max：",
+      "title_zh": "对照Flash Max：差距明显但缺提示词",
+      "category": "快讯",
+      "importance": 5,
+      "ai_related": true,
+      "rumor": false,
+      "merged_from": 1,
+      "from_bilibili": true,
+      "company": "",
+      "sources": [
+        {
+          "id": "bili-6",
+          "handle": "X搜索",
+          "monitored": "",
+          "tier": "BILI",
+          "url": "https://x.com/search?q=%E5%AF%B9%E7%85%A7Flash%20Max%EF%BC%9A%E5%B7%AE%E8%B7%9D%E6%98%8E%E6%98%BE%E4%BD%86%E7%BC%BA%E6%8F%90%E7%A4%BA%E8%AF%8D&f=live",
+          "created_at": 1796857669,
+          "zh": "对照Flash Max：差距明显但缺提示词",
+          "summary": "",
+          "tweet_text": "",
+          "tweet_zh": "",
+          "metrics": {},
+          "media": [],
+          "quoted": null
+        }
+      ]
+    },
+    {
+      "event_key": "bili-7-版本研判：像V4.1 P",
+      "title_zh": "版本研判：像V4.1 Pro/V4.2而非V5",
+      "category": "快讯",
+      "importance": 5,
+      "ai_related": true,
+      "rumor": false,
+      "merged_from": 1,
+      "from_bilibili": true,
+      "company": "",
+      "sources": [
+        {
+          "id": "bili-7",
+          "handle": "X搜索",
+          "monitored": "",
+          "tier": "BILI",
+          "url": "https://x.com/search?q=%E7%89%88%E6%9C%AC%E7%A0%94%E5%88%A4%EF%BC%9A%E5%83%8FV4.1%20Pro%2FV4.2%E8%80%8C%E9%9D%9EV5&f=live",
+          "created_at": 1796857669,
+          "zh": "版本研判：像V4.1 Pro/V4.2而非V5",
+          "summary": "",
+          "tweet_text": "",
+          "tweet_zh": "",
+          "metrics": {},
+          "media": [],
+          "quoted": null
+        }
+      ]
+    }
+  ],
+  "dropped": []
+}
