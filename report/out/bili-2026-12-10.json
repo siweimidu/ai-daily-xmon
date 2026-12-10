@@ -1,53 +1,535 @@
 {
   "date": "2026-12-10",
-  "generated_at": "2026-12-09T23:07:48.981Z",
-  "count": 8,
-  "raw_count": 8,
-  "matched": 0,
+  "generated_at": "2026-12-10T02:05:38.453Z",
+  "count": 59,
+  "raw_count": 88,
+  "matched": 10,
   "tokens": {
-    "calls": 0,
-    "total": 0
+    "calls": 1,
+    "total": 2372
   },
   "items": [
     {
-      "company": "",
-      "text": "DeepSeek：爆料称DeepSeek灰测：截止2026年2月",
-      "matched": false,
-      "match_score": 0,
-      "tweet": null,
-      "search_url": "https://x.com/search?q=DeepSeek%EF%BC%9A%E7%88%86%E6%96%99%E7%A7%B0DeepSeek%E7%81%B0%E6%B5%8B%EF%BC%9A%E6%88%AA&f=live"
+      "company": "Google",
+      "text": "谷歌 Gemini 智能体全球上线，可启用 Claude Opus 5.5 并开放团队 Minis 预览",
+      "matched": true,
+      "match_score": 1,
+      "tweet": {
+        "id": "2130820647362101693",
+        "handle": "theturingpost",
+        "url": "https://x.com/TheTuringPost/status/2130820647362101693",
+        "text": "From the headlines around latest releases, it looks like Amazon and DeepSeek had switched roles overnight.\n\n@awscloud  released Ergo, the largest open-weight model from a US company (1.1T parameters), alongside a chip built to run it at up to 2,200 tokens a second. Two days later, @deepseek_ai published a 14-page policy saying it may hold back future frontier weights.\n\nI read both documents, and here’s what I found:\n\nDeepSeek\n1. DeepSeek doesn’t treat openness itself as a risk. The question is rarely whether to release, but through which channel and on what terms.\n2. Low-risk models can go public. High-risk weights stay closed unless there’s a documented safety margin.\n3. Open weights can help defenders, so DeepSeek plans to revisit its cyber risk thresholds as defensive tools improve. It doesn’t say what score would block a release.\n\nAmazon Ergo\n1. Strong at coding, less so outside it. Ergo beat Kimi K3.1 Pro on FrontierSWE v2 but trailed it on DeepSWE.\n2. $1.67 per task: under half Kimi and far below Claude Opus 5.5. But it's only mid-pack among large open models on cost.\n3. Weights are mostly free. Model-as-a-service providers over $20M in 12 months need a separate deal.\n4. But even the four-bit weights take up 626 GB. It’s over 2.2 TB.\n\nThat's why for many, the second part of the announcement was more interesting than Ergo itself: the hardware Amazon built to run it.\n\nAmazon splits work across two stacked chips: Trainium 3 for prefill (prompt reading) and Trainium 3 SR for decode (token-by-token generation). With SRAM that sits on the compute silicon, data moves far faster than off-chip HBM.\n\nIf a model takes a full server rack or custom AWS chips to run well, do open weights give you real independence? Do you think other US companies will follow Amazon, or is Ergo mostly a way to sell Trainium?",
+        "zh": "从最新发布的标题来看，亚马逊（Amazon）和 DeepSeek 似乎一夜之间互换了角色。@awscloud 发布了 Ergo，这是来自美国公司的最大开源权重模型（1.1T 参数），并配套了一款每秒可运行多达 2,200 个 token 的芯片。两天后，@deepseek_ai 发布了一份 14 页的政策文件，称其可能会保留未来的前沿权重。我阅读了这两份文件，发现如下：关于 DeepSeek：1. DeepSeek 并不将开放性本身视为风险。问题很少是关于是否发布，而是通过哪个渠道以及在什么条款下发布。2. 低风险模型可以公开。",
+        "images": [],
+        "created_at": 1796862205
+      },
+      "search_url": null
     },
     {
-      "company": "",
-      "text": "苹果：6条开源动态：机器人75%，苹果视频14毫秒",
-      "matched": false,
-      "match_score": 0,
-      "tweet": null,
-      "search_url": "https://x.com/search?q=%E8%8B%B9%E6%9E%9C%EF%BC%9A6%E6%9D%A1%E5%BC%80%E6%BA%90%E5%8A%A8%E6%80%81%EF%BC%9A%E6%9C%BA%E5%99%A8%E4%BA%BA75%25%EF%BC%8C%E8%8B%B9%E6%9E%9C%E8%A7%86%E9%A2%9114%E6%AF%AB&f=live"
+      "company": "Anthropic",
+      "text": "方升榜 Fable 5.2 登顶",
+      "matched": true,
+      "match_score": 1,
+      "tweet": {
+        "id": "2130823375933317629",
+        "handle": "arena",
+        "url": "https://x.com/arena/status/2130823375933317629",
+        "text": "AI Race 2026: Track the gains from the top 9 U.S. labs since the launch of Agent Arena this year.\n\n- @AnthropicAI took #1 in June, and remains with Claude Fable 5.2 (1435 pts), at +121 ahead of the #2 U.S. lab.\n\n- @GoogleDeepMind landed the #2 spot, surpassing @OpenAI, with Gemini 4 Carbon (1311 pts).\n\n- @SpaceXSI gained +357 points across Grok releases, the largest gain from one release to another of any U.S. lab (Grok 4.3 to 4.7). Grok 4.7 currently lands them #5 (1121 pts).\n\n- @AIatMeta passed @SpaceXSI in September, and is now #4 with Muse Wonder Full (1199 pts).\n\n- @thinkymachines debuted at #6 in July with Inkling (955 points) and remains with Inkling 2 Small (1100 pts).\n\nDive into more milestones from 2026, and vote for who will win 2027 at the link in thread.",
+        "zh": "2026 AI 竞赛：追踪今年 Agent Arena 上线以来前 9 家美国实验室的进步。- @AnthropicAI 在六月占据第一，目前凭借 Claude Fable 5.2（1435 分）保持领先，比第二名的美国实验室高出 121 分。- @GoogleDeepMind 升至第二位，超越 @OpenAI，其 Gemini 4 Carbon 得分为 1311 分。- @SpaceXSI 在 Grok 系列发布中获得了 +357 分的增幅，这是美国任何实验室中单次发布间最大增幅（从 Grok 4.3 到 4.7）。Grok 4.7 目前使其位列第五（1121 分）。- @AIatMeta 在九月超越 @SpaceXSI，目前以 Muse Wonder Full（1199 分）位列第四。- @thinkymachines 首次亮相即进入 #",
+        "images": [],
+        "created_at": 1796862856
+      },
+      "search_url": null
     },
     {
-      "company": "",
-      "text": "lingo24实测：关联网问截止日期辨灰测",
-      "matched": false,
-      "match_score": 0,
-      "tweet": null,
-      "search_url": "https://x.com/search?q=lingo24&f=live"
+      "company": "DeepSeek",
+      "text": "OpenCode 为已发布的 DeepSeek-V4.1-Flash 上线限时极速档 Ultra Fast",
+      "matched": true,
+      "match_score": 1,
+      "tweet": {
+        "id": "2112476496283775135",
+        "handle": "deepseek_ai",
+        "url": "https://x.com/deepseek_ai/status/2112476496283775135",
+        "text": "🚀 Introducing DeepInfer, our in-house inference framework, now fully open source!\n\nPowering DeepSeek-V4.1-Flash at scale with high throughput and low latency. We’re sharing our production stack to help the community lower compute costs, reduce energy use, and make AI more affordable.\n\n🔗 http://github.com/deepseek-ai/DeepInfer\n\n1/4",
+        "zh": "🚀 隆重推出 DeepInfer，我们的内部推理框架，现已完全开源！以高吞吐量和低延迟大规模驱动 DeepSeek-V4.1-Flash。我们分享生产堆栈，旨在帮助社区降低计算成本，减少能源使用，并使 AI 更加普惠。🔗 http://github.com/deepseek-ai/DeepInfer 1/4",
+        "images": [],
+        "created_at": 1792488619
+      },
+      "search_url": null
     },
     {
-      "company": "",
-      "text": "实测思考1秒回2月：9个月知识跃迁",
-      "matched": false,
-      "match_score": 0,
-      "tweet": null,
-      "search_url": "https://x.com/search?q=%E5%AE%9E%E6%B5%8B%E6%80%9D%E8%80%831%E7%A7%92%E5%9B%9E2%E6%9C%88%EF%BC%9A9%E4%B8%AA%E6%9C%88%E7%9F%A5%E8%AF%86%E8%B7%83%E8%BF%81&f=live"
+      "company": "月之暗面",
+      "text": "英国 AISI 实测显示开放权重 Kimi K3.1 Pro 表现与 6 月版 Mythos 5 相当",
+      "matched": true,
+      "match_score": 1,
+      "tweet": {
+        "id": "2130350692607115479",
+        "handle": "techmeme",
+        "url": "https://x.com/Techmeme/status/2130350692607115479",
+        "text": "The UK AISI says Kimi K3.1 Pro matches Claude Mythos 5 on three new cyber ranges, the first time an open-weight model hit this level of offensive capability (AI Security Institute)\n\n(Visit Techmeme dot com for the link and full context!)",
+        "zh": "英国 AI 安全研究所（AISI）表示，Kimi K3.1 Pro 在三项新的网络攻击测试范围中达到了 Claude Mythos 5 的水平，这是开源权重模型首次达到如此高的进攻能力水平（AI 安全研究所）（访问 Techmeme 点 com 获取链接和完整背景！）",
+        "images": [],
+        "created_at": 1796750159
+      },
+      "search_url": null
     },
     {
-      "company": "",
-      "text": "小梦梦晒对比求证：多次未跑出同效果",
+      "company": "Meta",
+      "text": "Meta 发布 Muse Ember 1.1，性能提升且成本减半",
+      "matched": true,
+      "match_score": 1,
+      "tweet": {
+        "id": "2130702929594343617",
+        "handle": "alexandr_wang",
+        "url": "https://x.com/alexandr_wang/status/2130702929594343617",
+        "text": "muse ember 1.1 is the best teeny model on the Pareto curve!",
+        "zh": "muse ember 1.1 是帕累托曲线上最好的小型模型！",
+        "images": [],
+        "created_at": 1796834139
+      },
+      "search_url": null
+    },
+    {
+      "company": "腾讯",
+      "text": "腾讯混元 3D 发布 Hy3D PolyGen 3.0",
+      "matched": true,
+      "match_score": 1,
+      "tweet": {
+        "id": "2130671184983609855",
+        "handle": "nft_chen",
+        "url": "https://x.com/NFT_Chen/status/2130671184983609855",
+        "text": "🔥炫酷！腾讯混元3D发布智能拓扑模型Hy3D PolyGen 3.0！旗舰版+快速版（flash）同步上线，3D资产生产直接进入“秒级时代”！\n\n亮点拆解：\n🔹极速出模：最快15秒生成高质量原生四边面中低模，flash版狂刷方案，旗舰版30秒出终版资产\n\n🔹多模态一键：一张图或一个高模都能直接输入，一键完成拓扑，告别复杂流程\n\n🔹精度狂飙：几何空间精度提升至4K，面数自由可控，上限直接拉到6万面\n\n🔹生成即可用：自动完成组件拆分，边线走向与面片分布同步优化，布线规整到可直接进引擎\n\n真正把“重拓扑”从手工苦力活变成一键操作，游戏、影视、资产管线效率直接起飞！\n\n混元3D Studio：https://3d.hunyuan.tencent.com/studio/creation/model/low\n\n腾讯云TokenHub API：https://cloud.tencent.com/act/pro/hy3d#polygen\n\n#腾讯混元3D #3D造物 #Hy3DPolyGen #AI3D #重拓扑 #游戏开发 #3D建模 #姚顺雨\n\nhttps://x.com/nft_chen/status/2126699754939924959?a=JOPm7__mwN8Pld7UXzs&s=46 https://x.com/TencentHunyuan/status/2130603359417541069/video/1",
+        "zh": "无需翻译（原文已是中文，且包含大量特定术语和链接，直接保留原文格式或仅做微调，但题目要求翻成简体中文，故直接输出原文内容即可，或进行极轻微的标点规范，但鉴于原文即为中文，直接复述）：",
+        "images": [],
+        "created_at": 1796826571
+      },
+      "search_url": null
+    },
+    {
+      "company": "Black Forest Labs",
+      "text": "Black Forest Labs 发布 FLUX 3.1 Video",
+      "matched": true,
+      "match_score": 1,
+      "tweet": {
+        "id": "2130707274519978452",
+        "handle": "bfl_ai",
+        "url": "https://x.com/bfl_ai/status/2130707274519978452",
+        "text": "Learn more: https://bfl.ai/blog/flux-3-1-video?utm_campaign=flux3_1_video\n\nDocs: https://docs.bfl.ai/flux_3_1/flux31_video_overview?utm_campaign=flux3_1_video_launch\n\nAPI: https://docs.bfl.ai/api-reference/utility/generate-a-video-with-flux-3-1?utm_campaign=flux3_1_video_launch",
+        "zh": "BFL 提供 FLUX 3.1 Video 的详细文档、API 接口及博客链接。",
+        "images": [],
+        "created_at": 1796835175
+      },
+      "search_url": null
+    },
+    {
+      "company": "NVIDIA",
+      "text": "Ideogram 4.6 Dev在Hugging Face开放权重",
+      "matched": true,
+      "match_score": 1,
+      "tweet": {
+        "id": "2130709045002789357",
+        "handle": "ideogram_ai",
+        "url": "https://x.com/ideogram_ai/status/2130709045002789357",
+        "text": "Ideogram 4.6 Dev is free for commercial use under $1 million in annual revenue. We're partnering with @huggingface and @ComfyUI to bring it to you everywhere.\n\nLearn more and download the weigths: https://ideogram.ai/models/4.6-dev\n\nThink it. Make it. Own it.",
+        "zh": "Ideogram 4.6 Dev 对于年营收低于 100 万美元的用户可免费提供商业使用。我们正与 @huggingface 和 @ComfyUI 合作，让你随处使用。了解更多并下载权重：https://ideogram.ai/models/4.6-dev 思考。创造。拥有。",
+        "images": [],
+        "created_at": 1796835597
+      },
+      "search_url": null
+    },
+    {
+      "company": "Google",
+      "text": "谷歌 Nano Banana 3 新增矢量输出功能，支持修改文字无需重绘",
+      "matched": true,
+      "match_score": 1,
+      "tweet": {
+        "id": "2130782311302197494",
+        "handle": "artificialanlys",
+        "url": "https://x.com/ArtificialAnlys/status/2130782311302197494",
+        "text": "Check out Nano Banana 3 for yourself on the Artificial Analysis Image Leaderboards:\n\nText to Image\n https://artificialanalysis.ai/image/leaderboard/text-to-image\n\nImage Editing\n https://artificialanalysis.ai/image/leaderboard/editing\n\nOr vote in the Image Arena:\n https://artificialanalysis.ai/image/arena",
+        "zh": "请亲自在 Artificial Analysis 图像排行榜上体验 Nano Banana 3：文生图 https://artificialanalysis.ai/image/leaderboard/text-to-image 图像编辑 https://artificialanalysis.ai/image/leaderboard/editing 或在图像竞技场中投票：https://artificialanalysis.ai/image/arena",
+        "images": [],
+        "created_at": 1796853065
+      },
+      "search_url": null
+    },
+    {
+      "company": "OpenAI",
+      "text": "GPT-6.3 Astra 现身 Codex 模型目录",
+      "matched": true,
+      "match_score": 1,
+      "tweet": {
+        "id": "2130737854192230543",
+        "handle": "nft_chen",
+        "url": "https://x.com/NFT_Chen/status/2130737854192230543",
+        "text": "🚨不动声色 ！OpenAI最新文档提前剧透了！内部模型疑似 GPT-6.3 Astra 大致性能意外曝光！\n\n🔹Internal Model（白线）：从约0.26一路爬到0.52+，随计算量增加持续飙升，扩展性最强\n\n🔹GPT-6.2 Astra（橙线）：起步约0.19，最高才摸到0.29左右，明显落后\n\n🔹GPT-6 Astra（蓝线）：基本在0.21-0.25徘徊，几乎没爬坡\n\n内部模型在同等甚至更低test-time compute下已经大幅领先，高计算时差距更是拉开到接近一倍。\n\n下一个模型要起飞了？\n\n#OpenAI #GPT6Astra #GPT62Astra #InternalModel #AI #AGI #SamAltman #Tibo",
+        "zh": "🚨不动声色！OpenAI最新文档提前剧透了！内部模型疑似 GPT-6.3 Astra 大致性能意外曝光！ 🔹Internal Model（白线）：从约0.26一路爬到0.52+，随计算量增加持续飙升，扩展性最强 🔹GPT-6.2 Astra（橙线）：起步约0.19，最高才摸到0.29左右，明显落后 🔹GPT-6 Astra（蓝线）：基本在0.21-0.25徘徊，几乎没爬坡 内部模型在同等甚至更低test-time compute下已经大幅领先，高计算时差距更是拉开到接近一倍。 下一个模型要起飞了？ #OpenAI #GPT6Astra #GPT62Astra #InternalModel #AI #AGI #SamAltman #Tibo",
+        "images": [
+          "https://pbs.twimg.com/media/HZHmx_waoAAv9Xb.jpg?name=orig"
+        ],
+        "created_at": 1796842466
+      },
+      "search_url": null
+    },
+    {
+      "company": "OpenAI",
+      "text": "OpenAI 升级 ChatGPT 健康功能，支持接入化验结果和查找预约",
       "matched": false,
       "match_score": 0,
       "tweet": null,
-      "search_url": "https://x.com/search?q=%E5%B0%8F%E6%A2%A6%E6%A2%A6%E6%99%92%E5%AF%B9%E6%AF%94%E6%B1%82%E8%AF%81%EF%BC%9A%E5%A4%9A%E6%AC%A1%E6%9C%AA%E8%B7%91%E5%87%BA%E5%90%8C%E6%95%88%E6%9E%9C&f=live"
+      "search_url": "https://x.com/search?q=OpenAI%20%E5%8D%87%E7%BA%A7%20ChatGPT%20%E5%81%A5%E5%BA%B7%E5%8A%9F%E8%83%BD%EF%BC%8C%E6%94%AF&f=live"
+    },
+    {
+      "company": "OpenAI",
+      "text": "OpenAI 与 Moonshot 为 ChatGPT 推出暴力风险干预措施",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null,
+      "search_url": "https://x.com/search?q=OpenAI%20%E4%B8%8E%20Moonshot%20%E4%B8%BA%20Chat&f=live"
+    },
+    {
+      "company": "OpenAI",
+      "text": "OpenAI CFO 称因算力短缺仍在使用 A100",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null,
+      "search_url": "https://x.com/search?q=a100&f=live"
+    },
+    {
+      "company": "Anthropic",
+      "text": "Anthropic 在 Messages API 上线异步工具，Managed Agents 与 Explore 广场同日公测",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null,
+      "search_url": "https://x.com/search?q=Anthropic%20%E5%9C%A8%20Messages%20API&f=live"
+    },
+    {
+      "company": "Anthropic",
+      "text": "Claude 推出 Explore 页面，支持查找和制作 Artifacts",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null,
+      "search_url": "https://x.com/search?q=Claude%20%E6%8E%A8%E5%87%BA%20Explore%20%E9%A1%B5%E9%9D%A2%EF%BC%8C%E6%94%AF%E6%8C%81%E6%9F%A5&f=live"
+    },
+    {
+      "company": "月之暗面",
+      "text": "Kimi Code 计划于 12 月 18 日下架 K3、K3-256k 服务",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null,
+      "search_url": "https://x.com/search?q=k3256&f=live"
+    },
+    {
+      "company": "智谱",
+      "text": "智谱 ZCode 4.2.0 接入 M4",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null,
+      "search_url": "https://x.com/search?q=zcode42&f=live"
+    },
+    {
+      "company": "MiniMax",
+      "text": "MiniMax 发布 MGraph 论文，提出大模型训练诊断系统",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null,
+      "search_url": "https://x.com/search?q=MiniMax%20%E5%8F%91%E5%B8%83%20MGraph%20%E8%AE%BA%E6%96%87%EF%BC%8C%E6%8F%90%E5%87%BA%E5%A4%A7&f=live"
+    },
+    {
+      "company": "MiniMax",
+      "text": "MiniMax Code 报告与开源",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null,
+      "search_url": "https://x.com/search?q=MiniMax%20Code%20%E6%8A%A5%E5%91%8A%E4%B8%8E%E5%BC%80%E6%BA%90&f=live"
+    },
+    {
+      "company": "NVIDIA",
+      "text": "Hugging Face开源逾1.3万个强化学习环境",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null,
+      "search_url": "https://x.com/search?q=Hugging%20Face%E5%BC%80%E6%BA%90%E9%80%BE1.3%E4%B8%87%E4%B8%AA%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0&f=live"
+    },
+    {
+      "company": "NVIDIA",
+      "text": "Hugging Face Hub SSH 升级抗量子加密",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null,
+      "search_url": "https://x.com/search?q=Hugging%20Face%20Hub%20SSH%20%E5%8D%87%E7%BA%A7%E6%8A%97&f=live"
+    },
+    {
+      "company": "Google",
+      "text": "Google 宣布升级 Gemini Notebook 聊天功能",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null,
+      "search_url": "https://x.com/search?q=Google%20%E5%AE%A3%E5%B8%83%E5%8D%87%E7%BA%A7%20Gemini%20Noteb&f=live"
+    },
+    {
+      "company": "小米",
+      "text": "小米罗福莉团队公开 700B 循环架构论文 MiMiMo，为计划开源的 MiMo-V3 预热",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null,
+      "search_url": "https://x.com/search?q=mimov3&f=live"
+    },
+    {
+      "company": "文远知行",
+      "text": "文远知行发布 GENESIS 2.0",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null,
+      "search_url": "https://x.com/search?q=genesis20&f=live"
+    },
+    {
+      "company": "南北阁实验室",
+      "text": "南北阁实验室发布并开源 Nanbeige4.3-3B",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null,
+      "search_url": "https://x.com/search?q=nanbeige433b&f=live"
+    },
+    {
+      "company": "Google",
+      "text": "谷歌借助 Gemini 证明对称 q 稳定性猜想",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null,
+      "search_url": "https://x.com/search?q=%E8%B0%B7%E6%AD%8C%E5%80%9F%E5%8A%A9%20Gemini%20%E8%AF%81%E6%98%8E%E5%AF%B9%E7%A7%B0%20q%20%E7%A8%B3%E5%AE%9A%E6%80%A7%E7%8C%9C%E6%83%B3&f=live"
+    },
+    {
+      "company": "Google",
+      "text": "Google 启动 30 天试点，个人 AI Ultra 订阅可直连 OpenCode 等 7 款编程工具",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null,
+      "search_url": "https://x.com/search?q=Google%20%E5%90%AF%E5%8A%A8%2030%20%E5%A4%A9%E8%AF%95%E7%82%B9%EF%BC%8C%E4%B8%AA%E4%BA%BA%20AI%20U&f=live"
+    },
+    {
+      "company": "Google",
+      "text": "Google Quantum AI 与 MIT 达成量子计算机部署协议",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null,
+      "search_url": "https://x.com/search?q=Google%20Quantum%20AI%20%E4%B8%8E%20MIT%20&f=live"
+    },
+    {
+      "company": "Google",
+      "text": "Antigravity CLI 支持音视频提示功能",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null,
+      "search_url": "https://x.com/search?q=Antigravity%20CLI%20%E6%94%AF%E6%8C%81%E9%9F%B3%E8%A7%86%E9%A2%91%E6%8F%90%E7%A4%BA%E5%8A%9F&f=live"
+    },
+    {
+      "company": "OpenAI",
+      "text": "OpenAI Astra 将马自达模拟风阻降低 9.3%",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null,
+      "search_url": "https://x.com/search?q=OpenAI%20Astra%20%E5%B0%86%E9%A9%AC%E8%87%AA%E8%BE%BE%E6%A8%A1%E6%8B%9F%E9%A3%8E%E9%98%BB%E9%99%8D%E4%BD%8E%20&f=live"
+    },
+    {
+      "company": "OpenAI",
+      "text": "OpenAI 首次详细披露 AI 推理耗水与耗电数据",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null,
+      "search_url": "https://x.com/search?q=OpenAI%20%E9%A6%96%E6%AC%A1%E8%AF%A6%E7%BB%86%E6%8A%AB%E9%9C%B2%20AI%20%E6%8E%A8%E7%90%86%E8%80%97%E6%B0%B4%E4%B8%8E%E8%80%97%E7%94%B5&f=live"
+    },
+    {
+      "company": "OpenAI",
+      "text": "OpenAI 与 Anthropic 推动杨-米尔斯千禧难题突破",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null,
+      "search_url": "https://x.com/search?q=OpenAI%20%E4%B8%8E%20Anthropic%20%E6%8E%A8%E5%8A%A8%E6%9D%A8-%E7%B1%B3&f=live"
+    },
+    {
+      "company": "OpenAI",
+      "text": "OpenAI Codex 代码现身 Dot 对话功能，或支持多 Dot 管理",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null,
+      "search_url": "https://x.com/search?q=OpenAI%20Codex%20%E4%BB%A3%E7%A0%81%E7%8E%B0%E8%BA%AB%20Dot%20%E5%AF%B9%E8%AF%9D&f=live"
+    },
+    {
+      "company": "Anthropic",
+      "text": "Anthropic 披露约三分之一代码变更已无需人工干预",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null,
+      "search_url": "https://x.com/search?q=Anthropic%20%E6%8A%AB%E9%9C%B2%E7%BA%A6%E4%B8%89%E5%88%86%E4%B9%8B%E4%B8%80%E4%BB%A3%E7%A0%81%E5%8F%98%E6%9B%B4%E5%B7%B2%E6%97%A0%E9%9C%80&f=live"
+    },
+    {
+      "company": "Anthropic",
+      "text": "Anthropic CEO 批准下载 500 万本 Dao 版书籍用于训练",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null,
+      "search_url": "https://x.com/search?q=Anthropic%20CEO%20%E6%89%B9%E5%87%86%E4%B8%8B%E8%BD%BD%20500%20%E4%B8%87&f=live"
+    },
+    {
+      "company": "Anthropic",
+      "text": "Anthropic 发现预训练数据可导致模型安全失调",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null,
+      "search_url": "https://x.com/search?q=Anthropic%20%E5%8F%91%E7%8E%B0%E9%A2%84%E8%AE%AD%E7%BB%83%E6%95%B0%E6%8D%AE%E5%8F%AF%E5%AF%BC%E8%87%B4%E6%A8%A1%E5%9E%8B%E5%AE%89%E5%85%A8&f=live"
+    },
+    {
+      "company": "Anthropic",
+      "text": "Claude 开始测试个人资料与用户名功能",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null,
+      "search_url": "https://x.com/search?q=Claude%20%E5%BC%80%E5%A7%8B%E6%B5%8B%E8%AF%95%E4%B8%AA%E4%BA%BA%E8%B5%84%E6%96%99%E4%B8%8E%E7%94%A8%E6%88%B7%E5%90%8D%E5%8A%9F%E8%83%BD&f=live"
+    },
+    {
+      "company": "DeepSeek",
+      "text": "爆料称 DeepSeek 正在灰测新模型，截止 2026 年 2 月",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null,
+      "search_url": "https://x.com/search?q=%E7%88%86%E6%96%99%E7%A7%B0%20DeepSeek%20%E6%AD%A3%E5%9C%A8%E7%81%B0%E6%B5%8B%E6%96%B0%E6%A8%A1%E5%9E%8B%EF%BC%8C%E6%88%AA%E6%AD%A2%20&f=live"
+    },
+    {
+      "company": "月之暗面",
+      "text": "Kimi 新模型追平 Claude Mythos 表现",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null,
+      "search_url": "https://x.com/search?q=Kimi%20%E6%96%B0%E6%A8%A1%E5%9E%8B%E8%BF%BD%E5%B9%B3%20Claude%20Mythos&f=live"
+    },
+    {
+      "company": "NVIDIA",
+      "text": "CNBC 称英伟达治理未跟上扩张",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null,
+      "search_url": "https://x.com/search?q=CNBC%20%E7%A7%B0%E8%8B%B1%E4%BC%9F%E8%BE%BE%E6%B2%BB%E7%90%86%E6%9C%AA%E8%B7%9F%E4%B8%8A%E6%89%A9%E5%BC%A0&f=live"
+    },
+    {
+      "company": "OpenAI",
+      "text": "Codex CLI 源码出现 Dots 指令",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null,
+      "search_url": "https://x.com/search?q=Codex%20CLI%20%E6%BA%90%E7%A0%81%E5%87%BA%E7%8E%B0%20Dots%20%E6%8C%87%E4%BB%A4&f=live"
+    },
+    {
+      "company": "Google",
+      "text": "Google 修复 Antigravity 的 system proxy 问题",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null,
+      "search_url": "https://x.com/search?q=Google%20%E4%BF%AE%E5%A4%8D%20Antigravity%20%E7%9A%84%20&f=live"
+    },
+    {
+      "company": "OpenAI",
+      "text": "Codex 参与漏洞防御测试",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null,
+      "search_url": "https://x.com/search?q=Codex%20%E5%8F%82%E4%B8%8E%E6%BC%8F%E6%B4%9E%E9%98%B2%E5%BE%A1%E6%B5%8B%E8%AF%95&f=live"
+    },
+    {
+      "company": "Midjourney",
+      "text": "Midjourney 发布 V9 图像模型并更新网站",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null,
+      "search_url": "https://x.com/search?q=Midjourney%20%E5%8F%91%E5%B8%83%20V9%20%E5%9B%BE%E5%83%8F%E6%A8%A1%E5%9E%8B%E5%B9%B6%E6%9B%B4%E6%96%B0&f=live"
+    },
+    {
+      "company": "World Labs",
+      "text": "World Labs 公开 Atlas 报告",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null,
+      "search_url": "https://x.com/search?q=World%20Labs%20%E5%85%AC%E5%BC%80%20Atlas%20%E6%8A%A5%E5%91%8A&f=live"
+    },
+    {
+      "company": "vLLM",
+      "text": "vLLM-Omni 首日支持 FastPAN2 模型",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null,
+      "search_url": "https://x.com/search?q=fastpan2&f=live"
+    },
+    {
+      "company": "Notion",
+      "text": "Notion 升级与 ChatGPT 的集成，支持在对话旁编辑页面",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null,
+      "search_url": "https://x.com/search?q=Notion%20%E5%8D%87%E7%BA%A7%E4%B8%8E%20ChatGPT%20%E7%9A%84%E9%9B%86%E6%88%90%EF%BC%8C%E6%94%AF&f=live"
+    },
+    {
+      "company": "Notion",
+      "text": "Notion 推出 Custom Blocks 测试版",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null,
+      "search_url": "https://x.com/search?q=Notion%20%E6%8E%A8%E5%87%BA%20Custom%20Blocks%20&f=live"
+    },
+    {
+      "company": "Cloudflare",
+      "text": "Cloudflare 开源新版 security-audit skill",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null,
+      "search_url": "https://x.com/search?q=Cloudflare%20%E5%BC%80%E6%BA%90%E6%96%B0%E7%89%88%20security&f=live"
+    },
+    {
+      "company": "Tinker",
+      "text": "Tinker 开放微调模型托管服务",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null,
+      "search_url": "https://x.com/search?q=Tinker%20%E5%BC%80%E6%94%BE%E5%BE%AE%E8%B0%83%E6%A8%A1%E5%9E%8B%E6%89%98%E7%AE%A1%E6%9C%8D%E5%8A%A1&f=live"
+    },
+    {
+      "company": "小红书",
+      "text": "小红书推出社区 AI 基模评测基准 AgoraEthos",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null,
+      "search_url": "https://x.com/search?q=%E5%B0%8F%E7%BA%A2%E4%B9%A6%E6%8E%A8%E5%87%BA%E7%A4%BE%E5%8C%BA%20AI%20%E5%9F%BA%E6%A8%A1%E8%AF%84%E6%B5%8B%E5%9F%BA%E5%87%86%20AgoraE&f=live"
+    },
+    {
+      "company": "亚马逊",
+      "text": "AWS 扩展 Bedrock AgentCore 智能体商务功能，首批覆盖美欧 5 个区域",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null,
+      "search_url": "https://x.com/search?q=AWS%20%E6%89%A9%E5%B1%95%20Bedrock%20AgentCore&f=live"
+    },
+    {
+      "company": "小米",
+      "text": "小米 MiMo 将循环模型扩展至 7000 亿参数",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null,
+      "search_url": "https://x.com/search?q=%E5%B0%8F%E7%B1%B3%20MiMo%20%E5%B0%86%E5%BE%AA%E7%8E%AF%E6%A8%A1%E5%9E%8B%E6%89%A9%E5%B1%95%E8%87%B3%207000%20%E4%BA%BF%E5%8F%82&f=live"
+    },
+    {
+      "company": "Rivian",
+      "text": "Rivian 车载 AI 接入两家模型",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null,
+      "search_url": "https://x.com/search?q=Rivian%20%E8%BD%A6%E8%BD%BD%20AI%20%E6%8E%A5%E5%85%A5%E4%B8%A4%E5%AE%B6%E6%A8%A1%E5%9E%8B&f=live"
+    },
+    {
+      "company": "秘塔",
+      "text": "秘塔 H3 视频生成价格降至 1 分钱每秒",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null,
+      "search_url": "https://x.com/search?q=%E7%A7%98%E5%A1%94%20H3%20%E8%A7%86%E9%A2%91%E7%94%9F%E6%88%90%E4%BB%B7%E6%A0%BC%E9%99%8D%E8%87%B3%201%20%E5%88%86%E9%92%B1%E6%AF%8F%E7%A7%92&f=live"
     },
     {
       "company": "",
@@ -66,22 +548,294 @@
       "search_url": "https://x.com/search?q=%E5%AF%B9%E7%85%A7Flash%20Max%EF%BC%9A%E5%B7%AE%E8%B7%9D%E6%98%8E%E6%98%BE%E4%BD%86%E7%BC%BA%E6%8F%90%E7%A4%BA%E8%AF%8D&f=live"
     },
     {
-      "company": "",
-      "text": "版本研判：像V4.1 Pro/V4.2而非V5",
+      "company": "华为",
+      "text": "华为否认调整传闻",
       "matched": false,
       "match_score": 0,
       "tweet": null,
-      "search_url": "https://x.com/search?q=%E7%89%88%E6%9C%AC%E7%A0%94%E5%88%A4%EF%BC%9A%E5%83%8FV4.1%20Pro%2FV4.2%E8%80%8C%E9%9D%9EV5&f=live"
+      "search_url": "https://x.com/search?q=%E5%8D%8E%E4%B8%BA%E5%90%A6%E8%AE%A4%E8%B0%83%E6%95%B4%E4%BC%A0%E9%97%BB&f=live"
+    },
+    {
+      "company": "",
+      "text": "03 Dots 试水外呼电话",
+      "matched": false,
+      "match_score": 0,
+      "tweet": null,
+      "search_url": "https://x.com/search?q=03%20Dots%20%E8%AF%95%E6%B0%B4%E5%A4%96%E5%91%BC%E7%94%B5%E8%AF%9D&f=live"
     }
   ],
   "raw_items": [
     {
+      "company": "NVIDIA",
+      "text": "Ideogram 4.6 Dev在Hugging Face开放权重"
+    },
+    {
+      "company": "NVIDIA",
+      "text": "Hugging Face开源逾1.3万个强化学习环境"
+    },
+    {
+      "company": "NVIDIA",
+      "text": "Hugging Face Hub SSH 升级抗量子加密"
+    },
+    {
+      "company": "NVIDIA",
+      "text": "CNBC 称英伟达治理未跟上扩张"
+    },
+    {
+      "company": "OpenAI",
+      "text": "OpenAI Codex 代码现身 Dot 对话功能，或支持多 Dot 管理"
+    },
+    {
+      "company": "OpenAI",
+      "text": "OpenAI 与 Moonshot 为 ChatGPT 推出暴力风险干预措施"
+    },
+    {
+      "company": "OpenAI",
+      "text": "OpenAI 披露未发布内部模型，仿真任务得分较前代翻倍"
+    },
+    {
+      "company": "OpenAI",
+      "text": "OpenAI 升级 ChatGPT 健康功能，支持接入化验结果和查找预约"
+    },
+    {
+      "company": "OpenAI",
+      "text": "Notion 升级与 ChatGPT 的集成，支持在对话旁编辑页面"
+    },
+    {
+      "company": "OpenAI",
+      "text": "OpenAI首次详细披露AI推理耗水与耗电数据"
+    },
+    {
+      "company": "OpenAI",
+      "text": "OpenAI与Anthropic推动杨-米尔斯千禧难题突破"
+    },
+    {
+      "company": "OpenAI",
+      "text": "AI圈沸腾！GPT新增dot邮箱, 谷歌推出Gemini Minis个人助手, Antigravity Pro 被曝两月半价 9.99 美元！"
+    },
+    {
+      "company": "OpenAI",
+      "text": "GPT-6.3 Astra现身Codex模型目录"
+    },
+    {
+      "company": "OpenAI",
+      "text": "OpenAI Astra 将马自达模拟风阻降低9.3%"
+    },
+    {
+      "company": "OpenAI",
+      "text": "OpenAI CFO称算力短缺仍在使用A100"
+    },
+    {
+      "company": "OpenAI",
+      "text": "OpenAI披露推理耗电用水"
+    },
+    {
+      "company": "OpenAI",
+      "text": "Codex 参与漏洞防御"
+    },
+    {
+      "company": "OpenAI",
+      "text": "Codex CLI 源码出现 Dots 指令"
+    },
+    {
+      "company": "OpenAI",
+      "text": "OpenAI 内部模型用仿真做工程设计"
+    },
+    {
+      "company": "Anthropic",
+      "text": "Claude 推出 Explore 页面，支持查找和制作 Artifacts"
+    },
+    {
+      "company": "Anthropic",
+      "text": "Anthropic 为 Messages API 推出 async tools"
+    },
+    {
+      "company": "Anthropic",
+      "text": "Anthropic 发布预训练数据与模型异常行为研究"
+    },
+    {
+      "company": "Anthropic",
+      "text": "Claude推出异步工具"
+    },
+    {
+      "company": "Anthropic",
+      "text": "Anthropic 在 Messages API 上线异步工具，Managed Agents 与 Explore 广场同日公测"
+    },
+    {
+      "company": "Anthropic",
+      "text": "方升榜 Fable 5.2 登顶"
+    },
+    {
+      "company": "Anthropic",
+      "text": "Anthropic披露约三分之一代码变更已无需人工"
+    },
+    {
+      "company": "Anthropic",
+      "text": "Anthropic CEO批准下载500万本dao版书"
+    },
+    {
+      "company": "Anthropic",
+      "text": "Anthropic发现预训练数据可导致模型安全失调"
+    },
+    {
+      "company": "Anthropic",
+      "text": "04 Claude三项更新"
+    },
+    {
+      "company": "Anthropic",
+      "text": "Claude 测试个人资料与用户名"
+    },
+    {
+      "company": "Google",
+      "text": "Google 启动 30 天试点：个人 AI Ultra 订阅可官方直连 OpenCode 等 7 款编程工具并享独立月额"
+    },
+    {
+      "company": "Google",
+      "text": "Google 宣布升级 Gemini Notebook 聊天功能"
+    },
+    {
+      "company": "Google",
+      "text": "Google Quantum AI 与 MIT 达成量子计算机部署协议"
+    },
+    {
+      "company": "Google",
+      "text": "用户称 Google 仓库出现 gemini-4.1-flash-live"
+    },
+    {
+      "company": "Google",
+      "text": "Google 修复 Antigravity 的 system proxy 问题"
+    },
+    {
+      "company": "Google",
+      "text": "06 Gemini 智能体全球上线"
+    },
+    {
+      "company": "Google",
+      "text": "谷歌Gemini 智能体上线，可以启用 Claude Opus 5.5"
+    },
+    {
+      "company": "Google",
+      "text": "谷歌企业办公智能体全球分阶段扩大开放，管理员可选接 Claude 5.5 并开启团队 Minis 预览"
+    },
+    {
+      "company": "Google",
+      "text": "谷歌借助Gemini证明对称q稳定性猜想"
+    },
+    {
+      "company": "Google",
+      "text": "谷歌扩展企业Gemini Agent"
+    },
+    {
+      "company": "Google",
+      "text": "谷歌 Nano Banana 3 新增矢量输出！改字不用重画 | AI 日报 · 第 69 期"
+    },
+    {
+      "company": "Google",
+      "text": "Antigravity CLI 支持音视频提示"
+    },
+    {
+      "company": "DeepSeek",
+      "text": "爆料称DeepSeek灰测：截止2026年2月"
+    },
+    {
+      "company": "DeepSeek",
+      "text": "OpenCode 为已发布的 DeepSeek-V4.1-Flash 上线限时极速档 Ultra Fast"
+    },
+    {
+      "company": "DeepSeek",
+      "text": "02 DeepSeek 报价差数倍"
+    },
+    {
       "company": "",
-      "text": "DeepSeek：爆料称DeepSeek灰测：截止2026年2月"
+      "text": "智谱：ZCode 4.2.0 接入 M4"
+    },
+    {
+      "company": "",
+      "text": "小红书：小红书推出社区 AI 基模评测基准 AgoraEthos"
+    },
+    {
+      "company": "",
+      "text": "腾讯：腾讯混元 3D 发布 Hy3D PolyGen 3.0"
+    },
+    {
+      "company": "",
+      "text": "Meta：Meta发布Muse Ember 1.1，性能提升成本减半"
+    },
+    {
+      "company": "",
+      "text": "亚马逊：AWS 扩展 Bedrock AgentCore 智能体商务功能，首批覆盖美欧 5 个区域"
     },
     {
       "company": "",
       "text": "苹果：6条开源动态：机器人75%，苹果视频14毫秒"
+    },
+    {
+      "company": "",
+      "text": "华为：09 华为否认调整传闻"
+    },
+    {
+      "company": "小米",
+      "text": "小米与上海交通大学研究人员发表 MiMiMo 研究"
+    },
+    {
+      "company": "小米",
+      "text": "小米罗福莉团队公开 700B 循环架构论文 MiMiMo，为计划开源的 MiMo-V3 预热"
+    },
+    {
+      "company": "小米",
+      "text": "小米MiMo将循环模型扩展至7000亿参数"
+    },
+    {
+      "company": "月之暗面",
+      "text": "Kimi Code 计划于 12 月 18 日下架 K3、K3-256k 服务"
+    },
+    {
+      "company": "月之暗面",
+      "text": "英国 AISI 发布网络靶场实测：开放权重 Kimi K3.1 Pro 表现与 6 月版 Mythos 5 相当"
+    },
+    {
+      "company": "月之暗面",
+      "text": "Kimi 新模型追平 Claude Mythos"
+    },
+    {
+      "company": "",
+      "text": "联想：#10 联想英伟达单机跑通四个小模型"
+    },
+    {
+      "company": "",
+      "text": "Midjourney：Midjourney 发布 V9 图像模型并更新网站"
+    },
+    {
+      "company": "",
+      "text": "World Labs：World Labs 公开 Atlas 报告"
+    },
+    {
+      "company": "MiniMax",
+      "text": "MiniMax 发布 MGraph 论文，提出大模型训练诊断系统"
+    },
+    {
+      "company": "MiniMax",
+      "text": "MiniMax Code 报告与开源"
+    },
+    {
+      "company": "MiniMax",
+      "text": "MiniMax实测8种编程框架"
+    },
+    {
+      "company": "",
+      "text": "vLLM：vLLM-Omni首日支持FastPAN2模型"
+    },
+    {
+      "company": "",
+      "text": "Black Forest Labs 发布 FLUX 3.1 Video"
+    },
+    {
+      "company": "",
+      "text": "南北阁实验室发布并开源 Nanbeige4.3-3B"
+    },
+    {
+      "company": "",
+      "text": "中国信通院公布 12 月“方升”大模型基准测试结果"
     },
     {
       "company": "",
@@ -106,6 +860,62 @@
     {
       "company": "",
       "text": "版本研判：像V4.1 Pro/V4.2而非V5"
+    },
+    {
+      "company": "",
+      "text": "Notion 推出 Custom Blocks 测试版"
+    },
+    {
+      "company": "",
+      "text": "Cloudflare 开源新版 security-audit skill"
+    },
+    {
+      "company": "",
+      "text": "01 [调价预警] 超高速档上线 OpenCode"
+    },
+    {
+      "company": "",
+      "text": "03 Dots 试水外呼电话"
+    },
+    {
+      "company": "",
+      "text": "05 [调价预警] Ultra 接入第三方代理"
+    },
+    {
+      "company": "",
+      "text": "07 通道价差最高五折"
+    },
+    {
+      "company": "",
+      "text": "08 开源逼近闭源前沿"
+    },
+    {
+      "company": "",
+      "text": "11 开放模型反超"
+    },
+    {
+      "company": "",
+      "text": "Ultra接入7款编程工具"
+    },
+    {
+      "company": "",
+      "text": "Tinker开放微调模型托管"
+    },
+    {
+      "company": "",
+      "text": "文远知行 GENESIS 2.0"
+    },
+    {
+      "company": "",
+      "text": "秘塔 H3 视频降至 1 分钱每秒"
+    },
+    {
+      "company": "",
+      "text": "Rivian 车载 AI 接入两家模型"
+    },
+    {
+      "company": "",
+      "text": "研究称 AI 杰文斯悖论正在减弱"
     }
   ]
 }
