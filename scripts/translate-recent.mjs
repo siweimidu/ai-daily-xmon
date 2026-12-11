@@ -77,9 +77,10 @@ function decide(text) {
   const t = String(text || "").trim();
   if (!t) return { skip: true };
   const noUrl = t.replace(/https?:\/\/\S+/g, "").trim();
-  if (noUrl.length < 12) return { skip: true };
-  if (isCJKText(t)) return { skip: true };
-  return { skip: false };
+  if (!noUrl) return { skip: true }; // 纯链接
+  if (isCJKText(t)) return { skip: true }; // 已是中文
+  if (!/[a-zA-Z]/.test(noUrl)) return { skip: true }; // 纯符号/emoji/数字
+  return { skip: false }; // 含英文就翻（含很短的，如 "Midjourney V9"）
 }
 
 async function callOne(c, text) {
