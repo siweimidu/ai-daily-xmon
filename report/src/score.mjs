@@ -249,26 +249,26 @@ export function composeImportance(item) {
   if (partnership) s -= 1;
   if (opinion) s -= 4;
 
-  let imp = s >= 5 ? 5 : s >= 3 ? 4 : s >= 1 ? 3 : 2;
-
-  const reasons = [];
-  if (opinion) reasons.push("观点/推广");
-  if (major && release && official) reasons.push("一线实验室重大发布");
-  else if (bench && bigBench) reasons.push("benchmark 登顶/异动");
-  else if (release && (model || version)) reasons.push("模型/产品发布");
-  else if (inner) reasons.push("内测/预览");
-  else if (research) reasons.push("研究/技术结果");
-  else if (corporate) reasons.push("公司动态");
-  else if (rumor) reasons.push("爆料/传闻(未经证实)");
-  else if (release) reasons.push("产品更新");
+  // 基数按分数定档，5 分单独把关（只在"真·重大"时给，避免全文本信号叠加把一堆顶到 5）
+  let imp = s >= 3 ? 4 : s >= 1 ? 3 : 2;
+  const FLAGSHIP_RE = /\b(gpt-?[5-9]|claude\s*[45]|gemini\s*[3-9]|qwen\s*[3-9]|deepseek[- ]?v?[3-9]|kimi\s*k?[2-9]|llama\s*[4-9]|grok\s*[3-9]|minimax[-\s]?m?[2-9]|\bo[3-5]\b)/i;
+  const isMajorLaunch = official && release && !opinion && (version || FLAGSHIP_RE.test(T));
+  const isTopBench = official && bench && bigBench && model && !opinion;
+  if (isMajorLaunch || isTopBench) imp = 5;
 
   // 硬约束：观点/推广封顶 2（噪音）；传闻封顶 4；关注清单（非观点）至少 3
   if (opinion) imp = Math.min(imp, 2);
   if (rumor) imp = Math.min(imp, 4);
   if (watchHit(item) && !opinion && imp < 3) imp = 3;
-  if (reasons.length === 0) reasons.push("其他");
-
   imp = Math.max(1, Math.min(5, imp));
-  const reason = rumor ? (reasons.find((x) => /传闻|爆料/.test(x)) || reasons[0] || "") : (reasons[0] || "");
+
+  let reason;
+  if (opinion) reason = "观点/推广";
+  else if (imp >= 5) reason = isTopBench ? "顶级 benchmark 登顶" : "一线实验室重大发布";
+  else if (rumor) reason = "爆料/传闻(未经证实)";
+  else if (imp === 4) reason = release ? (model || version ? "模型/产品发布" : "产品/合作更新") : research ? "研究/技术结果" : corporate ? "公司动态" : "重要动态";
+  else if (imp === 3) reason = release ? "产品更新" : inner ? "内测/预览" : "一般动态";
+  else reason = "其他";
+
   return { importance: imp, reason, company: co };
 }
