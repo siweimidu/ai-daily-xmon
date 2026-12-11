@@ -4,10 +4,12 @@ import { normalizeStatus, matchKeywords } from "./normalize.js";
 import { shouldAlert, dispatchFlash, ALERT_HANDLES, LEAK_HANDLES } from "./alerts.js";
 import { translateText } from "./translate.js";
 
-/** 分级轮询间隔（分钟）。2026-12-11 调整：S 档从 1 分钟放慢到 3 分钟——
- *  实测「每分钟猛拉热门官方号」会被 fxtwitter 按账号限流成 404，反而抓不到；
- *  放慢后总请求量大降、更容易命中，官方大公司可稳定在 3~4 分钟内进来。 */
-export const TIER_INTERVAL_MIN = { S: 3, A: 6, B: 12, C: 30 };
+/** 分级轮询间隔（分钟）。2026-12-11 策略调整：用户选择「只追 46 个大公司官方号、免费源尽力」。
+ *  做法：非官方长尾大幅降频（S15/A30/B60/C120），把省下来的请求预算全给官方号；
+ *  官方号走下方 OFFICIAL_INTERVAL_MIN 的专用高频道（2 分钟一次），总量很小、更不易被限流。 */
+export const TIER_INTERVAL_MIN = { S: 15, A: 30, B: 60, C: 120 };
+/** 官方/大公司专用轮询间隔（分钟） */
+export const OFFICIAL_INTERVAL_MIN = 2;
 
 /** 各档图片归档质量：S 存原图，其余存 1024px（省 80%+ 存储） */
 const TIER_IMAGE_QUALITY = { S: "orig", A: "large", B: "large", C: "large" };
@@ -41,9 +43,9 @@ export function shardOf(handle, shards) {
   return h % shards;
 }
 
-/** 错开相位：同一档账号不会挤在同一分钟被一起摸 */
-export function inThisMinute(handle, tier, minuteNum) {
-  const interval = TIER_INTERVAL_MIN[tier] ?? 15;
+/** 错开相位：同一档账号不会挤在同一分钟被一起摸。intervalOverride 用于官方号专用高频道 */
+export function inThisMinute(handle, tier, minuteNum, intervalOverride) {
+  const interval = intervalOverride ?? TIER_INTERVAL_MIN[tier] ?? 15;
   if (interval <= 1) return true;
   let h = 0;
   const s = String(handle).toLowerCase();
@@ -72,7 +74,14 @@ export async function runShard({
   const accounts = await store.getAccountsForShard(shard, shards);
   // 分级闸门先筛，再按预算截断——budget 就是子请求上限，超了会被平台杀掉
   // force=true 用于一次性回填：忽略分级间隔，把所有账号都摸一遍
-  const dueAll = force ? accounts : accounts.filter((a) => inThisMinute(a.handle, a.tier, minuteNum));
+  // 官方/大公司走专用高频道（OFFICIAL_INTERVAL_MIN），其余按 tier 长尾降频
+  const dueAll = force
+    ? accounts
+    : accounts.filter((a) => {
+        const h = String(a.handle).toLowerCase();
+        const isOfficial = ALERT_HANDLES.has(h) || LEAK_HANDLES.has(h);
+        return isOfficial ? inThisMinute(a.handle, "S", minuteNum, OFFICIAL_INTERVAL_MIN) : inThisMinute(a.handle, a.tier, minuteNum);
+      });
   const due = dueAll.slice(0, budget);
   const stats = { polled: 0, found: 0, inserted: 0, code: "ok", failures: [] };
 

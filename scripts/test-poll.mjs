@@ -1,7 +1,7 @@
 // 纯函数自检：分片、分级闸门、媒体挑选、归一化。不联网，跑得很快。
 // 用法：node scripts/test-poll.mjs
 import assert from "node:assert/strict";
-import { shardOf, inThisMinute, TIER_INTERVAL_MIN } from "../worker/src/poll.js";
+import { shardOf, inThisMinute, TIER_INTERVAL_MIN, OFFICIAL_INTERVAL_MIN } from "../worker/src/poll.js";
 import { bestVideoVariant, atSize, pickMedia, normalizeStatus } from "../worker/src/normalize.js";
 import { shouldAlert, ALERT_HANDLES, imageUrls } from "../worker/src/alerts.js";
 
@@ -26,14 +26,17 @@ t("shardOf 分布不塌缩", () => {
   assert.equal(buckets.size, 4);
 });
 
-t("分级间隔按配置命中（S3/A6/B12/C30）", () => {
-  assert.equal(TIER_INTERVAL_MIN.S, 3);
-  assert.equal(TIER_INTERVAL_MIN.A, 6);
+t("分级间隔按配置命中（长尾降频 + 官方专用高频道）", () => {
+  assert.equal(TIER_INTERVAL_MIN.S, 15);
+  assert.equal(OFFICIAL_INTERVAL_MIN, 2);
   for (const [tier, interval] of Object.entries(TIER_INTERVAL_MIN)) {
     let hits = 0;
-    for (let m = 0; m < 300; m++) if (inThisMinute("SomeAcct", tier, m)) hits++;
-    assert.equal(hits, 300 / interval, `${tier} 每 ${interval} 分钟一次`);
+    for (let m = 0; m < interval * 10; m++) if (inThisMinute("SomeAcct", tier, m)) hits++;
+    assert.equal(hits, 10, `${tier} 每 ${interval} 分钟一次`);
   }
+  let oh = 0;
+  for (let m = 0; m < OFFICIAL_INTERVAL_MIN * 10; m++) if (inThisMinute("OpenAI", "S", m, OFFICIAL_INTERVAL_MIN)) oh++;
+  assert.equal(oh, 10, "官方号每 2 分钟一次");
 });
 
 t("视频变体：优先 ≤1080p 的最高码率，避免 4K 吃存储", () => {

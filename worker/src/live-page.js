@@ -69,6 +69,15 @@ a{color:#2563eb;text-decoration:none}a:hover{text-decoration:underline}
 .cf{display:flex;gap:16px;align-items:center;margin-top:11px;font-size:12.5px;color:#8b93a1}
 .cf a{margin-left:auto}
 .empty{text-align:center;color:#8b93a1;padding:56px 0}
+.pinned{background:linear-gradient(180deg,#fff7ed,#fffdf8);border:1px solid #fed7aa;border-radius:14px;padding:12px 14px 6px;margin:4px 0 14px}
+.pinned h2{font-size:15px;margin:2px 0 8px;color:#c2410c;letter-spacing:.3px}
+.pin{display:flex;gap:10px;align-items:center;padding:7px 4px;border-top:1px dashed #fde6c8;color:#33251a;font-size:13.5px;white-space:nowrap;overflow:hidden}
+.pin:first-of-type{border-top:0}
+.pin .pw{font-weight:700;color:#9a3412;flex:0 0 auto}
+.pin .pt{color:#4b4238;overflow:hidden;text-overflow:ellipsis;flex:1 1 auto;min-width:0}
+.pin .pa{color:#b45309;flex:0 0 auto;font-size:12.5px;display:flex;align-items:center;gap:4px}
+.pin.fresh .pa{color:#059669;font-weight:600}
+.pin .pa i{width:6px;height:6px;border-radius:50%;background:#10b981;display:inline-block}
 footer{margin-top:28px;color:#9aa1ad;font-size:12.5px;text-align:center}
 @media(max-width:520px){.imgs img{height:112px}.hero h1{font-size:22px}.card{padding:13px 14px}}
 `;
@@ -77,6 +86,21 @@ export function renderLivePage(items, { now = Math.floor(Date.now() / 1000), off
   const officialCount = items.filter((it) => it.official).length;
   const freshCount = items.filter((it) => now - (it.created_at || 0) < 300).length;
   const newest = items.length ? rel(items[0].created_at, now) : "-";
+
+  // 置顶条：大公司官方号永远在最上面，不会被聊天号刷屏挤掉
+  const officialItems = items.filter((it) => it.official);
+  const pinned = officialItems
+    .slice(0, 8)
+    .map((it) => {
+      const fresh = now - (it.created_at || 0) < 300;
+      const snippet = esc(String(it.zh || it.text || "").replace(/\s+/g, " ").slice(0, 72));
+      return `<a class="pin ${fresh ? "fresh" : ""}" href="${esc(it.url)}" target="_blank" rel="noopener">
+        <span class="pw">@${esc(it.handle)}</span>
+        <span class="pt">${snippet}</span>
+        <span class="pa">${fresh ? "<i></i>" : ""}${rel(it.created_at, now)}</span>
+      </a>`;
+    })
+    .join("");
 
   const cards = items
     .map((it) => {
@@ -119,6 +143,7 @@ ${embed ? "" : NAV}
       <button class="tab" data-f="media">🖼 图文</button>
     </div>
   </header>
+  ${officialItems.length ? `<section class="pinned"><h2>🔥 大公司最新动态</h2>${pinned}</section>` : ""}
   <main id="list">${items.length ? cards : '<div class="empty">暂无数据，等待采集…</div>'}</main>
   <footer>数据源：356 个 AI 相关 X 账号 · Cloudflare Worker 每分钟采集 · 每 30 秒刷新 · 时间均为 UTC+8</footer>
 </div>
