@@ -104,7 +104,7 @@ export async function handleMcp(request, env, { D1Store, ALERT_HANDLES, LEAK_HAN
   }
 
   let body;
-  try { body = await request.json(); } catch { return err(null, -32700, "Parse error"); }
+  try { body = await request.json(); } catch { return j(err(null, -32700, "Parse error")); }
 
   // 支持批量
   const batch = Array.isArray(body);
