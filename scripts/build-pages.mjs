@@ -74,7 +74,7 @@ for (const f of files) {
   } catch {}
 }
 if (latest) {
-  fs.copyFileSync(`report/out/${latest}`, `${OUT}/index.html`);
+  fs.writeFileSync(`${OUT}/index.html`, stripOldNav(fs.readFileSync(`report/out/${latest}`, "utf8")));
   console.log(`主页 = ${latest}`);
 }
 // 2) 实时快讯 iframe 包装页
@@ -93,7 +93,7 @@ console.log("已生成 live 切换页");
 // 最新的 B 站快讯页 → bili.html
 const biliFiles = fs.readdirSync("report/out").filter((f) => /^bili-\d{4}-\d{2}-\d{2}\.html$/.test(f)).sort().reverse();
 if (biliFiles.length) {
-  fs.copyFileSync(`report/out/${biliFiles[0]}`, `${OUT}/bili.html`);
+  fs.writeFileSync(`${OUT}/bili.html`, stripOldNav(fs.readFileSync(`report/out/${biliFiles[0]}`, "utf8")));
   console.log(`bili.html = ${biliFiles[0]}`);
 } else {
   fs.writeFileSync(`${OUT}/bili.html`, wrap("B站快讯", "bili.html", `<div style="padding:60px 20px;text-align:center;color:#6b7280">暂无 B 站快讯（每天 10:00 / 16:00 生成）</div>`));
