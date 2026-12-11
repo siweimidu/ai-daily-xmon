@@ -8,7 +8,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { keyFor } from "../../worker/src/archive.js";
-import { isNoise, selectCandidates, composeImportance, watchHit, detectRumor } from "./score.mjs";
+import { isNoise, selectCandidates, composeImportance, watchHit, detectRumor, assignTiers } from "./score.mjs";
 
 const argv = process.argv.slice(2);
 const arg = (n, d) => {
@@ -830,7 +830,7 @@ function renderHtml(report, opts = {}) {
   for (const e of report.events) catCount[e.category] = (catCount[e.category] ?? 0) + 1;
   const activeCats = CATS.filter((c) => catCount[c]);
 
-  const cards = report.events
+  const cardParts = report.events
     .map((e, i) => {
       const srcs = e.sources
         .map((s) => {
@@ -870,16 +870,29 @@ function renderHtml(report, opts = {}) {
           </div>`;
         })
         .join("");
-      return `<article class="card" id="e${i + 1}" data-cat="${esc(e.category)}" data-imp="${e.importance}">
+      return { imp: e.importance, html: `<article class="card" id="e${i + 1}" data-cat="${esc(e.category)}" data-imp="${e.importance}">
         <header><span class="rank">${i + 1}</span>
           <h2><a class="anchor" href="#e${i + 1}">${esc(e.title_zh)}</a></h2></header>
         <div class="tags"><span class="cat">${esc(e.category)}</span>
           <span class="imp imp-${e.importance}">重要度 ${e.importance}/5</span>
           ${e.rumor ? '<span class="rumor">未经证实</span>' : ""}</div>
+        ${e.reason ? `<div class="why">◈ 为何重要：${esc(e.reason)}</div>` : ""}
         ${srcs}
-      </article>`;
-    })
-    .join("\n");
+      </article>` };
+    });
+
+  // 分区标题（按重要度，events 已按 importance 降序）
+  const IMP_LABEL = { 5: "🔴 必看", 4: "🟠 重点", 3: "🟡 值得一看", 2: "⚡ 快讯", 1: "其它" };
+  let cards = "";
+  let lastImp = null;
+  for (const p of cardParts) {
+    if (p.imp !== lastImp) {
+      lastImp = p.imp;
+      const cnt = report.events.filter((x) => x.importance === p.imp).length;
+      cards += `<div class="sec sec-${p.imp}" data-imp="${p.imp}"><span>${IMP_LABEL[p.imp] || "其它"}</span><em>${cnt} 条</em></div>`;
+    }
+    cards += p.html;
+  }
 
   // 目录：按分类分组
   const toc = activeCats
@@ -987,6 +1000,10 @@ h2{font-size:18px;line-height:1.45;margin:0}
 .vids{margin:10px 0}
 .vids video{width:100%;max-width:520px;max-height:70vh;display:block;border-radius:10px;border:1px solid #e5e7eb;background:#000;margin:8px 0;object-fit:contain}
 .vids video.vgif{max-width:520px}
+.sec{display:flex;align-items:center;gap:10px;margin:26px 0 14px;font-size:15px;font-weight:700;color:#111827}
+.sec em{font-style:normal;font-weight:500;font-size:12px;color:#9ca3af}
+.sec.sec-5 span{color:#dc2626}.sec.sec-4 span{color:#ea580c}.sec.sec-3 span{color:#ca8a04}
+.why{margin:2px 0 12px;font-size:13px;color:#4b5563;background:#f8fafc;border-left:3px solid #93c5fd;padding:6px 10px;border-radius:6px}
 .meta{color:#6b7280;font-size:12px;margin-top:6px}
 footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
 .backtop{position:fixed;right:24px;bottom:24px;width:42px;height:42px;border-radius:50%;background:#111827;color:#fff;display:grid;place-items:center;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18);font-size:18px;z-index:60}
@@ -1276,7 +1293,8 @@ let biliEvents = [];
     }
   }
 }
-let finalEvents = fresh;
+// 按当天分数排名的分档（前10%必看/前45%重点/其余值得一看），保证每天层次合理、不出现"全是4分/没有5分"
+let finalEvents = assignTiers(fresh);
 if (biliEvents.length) {
   // 关键：B 站快讯**不混进主日报**。主日报保持原来的精华（30-40 条），
   // B 站清单单独存 report.bili_items，渲染成独立页面（bili-<date>.html）。
@@ -1323,8 +1341,8 @@ if (biliEvents.length) {
   fs.writeFileSync(path.join(OUT_DIR, `bili-${DAY}.html`), renderBiliHtml(report, biliEvents));
   console.log(`B 站快讯页：report/out/bili-${DAY}.html（${biliEvents.length} 条）`);
 }
-fs.writeFileSync(path.join(OUT_DIR, "index.json"), JSON.stringify(updateIndex(index, fresh), null, 2));
+fs.writeFileSync(path.join(OUT_DIR, "index.json"), JSON.stringify(updateIndex(index, finalEvents), null, 2));
 
 console.log(`\n输出 report/out/${DAY}.{json,md,html,xml}`);
-console.log(`事件 ${fresh.length} 个（重要度 5 的 ${fresh.filter((e) => e.importance === 5).length} 个，未经证实 ${fresh.filter((e) => e.rumor).length} 个）`);
-for (const e of fresh.slice(0, 8)) console.log(`  [${e.importance}] ${e.title_zh}  ← ${e.sources.map((s) => "@" + s.handle).join(",")}`);
+console.log(`事件 ${finalEvents.length} 个（重要度 5 的 ${finalEvents.filter((e) => e.importance === 5).length} 个，未经证实 ${finalEvents.filter((e) => e.rumor).length} 个）`);
+for (const e of finalEvents.slice(0, 8)) console.log(`  [${e.importance}] ${e.title_zh}  ← ${e.sources.map((s) => "@" + s.handle).join(",")}`);

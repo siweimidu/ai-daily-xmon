@@ -272,3 +272,41 @@ export function composeImportance(item) {
 
   return { importance: imp, reason, company: co };
 }
+
+// ---------- 事件级打分 + 按当天排名分档（自适应，保证每天有 5 分且不爆）----------
+export function eventScore(e) {
+  const T = (e.title_zh || "") + " " + (e.summary_zh || "") + " " + ((e.sources || []).map((s) => (s.zh || "") + " " + (s.text || "")).join(" "));
+  const official = (e.sources || []).some((s) => String(s.tier) === "S");
+  let s = 0;
+  if (official) s += 1;
+  if (detectRelease(T)) s += 1;
+  if (hasModel(T) || detectVersion(T)) s += 1;
+  if (detectVersion(T)) s += 1;
+  if (MAJOR_RELEASE_RE.test(T)) s += 2;
+  if (detectBenchmark(T)) s += /登顶|第一|榜首|超越|sota|state-of-the-art|刷新|beats?/i.test(T) ? 3 : 2;
+  if (detectResearch(T)) s += 1;
+  if (detectCorporate(T)) s += official ? 2 : 1;
+  if (detectInnerTest(T)) s += 1;
+  if (detectRumor(T)) s += 1;
+  if (PARTNER_RE.test(T)) s -= 1;
+  if (OPINION_RE.test(T)) s -= 4;
+  return s;
+}
+
+/** 按当天分数排名分档：前 10% → 5，前 45% → 4，其余 → 3；观点/推广 → 2；传闻封顶 4。就地改 importance 并重排。 */
+export function assignTiers(events) {
+  const scored = events.map((e) => ({ e, ws: eventScore(e) }));
+  scored.sort((a, b) => b.ws - a.ws);
+  const n = scored.length;
+  const i5 = Math.max(1, Math.round(n * 0.1));
+  const i4 = Math.max(i5, Math.round(n * 0.45));
+  scored.forEach((x, i) => {
+    let imp = i < i5 ? 5 : i < i4 ? 4 : 3;
+    const r = String(x.e.reason || "");
+    if (/观点|推广/.test(r)) imp = 2;
+    if (x.e.rumor) imp = Math.min(imp, 4);
+    x.e.importance = imp;
+  });
+  scored.sort((a, b) => (b.e.importance - a.e.importance) || (b.ws - a.ws));
+  return scored.map((x) => x.e);
+}
