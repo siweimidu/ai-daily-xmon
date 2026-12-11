@@ -1,0 +1,250 @@
+// 筛选/打分纯函数模块（不碰 D1 / LLM / 网络），可单独单测。
+// generate.mjs 负责取数 + 调 LLM 抽事实；本模块负责"软召回打分 + 规则合成重要度 + 去噪"。
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __dir = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dir, "../.."); // 仓库根
+function loadJson(rel) {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(ROOT, rel), "utf8"));
+  } catch {
+    return {};
+  }
+}
+export const RULES = loadJson("config/rules.json");
+export const WATCHLIST = loadJson("config/watchlist.json");
+export const BLOCKLIST = loadJson("config/blocklist.json");
+
+const lower = (s) => String(s || "").toLowerCase();
+export const normHandle = (h) => lower(h).replace(/^@/, "");
+
+// 一线实验室/头部公司（重大发布可给 5 分）——canonical 名，全小写
+export const FIRST_LINE = new Set([
+  "openai", "deepseek", "anthropic", "google deepmind", "google", "meta", "xai",
+  "qwen", "alibaba", "kimi", "moonshot", "minimax", "zhipu", "stepfun",
+  "bytedance", "baidu", "tencent", "mai", "mistral", "nvidia", "cohere", "microsoft",
+]);
+
+// 文本 → 公司 canonical 名
+const NAME_MAP = [
+  [/openai|chatgpt/i, "OpenAI"],
+  [/deepseek/i, "DeepSeek"],
+  [/minimax|hailuo|海螺/i, "MiniMax"],
+  [/qwen|千问|通义/i, "Qwen"],
+  [/\bmai\b|microsoft ai/i, "MAI"],
+  [/anthropic|claude/i, "Anthropic"],
+  [/deepmind|gemini|谷歌|google/i, "Google DeepMind"],
+  [/\bxai\b|grok/i, "xAI"],
+  [/kimi|moonshot|月之暗面/i, "Kimi"],
+  [/zhipu|\bglm\b|智谱/i, "Zhipu"],
+  [/stepfun|stepfun|阶跃/i, "StepFun"],
+  [/doubao|豆包|bytedance|字节|seed/i, "ByteDance"],
+  [/baidu|文心|ernie|百度/i, "Baidu"],
+  [/hunyuan|混元|tencent|腾讯/i, "Tencent"],
+  [/\bmeta\b|llama/i, "Meta"],
+  [/nvidia|英伟达/i, "NVIDIA"],
+  [/mistral/i, "Mistral"],
+  [/cohere/i, "Cohere"],
+  [/microsoft|微软/i, "Microsoft"],
+];
+export function companyOf(text, handle) {
+  const t = String(text || "");
+  for (const [re, name] of NAME_MAP) if (re.test(t)) return name;
+  const h = normHandle(handle);
+  for (const [re, name] of NAME_MAP) if (re.test(h)) return name;
+  return null;
+}
+export const isFirstLine = (co) => !!co && FIRST_LINE.has(lower(co));
+
+// ---------- 检测器 ----------
+const RE = {
+  release: /发布|上线|推出|首发|开源|开放权重|正式推出|版本|release|launch|introduc|announc|now available|general availability|unveil|ship|open-source|rollout|available now/i,
+  version: /\bv?\d+\.\d+(\.\d+)?([-_.a-zA-Z0-9]*)?\b|版本|v\d/i,
+  research: /论文|研究|技术报告|预训练|训练|基准|评测|刷新|超越|登顶|第一|榜首|benchmark|sota|paper|research|arxiv|evaluation|leaderboard|state-of-the-art|结果|冷冻电镜|cryo-?em|实验/i,
+  corporate: /设立|成立|注册|子公司|全资|重组|裁员|组织架构|总部|战略合作|战略投资|收购|并购|合并|融资|估值|ipo|上市|领投|轮融资|acquir|subsidiar|merg|raise|funding|valuation|series [a-z]/i,
+  rumor: /即将|疑似|疑属|传闻|据悉|网传|泄露|据传|多方消息|内部消息|爆料|出现|sighting|rumor|leak|reportedly|unconfirmed|teaser|invite-only/i,
+  benchmark: /arena|榜单|排行榜|登顶|排名|benchmark|sota|超越|第一|榜首|eloi|leaderboard|state-of-the-art|刷新/i,
+  innerTest: /内测|灰度|小范围|邀请制|beta|preview|预览版|early access|waitlist/i,
+  app: /应用|工具|助手|插件|小程序|客户端|功能|形象|工作流|落地|产品|\bapp\b|\bagent\b|workflow|copilot|extension|feature/i,
+  eventNotice: /出席|演讲|参加|报名|直播预告|devcon|meetup|webinar|conference|summit|发布会预告|报名开启|展台|booth/i,
+  hasModel: /gpt|claude|gemini|qwen|llama|deepseek|grok|kimi|minimax|\bglm\b|ernie|doubao|mistral|\bphi\b|\bm\d\b|\bo[1-4]\b|sora|veo|kling|模型|大模型/i,
+};
+export const detectRelease = (t) => RE.release.test(t);
+export const detectVersion = (t) => RE.version.test(t);
+export const detectResearch = (t) => RE.research.test(t);
+export const detectCorporate = (t) => RE.corporate.test(t);
+export const detectRumor = (t) => RE.rumor.test(t);
+export const detectBenchmark = (t) => RE.benchmark.test(t);
+export const detectInnerTest = (t) => RE.innerTest.test(t);
+export const detectApp = (t) => RE.app.test(t);
+export const detectEventNotice = (t) => RE.eventNotice.test(t);
+export const hasModel = (t) => RE.hasModel.test(t);
+
+// 关键词/主题命中
+export function topicHits(text) {
+  const t = lower(text);
+  const themes = new Set();
+  let kw = 0;
+  const topics = RULES.topics || {};
+  for (const [name, words] of Object.entries(topics)) {
+    for (const w of words || []) {
+      if (w && t.includes(lower(w))) { themes.add(name); kw++; break; }
+    }
+  }
+  return { themes, kw };
+}
+
+// ---------- 噪声判定（硬剔）----------
+export function isNoise(r) {
+  const text = String(r.text || "");
+  const t = lower(text);
+  if (r.is_retweet) return true;
+  if (!text || text.trim().length < 20) return true;
+  if (/^https?:\/\/\S+$/.test(text.trim())) return true; // 纯链接
+  const neg = (RULES.negative || []).map(lower);
+  if (neg.some((n) => n && (t === n || t.startsWith(n + " ") || t.includes(" " + n + " ")))) return true;
+  const blk = (BLOCKLIST.keywords || []).map(lower);
+  if (blk.some((n) => n && t.includes(n))) return true;
+  const h = normHandle(r.handle);
+  if ((BLOCKLIST.handles || []).map(normHandle).includes(h)) return true;
+  return false;
+}
+
+// ---------- 关注清单命中 ----------
+const WATCH_HANDLES = new Set((WATCHLIST.handles || []).map(normHandle));
+const WATCH_KW = (WATCHLIST.keywords || []).map(lower);
+const WATCH_COMPANIES = new Set((WATCHLIST.companies || []).map(lower));
+export function watchHit(r) {
+  const h = normHandle(r.handle);
+  if (WATCH_HANDLES.has(h)) return true;
+  const t = lower(r.text);
+  if (WATCH_KW.some((k) => k && t.includes(k))) return true;
+  const co = companyOf(r.text, r.handle);
+  if (co && WATCH_COMPANIES.has(lower(co))) return true;
+  return false;
+}
+
+// ---------- 候选打分（软召回，越大越该进模型）----------
+export function preScore(r) {
+  if (isNoise(r)) return -1e6;
+  const t = String(r.text || "");
+  const { kw } = topicHits(t);
+  let s = 0;
+  // 档位基础分
+  s += r.tier === "S" ? 30 : r.tier === "A" ? 18 : r.tier === "B" ? 8 : r.tier === "C" ? 4 : 6;
+  s += Math.min(kw, 6) * 3;
+  if (detectRelease(t)) s += 8;
+  if (detectVersion(t)) s += 4;
+  if (detectResearch(t)) s += 6;
+  if (detectBenchmark(t)) s += 6;
+  if (detectCorporate(t)) s += 6;
+  if (detectRumor(t)) s += 5;
+  if (detectInnerTest(t)) s += 4;
+  if (watchHit(r)) s += 1000;
+  // 互动（对数，弱权重）
+  try {
+    const m = JSON.parse(r.metrics_json || "{}");
+    const eng = (m.likes ?? 0) + (m.reposts ?? 0) * 3 + (m.views ?? 0) / 1000;
+    s += Math.log10(1 + Math.max(0, eng));
+  } catch {}
+  if (detectEventNotice(t)) s -= 8;
+  return s;
+}
+
+// 各档每号在候选池的上限（压官方号刷屏）
+const HANDLE_CAP = { S: 4, A: 5, B: 4, C: 3, O: 6 };
+
+// ---------- 候选选择：watch 全收 + 分档配额 + 每号上限 ----------
+export function selectCandidates(rows, opt = {}) {
+  const maxC = opt.maxCandidates ?? 160;
+  const force = new Set((opt.forceHandles || ["nft_chen"]).map(normHandle));
+  const clean = rows.filter((r) => !isNoise(r));
+  const scored = clean.map((r) => ({ r, s: preScore(r), h: normHandle(r.handle) })).sort((a, b) => b.s - a.s);
+
+  const picked = [];
+  const chosen = new Set();
+
+  // 1) 关注/强制清单：优先全收（每号最多 12，不占档位配额）
+  const wc = new Map();
+  for (const x of scored) {
+    if (!(watchHit(x.r) || force.has(x.h))) continue;
+    const c = wc.get(x.h) || 0;
+    if (c >= 12) continue;
+    wc.set(x.h, c + 1);
+    picked.push(x.r); chosen.add(x.r.id);
+  }
+
+  // 2) 分档硬上限 + 每号上限；顺序 A→S→B→C→O 保证非官方关键声音不被 S 挤掉，且 S 永不超 64
+  const hardCap = { S: 64, A: 56, B: 24, C: 16, O: 30 };
+  const cnt = { S: 0, A: 0, B: 0, C: 0, O: 0 };
+  const hc = new Map();
+  const tierOf = (t) => (hardCap[t] !== undefined ? t : "O");
+  const tryAdd = (x) => {
+    if (picked.length >= maxC || chosen.has(x.r.id)) return false;
+    const t = tierOf(x.r.tier);
+    if (cnt[t] >= hardCap[t]) return false;
+    if ((hc.get(x.h) || 0) >= (HANDLE_CAP[t] ?? 6)) return false;
+    hc.set(x.h, (hc.get(x.h) || 0) + 1);
+    cnt[t]++;
+    picked.push(x.r); chosen.add(x.r.id);
+    return true;
+  };
+  for (const t of ["A", "S", "B", "C", "O"]) {
+    for (const x of scored) {
+      if (picked.length >= maxC) break;
+      if (tierOf(x.r.tier) !== t) continue;
+      tryAdd(x);
+    }
+  }
+  // 3) 仍未满则按分补齐（同样受各档硬上限约束，S 不会反弹）
+  for (const x of scored) {
+    if (picked.length >= maxC) break;
+    tryAdd(x);
+  }
+  return picked.slice(0, maxC);
+}
+
+// ---------- 规则合成重要度（替代纯 LLM 1-5）----------
+export function composeImportance(item) {
+  const T = String(item.text || "");
+  const co = item.company || companyOf(T, item.handle);
+  const first = isFirstLine(co);
+  const release = detectRelease(T), version = detectVersion(T), corporate = detectCorporate(T);
+  const rumor = !!(item.isRumor || item.rumor) || detectRumor(T);
+  const bench = detectBenchmark(T), inner = detectInnerTest(T), app = detectApp(T);
+  const model = hasModel(T) || detectVersion(T);
+  const research = item.type === "research" || detectResearch(T);
+  const notice = detectEventNotice(T);
+  const reasons = [];
+  let imp = 2;
+
+  if (notice) { imp = 1; reasons.push("活动/报名预告"); }
+  else {
+    if (release && first && (model || version)) { imp = Math.max(imp, 5); reasons.push("一线实验室重大发布"); }
+    else if (release && first) { imp = Math.max(imp, 4); reasons.push("一线实验室发布"); }
+    else if (release && (model || version)) { imp = Math.max(imp, 4); reasons.push("模型/产品发布"); }
+    else if (release) { imp = Math.max(imp, 3); reasons.push("产品更新"); }
+
+    if (inner && (first || model)) { imp = Math.max(imp, 4); reasons.push("内测/预览"); }
+    if (bench && first && /超越|登顶|第一|榜首|sota|state-of-the-art|刷新/i.test(T)) { imp = Math.max(imp, 5); reasons.push("顶级 benchmark 登顶"); }
+    else if (bench && (model || first)) { imp = Math.max(imp, 4); reasons.push("benchmark 异动"); }
+    if (corporate && first) { imp = Math.max(imp, 4); reasons.push("一线公司重大动作"); }
+    else if (corporate) { imp = Math.max(imp, 3); reasons.push("公司动态"); }
+    if (research && first) { imp = Math.max(imp, 4); reasons.push("一线研究结果"); }
+    if (rumor && (first || model || bench)) { imp = Math.max(imp, 4); reasons.push("爆料/传闻(未经证实)"); }
+    else if (rumor) { imp = Math.max(imp, 3); reasons.push("传闻"); }
+    if (app && first && imp < 3) { imp = 3; reasons.push("产品/应用更新"); }
+  }
+  // 传闻不因发布信号冲到 5（未经证实封顶 4）
+  if (rumor) imp = Math.min(imp, 4);
+  // 关注清单：至少 3 分，确保能看到
+  if (watchHit(item) && imp < 3) { imp = 3; reasons.push("关注清单"); }
+  // 无强信号时，用模型建议兜底（≤3）
+  if (reasons.length === 0 && Number.isFinite(item.modelImportance)) imp = Math.max(imp, Math.min(3, item.modelImportance || 2));
+
+  imp = Math.max(1, Math.min(5, imp));
+  const reason = rumor ? (reasons.find((x) => /传闻|爆料/.test(x)) || reasons[0] || "") : (reasons[0] || "");
+  return { importance: imp, reason, company: co };
+}

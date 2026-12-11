@@ -1,19 +1,24 @@
 {
-  "_comment": "初筛规则。只影响『值不值得下视频 / 进日报候选』，不影响入库——入库不丢任何一条。",
-  "keywords": [
-    "release", "launch", "announc", "introduc", "now available", "general availability",
-    "gpt-", "claude", "gemini", "qwen", "llama", "deepseek", "mistral", "grok", "kimi",
-    "minimax", "glm", "ernie", "doubao", "seed", "step-", "yi-", "phi-",
-    "model", "benchmark", "sota", "context window", "reasoning", "multimodal",
-    "agent", "agentic", "mcp", "tool use", "fine-tun", "open-source", "open source", "open weights",
-    "api", "pricing", "rate limit", "enterprise",
-    "funding", "raises", "series a", "series b", "valuation", "acquisition", "acquire",
-    "paper", "arxiv", "we release", "technical report", "preprint",
-    "chip", "gpu", "tpu", "h100", "h200", "b200", "gb200", "inference", "training cluster",
-    "robot", "humanoid", "embodied",
-    "发布", "上线", "开源", "模型", "融资", "芯片", "基准", "论文", "智能体", "多模态", "推理"
-  ],
-  "negative": ["gm", "good morning", "giveaway", "follow back", "airdrop", "promo code", "discount"],
+  "_comment": "初筛/打分规则。只影响『进不进日报候选 + 打分』，不影响入库——入库不丢任何一条。",
+  "_version": "2026-12-12 重构：分主题词表 + 软召回 + 明确负词；不再用单一关键词一票否决。",
+
+  "topics": {
+    "release": ["发布", "上线", "推出", "首发", "开源", "开放权重", "正式推出", "版本", "更新", "支持", "release", "launch", "introduc", "announc", "now available", "general availability", "unveil", "ship", "open-source", "out now", "rollout", "available now"],
+    "research": ["论文", "研究", "技术报告", "预训练", "训练", "基准", "评测", "刷新", "超越", "登顶", "第一", "榜首", "benchmark", "sota", "paper", "research", "arxiv", "evaluation", "leaderboard", "state-of-the-art", "结果"],
+    "app": ["应用", "工具", "助手", "插件", "小程序", "客户端", "功能", "形象", "工作流", "落地", "产品", "app", "agent", "workflow", "copilot", "extension", "feature"],
+    "leak": ["爆料", "内幕", "独家", "传闻", "据悉", "网传", "泄露", "即将", "疑似", "疑属", "多方消息", "内部消息", "据传", "出现", "sighting", "rumor", "leak", "reportedly", "unconfirmed", "teaser"],
+    "funding": ["融资", "收购", "并购", "估值", "IPO", "上市", "领投", "轮融资", "raise", "funding", "acquisition", "merger", "valuation", "series"],
+    "policy": ["政策", "监管", "法案", "禁令", "合规", "regulation", "policy", "act", "ban", "antitrust", "executive order"],
+    "company": ["设立", "成立", "注册", "子公司", "全资", "重组", "裁员", "组织架构", "总部", "战略合作", "战略投资", "subsidiary", "incorporate"],
+    "model": ["gpt", "claude", "gemini", "qwen", "llama", "deepseek", "grok", "kimi", "minimax", "glm", "ernie", "doubao", "mistral", "phi", "gpt-4", "gpt-5", "o1", "o3", "m1", "m2", "m3", "m4", "seed", "step", "hailuo", "vidu", "sora", "veo", "kling"]
+  },
+
+  "keywords": ["release", "launch", "announc", "introduc", "now available", "general availability", "gpt", "claude", "gemini", "qwen", "llama", "deepseek", "mistral", "grok", "kimi", "minimax", "glm", "ernie", "doubao", "seed", "step", "model", "benchmark", "sota", "reasoning", "multimodal", "agent", "agentic", "mcp", "open-source", "开源", "模型", "大模型", "融资", "芯片", "基准", "论文", "智能体", "多模态", "推理", "发布", "上线", "推出", "内测", "爆料"],
+
+  "negative": ["gm", "good morning", "giveaway", "follow back", "airdrop", "promo code", "discount", "dm me", "link in bio", "we are hiring", "join our team", "webinar reminder", "congrats", "congratulations", "happy birthday", "lol", "lmao", "meme", "shitpost", "wagmi", "lfg", "100x", "抽奖", "转发抽", "关注抽", "点赞抽", "招聘", "内推", "加v", "私信我", "早安", "晚安", "段子", "玩梗"],
+
+  "topic_weights": { "release": 10, "research": 8, "app": 6, "leak": 9, "funding": 5, "policy": 7, "company": 6, "model": 6 },
+
   "official_boost": 1.0,
   "retweet_policy": "keep_in_db_drop_from_report"
 }

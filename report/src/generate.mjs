@@ -8,6 +8,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { keyFor } from "../../worker/src/archive.js";
+import { isNoise, selectCandidates, composeImportance, watchHit, detectRumor } from "./score.mjs";
 
 const argv = process.argv.slice(2);
 const arg = (n, d) => {
@@ -122,37 +123,13 @@ async function loadLocal([start, end]) {
     .sort((a, b) => b.created_at - a.created_at);
 }
 
-// ---------- 第一层：规则初筛 ----------
+// ---------- 第一层：规则初筛（软召回，不再用关键词一票否决）----------
+// 只硬剔真正的垃圾（转推 / 负词 / 屏蔽词 / 太短 / 纯链接）；是否 AI 相关、值不值得进日报交给后面的
+// 软召回打分 + LLM 抽取 + 规则合成重要度。避免"没命中关键词就被丢"导致重要信息漏收。
 function prefilter(rows) {
-  const neg = RULES.negative ?? [];
   return rows.filter((r) => {
-    const text = String(r.text ?? "").toLowerCase();
-    if (r.is_retweet) return false;
-    if (neg.some((n) => text === n || text.startsWith(n + " "))) return false;
-    if (!r.text || r.text.trim().length < 25) return false;
-    const m = JSON.parse(r.metrics_json || "{}");
-    const likes = m.likes ?? 0;
-    const reposts = m.reposts ?? 0;
-
-    // 关键词在报表侧也重新算一遍：Worker 端的 KEYWORDS 环境变量曾经没配上，
-    // 导致库里 keyword_hit 全是 0（历史数据也没法补）。这里用 rules.json 直接匹配，
-    // 既修历史，也不依赖 Worker 配置。
-    const kwText = String(r.text || "").toLowerCase();
-    const kwHit = r.keyword_hit === 1 || (RULES.keywords || []).some((k) => k && kwText.includes(String(k).toLowerCase()));
-    const negHit = (RULES.negative || []).some((n) => kwText.trim() === n || kwText.trim().startsWith(n + " "));
-    if (negHit) return false;
-
-    // S 档是 AI 公司/实验室官方号，发什么都与 AI 相关，全收。
-    if (NO_FILTER_HANDLES.has(String(r.handle || "").toLowerCase())) return true;
-    if (r.tier === "S") return true;
-
-    // A/B/C 档（研究员、高管、媒体、爆料号）会发大量个人动态。
-    // 必须命中 AI 关键词才算相关，光有互动不算。
-    if (!kwHit) return false;
-
-    // C 档账号多、噪音大，再要求一点互动量
-    if (r.tier === "C") return likes >= 100 || reposts >= 20;
-    return true;
+    if (NO_FILTER_HANDLES.has(String(r.handle || "").toLowerCase())) return true; // 爆料号全收
+    return !isNoise(r);
   });
 }
 
@@ -164,13 +141,15 @@ const NO_FILTER_HANDLES = new Set(["nft_chen"]);
 const SYS = `你是 AI 行业情报编辑，只关心 AI / 大模型 / 芯片算力 / AI 产品与融资相关的信息。
 
 输入是一批 X 推文，输出严格 JSON 数组，每条对应一条输入，字段：
-{"id":string,"ai_related":boolean,"zh":string,"summary":string,"category":"发布|融资|研究|产品|生态|观点|爆料|其他","importance":1-5,"event_key":string,"rumor":boolean}
+{"id":string,"ai_related":boolean,"zh":string,"summary":string,"category":"发布|融资|研究|产品|生态|观点|爆料|其他","type":"release|research|app|funding|policy|company|product|opinion|leak|other","company":string,"importance":1-5,"event_key":string,"rumor":boolean}
 
 要求：
-- ai_related：这条内容是否真的与 AI 行业相关。个人生活分享、社交平台吐槽、非 AI 话题（体育/娱乐/天气/个人项目进度/年度总结/找朋友）、纯互动闲聊 → false。拿不准就给 false。
+- ai_related：这条内容是否真的与 AI 行业相关。个人生活分享、社交平台吐槽、非 AI 话题（体育/娱乐/天气/个人项目进度/年度总结/找朋友）、纯互动闲聊 → false。**拿不准时偏向 true（宁留勿删，后面还有规则过滤）。**
 - zh：中文译文，保留专有名词原文（模型名、公司名、论文名不翻）。
 - summary：40 字内的中文事实摘要，只写推文说了什么，不评价。
-- importance（只有 ai_related=true 才有意义）：
+- type：事件类型，取值 release|research|app|funding|policy|company|product|opinion|leak|other（发布/研究/应用/融资/政策/公司动作/产品/观点/爆料/其他）。传闻、benchmark 异动、内测也算（用 leak 或 research）。
+- company：涉及的主要公司/实验室名（OpenAI、DeepSeek、MiniMax、Qwen、MAI…），没有就空字符串。
+- importance（只有 ai_related=true 才有意义，规则会再校准）：
   5 = 一线实验室重大模型发布 / 重大融资并购 / 行业级政策
   4 = 重要产品更新、可复现研究、有名字的模型/论文发布
   3 = 有价值的行业信息、观点、数据
@@ -306,34 +285,36 @@ async function enrich(rows) {
     const byId = new Map((got ?? []).map((x) => [String(x.id), x]));
     for (const r of part) {
       const g = byId.get(String(r.id));
-      let importance = g?.importance ?? 2;
       let ai_related = g?.ai_related ?? true;
-
-      // 规则兜底：中国大模型公司发模型，强制重要度 5。
-      // 模型打分波动很大（同一批数据两轮能差 2 分），关键发布不能靠运气。
-      const srcHandle = String(r.author_handle || r.handle).toLowerCase();
       const text = String(r.text || "");
-      const isCnModelCo = CN_MODEL_HANDLES.has(srcHandle);
-      const isEventNotice = /出席|演讲|参加|报名|直播预告|devcon|meetup|webinar|conference|summit|报名开启/i.test(text);
-      const isModelRelease =
-        !isEventNotice &&
-        /发布|开源|上线|推出|首发|开放权重|正式推出|release|launch|open.?source|introduc|announc|available|now live|shipping|unveil/i.test(text) &&
-        /模型|大模型|参数|权重|M\d|[\u4e00-\u9fa5]{2,}\d|model|parameter|weights|context/i.test(text);
-      if (isCnModelCo && isModelRelease) {
-        importance = 5;
-        ai_related = true;
-      }
+
+      // 规则合成重要度（替代纯 LLM 1-5，稳定可解释）：LLM 只负责抽事实，重要度由规则算。
+      const ci = composeImportance({
+        text,
+        handle: r.author_handle || r.handle,
+        tier: r.tier,
+        type: g?.type,
+        company: g?.company,
+        isRumor: g?.rumor,
+        modelImportance: g?.importance,
+      });
+      let importance = ci.importance;
+      // 规则给了强信号（≥4）即使模型判无关也保留
+      if (!ai_related && importance >= 4) ai_related = true;
+      const rumor = (g?.rumor ?? false) || detectRumor(text);
 
       out.push({
         ...r,
         ai_related,
         zh: g?.zh ?? null,
         summary: g?.summary ?? String(r.text).replace(/\s+/g, " ").slice(0, 120),
-        category: g?.category ?? (isCnModelCo && isModelRelease ? "发布" : "其他"),
+        category: g?.category ?? (ci.reason.includes("发布") ? "发布" : "其他"),
         importance,
+        reason: ci.reason,
+        company: ci.company,
         // event_key 不带日期：跨天去重靠它稳定匹配同一个事件
         event_key: g?.event_key ?? `${r.handle}-${r.id}`,
-        rumor: g?.rumor ?? false,
+        rumor,
         enriched: !!g,
       });
     }
@@ -499,6 +480,7 @@ function cluster(items) {
       // 只要有一条来源是 AI 相关，这个事件就算相关
       ai_related: list.some((x) => x.ai_related),
       rumor: list.every((x) => x.rumor),
+      reason: (official ?? lead).reason || lead.reason || "",
       sources: list.map((x) => ({
         id: x.id,
         handle: x.author_handle || x.handle,
@@ -543,7 +525,8 @@ function dedupeAcrossDays(events, index) {
   const fresh = [];
   const dropped = [];
   for (const e of events) {
-    if (seen.has(e.event_key)) dropped.push(e);
+    // 跨天去重：只丢「低重要度的重复」；重要进展（≥4）即使 event_key 见过也保留为「更新」，避免漏掉大事后续
+    if (seen.has(e.event_key) && (e.importance ?? 0) < 4) dropped.push(e);
     else fresh.push(e);
   }
   return { fresh, dropped };
@@ -1158,38 +1141,12 @@ const rows = USE_LOCAL ? await loadLocal(range) : await loadRemote(range);
 console.log(`取回 ${rows.length} 条推文`);
 
 const filteredAll = prefilter(rows);
-// 按「档位 + 互动 + 关键词命中数」排序后取前 N 条喂给模型。
-// 不设上限的话热门日能到 300+ 条，token 会翻几倍；180 条足够覆盖当天重点。
-const MAX_CANDIDATES = Number(process.env.MAX_CANDIDATES || 100);
-const MAX_PER_HANDLE = Number(process.env.MAX_PER_HANDLE || 6);
-const tierRank = { S: 0, A: 1, B: 2, C: 3 };
-const kwCount = (r) => {
-  const t = String(r.text || "").toLowerCase();
-  return (RULES.keywords || []).reduce((n, k) => (k && t.includes(String(k).toLowerCase()) ? n + 1 : n), 0);
-};
-const eng = (r) => {
-  try {
-    const m = JSON.parse(r.metrics_json || "{}");
-    return (m.likes ?? 0) + (m.reposts ?? 0) * 3;
-  } catch { return 0; }
-};
+// 软召回：关注清单全收 + 分档配额(A优先, S≤64) + 每号上限 + 主题/发布/爆料/benchmark 信号。
+// 保证非官方关键声音(A/B/C)不被官方号刷屏挤掉（旧逻辑按 S 优先填满会挤掉 A/B/C）。
+const MAX_CANDIDATES = Number(process.env.MAX_CANDIDATES || 160);
+const filtered = selectCandidates(filteredAll, { maxCandidates: MAX_CANDIDATES, forceHandles: ["nft_chen"] });
 
-// 每个账号最多取 6 条：@marionawfal 一天 268 条、@rainmaker1973 137 条，
-// 不限制的话它们会占满候选池，既吃 token 又把真正重要的发布挤掉。
-const perHandle = new Map();
-const filtered = [];
-for (const r of filteredAll
-  .slice()
-  .sort((a, b) => (tierRank[a.tier] ?? 9) - (tierRank[b.tier] ?? 9) || kwCount(b) - kwCount(a) || eng(b) - eng(a))) {
-  const k = String(r.handle || "").toLowerCase();
-  const n = perHandle.get(k) ?? 0;
-  if (n >= MAX_PER_HANDLE) continue;
-  perHandle.set(k, n + 1);
-  filtered.push(r);
-  if (filtered.length >= MAX_CANDIDATES) break;
-}
-
-console.log(`规则初筛保留 ${filteredAll.length} 条 → 限每账号 ${MAX_PER_HANDLE} 条后取 ${filtered.length} 条送模型`);
+console.log(`规则初筛保留 ${filteredAll.length} 条 → 软召回选 ${filtered.length} 条送模型（分档配额，watch 全收）`);
 
 const enriched = NO_LLM
   ? filtered.map((r) => ({
