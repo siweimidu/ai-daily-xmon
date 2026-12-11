@@ -29,8 +29,8 @@ export class SourceError extends Error {
   }
 }
 
-/** count 用 20：既有足够回溯量，又压住单次响应体积（实测 20 条约 100KB） */
-const DEFAULT_COUNT = 20;
+/** count 用 5：去掉 since 后每次都返回最近 N 条，N 要小以压住单次响应体积和免费版 10ms CPU */
+const DEFAULT_COUNT = 5;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -55,13 +55,16 @@ export function createSources({ fetchImpl = globalThis.fetch, timeoutMs = 12000,
   }
 
   async function statusesOnce(handle, sinceSec, count) {
-    const url = `${FX}/2/profile/${encodeURIComponent(handle)}/statuses?since=${Math.floor(sinceSec)}&count=${count}`;
+    // 2026-12-11 实测：带 ?since=<unix> 会让接口大量返回 404 / 空 results（像是 since 语义改了或触发限流）；
+    // 改成不带 since 的 ?count=N，正常返回最近 N 条（200 + {results}），再在本地按时间过滤。
+    const url = `${FX}/2/profile/${encodeURIComponent(handle)}/statuses?count=${count}`;
     const res = await req(url, UA);
     if (res.status === 204) return { source: "fxtwitter", items: [], empty: true };
     if (res.status === 404) throw new SourceError("profile-not-found", 404, url);
     if (!res.ok) throw new SourceError(`http ${res.status}`, res.status, url);
     const data = await res.json();
-    const items = Array.isArray(data?.results) ? data.results : [];
+    const all = Array.isArray(data?.results) ? data.results : [];
+    const items = sinceSec > 0 ? all.filter((it) => Number(it?.created_timestamp ?? 0) > sinceSec) : all;
     return { source: "fxtwitter", items, empty: items.length === 0 };
   }
 
@@ -69,7 +72,7 @@ export function createSources({ fetchImpl = globalThis.fetch, timeoutMs = 12000,
    * 实测踩到的坑：突发并发时接口会偶发 404（同一 handle 几秒后恢复 200），
    * 所以 404/429/5xx 都算可重试，退避一次再判死。
    */
-  async function withRetry(fn, handle, tries = 2) {
+  async function withRetry(fn, handle, tries = 3) {
     let lastErr;
     for (let i = 0; i < tries; i++) {
       try {

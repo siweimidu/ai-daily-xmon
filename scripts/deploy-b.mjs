@@ -32,6 +32,9 @@ try {
   KEYWORDS = (rules.keywords || []).join(",");
 } catch (e) { console.warn("读取 config/rules.json 失败:", e.message); }
 
+// 实时页聚合源：B 的 /live 会再拉一次账号 A 的 /api/live 合并（A 有 5 分片，覆盖更全）
+const A_LIVE_URL = process.env.A_LIVE_URL || "https://ai-xmon-0.352388732.workers.dev";
+
 let failed = 0;
 for (let i = 0; i < SHARDS; i++) {
   const name = `ai-xmon-b-${i}`;
@@ -51,6 +54,7 @@ for (let i = 0; i < SHARDS; i++) {
     ...(GH_TOKEN ? ["--var", `GH_DISPATCH_TOKEN:${GH_TOKEN}`] : []),
     ...(KEYWORDS ? ["--var", `KEYWORDS:${KEYWORDS}`] : []),
     ...(LLM_KEY ? ["--var", `LLM_KEY:${LLM_KEY}`, "--var", `LLM_BASE:${LLM_BASE}`, "--var", `LLM_MODEL:${LLM_MODEL}`] : []),
+    ...(A_LIVE_URL ? ["--var", `A_LIVE_URL:${A_LIVE_URL}`] : []),
   ];
   const r = spawnSync(NPX, args, { cwd: WORKER_DIR, stdio: "pipe", encoding: "utf8", env: process.env });
   const combined = (r.stdout || "") + (r.stderr || "");

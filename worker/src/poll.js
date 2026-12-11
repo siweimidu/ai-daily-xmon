@@ -17,7 +17,7 @@ export const DEFAULT_BUDGET = 40;
  * 并发度 6：实测单账号一次往返约 1.6s，48 个串行要 77s，必然跨过 1 分钟窗口。
  * 6 并发后压到 ~13s；Workers 对单次调用同时打开的连接数也有上限，6 是安全值。
  */
-export const CONCURRENCY = 6;
+export const CONCURRENCY = 4;
 
 async function mapLimit(items, limit, fn) {
   const out = new Array(items.length);

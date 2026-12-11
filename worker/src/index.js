@@ -59,7 +59,9 @@ function toLiveItem(r, official) {
     created_at: r.created_at,
     url: r.url,
     official: !!official,
+    kw: r.keyword_hit === 1,
     images: media.filter((m) => m.kind === "image").map((m) => m.src_url).slice(0, 4),
+    hasMedia: media.some((m) => m.kind === "image"),
     likes,
   };
 }
@@ -356,16 +358,36 @@ export default {
       const embed = url.searchParams.get("embed") === "1";
       try {
         const store = new D1Store(env.DB);
-        let rows = await store.recentForLive({ since: 0, limit: 60 });
+        const nowSec = Math.floor(Date.now() / 1000);
         const isOfficial = (r) => {
           const h = String(r.handle).toLowerCase();
-          return ALERT_HANDLES.has(h) || LEAK_HANDLES.has(h);
+          const ah = String(r.author_handle || "").toLowerCase();
+          return ALERT_HANDLES.has(h) || LEAK_HANDLES.has(h) || ALERT_HANDLES.has(ah);
         };
-        rows = officialOnly ? rows.filter(isOfficial) : rows.filter((r) => isOfficial(r) || r.keyword_hit === 1);
-        rows = rows.slice(0, 30);
-        const items = rows.map((r) => toLiveItem(r, isOfficial(r)));
+        // 取近 24h、足够多，避免“只显示几条”
+        const rows = await store.recentForLive({ since: nowSec - 24 * 3600, limit: 400 });
+        let items = rows.map((r) => toLiveItem(r, isOfficial(r)));
+        // 合并账号 A（B 只有 3 分片、A 有 5 分片，聚合两边覆盖更全；A 挂了不影响 B）
+        if (env.A_LIVE_URL) {
+          try {
+            const ac = new AbortController();
+            const tmr = setTimeout(() => ac.abort(), 2500);
+            const ar = await fetch(`${String(env.A_LIVE_URL).replace(/\/$/, "")}/api/live?limit=200&f=all`, { headers: { "user-agent": "ai-xmon-agg" }, signal: ac.signal });
+            clearTimeout(tmr);
+            if (ar.ok) { const j = await ar.json(); if (Array.isArray(j.items)) items = items.concat(j.items); }
+          } catch { /* ignore */ }
+        }
+        // 去重（按 id）+ 时间倒序
+        const seen = new Set();
+        items = items.filter((it) => (it && it.id ? (seen.has(it.id) ? false : (seen.add(it.id), true)) : false));
+        items.sort((a, b) => (b.created_at || 0) - (a.created_at || 0));
+        // 默认只留有信息量的：官方(大公司) / 命中关键词 / 带图；official=1 只留官方
+        items = officialOnly
+          ? items.filter((it) => it.official)
+          : items.filter((it) => it.official || it.kw || it.hasMedia || (it.images || []).length);
+        items = items.slice(0, 150);
         const res = new Response(renderLivePage(items, { officialOnly, embed }), {
-          headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=90" },
+          headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=45" },
         });
         if (ctx) ctx.waitUntil(caches.default.put(cacheKey, res.clone()));
         return res;
@@ -380,24 +402,24 @@ export default {
     // 实时流 API：给 GitHub Pages 上的 live.html 轮询用
     if (url.pathname === "/api/live") {
       const since = Number(url.searchParams.get("since") || 0);
-      const limit = Math.min(Number(url.searchParams.get("limit") || 60), 100);
+      const limit = Math.min(Number(url.searchParams.get("limit") || 120), 300);
       const officialOnly = url.searchParams.get("official") === "1";
+      const all = url.searchParams.get("f") === "all";
       const store = new D1Store(env.DB);
-      let rows = await store.recentForLive({ since, limit: 120 });
+      const nowSec = Math.floor(Date.now() / 1000);
+      const sinceEff = since || nowSec - 24 * 3600;
+      let rows = await store.recentForLive({ since: sinceEff, limit: 400 });
       const isOfficial = (r) => {
         const h = String(r.handle).toLowerCase();
-        return ALERT_HANDLES.has(h) || LEAK_HANDLES.has(h);
+        const ah = String(r.author_handle || "").toLowerCase();
+        return ALERT_HANDLES.has(h) || LEAK_HANDLES.has(h) || ALERT_HANDLES.has(ah);
       };
-      if (officialOnly) {
-        rows = rows.filter(isOfficial);
-      } else {
-        // 默认只留有信息量的：官方号 / 带图 / 命中 AI 关键词。避免时间线被闲聊淹没。
-        rows = rows.filter((r) => isOfficial(r) || r.keyword_hit === 1);
-      }
+      if (officialOnly) rows = rows.filter(isOfficial);
+      else if (!all) rows = rows.filter((r) => isOfficial(r) || r.keyword_hit === 1 || r.has_media === 1);
       rows = rows.slice(0, limit);
-      const items = rows.map((r) => toLiveItem(r, (ALERT_HANDLES.has(String(r.handle).toLowerCase()) || LEAK_HANDLES.has(String(r.handle).toLowerCase())) || ALERT_HANDLES.has(String(r.author_handle || "").toLowerCase())));
+      const items = rows.map((r) => toLiveItem(r, isOfficial(r)));
       return new Response(
-        JSON.stringify({ ok: true, now: Math.floor(Date.now() / 1000), count: items.length, items }, null, 0),
+        JSON.stringify({ ok: true, now: nowSec, count: items.length, items }, null, 0),
         {
           headers: {
             "content-type": "application/json; charset=utf-8",
