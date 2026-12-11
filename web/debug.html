@@ -1,0 +1,60 @@
+<!doctype html><html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>漏斗调试 · AI 日报</title>
+<style>
+<!--DAILY_CSS-->
+.dbg{max-width:960px;margin:0 auto;padding:16px 16px 80px}
+.dbg h2{font-size:15px;margin:22px 0 10px;color:#111827}
+.dbg table{border-collapse:collapse;width:100%;font-size:13px}
+.dbg td,.dbg th{border:1px solid #eef0f3;padding:6px 10px;text-align:left}
+.dbg th{background:#f8fafc;color:#6b7280;font-weight:600}
+.dbg .num{font-variant-numeric:tabular-nums}
+.dbg ul{margin:6px 0;padding-left:18px;font-size:13px;color:#374151}
+.dbg li{margin:3px 0}
+.dbg .bar{height:8px;background:#2563eb;border-radius:4px;display:inline-block;vertical-align:middle}
+.dbg .muted{color:#9ca3af}
+</style>
+</head>
+<body>
+<nav class="nav4"><div class="nav4-in">
+  <a class="n" href="./">今天的日报</a>
+  <a class="n" href="./live.html">实时快讯</a>
+  <a class="n" href="./wall.html">快讯墙</a>
+  <a class="n" href="./bili.html">B站快讯</a>
+  <a class="n" href="./agent.html">Agent 接入</a>
+  <a class="n" href="./feed.xml">RSS</a>
+  <a class="arc" href="./archive.html">历史日报 →</a>
+</div></nav>
+<div class="topbar"><div class="topbar-in">
+  <div class="brand">🩺 漏斗调试 <span id="ddate"></span></div>
+  <div class="stats" id="dstat">加载中…</div>
+</div></div>
+<div class="dbg" id="dbg"><div class="muted">正在载入漏斗数据…</div></div>
+<script>
+(function(){
+  var el = document.getElementById('dbg'), statEl = document.getElementById('dstat'), dateEl = document.getElementById('ddate');
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function tbl(obj){ var tot=Object.values(obj||{}).reduce((a,b)=>a+b,0)||1; var rows=Object.entries(obj||{}).sort((a,b)=>b[1]-a[1]).map(([k,v])=>'<tr><td>'+esc(k)+'</td><td class="num">'+v+'</td><td><span class="bar" style="width:'+Math.round(v/tot*220)+'px"></span></td></tr>').join(''); return '<table><tr><th>项</th><th>数量</th><th></th></tr>'+rows+'</table>'; }
+  fetch('./debug.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
+    dateEl.textContent = d.date||''; statEl.textContent = '漏斗已载入';
+    var f=d.funnel||{}, dr=d.dropped||{};
+    var html='';
+    html += '<h2>漏斗各步（raw → 收录）</h2><table><tr><th>阶段</th><th>数量</th></tr>'+
+      '<tr><td>① 当日原始推文 raw</td><td class="num">'+(f.raw||0)+'</td></tr>'+
+      '<tr><td>② 去噪后 prefilter（-'+((dr.noise)||0)+' 噪音/转推/太短/屏蔽）</td><td class="num">'+(f.afterNoise||0)+'</td></tr>'+
+      '<tr><td>③ 软召回候选（-'+((dr.byQuota)||0)+' 配额/每号上限外）</td><td class="num">'+(f.candidates||0)+'</td></tr>'+
+      '<tr><td>④ 送 LLM 加工 enriched</td><td class="num">'+(f.enriched||0)+'</td></tr>'+
+      '<tr><td>⑤ 最终收录 events（-'+((dr.byLLM)||0)+' 合并/低分/跨天重复）</td><td class="num">'+(f.events||0)+'</td></tr>'+
+      '</table>'+
+      '<p class="muted">关注清单命中（进候选）：'+(d.watchlistHits||0)+' 条</p>';
+    html += '<h2>重要度分布</h2>'+tbl(d.importance);
+    html += '<h2>收录原因分布（为何重要）</h2>'+tbl(d.reason);
+    html += '<h2>分类分布</h2>'+tbl(d.category);
+    if(d.sampleQuotaDropped&&d.sampleQuotaDropped.length){ html+='<h2>被配额/上限挡掉的候选（样本 '+d.sampleQuotaDropped.length+'）</h2><ul>'+d.sampleQuotaDropped.map(function(x){return '<li>@'+esc(x.handle)+' ['+esc(x.tier)+'] '+esc(x.text)+'</li>';}).join('')+'</ul>'; }
+    if(d.sampleFinal&&d.sampleFinal.length){ html+='<h2>最终收录（前 '+d.sampleFinal.length+'）</h2><ul>'+d.sampleFinal.map(function(x){return '<li>['+x.imp+'] '+esc(x.title)+' <span class="muted">&lt;'+esc(x.reason)+'&gt;</span></li>';}).join('')+'</ul>'; }
+    el.innerHTML = html;
+  }).catch(function(){ el.innerHTML='<div class="muted">暂无漏斗数据（下次生成日报后可用）。</div>'; statEl.textContent='无数据'; });
+})();
+</script>
+</body></html>

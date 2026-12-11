@@ -110,6 +110,22 @@ if (latest) {
   console.log(`已生成 wall.html（${ok ? "快照 wall-" + base + ".json" : "暂无 wall 数据"}）`);
 })();
 
+// 2.6) 漏斗调试页：静态读取当日 debug-<date>.json
+(function buildDebug() {
+  const base = latest ? latest.replace(".html", "") : (files[0] || "").replace(".html", "");
+  let dailyCss = "";
+  try {
+    const idx = fs.readFileSync(`${OUT}/index.html`, "utf8");
+    const m = idx.match(/<style>([\s\S]*?)<\/style>/);
+    if (m) dailyCss = m[1];
+  } catch {}
+  let ok = false;
+  try { fs.copyFileSync(`report/out/debug-${base}.json`, `${OUT}/debug.json`); ok = true; } catch {}
+  const tpl = fs.readFileSync("web/debug.html", "utf8");
+  fs.writeFileSync(`${OUT}/debug.html`, tpl.replace("<!--DAILY_CSS-->", dailyCss));
+  console.log(`已生成 debug.html（${ok ? "debug-" + base + ".json" : "暂无 debug 数据"}）`);
+})();
+
 // 最新的 B 站快讯页 → bili.html
 const biliFiles = fs.readdirSync("report/out").filter((f) => /^bili-\d{4}-\d{2}-\d{2}\.html$/.test(f)).sort().reverse();
 if (biliFiles.length) {

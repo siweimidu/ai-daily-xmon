@@ -283,6 +283,20 @@ export default {
       });
     }
 
+    // 反馈：日报卡片 👍/👎 POST 到这里，落 D1 feedback 表（失败也不影响阅读）
+    if (url.pathname === "/feedback") {
+      const cors = { "access-control-allow-origin": "*", "access-control-allow-headers": "content-type", "access-control-allow-methods": "POST,OPTIONS", "content-type": "application/json; charset=utf-8" };
+      if (request.method === "OPTIONS") return new Response(null, { headers: cors });
+      try {
+        const b = await request.json();
+        await env.DB.prepare("CREATE TABLE IF NOT EXISTS feedback(id TEXT, event_key TEXT, vote INTEGER, title TEXT, date TEXT, ts INTEGER)").run();
+        await env.DB.prepare("INSERT INTO feedback(id,event_key,vote,title,date,ts) VALUES(?,?,?,?,?,?)").bind(String(b.id || ""), String(b.event_key || ""), Number(b.vote || 0), String(b.title || "").slice(0, 200), String(b.date || ""), Math.floor(Date.now() / 1000)).run();
+        return new Response(JSON.stringify({ ok: true }), { headers: cors });
+      } catch (e) {
+        return new Response(JSON.stringify({ ok: false, error: String((e && e.message) || e).slice(0, 120) }), { headers: cors });
+      }
+    }
+
     if (url.pathname === "/storage") {
       if (env.RUN_TOKEN && url.searchParams.get("token") !== env.RUN_TOKEN) {
         return new Response("forbidden\n", { status: 403 });

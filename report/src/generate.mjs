@@ -878,6 +878,7 @@ function renderHtml(report, opts = {}) {
           ${e.rumor ? '<span class="rumor">未经证实</span>' : ""}</div>
         ${e.reason ? `<div class="why">◈ 为何重要：${esc(e.reason)}</div>` : ""}
         ${srcs}
+        <div class="vote" data-key="${esc(e.event_key || ("e" + (i + 1)))}" data-title="${esc(e.title_zh)}"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
       </article>` };
     });
 
@@ -929,7 +930,7 @@ a{color:inherit}
 .nav4 .n{padding:11px 14px;font-size:14px;color:#4b5563;text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent}
 .nav4 .n:hover{color:#111827}
 .nav4 .n.on{color:#2563eb;border-bottom-color:#2563eb;font-weight:600}
-.nav4 .arc{margin-left:auto;font-size:12.5px;color:#9ca3af;padding:11px 6px;text-decoration:none;white-space:nowrap}
+.nav4 .arc{margin-left:auto;font-size:12.5px;color:#6b7280;padding:11px 6px;text-decoration:none;white-space:nowrap}
 .topbar{position:sticky;top:44px;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid #e5e7eb}
 .topbar-in{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .brand{font-weight:700;font-size:17px;white-space:nowrap}
@@ -1001,9 +1002,13 @@ h2{font-size:18px;line-height:1.45;margin:0}
 .vids video{width:100%;max-width:520px;max-height:70vh;display:block;border-radius:10px;border:1px solid #e5e7eb;background:#000;margin:8px 0;object-fit:contain}
 .vids video.vgif{max-width:520px}
 .sec{display:flex;align-items:center;gap:10px;margin:26px 0 14px;font-size:15px;font-weight:700;color:#111827}
-.sec em{font-style:normal;font-weight:500;font-size:12px;color:#9ca3af}
-.sec.sec-5 span{color:#dc2626}.sec.sec-4 span{color:#ea580c}.sec.sec-3 span{color:#ca8a04}
+.sec em{font-style:normal;font-weight:500;font-size:12px;color:#6b7280}
+.sec.sec-5 span{color:#b91c1c}.sec.sec-4 span{color:#9a3412}.sec.sec-3 span{color:#854d0e}
 .why{margin:2px 0 12px;font-size:13px;color:#4b5563;background:#f8fafc;border-left:3px solid #93c5fd;padding:6px 10px;border-radius:6px}
+.vote{display:flex;gap:8px;margin-top:10px}
+.vote button{border:1px solid #e5e7eb;background:#fff;border-radius:8px;padding:4px 10px;font-size:12px;cursor:pointer;color:#374151;min-height:28px}
+.vote button.on{background:#2563eb;color:#fff;border-color:#2563eb}
+.vote button.vdown.on{background:#ef4444;border-color:#ef4444}
 .meta{color:#6b7280;font-size:12px;margin-top:6px}
 footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
 .backtop{position:fixed;right:24px;bottom:24px;width:42px;height:42px;border-radius:50%;background:#111827;color:#fff;display:grid;place-items:center;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18);font-size:18px;z-index:60}
@@ -1128,6 +1133,21 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
     else if(e.key === 'ArrowLeft') show(cur-1);
     else if(e.key === 'ArrowRight') show(cur+1);
   });
+})();
+</script>
+<script>
+(function(){
+  var WORKER='${IMG_PROXY_BASE}'; var DATE='${esc(report.date||"")}';
+  function paint(){ document.querySelectorAll('.vote').forEach(function(box){ var k='fb:'+DATE+':'+box.getAttribute('data-key'); var v=localStorage.getItem(k); Array.prototype.forEach.call(box.querySelectorAll('button'),function(b){b.classList.remove('on');}); if(v){var b=box.querySelector(v==='1'?'.vup':'.vdown');if(b)b.classList.add('on');} }); }
+  document.addEventListener('click', function(ev){
+    var btn = ev.target.closest && ev.target.closest('.vote button'); if(!btn) return;
+    var box = btn.closest('.vote'); var key = box.getAttribute('data-key'); var title=box.getAttribute('data-title')||'';
+    var vote = btn.classList.contains('vup')?1:-1; var ls='fb:'+DATE+':'+key; var prev=localStorage.getItem(ls);
+    if(String(vote)===prev){ localStorage.removeItem(ls); } else { localStorage.setItem(ls,String(vote)); }
+    paint();
+    try{ fetch(WORKER+'/feedback',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:key,event_key:key,vote:vote,title:title,date:DATE})}); }catch(e){}
+  });
+  paint();
 })();
 </script>
 </html>`;
@@ -1375,6 +1395,25 @@ try {
   fs.writeFileSync(path.join(OUT_DIR, `wall-${DAY}.json`), JSON.stringify({ date: DAY, count: wall.length, items: wall }));
   console.log(`快讯墙：report/out/wall-${DAY}.json（${wall.length} 条全量）`);
 } catch (e) { console.warn("快讯墙导出失败：", e.message); }
+
+// ---------- /debug 漏斗数据（各步数量/丢弃样本，供 debug.html 展示）----------
+try {
+  const cnt = (arr, f) => arr.reduce((m, x) => { const k = f(x) || "-"; m[k] = (m[k] || 0) + 1; return m; }, {});
+  const candSet = new Set(filtered.map((r) => r.id));
+  const dbg = {
+    date: DAY,
+    funnel: { raw: rows.length, afterNoise: filteredAll.length, candidates: filtered.length, enriched: enriched.length, events: finalEvents.length },
+    dropped: { noise: rows.length - filteredAll.length, byQuota: filteredAll.length - Math.min(filteredAll.length, filtered.length), byLLM: Math.max(0, filtered.length - finalEvents.length) },
+    importance: cnt(finalEvents, (e) => e.importance),
+    reason: cnt(finalEvents, (e) => e.reason),
+    category: cnt(finalEvents, (e) => e.category),
+    watchlistHits: filtered.filter((r) => watchHit(r)).length,
+    sampleQuotaDropped: filteredAll.filter((r) => !candSet.has(r.id)).slice(0, 12).map((r) => ({ handle: r.handle, tier: r.tier, text: String(r.text || "").replace(/\s+/g, " ").slice(0, 90) })),
+    sampleFinal: finalEvents.slice(0, 12).map((e) => ({ imp: e.importance, reason: e.reason, title: e.title_zh })),
+  };
+  fs.writeFileSync(path.join(OUT_DIR, `debug-${DAY}.json`), JSON.stringify(dbg, null, 2));
+  console.log(`debug：report/out/debug-${DAY}.json`);
+} catch (e) { console.warn("debug 导出失败：", e.message); }
 
 console.log(`\n输出 report/out/${DAY}.{json,md,html,xml}`);
 console.log(`事件 ${finalEvents.length} 个（重要度 5 的 ${finalEvents.filter((e) => e.importance === 5).length} 个，未经证实 ${finalEvents.filter((e) => e.rumor).length} 个）`);
