@@ -376,7 +376,7 @@ export default {
             const tmr = setTimeout(() => ac.abort(), 2500);
             const ar = await fetch(`${String(env.A_LIVE_URL).replace(/\/$/, "")}/api/live?limit=200&f=all`, { headers: { "user-agent": "ai-xmon-agg" }, signal: ac.signal });
             clearTimeout(tmr);
-            if (ar.ok) { const j = await ar.json(); if (Array.isArray(j.items)) items = items.concat(j.items); }
+            if (ar.ok) { const j = await ar.json(); if (Array.isArray(j.items)) items = items.concat(j.items.filter((x) => x && x.zh)); }
           } catch { /* ignore */ }
         }
         // 去重（按 id）+ 时间倒序：重复时优先保留「有中文译文」的那条（A/B 两库同一推文只留翻好的）

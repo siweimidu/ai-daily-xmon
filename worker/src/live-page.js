@@ -123,7 +123,7 @@ export function renderLivePage(items, { now = Math.floor(Date.now() / 1000), off
             <span class="time">${cst(it.created_at)}</span>
             <span class="tm ${fresh ? "fresh" : ""}" style="margin-left:auto">${fresh ? "<i></i>" : ""}${rel(it.created_at, now)}</span>
           </div>
-          <p class="zh">${esc(zh || it.text)}</p>
+          <p class="zh">${esc(zh || it.text || "📷 图片/视频（无文字）")}</p>
           ${orig}
           ${imgs ? `<div class="imgs">${imgs}</div>` : ""}
           <div class="meta"><span>♥ ${it.likes || 0}</span><a href="${esc(it.url)}" target="_blank" rel="noopener">原文 ↗</a></div>
