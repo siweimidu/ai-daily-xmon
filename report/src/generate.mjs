@@ -862,7 +862,18 @@ function renderHtml(report, opts = {}) {
                 .join("")}</div>`
             : "";
           const vidHtml = vids.length
-            ? `<div class="vids">${vids.map((v) => `<a href="${mediaUrl(s, v)}" target="_blank">▶ 视频</a>`).join("")}</div>`
+            ? `<div class="vids">${vids
+                .map((v) => {
+                  const src = proxyImg(mediaUrl(s, v));
+                  const poster = proxyImg(mediaUrl(s, { kind: "thumb", idx: v.idx ?? 0, ext: "jpg" }));
+                  // 推特上那些「GIF」其实是无声 mp4（duration 为空）——自动循环静音播放，跟动图一样；
+                  // 普通视频给播放键，点开才加载，省流量。
+                  const isGif = v.duration == null || Number(v.duration) <= 0;
+                  return isGif
+                    ? `<video class="v vgif" autoplay loop muted playsinline preload="metadata" poster="${poster}" src="${src}"></video>`
+                    : `<video class="v" controls preload="none" playsinline poster="${poster}" src="${src}"></video>`;
+                })
+                .join("")}</div>`
             : "";
           const m = s.metrics || {};
           return `<div class="src">
@@ -899,6 +910,11 @@ function renderHtml(report, opts = {}) {
     })
     .join("");
 
+  // 右侧「序号」目录：严格按事件 1→N 顺序（与左侧分类分组目录并存）
+  const tocSeq = report.events
+    .map((e, i) => `<a class="toc-item" href="#e${i + 1}" data-cat="${esc(e.category)}"><b>${i + 1}</b>${esc(e.title_zh)}</a>`)
+    .join("");
+
   const chips = activeCats
     .map((c) => `<button class="chip" data-cat="${esc(c)}">${esc(c)} <span>${catCount[c]}</span></button>`)
     .join("");
@@ -930,7 +946,7 @@ a{color:inherit}
 .chip.on{background:#2563eb;border-color:#2563eb;color:#fff}
 .chip span{opacity:1;font-size:12px;color:#4b5563}
 /* 布局 */
-.layout{max-width:1180px;margin:0 auto;padding:24px 20px 80px;display:grid;grid-template-columns:268px 1fr;gap:28px;align-items:start}
+.layout{max-width:1440px;margin:0 auto;padding:24px 20px 80px;display:grid;grid-template-columns:236px minmax(0,1fr) 216px;gap:24px;align-items:start}
 /* 目录 */
 .toc{position:sticky;top:72px;max-height:calc(100vh - 100px);overflow:auto;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 14px;font-size:13px}
 .toc-title{font-weight:700;font-size:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
@@ -984,10 +1000,17 @@ h2{font-size:18px;line-height:1.45;margin:0}
 #lb .nav:hover{opacity:1}
 #lb .prev{left:6px} #lb .next{right:6px}
 #lb .cnt{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:#cbd5e1;font-size:13px}
-.vids a{display:inline-block;margin:6px 8px 0 0;font-size:13px;color:#2563eb;padding:5px 10px;border:1px solid #dbeafe;border-radius:8px;min-height:30px;line-height:20px}
+.vids{margin:10px 0}
+.vids video{width:100%;max-width:520px;max-height:70vh;display:block;border-radius:10px;border:1px solid #e5e7eb;background:#000;margin:8px 0;object-fit:contain}
+.vids video.vgif{max-width:520px}
 .meta{color:#6b7280;font-size:12px;margin-top:6px}
 footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
 .backtop{position:fixed;right:24px;bottom:24px;width:42px;height:42px;border-radius:50%;background:#111827;color:#fff;display:grid;place-items:center;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18);font-size:18px;z-index:60}
+/* 平板：收起右侧序号目录，回到两栏 */
+@media(max-width:1180px){
+  .layout{grid-template-columns:236px minmax(0,1fr)}
+  .toc-right{display:none}
+}
 /* 移动端：目录折叠 */
 @media(max-width:900px){
   .layout{grid-template-columns:1fr;padding-top:16px}
@@ -1027,6 +1050,12 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
     ${cards}
     <footer>由 ai-daily-xmon 自动生成 · 图片来源 X，已归档至 Cloudflare R2</footer>
   </main>
+  <aside class="toc toc-right" id="tocR">
+    <div class="toc-title" onclick="document.getElementById('tocR').classList.toggle('open')">
+      <span>序号</span><a href="#" onclick="event.stopPropagation();window.scrollTo({top:0});return false">↑ 顶部</a>
+    </div>
+    <div class="toc-body">${tocSeq}</div>
+  </aside>
 </div>
 <a class="backtop" href="#" title="回到顶部">↑</a>
 <div id="lb"><span class="close" title="关闭 (Esc)">×</span><span class="nav prev" title="上一张 (←)">‹</span><img id="lbimg" alt=""><span class="nav next" title="下一张 (→)">›</span><div class="cnt" id="lbcnt"></div></div>

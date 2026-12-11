@@ -25,7 +25,7 @@ a{color:inherit}
 .chip.on{background:#2563eb;border-color:#2563eb;color:#fff}
 .chip span{opacity:1;font-size:12px;color:#4b5563}
 /* 布局 */
-.layout{max-width:1180px;margin:0 auto;padding:24px 20px 80px;display:grid;grid-template-columns:268px 1fr;gap:28px;align-items:start}
+.layout{max-width:1440px;margin:0 auto;padding:24px 20px 80px;display:grid;grid-template-columns:236px minmax(0,1fr) 216px;gap:24px;align-items:start}
 /* 目录 */
 .toc{position:sticky;top:72px;max-height:calc(100vh - 100px);overflow:auto;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 14px;font-size:13px}
 .toc-title{font-weight:700;font-size:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
@@ -79,10 +79,17 @@ h2{font-size:18px;line-height:1.45;margin:0}
 #lb .nav:hover{opacity:1}
 #lb .prev{left:6px} #lb .next{right:6px}
 #lb .cnt{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:#cbd5e1;font-size:13px}
-.vids a{display:inline-block;margin:6px 8px 0 0;font-size:13px;color:#2563eb;padding:5px 10px;border:1px solid #dbeafe;border-radius:8px;min-height:30px;line-height:20px}
+.vids{margin:10px 0}
+.vids video{width:100%;max-width:520px;max-height:70vh;display:block;border-radius:10px;border:1px solid #e5e7eb;background:#000;margin:8px 0;object-fit:contain}
+.vids video.vgif{max-width:520px}
 .meta{color:#6b7280;font-size:12px;margin-top:6px}
 footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
 .backtop{position:fixed;right:24px;bottom:24px;width:42px;height:42px;border-radius:50%;background:#111827;color:#fff;display:grid;place-items:center;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18);font-size:18px;z-index:60}
+/* 平板：收起右侧序号目录，回到两栏 */
+@media(max-width:1180px){
+  .layout{grid-template-columns:236px minmax(0,1fr)}
+  .toc-right{display:none}
+}
 /* 移动端：目录折叠 */
 @media(max-width:900px){
   .layout{grid-template-columns:1fr;padding-top:16px}
@@ -96,8 +103,6 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
 <nav class="nav4"><div class="nav4-in">
   <a class="n on" href="./">今天的日报</a>
   <a class="n" href="./live.html">实时快讯</a>
-  <a class="n" href="./raw.html">原始推文</a>
-  <a class="n" href="./zh.html">只看中文</a>
   <a class="n" href="./bili.html">B站快讯</a>
   <a class="n" href="./agent.html">Agent 接入</a>
   <a class="n" href="./feed.xml">RSS</a>
@@ -119,7 +124,7 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
   <main>
     <h1>AI 日报 · 2026-12-09</h1>
     <div class="sub">采集窗口 2026-12-08T16:00:00.000Z → 2026-12-09T16:00:00.000Z（UTC+8）<br>
-    入库 1658 条推文 · 初筛保留 100 条 · 剔除噪音 34 个 · 收录 40 个事件<br><a class="rawlink" href="https://ai-xmon-0.352388732.workers.dev/raw?date=2026-12-09" target="_blank">查看全部 1658 条原始推文（未筛选）→</a></div>
+    入库 1658 条推文 · 初筛保留 100 条 · 剔除噪音 34 个 · 收录 40 个事件<br></div>
     <div class="digest"><div class="digest-h">今日摘要</div>今日 AI 行业呈现多线并进的竞争格局。视频生成领域迎来密集更新，<b>阿里 HappyWan</b> 实现单次 45 秒多语言生成，<b>fal Nano Banana 3</b> 支持 SVG 图层编辑，而 <b>腾讯云 Hy3D</b> 快速产出游戏级低模，显示该赛道正从单纯时长竞赛转向质量与交互体验的精细比拼。在智能体（Agent）应用层面，<b>GitHub Copilot Fusion Max</b> 在科学基准测试中超越 <b>GPT-6</b> 且成本更低，结合 <b>Base Ten Operator-1</b> 的低成本优势，表明开源及垂直领域模型正在挑战通用大模型的成本壁垒。此外，<b>Google 与 MIT 签署量子计算协议</b> 标志前沿硬件商业化加速，<b>Salesforce Geminiforce</b> 则深化了 CRM 与 AI 的融合，暗示企业级 AI 正从单点工具向全流程业务整合演进。</div>
     <article class="card" id="e1" data-cat="发布" data-imp="4">
         <header><span class="rank">1</span>
@@ -133,7 +138,7 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
               <span class="time">2026-12-09 17:22</span></div>
             <p class="zh">欢迎来到 HappyWanderland！这个完整的奇幻世界是由 HappyWan 端到端生成的：🎢 世界上第一个单次生成 45 秒视频的 AI 视频模型 🐋 最多支持 70 个多模态参考：将粗略涂鸦变成活的 3D 鲸鱼 🏎️ 逼真的纹理。多样的风格：从定格动画到电影级写实 🎡 从上一帧继续：无缝的起承转合 🌍 支持 10+ 种语言：原生语音和屏幕文字。别再勉强使用短片段。玩你的...</p>
             <p class="sum">阿里发布 HappyWan 视频模型，支持单次生成 45 秒视频及多语言。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130593929875603507/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130593929875603507/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130593929875603507/video_0.mp4"></video></div>
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 664</div>
           </div><div class="src">
             <div class="src-head"><a href="https://x.com/alibaba_cloud/status/2130569607178002840" target="_blank">@alibaba_cloud</a>
@@ -141,7 +146,7 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
               <span class="time">2026-12-09 15:45</span></div>
             <p class="zh">谁是快乐的那个？我是 HappyWan。你为什么这么快乐？因为我有 HappyWan。快乐。快乐。HappyWan。有一个角色、风格和节奏的想法吗？给 HappyWan 最多 70 个多模态参考：图像、视频片段和音轨。HappyWan 将它们变成一段带有原生音频的完整 45 秒视频，一次性生成。⚡ 你听过这个钩子。你会如何用你的语言说“我是快乐的那个”？🔗从 HappyWan 开始：在 QwenCloud 上申请 API 访问：https://click.qwencloud.com/</p>
             <p class="sum">HappyWan 宣传支持多模态参考生成 45 秒带音视频。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130569607178002840/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130569607178002840/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130569607178002840/video_0.mp4"></video></div>
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 -</div>
           </div>
       </article>
@@ -161,7 +166,7 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
 
 🔗 https://click.alibabacloud.com/m/20000002764/</p>
             <p class="sum">阿里云发布QwenWork 2.0，支持语音输入、应用连接、云电脑研究及远程控制等功能。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130474972451647544/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130474972451647544/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130474972451647544/video_0.mp4"></video></div>
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 449</div>
           </div>
       </article>
@@ -187,7 +192,7 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
 
 通过腾讯云TokenHub API或ADP、Miora、LAP和WorkRally试用。</p>
             <p class="sum">腾讯云介绍Hy3D 3.6模型在细节和材质上的改进</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130578256906903704/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130578256906903704/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130578256906903704/video_0.mp4"></video></div>
             <div class="meta">赞 0 · 转 0 · 评 1 · 阅 21</div>
           </div>
       </article>
@@ -247,7 +252,7 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
 
 在 muse ember 1.0 发布一个月后，我们最小的模型在 agent、编码和多模态任务上变得更聪明，且每个任务的成本大约减半</p>
             <p class="sum">Meta 发布 Muse Ember 1.1，提升智能效率，agent 与编码任务成本减半。</p>
-            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130332213539639763/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130332213539639763/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130332213539639763/image_0.jpg" alt=""></a></div><div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130332213539639763/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130332213539639763/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130332213539639763/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130332213539639763/image_0.jpg" alt=""></a></div><div class="vids"><video class="v vgif" autoplay loop muted playsinline preload="metadata" poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130332213539639763/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130332213539639763/video_0.mp4"></video></div>
             <div class="meta">赞 121 · 转 14 · 评 19 · 阅 6960</div>
           </div><div class="src">
             <div class="src-head"><a href="https://x.com/alexandr_wang/status/2130332217834709063" target="_blank">@alexandr_wang</a>
@@ -308,7 +313,7 @@ https://research.meta.ai/blog/muse-ember-1-1</p>
 
 无需从头开始，即可生成、优化并微调每个细节。</p>
             <p class="sum">fal 上线图像模型 Nano Banana 3，支持 SVG 图层编辑、透明背景及多轮一致性编辑。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130367462692512030/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130367462692512030/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130367462692512030/video_0.mp4"></video></div>
             <div class="meta">赞 13 · 转 5 · 评 1 · 阅 561</div>
           </div><div class="src">
             <div class="src-head"><a href="https://x.com/googlecloud/status/2130346808593248441" target="_blank">@googlecloud</a>
@@ -316,7 +321,7 @@ https://research.meta.ai/blog/muse-ember-1-1</p>
               <span class="time">2026-12-09 01:00</span></div>
             <p class="zh">推出 Nano Banana 3，通过 API 在 Gemini 企业版中正式可用，并正在向 agent 滚动发布。我们最精准的图片模型，允许你编辑图像的各个部分，支持图层和可编辑的 SVG 文本。了解更多 → https://goo.gle/4fhGagk</p>
             <p class="sum">Google Cloud 发布 Nano Banana 3 图像模型，支持图层编辑。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130346808593248441/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130346808593248441/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130346808593248441/video_0.mp4"></video></div>
             <div class="meta">赞 0 · 转 0 · 评 1 · 阅 434</div>
           </div><div class="src">
             <div class="src-head"><a href="https://x.com/joshwoodward/status/2130413153288876277" target="_blank">@joshwoodward</a>
@@ -340,7 +345,7 @@ https://research.meta.ai/blog/muse-ember-1-1</p>
               <span class="time">2026-12-09 01:25</span></div>
             <p class="zh">推出 Nano Banana 3。今天，你获得一个新模型和一个新界面，共同构建。享受吧！</p>
             <p class="sum">Josh Woodward 宣布推出 Nano Banana 3 模型及新界面。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130353145029267853/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130353145029267853/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130353145029267853/video_0.mp4"></video></div>
             <div class="meta">赞 5 · 转 1 · 评 0 · 阅 120</div>
           </div><div class="src">
             <div class="src-head"><a href="https://x.com/recraftai/status/2130400183989202998" target="_blank">@recraftai</a>
@@ -348,7 +353,7 @@ https://research.meta.ai/blog/muse-ember-1-1</p>
               <span class="time">2026-12-09 04:32</span></div>
             <p class="zh">Nano Banana 3 已在 Recraft Studio 中。谷歌最新的图像模型生成和编辑输出最高达 8K，保持角色和产品从一帧到另一帧的一致性，并干净地设置文本。</p>
             <p class="sum">Recraft Studio 集成 Nano Banana 3，支持 8K 输出及角色一致性。</p>
-            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130400183989202998/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130400183989202998/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130400183989202998/image_0.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130400183989202998/image_1.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130400183989202998/image_1.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130400183989202998/image_1.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130400183989202998/image_2.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130400183989202998/image_2.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130400183989202998/image_2.jpg" alt=""></a></div><div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130400183989202998/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130400183989202998/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130400183989202998/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130400183989202998/image_0.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130400183989202998/image_1.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130400183989202998/image_1.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130400183989202998/image_1.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130400183989202998/image_2.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130400183989202998/image_2.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130400183989202998/image_2.jpg" alt=""></a></div><div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130400183989202998/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130400183989202998/video_0.mp4"></video></div>
             <div class="meta">赞 1 · 转 1 · 评 1 · 阅 66</div>
           </div><div class="src">
             <div class="src-head"><a href="https://x.com/sundarpichai/status/2130354457565421885" target="_blank">@sundarpichai</a>
@@ -356,7 +361,7 @@ https://research.meta.ai/blog/muse-ember-1-1</p>
               <span class="time">2026-12-09 01:30</span></div>
             <p class="zh">直到现在，图像生成的挑战不在于创造新事物，而在于改变一个小细节而不丢失你喜欢的东西。现在使用 Nano Banana 3，你可以：通过点击或提示隔离和编辑特定对象；以透明背景导出；调整确切颜色（带十六进制代码）和字体；保持角色和主题在多轮中的一致性；在 Google Flow 和 API 中，将平面图像拆分为可编辑图层，支持实时文本编辑和效果。正在推出</p>
             <p class="sum">Sundar Pichai 介绍 Nano Banana 3 在精准编辑和一致性方面的新功能。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130354457565421885/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130354457565421885/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130354457565421885/video_0.mp4"></video></div>
             <div class="meta">赞 2 · 转 0 · 评 0 · 阅 4619</div>
           </div>
       </article>
@@ -378,7 +383,7 @@ https://research.meta.ai/blog/muse-ember-1-1</p>
 全部支持现有的 Salesforce 权限和审批
 了解其工作方式：https://sforce.co/49JojLP</p>
             <p class="sum">Salesforce 推出 Geminiforce，整合 Gemini 与 CRM 管理。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130675148084691131/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130675148084691131/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130675148084691131/video_0.mp4"></video></div>
             <div class="meta">赞 1 · 转 0 · 评 0 · 阅 295</div>
           </div><div class="src">
             <div class="src-head"><a href="https://x.com/salesforce/status/2130671878368829536" target="_blank">@salesforce</a>
@@ -439,7 +444,7 @@ https://docs.github.com/en/copilot/concepts/models/copilot-fusion?utm_source=x-t
 
 Teammates默认从连接的安全工具中读取数据，并在做出任何重大更改前请求批准。</p>
             <p class="sum">Perplexity Teammates扩展至安全栈威胁响应</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130375391915442686/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130375391915442686/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130375391915442686/video_0.mp4"></video></div>
             <div class="meta">赞 0 · 转 0 · 评 1 · 阅 1552</div>
           </div><div class="src">
             <div class="src-head"><a href="https://x.com/perplexity_ai/status/2130375403709796491" target="_blank">@perplexity_ai</a>
@@ -510,7 +515,7 @@ https://openrouter.ai/cohere/transcribe-2-nano</p>
               <span class="time">2026-12-09 05:00</span></div>
             <p class="zh">我们在 re:invent 上与 @AWSCloud 宣布了将可信 AI 引入现有工具的 3 项内容：1) 在 AWS Quick 中访问 Salesforce 数据并执行操作 2) 通过新的 Tableau 和 Informatica 插件在 AWS Quick 中获取可信答案 3) 与 Slack 中的 AWS 代理共同查找和修复问题。此外，我们在 AWS Marketplace 的销售额已突破 80 亿美元。</p>
             <p class="sum">Salesforce 在 re:invent 发布与 AWS 集成的 AI 产品并通报销售里程碑。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130407151138992234/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130407151138992234/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130407151138992234/video_0.mp4"></video></div>
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 250</div>
           </div>
       </article>
@@ -625,7 +630,7 @@ RoboScience 和新加坡国立大学的研究人员在 arXiv 预印本中介绍�
 现在 @NVIDIA 团队使用 Computer 来构建定价仪表盘、准备高管演示文稿以及获取引用来源的简报。
 “我完全想不出为什么世界上竟然有 CEO 没有使用 Perplexity，”Jensen 说。</p>
             <p class="sum">NVIDIA CEO Jensen Huang 称其为 Perplexity 用户，内部团队用于构建仪表盘等。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130335640760062113/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130335640760062113/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130335640760062113/video_0.mp4"></video></div>
             <div class="meta">赞 15 · 转 6 · 评 4 · 阅 2496</div>
           </div><div class="src">
             <div class="src-head"><a href="https://x.com/perplexity_ai/status/2130335664407503344" target="_blank">@perplexity_ai</a>
@@ -765,7 +770,7 @@ https://fortune.com/2026/12/07/microsoft-ai-mustafa-suleyman-claude-chatgpt-suff
               <span class="time">2026-12-09 15:44</span></div>
             <p class="zh">WorldRender：一个用于代理条件世界建模的多模态多保真度数据集。论文：https://huggingface.co/papers/2612.11702</p>
             <p class="sum">发布用于世界建模的多模态数据集 WorldRender 及论文。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130569264251961653/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130569264251961653/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130569264251961653/video_0.mp4"></video></div>
             <div class="meta">赞 5 · 转 1 · 评 0 · 阅 1078</div>
           </div>
       </article>
@@ -785,7 +790,7 @@ https://fortune.com/2026/12/07/microsoft-ai-mustafa-suleyman-claude-chatgpt-suff
 
 2. 最终，突破可以通过多种方式测量（包括旧指标）。Transformer 最初发明是为了在翻译中击败现有的最先进水平，但后来也……</p>
             <p class="sum">Dwarkesh 总结 ML 进展代理指标，强调困惑度等范式无关指标及 Transformer 的多领域突破。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130363914903036292/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130363914903036292/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130363914903036292/video_0.mp4"></video></div>
             <div class="meta">赞 6 · 转 0 · 评 2 · 阅 2095</div>
           </div>
       </article>
@@ -822,7 +827,7 @@ https://fortune.com/2026/12/07/microsoft-ai-mustafa-suleyman-claude-chatgpt-suff
 
 感谢我们的设计合作伙伴 @stripe 以及我们的启动合作伙伴 @stacksyncdata、@grafana、@postgres_ai 和 @DreambaseAI 💚</p>
             <p class="sum">Supabase 推出受信任合作伙伴计划，允许合作伙伴使用独立 Postgres 角色和 OAuth 令牌访问数据库。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130679254220488967/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130679254220488967/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130679254220488967/video_0.mp4"></video></div>
             <div class="meta">赞 2 · 转 0 · 评 2 · 阅 504</div>
           </div>
       </article>
@@ -843,7 +848,7 @@ https://fortune.com/2026/12/07/microsoft-ai-mustafa-suleyman-claude-chatgpt-suff
 作为我们最初 Recast 功能的进化版，Recast Pro 借助全球领先的视频生成模型，为你带来更强的创意控制力、真实感和一致性。
 现已在 fal 上线，由 HappyWan 提供支持。</p>
             <p class="sum">fal 发布视频生成工具 Recast Pro，支持保留动作的同时替换角色、产品及环境。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130397155688931785/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130397155688931785/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130397155688931785/video_0.mp4"></video></div>
             <div class="meta">赞 2 · 转 0 · 评 1 · 阅 362</div>
           </div>
       </article>
@@ -866,7 +871,7 @@ Agent Bricks 部署 agent 的三个特性：
 
 花更少时间管理基础设施，花更多时间构建 agent。通过始终在线的运行时，精灵可以 c</p>
             <p class="sum">Databricks发布Agent Bricks新特性，包括Sandbox、Memory和CLI，优化agent部署体验。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130347032434868648/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130347032434868648/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130347032434868648/video_0.mp4"></video></div>
             <div class="meta">赞 1 · 转 0 · 评 0 · 阅 299</div>
           </div>
       </article>
@@ -936,7 +941,7 @@ Hunter 发现新买家，研究潜在客户并起草外联内容，让你专注�
 
 目前正在试点中。2027 年第一季度将推出 Beta 版。</p>
             <p class="sum">Salesforce推出销售Agent Hunter，目前处于试点阶段，计划2027年Q1发布Beta版。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130466412128833560/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130466412128833560/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130466412128833560/video_0.mp4"></video></div>
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 315</div>
           </div>
       </article>
@@ -952,7 +957,7 @@ Hunter 发现新买家，研究潜在客户并起草外联内容，让你专注�
               <span class="time">2026-12-09 00:06</span></div>
             <p class="zh">发布 Supabase MCP 的限定访问功能，Launch Week 第二天！将 agent 限定在你选择的项目中，将其保持在连接它的队友的角色范围内，并在进行有风险更改前获得确认提示。了解更多 ↓ https://supabase.com/blog/scoped-access-for-supabase-mcp</p>
             <p class="sum">Supabase 发布 MCP 限定访问功能，增强 Agent 安全。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130333127989936337/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130333127989936337/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130333127989936337/video_0.mp4"></video></div>
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 213</div>
           </div>
       </article>
@@ -968,7 +973,7 @@ Hunter 发现新买家，研究潜在客户并起草外联内容，让你专注�
               <span class="time">2026-12-09 10:00</span></div>
             <p class="zh">NousResearch 团队刚完成 Hermes Agent 1.0.0 版本的语义化版本更新。DevOps Jacquie 和 dN0t 在 nebius 现场展示了首个前端编码任务的新设计预览。</p>
             <p class="sum">Nebius 展示 NousResearch Hermes Agent 1.0 前端编码功能。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130482739123978515/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130482739123978515/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130482739123978515/video_0.mp4"></video></div>
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 208</div>
           </div>
       </article>
@@ -1011,6 +1016,12 @@ Hunter 发现新买家，研究潜在客户并起草外联内容，让你专注�
       </article>
     <footer>由 ai-daily-xmon 自动生成 · 图片来源 X，已归档至 Cloudflare R2</footer>
   </main>
+  <aside class="toc toc-right" id="tocR">
+    <div class="toc-title" onclick="document.getElementById('tocR').classList.toggle('open')">
+      <span>序号</span><a href="#" onclick="event.stopPropagation();window.scrollTo({top:0});return false">↑ 顶部</a>
+    </div>
+    <div class="toc-body"><a class="toc-item" href="#e1" data-cat="发布"><b>1</b>阿里发布 HappyWan 视频模型，支持单次生成 45 秒视频及多语言。</a><a class="toc-item" href="#e2" data-cat="发布"><b>2</b>阿里云发布QwenWork 2.0，支持语音输入、应用连接、云电脑研究及远程控制等功能。</a><a class="toc-item" href="#e3" data-cat="产品"><b>3</b>腾讯云上线Hy3D PolyGen 3.0，实现15秒生成游戏级低模</a><a class="toc-item" href="#e4" data-cat="发布"><b>4</b>Google 宣布与 MIT 达成首份商用本地量子计算协议，标志量子计算商业化进展。</a><a class="toc-item" href="#e5" data-cat="发布"><b>5</b>Muse Ember 1.1 以更低成本在 Agent Arena 击败竞争对手。</a><a class="toc-item" href="#e6" data-cat="观点"><b>6</b>纳德拉提出主权与商业双前沿概念，呼吁制定AI安全规则。</a><a class="toc-item" href="#e7" data-cat="发布"><b>7</b>fal 上线图像模型 Nano Banana 3，支持 SVG 图层编辑、透明背景及多轮一致性编辑。</a><a class="toc-item" href="#e8" data-cat="产品"><b>8</b>Salesforce 推出 Geminiforce，整合 Gemini 与 CRM 管理。</a><a class="toc-item" href="#e9" data-cat="发布"><b>9</b>Base Ten 发布开源模型 Operator-1，在团队通信任务上表现优异且成本低。</a><a class="toc-item" href="#e10" data-cat="产品"><b>10</b>GitHub 称 Copilot Fusion Max 在 Terminal-Bench-Science 基准测试中登顶，性能超 GPT-6 且成本更低。</a><a class="toc-item" href="#e11" data-cat="产品"><b>11</b>Perplexity Teammates扩展至安全栈威胁响应</a><a class="toc-item" href="#e12" data-cat="产品"><b>12</b>Cohere在OpenRouter上线Transcribe 2系列模型</a><a class="toc-item" href="#e13" data-cat="生态"><b>13</b>vLLM 团队宣布提供 Vidu S3 实时视频模型的 Day-0 支持。</a><a class="toc-item" href="#e14" data-cat="产品"><b>14</b>Salesforce 在 re:invent 发布与 AWS 集成的 AI 产品并通报销售里程碑。</a><a class="toc-item" href="#e15" data-cat="研究"><b>15</b>NWPU研究人员提出ROSE框架用于终身多模态知识编辑，成为NeurIPS 2026 Spotlight。</a><a class="toc-item" href="#e16" data-cat="研究"><b>16</b>上海AI实验室等发布320B参数MoE模型Sage S2.1 Flash，面向科学Agent场景，已发表arXiv报告。</a><a class="toc-item" href="#e17" data-cat="研究"><b>17</b>RoboScience和NUS提出WorldFlow方法，在SpatialCog上降低位移误差54.2%，已发表arXiv预印本。</a><a class="toc-item" href="#e18" data-cat="产品"><b>18</b>Grok Imagine 在 Vercel AI Gateway 视频生成排行榜位居第一。</a><a class="toc-item" href="#e19" data-cat="产品"><b>19</b>高效模型使 Muse 服务扩展至全球更多地区。</a><a class="toc-item" href="#e20" data-cat="观点"><b>20</b>NVIDIA CEO Jensen Huang 称其为 Perplexity 用户，内部团队用于构建仪表盘等。</a><a class="toc-item" href="#e21" data-cat="生态"><b>21</b>RFE 发起机器人训练竞赛，提供 $1M+ 算力与硬件，邀请 100 支队伍测试物理世界技能。</a><a class="toc-item" href="#e22" data-cat="观点"><b>22</b>认为 AI 目前无法端到端自动完成报税任务。</a><a class="toc-item" href="#e23" data-cat="研究"><b>23</b>博主分析 OpenAI 预训练损失与后训练贡献，指出推理时代基准提升主要靠后训练。</a><a class="toc-item" href="#e24" data-cat="观点"><b>24</b>Mustafa Suleyman 观点：AI 能力与意识无关，模型智能不必然赋予其道德地位。</a><a class="toc-item" href="#e25" data-cat="观点"><b>25</b>Mustafa Suleyman 预测 2027 年 AI Agent 生成 token 量将再增 100 倍。</a><a class="toc-item" href="#e26" data-cat="研究"><b>26</b>Nebius 称 LayerStream 在 H200 上微调 Qwen 模型吞吐量提升 3.15 倍。</a><a class="toc-item" href="#e27" data-cat="研究"><b>27</b>发布用于世界建模的多模态数据集 WorldRender 及论文。</a><a class="toc-item" href="#e28" data-cat="观点"><b>28</b>Dwarkesh 总结 ML 进展代理指标，强调困惑度等范式无关指标及 Transformer 的多领域突破。</a><a class="toc-item" href="#e29" data-cat="生态"><b>29</b>Nebius 祝贺 vLLM 发布 v0.35.0，并回顾其 MoNE 剪枝贡献。</a><a class="toc-item" href="#e30" data-cat="生态"><b>30</b>Supabase 推出受信任合作伙伴计划，允许合作伙伴使用独立 Postgres 角色和 OAuth 令牌访问数据库。</a><a class="toc-item" href="#e31" data-cat="发布"><b>31</b>fal 发布视频生成工具 Recast Pro，支持保留动作的同时替换角色、产品及环境。</a><a class="toc-item" href="#e32" data-cat="产品"><b>32</b>Databricks发布Agent Bricks新特性，包括Sandbox、Memory和CLI，优化agent部署体验。</a><a class="toc-item" href="#e33" data-cat="产品"><b>33</b>Salesforce 展示 Nestle 如何利用 Agentforce 服务品牌矩阵。</a><a class="toc-item" href="#e34" data-cat="产品"><b>34</b>Google Cloud 更新 Gemini for business API，提供与 Nano Banana 2.1 同价且功能更强的能力。</a><a class="toc-item" href="#e35" data-cat="生态"><b>35</b>Tenstorrent 与 AIREV 合作构建基于 Blackhole 芯片的推理集群。</a><a class="toc-item" href="#e36" data-cat="产品"><b>36</b>Salesforce推出销售Agent Hunter，目前处于试点阶段，计划2027年Q1发布Beta版。</a><a class="toc-item" href="#e37" data-cat="产品"><b>37</b>Supabase 发布 MCP 限定访问功能，增强 Agent 安全。</a><a class="toc-item" href="#e38" data-cat="产品"><b>38</b>Nebius 展示 NousResearch Hermes Agent 1.0 前端编码功能。</a><a class="toc-item" href="#e39" data-cat="产品"><b>39</b>Anthropic 客户可使用部分承诺消费抵扣 fal Agent 费用。</a><a class="toc-item" href="#e40" data-cat="产品"><b>40</b>Oxylabs Web API 上线 Dify Marketplace，支持 AI 代理跨地区搜索和网页数据获取。</a></div>
+  </aside>
 </div>
 <a class="backtop" href="#" title="回到顶部">↑</a>
 <div id="lb"><span class="close" title="关闭 (Esc)">×</span><span class="nav prev" title="上一张 (←)">‹</span><img id="lbimg" alt=""><span class="nav next" title="下一张 (→)">›</span><div class="cnt" id="lbcnt"></div></div>

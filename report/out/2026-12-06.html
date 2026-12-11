@@ -25,7 +25,7 @@ a{color:inherit}
 .chip.on{background:#2563eb;border-color:#2563eb;color:#fff}
 .chip span{opacity:1;font-size:12px;color:#4b5563}
 /* 布局 */
-.layout{max-width:1180px;margin:0 auto;padding:24px 20px 80px;display:grid;grid-template-columns:268px 1fr;gap:28px;align-items:start}
+.layout{max-width:1440px;margin:0 auto;padding:24px 20px 80px;display:grid;grid-template-columns:236px minmax(0,1fr) 216px;gap:24px;align-items:start}
 /* 目录 */
 .toc{position:sticky;top:72px;max-height:calc(100vh - 100px);overflow:auto;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 14px;font-size:13px}
 .toc-title{font-weight:700;font-size:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
@@ -79,10 +79,17 @@ h2{font-size:18px;line-height:1.45;margin:0}
 #lb .nav:hover{opacity:1}
 #lb .prev{left:6px} #lb .next{right:6px}
 #lb .cnt{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:#cbd5e1;font-size:13px}
-.vids a{display:inline-block;margin:6px 8px 0 0;font-size:13px;color:#2563eb;padding:5px 10px;border:1px solid #dbeafe;border-radius:8px;min-height:30px;line-height:20px}
+.vids{margin:10px 0}
+.vids video{width:100%;max-width:520px;max-height:70vh;display:block;border-radius:10px;border:1px solid #e5e7eb;background:#000;margin:8px 0;object-fit:contain}
+.vids video.vgif{max-width:520px}
 .meta{color:#6b7280;font-size:12px;margin-top:6px}
 footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
 .backtop{position:fixed;right:24px;bottom:24px;width:42px;height:42px;border-radius:50%;background:#111827;color:#fff;display:grid;place-items:center;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18);font-size:18px;z-index:60}
+/* 平板：收起右侧序号目录，回到两栏 */
+@media(max-width:1180px){
+  .layout{grid-template-columns:236px minmax(0,1fr)}
+  .toc-right{display:none}
+}
 /* 移动端：目录折叠 */
 @media(max-width:900px){
   .layout{grid-template-columns:1fr;padding-top:16px}
@@ -96,8 +103,6 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
 <nav class="nav4"><div class="nav4-in">
   <a class="n on" href="./">今天的日报</a>
   <a class="n" href="./live.html">实时快讯</a>
-  <a class="n" href="./raw.html">原始推文</a>
-  <a class="n" href="./zh.html">只看中文</a>
   <a class="n" href="./bili.html">B站快讯</a>
   <a class="n" href="./agent.html">Agent 接入</a>
   <a class="n" href="./feed.xml">RSS</a>
@@ -119,7 +124,7 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
   <main>
     <h1>AI 日报 · 2026-12-06</h1>
     <div class="sub">采集窗口 2026-12-05T16:00:00.000Z → 2026-12-06T16:00:00.000Z（UTC+8）<br>
-    入库 1044 条推文 · 初筛保留 100 条 · 剔除噪音 49 个 · 收录 40 个事件<br><a class="rawlink" href="https://ai-xmon-0.352388732.workers.dev/raw?date=2026-12-06" target="_blank">查看全部 1044 条原始推文（未筛选）→</a></div>
+    入库 1044 条推文 · 初筛保留 100 条 · 剔除噪音 49 个 · 收录 40 个事件<br></div>
     <div class="digest"><div class="digest-h">今日摘要</div><b>Anthropic</b> 估值逼近 1.7 万亿美元，市值超越 <b>Meta</b> 与 <b>Tesla</b>，标志着 AI 赛道竞争从单纯技术转向资本规模的顶级对决。监管层面，<b>Macron</b> 呼吁拆分 AI 巨头并建立审计机构，而 <b>FBI</b> 警告 AI 降低网络攻击门槛，地缘政治与安全合规压力正重塑行业生态。技术格局上，<b>Bernstein</b> 报告指出 <b>DeepSeek</b> 协同昇腾芯片打破 <b>CUDA</b> 护城河，算力成本优势凸显；同时 <b>OpenAI</b> 发布手稿挑战 4D 庞加莱猜想，展示基础模型在数学推理上的深度突破。此外，<b>Perplexity</b> 高吞吐 API 与企业级代理增长迅速，表明 AI 价值正加速从通用对话向垂直自动化落地。</div>
     <article class="card" id="e1" data-cat="研究" data-imp="4">
         <header><span class="rank">1</span>
@@ -367,7 +372,7 @@ Orchestrator API 允许通过一个 API key 管理 45+ 前沿及开源模型并�
               <span class="time">2026-12-06 05:31</span></div>
             <p class="zh">AI 原生开发，像 Anthropic 这样没有历史包袱，Token 无限，探索了许多经典实践。其中软件生命周期相关的两篇推荐阅读：《The AI-native SDLC playbook》和《How Anthropic secures its AI-native software development lifecycle》。在软件工程中，无论你采用瀑布模型还是敏捷开发，每个软件项目或迭代都有一个生命周期：计划、设计、构建（编码）、测试、部署和维护。以前构建耗时最多成本最高，但随着 AI 编程能力突飞猛进，构建成本大幅降低，时间也急剧缩短，但其他阶段如计划、设计、测试的时间并未大幅缩短。这意味着其他阶段成了瓶颈，需要相应改变。Anthropic 的做法是将整个周期接成一个环，每个阶段完成后通过文档和共享代码库传递给下一个阶段，让环自动运转。一些规则放在 Skill 中让 AI 遵守，同时用 Hooks 在关键阶段强制验证，确保 AI 严格遵守文档约束。人的作用变为：1. 定方向：决定做什么和怎么做；2.……</p>
             <p class="sum">解读 Anthropic AI 原生 SDLC 实践，指出构建成本降低后，计划与设计成为新瓶颈。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129327785533444505/video_0.mp4" target="_blank">▶ 视频</a><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129327785533444505/video_1.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129327785533444505/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129327785533444505/video_0.mp4"></video><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129327785533444505/thumb_1.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129327785533444505/video_1.mp4"></video></div>
             <div class="meta">赞 82 · 转 24 · 评 31 · 阅 7242</div>
           </div>
       </article>
@@ -383,7 +388,7 @@ Orchestrator API 允许通过一个 API key 管理 45+ 前沿及开源模型并�
               <span class="time">2026-12-06 01:46</span></div>
             <p class="zh">中国在美国开放权重 Agentic 模型方面的领先优势已从 8 月的 250 分缩小至 12 月的 90 分。在 Agent Arena 指数中，中国最佳开放权重模型（MiniMax-M4，@MiniMax_AI，1194 分）领先美国模型（Inkling 2 Small，@thinkymachines，1104 分）。请参阅下文线程中的 Code Arena: WebDev 差距。</p>
             <p class="sum">Agent Arena 指数显示，中国开放权重 Agentic 模型领先优势缩小至 90 分，MiniMax-M4 领先。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129271233082757576/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129271233082757576/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129271233082757576/video_0.mp4"></video></div>
             <div class="meta">赞 120 · 转 6 · 评 17 · 阅 18803</div>
           </div>
       </article>
@@ -495,7 +500,7 @@ Orchestrator API 允许通过一个 API key 管理 45+ 前沿及开源模型并�
               <span class="time">2026-12-06 11:03</span></div>
             <p class="zh">Optimus V2.5 出现在伦敦，看到它亲自动起来太不真实了。Tesla 将人形机器人带到 Glide 假日展示会（Battersea Power Station）。观众看到它向访客挥手并展示出色的手指灵巧性，处理桌上的物体。就像科幻电影走出来的。作者：Bri</p>
             <p class="sum">Tesla Optimus V2.5人形机器人在伦敦Glide假日展示会向公众展示挥手与操作物体能力。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/06/2129411408190116206/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/06/2129411408190116206/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/06/2129411408190116206/video_0.mp4"></video></div>
             <div class="meta">赞 16 · 转 2 · 评 7 · 阅 13440</div>
           </div>
       </article>
@@ -540,7 +545,7 @@ Orchestrator API 允许通过一个 API key 管理 45+ 前沿及开源模型并�
               <span class="time">2026-12-06 21:51</span></div>
             <p class="zh">看起来 Gemini Bots 即将登陆 Antigravity。我觉得这是 Google DeepMind 缺失的最后一块拼图，如果现在就发布，事情会变得疯狂。Gemini 4 neon + Gemini bots = 疯狂组合。</p>
             <p class="sum">传闻Gemini Bots即将集成到Antigravity平台，将与Gemini 4 neon形成组合。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/06/2129574500756869220/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/06/2129574500756869220/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/06/2129574500756869220/video_0.mp4"></video></div>
             <div class="meta">赞 17 · 转 1 · 评 2 · 阅 609</div>
           </div>
       </article>
@@ -715,7 +720,7 @@ https://www.letta.com/blog/is-search-all-you-need/</p>
               <span class="time">2026-12-06 22:14</span></div>
             <p class="zh">将 35B 参数 Qwen4 塞入 12GB 手机离线运行。开发者 Ruben Torney 用 Tarkh v1.1.0 在 Galaxy S24 Ultra 上跑通量化版，冷启动 0.06 秒，支持 USB-C 变本地算力服务器。引用推文称加 34.82MB Zero-LoRA 循环桥使八大基准登顶 81.02%。</p>
             <p class="sum">Qwen4 量化版在 12GB 手机离线运行成功，通过 Zero-LoRA 适配器显著提升基准测试成绩</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/06/2129580215819292889/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/06/2129580215819292889/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/06/2129580215819292889/video_0.mp4"></video></div>
             <div class="meta">赞 1 · 转 0 · 评 0 · 阅 -</div>
           </div>
       </article>
@@ -860,6 +865,12 @@ https://www.letta.com/blog/is-search-all-you-need/</p>
       </article>
     <footer>由 ai-daily-xmon 自动生成 · 图片来源 X，已归档至 Cloudflare R2</footer>
   </main>
+  <aside class="toc toc-right" id="tocR">
+    <div class="toc-title" onclick="document.getElementById('tocR').classList.toggle('open')">
+      <span>序号</span><a href="#" onclick="event.stopPropagation();window.scrollTo({top:0});return false">↑ 顶部</a>
+    </div>
+    <div class="toc-body"><a class="toc-item" href="#e1" data-cat="研究"><b>1</b>Google DeepMind 利用 AI 将 28,000 篇数学论文翻译成 Lean 并开源至 GitHub。</a><a class="toc-item" href="#e2" data-cat="融资"><b>2</b>Anthropic 市值超 Meta 和 Tesla，估值近 1.7 万亿美元，成全球第九大公司。</a><a class="toc-item" href="#e3" data-cat="安全"><b>3</b>Anthropic 和 OpenAI 确认未发布模型发现互联网密码学弱点，已上报美国政府。</a><a class="toc-item" href="#e4" data-cat="观点"><b>4</b>Macron 呼吁拆分 AI 巨头并建立模型审计机构</a><a class="toc-item" href="#e5" data-cat="生态"><b>5</b>FBI警告AI工具被用于自动化网络攻击，降低攻击门槛。</a><a class="toc-item" href="#e6" data-cat="产品"><b>6</b>Perplexity Orchestrator API上线18天处理8.59万亿tokens，月均15万亿。</a><a class="toc-item" href="#e7" data-cat="研究"><b>7</b>OpenAI 发布内部模型手稿，声称 4D 庞加莱猜想错误并提供证明</a><a class="toc-item" href="#e8" data-cat="爆料"><b>8</b>MiniMax 创始人回顾 2026 年起伏经历，强调 M4 在昇腾芯片上推理效率优势</a><a class="toc-item" href="#e9" data-cat="爆料"><b>9</b>伯恩斯坦报告指出 DeepSeek 协同昇腾优化打破 CUDA 护城河，算力成本优势显著</a><a class="toc-item" href="#e10" data-cat="研究"><b>10</b>研究利用Claude直接编辑1B VLM权重无梯度优化，显著提升OCR和阿拉伯手写识别准确率。</a><a class="toc-item" href="#e11" data-cat="产品"><b>11</b>GitHub 介绍 Copilot 如何通过多智能体协作优化代码审查功能。</a><a class="toc-item" href="#e12" data-cat="产品"><b>12</b>解读 Anthropic AI 原生 SDLC 实践，指出构建成本降低后，计划与设计成为新瓶颈。</a><a class="toc-item" href="#e13" data-cat="数据"><b>13</b>Agent Arena 指数显示，中国开放权重 Agentic 模型领先优势缩小至 90 分，MiniMax-M4 领先。</a><a class="toc-item" href="#e14" data-cat="爆料"><b>14</b>传闻 OpenAI 担忧 Anthropic 与 Google 加速发布保留模型，迫使三家实验室竞争前沿模型。</a><a class="toc-item" href="#e15" data-cat="生态"><b>15</b>OpenRouter 部分端点实际指向 GPT-4.1 mini，影响旧模型研究复现。</a><a class="toc-item" href="#e16" data-cat="观点"><b>16</b>博主呼吁推出辅助修复密码学问题的开源模型</a><a class="toc-item" href="#e17" data-cat="观点"><b>17</b>评论指出存在两个独立发现，建议加速迁移至后量子密码学</a><a class="toc-item" href="#e18" data-cat="生态"><b>18</b>英国MI6主管提议与中国建立AI危机热线</a><a class="toc-item" href="#e19" data-cat="观点"><b>19</b>评论 AI 智能体引发的网络安全新挑战</a><a class="toc-item" href="#e20" data-cat="产品"><b>20</b>Tesla Optimus V2.5人形机器人在伦敦Glide假日展示会向公众展示挥手与操作物体能力。</a><a class="toc-item" href="#e21" data-cat="研究"><b>21</b>22.8MB LoRA适配器使Qwen4-35B性能提升，LiveCodeBench+18.3pp。</a><a class="toc-item" href="#e22" data-cat="爆料"><b>22</b>传闻Gemini Bots即将集成到Antigravity平台，将与Gemini 4 neon形成组合。</a><a class="toc-item" href="#e23" data-cat="观点"><b>23</b>Mustafa 警告自我维持 AI 智能体将能自主盈利和购买算力，提出需关注该新基准。</a><a class="toc-item" href="#e24" data-cat="产品"><b>24</b>Perplexity Teammates上线一月，完成超100万自动化任务，企业用户周环比增45%。</a><a class="toc-item" href="#e25" data-cat="观点"><b>25</b>Ethan 认为 AI 黑客和加密突破将迫使监管前沿开放模型，限制大企业使用。</a><a class="toc-item" href="#e26" data-cat="产品"><b>26</b>Hugging Face上发布了Qwen4-35B-A3B Uncensored模型，可本地运行且几乎无内容拒绝。</a><a class="toc-item" href="#e27" data-cat="研究"><b>27</b>Letta研究显示Agent预构记忆优于任务中检索，但依赖前沿模型。</a><a class="toc-item" href="#e28" data-cat="观点"><b>28</b>Ethan 分析 Google 和 Meta 自研模型优势，认为将颠覆搜索与信息流业务。</a><a class="toc-item" href="#e29" data-cat="观点"><b>29</b>Liang Wenfeng指出在Nvidia芯片不可用情况下，国产GPU适配无障碍，国产替代被迫加速。</a><a class="toc-item" href="#e30" data-cat="研究"><b>30</b>Duo v1 双向交互模型在实时视听任务中展示理解意图的挑战。</a><a class="toc-item" href="#e31" data-cat="生态"><b>31</b>腾讯加入 OpenClaw 基金会捐赠者名单。</a><a class="toc-item" href="#e32" data-cat="生态"><b>32</b>Qwen4 开源后社区快速开发量化方案及 Loop Transformer 适配器以提升推理性能</a><a class="toc-item" href="#e33" data-cat="研究"><b>33</b>NVIDIA 提出利用编程代理编写自定义程序调用视觉模型进行几何感知的新方法</a><a class="toc-item" href="#e34" data-cat="研究"><b>34</b>Thinking Machines 恢复了 Kimi 基础模型，博主评论其对研究的影响力</a><a class="toc-item" href="#e35" data-cat="研究"><b>35</b>研究员展示通过修改权重给Qwen模型设置“地雷”陷阱，在特定攻击下模型会自毁，需开发检测机制。</a><a class="toc-item" href="#e36" data-cat="研究"><b>36</b>推荐一篇关于RL后训练轨迹分析的实用笔记，指导如何通过分析轨迹定位模型行为问题以优化训练。</a><a class="toc-item" href="#e37" data-cat="研究"><b>37</b>亚马逊在 NeurIPS 展示 30 多篇 AI 与机器人研究论文</a><a class="toc-item" href="#e38" data-cat="产品"><b>38</b>Simon Willison 发布 Datasette Agent 插件，用于分析 SQLite 数据</a><a class="toc-item" href="#e39" data-cat="生态"><b>39</b>vLLM 维护者分享 MiniMax H3 模型发布后 4 个月的社区生态数据及 vLLM-Omni 支持情况。</a><a class="toc-item" href="#e40" data-cat="研究"><b>40</b>LSA 技术通过簇搜索优化长上下文下的稀疏注意力机制。</a></div>
+  </aside>
 </div>
 <a class="backtop" href="#" title="回到顶部">↑</a>
 <div id="lb"><span class="close" title="关闭 (Esc)">×</span><span class="nav prev" title="上一张 (←)">‹</span><img id="lbimg" alt=""><span class="nav next" title="下一张 (→)">›</span><div class="cnt" id="lbcnt"></div></div>

@@ -25,7 +25,7 @@ a{color:inherit}
 .chip.on{background:#2563eb;border-color:#2563eb;color:#fff}
 .chip span{opacity:1;font-size:12px;color:#4b5563}
 /* 布局 */
-.layout{max-width:1180px;margin:0 auto;padding:24px 20px 80px;display:grid;grid-template-columns:268px 1fr;gap:28px;align-items:start}
+.layout{max-width:1440px;margin:0 auto;padding:24px 20px 80px;display:grid;grid-template-columns:236px minmax(0,1fr) 216px;gap:24px;align-items:start}
 /* 目录 */
 .toc{position:sticky;top:72px;max-height:calc(100vh - 100px);overflow:auto;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 14px;font-size:13px}
 .toc-title{font-weight:700;font-size:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
@@ -79,10 +79,17 @@ h2{font-size:18px;line-height:1.45;margin:0}
 #lb .nav:hover{opacity:1}
 #lb .prev{left:6px} #lb .next{right:6px}
 #lb .cnt{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:#cbd5e1;font-size:13px}
-.vids a{display:inline-block;margin:6px 8px 0 0;font-size:13px;color:#2563eb;padding:5px 10px;border:1px solid #dbeafe;border-radius:8px;min-height:30px;line-height:20px}
+.vids{margin:10px 0}
+.vids video{width:100%;max-width:520px;max-height:70vh;display:block;border-radius:10px;border:1px solid #e5e7eb;background:#000;margin:8px 0;object-fit:contain}
+.vids video.vgif{max-width:520px}
 .meta{color:#6b7280;font-size:12px;margin-top:6px}
 footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
 .backtop{position:fixed;right:24px;bottom:24px;width:42px;height:42px;border-radius:50%;background:#111827;color:#fff;display:grid;place-items:center;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18);font-size:18px;z-index:60}
+/* 平板：收起右侧序号目录，回到两栏 */
+@media(max-width:1180px){
+  .layout{grid-template-columns:236px minmax(0,1fr)}
+  .toc-right{display:none}
+}
 /* 移动端：目录折叠 */
 @media(max-width:900px){
   .layout{grid-template-columns:1fr;padding-top:16px}
@@ -96,8 +103,6 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
 <nav class="nav4"><div class="nav4-in">
   <a class="n on" href="./">今天的日报</a>
   <a class="n" href="./live.html">实时快讯</a>
-  <a class="n" href="./raw.html">原始推文</a>
-  <a class="n" href="./zh.html">只看中文</a>
   <a class="n" href="./bili.html">B站快讯</a>
   <a class="n" href="./agent.html">Agent 接入</a>
   <a class="n" href="./feed.xml">RSS</a>
@@ -119,7 +124,7 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
   <main>
     <h1>AI 日报 · 2026-12-10</h1>
     <div class="sub">采集窗口 2026-12-09T16:00:00.000Z → 2026-12-10T16:00:00.000Z（UTC+8）<br>
-    入库 1654 条推文 · 初筛保留 100 条 · 剔除噪音 32 个 · 收录 40 个事件<br><a class="rawlink" href="https://ai-xmon-0.352388732.workers.dev/raw?date=2026-12-10" target="_blank">查看全部 1654 条原始推文（未筛选）→</a></div>
+    入库 1654 条推文 · 初筛保留 100 条 · 剔除噪音 32 个 · 收录 40 个事件<br></div>
     <div class="digest"><div class="digest-h">今日摘要</div><b>Midjourney</b> 正式推出 <b>V9</b> 图像模型，标志着图像生成领域新一轮技术竞争开启。与此同时，<b>Black Forest Labs</b> 发布 <b>FLUX 3.1 Video</b> 并收购机器人公司 <b>Mimic</b>，显示头部厂商正加速向视频生成与实体机器人部署的垂直场景拓展。企业级智能体落地进入快车道，<b>谷歌云</b> 推出 <b>GeminiForce</b> 以集成 Salesforce 等工具，<b>AWS</b> 的 <b>Bedrock AgentCore</b> 支持代理直接收款，<b>Databricks</b> 则通过 <b>Agent Memory</b> 和智能路由技术降低推理成本，显示行业焦点已从单纯模型能力转向工作流整合与成本优化。此外，<b>Meta</b> 宣布 <b>MUSE</b> 智能体全面上线核心社交应用，进一步验证了大模型在超级 App 入口的渗透趋势。</div>
     <article class="card" id="e1" data-cat="产品" data-imp="4">
         <header><span class="rank">1</span>
@@ -148,7 +153,7 @@ Model Studio: https://click.alibabacloud.com/m/20000005944/
 QwenCloud: https://click.qwencloud.com/m/20000005968/
 Model Studio: https://click.alibabacloud.com/m/</p>
             <p class="sum">阿里云发布HappyWan，支持45秒无拼接完整叙事视频生成。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2130938948725670312/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2130938948725670312/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2130938948725670312/video_0.mp4"></video></div>
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 705</div>
           </div><div class="src">
             <div class="src-head"><a href="https://x.com/alibaba_cloud/status/2130964983802437816" target="_blank">@alibaba_cloud</a>
@@ -156,7 +161,7 @@ Model Studio: https://click.alibabacloud.com/m/</p>
               <span class="time">2026-12-10 17:56</span></div>
             <p class="zh">谁是个快乐的人？我是 HappyWan。HappyWan：如果 AI 视频不再像 AI 怎么办？🎬 看看随着音乐跳舞的人，他们从不失拍。认识 HappyWan，阿里巴巴推出的全新视频模型。逼真的纹理。多样的风格。你听过这个钩子了。你会怎么说“我是那个快乐的人”？🔗 从 HappyWan 开始：QwenCloud 和 Model Studio 链接。使用 Token 计划试用 HappyWan。</p>
             <p class="sum">Alibaba 发布 HappyWan 视频模型，主打真实纹理与多样风格</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2130964983802437816/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2130964983802437816/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2130964983802437816/video_0.mp4"></video></div>
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 570</div>
           </div><div class="src">
             <div class="src-head"><a href="https://x.com/alibaba_cloud/status/2130951269757964688" target="_blank">@alibaba_cloud</a>
@@ -164,7 +169,7 @@ Model Studio: https://click.alibabacloud.com/m/</p>
               <span class="time">2026-12-10 17:02</span></div>
             <p class="zh">HappyWan：真实纹理，多样风格。具备电影级光影折射、微妙人类情感与微表情、跨风格真实物理效果。超越合成塑料光泽，迈向真实电影。</p>
             <p class="sum">阿里云发布 AI 视觉模型 HappyWan，强调真实纹理与物理效果</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2130951269757964688/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2130951269757964688/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2130951269757964688/video_0.mp4"></video></div>
             <div class="meta">赞 1 · 转 1 · 评 0 · 阅 596</div>
           </div>
       </article>
@@ -234,7 +239,7 @@ Tencent Cloud Agent Runtime 保存沙箱状态，使暂停的智能体可以从�
 AI 在行动，价值可扩展。
 #AIinAction #TencentCloud #ValueatScale #AgentRuntime</p>
             <p class="sum">腾讯云 Agent Runtime 支持任务暂停与恢复</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2130995953649979643/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2130995953649979643/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2130995953649979643/video_0.mp4"></video></div>
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 14</div>
           </div>
       </article>
@@ -306,7 +311,7 @@ AI 在行动，价值可扩展。
               <span class="time">2026-12-10 16:05</span></div>
             <p class="zh">Black Forest Labs 收购了全栈机器人公司 @mimicrobotics，以将前沿 AI 研究与工厂机器人部署结合。Mimic 现已更名为 Black Forest Labs Robotics。FLUX 的工作将继续，而机器人技术建立在同一基础上。</p>
             <p class="sum">Black Forest Labs 收购机器人公司 Mimic，整合 AI 研究与机器人部署</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2130936846410518746/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2130936846410518746/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2130936846410518746/video_0.mp4"></video></div>
             <div class="meta">赞 31 · 转 12 · 评 1 · 阅 471</div>
           </div><div class="src">
             <div class="src-head"><a href="https://x.com/bfl_ai/status/2130936866774085868" target="_blank">@bfl_ai</a>
@@ -350,7 +355,7 @@ muse 已在你的 ig dms 和 whatsapp 上线。你喜欢的所有应用，都变
               <span class="time">2026-12-10 00:59</span></div>
             <p class="zh">Ideogram 发布新的开放图像模型 Ideogram 4.6 Dev。这是一个 9B 参数的扩散模型，号称是世界上最精确的编辑模型。它支持自然语言和 JSON 指令，采用宽松许可并开放完整权重，且不过度过滤内容。用户可以进行微调、拥有并集成到自己的产品中。</p>
             <p class="sum">Ideogram 发布 9B 开放权重图像模型 4.6 Dev，主打精确编辑与宽松许可。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130708995627507861/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130708995627507861/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130708995627507861/video_0.mp4"></video></div>
             <div class="meta">赞 17 · 转 2 · 评 4 · 阅 377</div>
           </div><div class="src">
             <div class="src-head"><a href="https://x.com/ideogram_ai/status/2130709041781289095" target="_blank">@ideogram_ai</a>
@@ -392,7 +397,7 @@ muse 已在你的 ig dms 和 whatsapp 上线。你喜欢的所有应用，都变
               <span class="time">2026-12-10 03:00</span></div>
             <p class="zh">更大的 AI 模型对基础设施提出了更高要求。Intel GPU D270 支持团队在 350 瓦功耗范围内运行高达 480 GB 的 LPDDR5X 内存、1.5TB/s 的内存带宽以及 1.3 petaflops 的 FP8 算力。</p>
             <p class="sum">Intel 发布 GPU D270，提供 1.3 PFLOPS FP8 算力及大内存带宽以支持 AI 模型</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130739256926548194/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v vgif" autoplay loop muted playsinline preload="metadata" poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130739256926548194/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130739256926548194/video_0.mp4"></video></div>
             <div class="meta">赞 6 · 转 0 · 评 1 · 阅 1453</div>
           </div>
       </article>
@@ -408,7 +413,7 @@ muse 已在你的 ig dms 和 whatsapp 上线。你喜欢的所有应用，都变
               <span class="time">2026-12-10 04:29</span></div>
             <p class="zh">你在周一纠正一个智能体。在周二它犯了同样的错误。我们构建了 Agent Bricks 中的 Agent Memory 来解决这个问题。在一次 Genie 会话中，一个问题需要 11 次工具调用和几乎 6 分钟。有了内存，相关的后续问题只需要 2 次调用和 41 秒。智能体内存正在让智能体同时变得更聪明和更快。观看完整的白板会议：https://www.youtube.com/watch?v=75XsHokthck</p>
             <p class="sum">Databricks 发布 Agent Memory，加速智能体响应并提高准确性</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130761794368962565/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130761794368962565/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130761794368962565/video_0.mp4"></video></div>
             <div class="meta">赞 3 · 转 1 · 评 1 · 阅 236</div>
           </div><div class="src">
             <div class="src-head"><a href="https://x.com/databricks/status/2130761796638437503" target="_blank">@databricks</a>
@@ -421,7 +426,7 @@ muse 已在你的 ig dms 和 whatsapp 上线。你喜欢的所有应用，都变
 
 通过此教程为你的 agent 添加记忆：https://docs.databricks.com/aws/en/agents/agent-memory/existing-agent-tutorial</p>
             <p class="sum">Databricks 展示 Agent Memory 的实时记忆蒸馏功能及其工作原理。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130761796638437503/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130761796638437503/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130761796638437503/video_0.mp4"></video></div>
             <div class="meta">赞 0 · 转 0 · 评 1 · 阅 21</div>
           </div><div class="src">
             <div class="src-head"><a href="https://x.com/databricks/status/2130761799142162761" target="_blank">@databricks</a>
@@ -429,7 +434,7 @@ muse 已在你的 ig dms 和 whatsapp 上线。你喜欢的所有应用，都变
               <span class="time">2026-12-10 04:29</span></div>
             <p class="zh">今天，我们还添加了内存历史记录，它在单个版本化审计日志中记录所有内存写入。每个内存写入都作为其自身的版本记录，因此您可以回溯历史、调试问题并查看智能体的内存如何演变。- 完整溯源：每个更改都有来源、引用、调用者和时间戳 - 快速过滤：按参与者、来源或路径切片历史记录 - 端到端血缘：将任何更新追溯到其原始会话和来源 - API &amp; CLI 访问：列出每个更改，检查...</p>
             <p class="sum">Databricks Agent Bricks 新增记忆历史功能，提供版本化审计日志</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130761799142162761/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130761799142162761/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130761799142162761/video_0.mp4"></video></div>
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 20</div>
           </div>
       </article>
@@ -445,7 +450,7 @@ muse 已在你的 ig dms 和 whatsapp 上线。你喜欢的所有应用，都变
               <span class="time">2026-12-10 02:07</span></div>
             <p class="zh">你的购物代理现在可以直接在聊天中进行支付。商户的购物代理现在可以通过 Amazon Bedrock AgentCore 的新功能 AgentCore payments 直接在聊天中收款。</p>
             <p class="sum">AWS 发布 Bedrock AgentCore payments 功能，支持商户 AI 代理在聊天中直接收款。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130725948240588937/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130725948240588937/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130725948240588937/video_0.mp4"></video></div>
             <div class="meta">赞 1 · 转 1 · 评 1 · 阅 1211</div>
           </div>
       </article>
@@ -461,7 +466,7 @@ muse 已在你的 ig dms 和 whatsapp 上线。你喜欢的所有应用，都变
               <span class="time">2026-12-10 02:22</span></div>
             <p class="zh">Nano Banana 3 现已登陆 Pika，具备多项新功能：支持14种宽高比、透明背景、分层图像以及最高 8k 的输出。</p>
             <p class="sum">Pika 平台集成 Nano Banana 3 模型，支持8k输出及透明背景等新特性。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130729795948573150/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130729795948573150/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130729795948573150/video_0.mp4"></video></div>
             <div class="meta">赞 4 · 转 0 · 评 1 · 阅 608</div>
           </div>
       </article>
@@ -501,7 +506,7 @@ muse 已在你的 ig dms 和 whatsapp 上线。你喜欢的所有应用，都变
               <span class="time">2026-12-10 01:16</span></div>
             <p class="zh">Databricks 数据显示，只有 12% 的编码代理会话需要最强模型，但 82% 使用了前沿模型。其 Unity Gateway Smart Router 能够将前沿模型与低成本模型结合，让前沿模型负责规划，廉价模型处理常规步骤。在一项为期两周、近 800 名工程师参与的随机交叉研究中，典型会话成本大幅下降。</p>
             <p class="sum">Databricks 数据表明多数编码任务无需最强模型，其智能路由通过混合模型显著降低成本。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130713228095168996/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130713228095168996/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130713228095168996/video_0.mp4"></video></div>
             <div class="meta">赞 2 · 转 0 · 评 0 · 阅 238</div>
           </div>
       </article>
@@ -521,7 +526,7 @@ muse 已在你的 ig dms 和 whatsapp 上线。你喜欢的所有应用，都变
 
 它们共享上下文、交接任务，并与受邀参与项目的同事一起审查彼此的工作。</p>
             <p class="sum">Perplexity 推出 Teammates 多人协作模式</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130710782535249963/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130710782535249963/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130710782535249963/video_0.mp4"></video></div>
             <div class="meta">赞 1 · 转 0 · 评 1 · 阅 1127</div>
           </div><div class="src">
             <div class="src-head"><a href="https://x.com/perplexity_ai/status/2130710827758231975" target="_blank">@perplexity_ai</a>
@@ -541,7 +546,7 @@ https://www.perplexity.ai/hub/blog/multiplayer-teammates</p>
               <span class="time">2026-12-10 01:06</span></div>
             <p class="zh">在同一个项目中添加多个 Teammates，每个都有独立的指令和工具。给它们一个目标，它们会分工协作，并在需要决策时拉你参与。项目中所有人员都基于相同的文件和工件进行工作和编辑。</p>
             <p class="sum">Perplexity 展示多人协作 AI 功能，支持多代理分工编辑相同文件</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130710815858950333/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130710815858950333/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130710815858950333/video_0.mp4"></video></div>
             <div class="meta">赞 0 · 转 0 · 评 1 · 阅 -</div>
           </div>
       </article>
@@ -583,7 +588,7 @@ https://www.perplexity.ai/hub/blog/multiplayer-teammates</p>
 
 点击下方链接免费体验（在新建的工作室中）</p>
             <p class="sum">黑森林实验室发布FLUX 3.1 Video，主打高质量参考图生视频且速度最快。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130707248989307321/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130707248989307321/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130707248989307321/video_0.mp4"></video></div>
             <div class="meta">赞 0 · 转 0 · 评 1 · 阅 193</div>
           </div><div class="src">
             <div class="src-head"><a href="https://x.com/fal/status/2130708497218073027" target="_blank">@fal</a>
@@ -624,7 +629,7 @@ https://fal.ai/models/blackforestlabs/flux-3.1/reference-to-video https://fal.ai
               <span class="time">2026-12-10 23:03</span></div>
             <p class="zh">今天，我们推出了面向金融服务的 Genie，专为银行、保险公司和资本市场公司背后数万亿美元业务决策的核心工作流而打造。这是我们在 Genie for Industries 计划中推出的首个产品。Genie 将行业定义和受治理的指标映射到您可信的数据上。</p>
             <p class="sum">Databricks 发布金融服务版 Genie，映射行业指标至私有数据</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2131042178256265294/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2131042178256265294/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2131042178256265294/video_0.mp4"></video></div>
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 107</div>
           </div>
       </article>
@@ -688,7 +693,7 @@ https://fal.ai/models/blackforestlabs/flux-3.1/reference-to-video https://fal.ai
               <span class="time">2026-12-10 02:55</span></div>
             <p class="zh">介绍 Explore，Claude 中新页面，用于发现人们分享的 artifacts 并创建自己的版本。Team 和 Enterprise 计划的企业拥有自己的 Explore 页面，任何人都可以浏览公共页面。在 web 和桌面端处于 beta。</p>
             <p class="sum">Claude 发布新功能 Explore，支持浏览用户分享的 artifacts</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130738235211129256/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130738235211129256/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130738235211129256/video_0.mp4"></video></div>
             <div class="meta">赞 197 · 转 15 · 评 27 · 阅 14679</div>
           </div><div class="src">
             <div class="src-head"><a href="https://x.com/claudeai/status/2130738238063354047" target="_blank">@claudeai</a>
@@ -776,7 +781,7 @@ https://fal.ai/models/blackforestlabs/flux-3.1/reference-to-video https://fal.ai
               <span class="time">2026-12-10 20:33</span></div>
             <p class="zh">Hi3D v3.0 Flash 现已在 fal 上线。将单张图像转换为 3D 模型，带有纹理和 PBR 材质或仅作为几何体。选择目标面数并导出为 GLB、OBJ、STL、FBX、USDZ 或 3MF。</p>
             <p class="sum">Hi3D v3.0 Flash 上线 fal，支持单图转3D模型及多种格式导出</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2131004338478653458/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2131004338478653458/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2131004338478653458/video_0.mp4"></video></div>
             <div class="meta">赞 5 · 转 0 · 评 2 · 阅 558</div>
           </div>
       </article>
@@ -792,7 +797,7 @@ https://fal.ai/models/blackforestlabs/flux-3.1/reference-to-video https://fal.ai
               <span class="time">2026-12-10 02:18</span></div>
             <p class="zh">fal 宣布通过单一 MCP（Model Context Protocol）接口接入其全部生成式媒体能力。用户可以将图像、视频、音频和 3D 资产的生成与编辑能力整合到 ChatGPT、Claude、Grok 等 AI 助手或编程代理中，在无需离开工作区的情况下构建端到端的多模态工作流。</p>
             <p class="sum">fal 推出 MCP 接口，允许将生成式媒体能力集成到主流 AI 助手和编程代理中。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130728791873847727/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130728791873847727/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130728791873847727/video_0.mp4"></video></div>
             <div class="meta">赞 2 · 转 1 · 评 0 · 阅 335</div>
           </div><div class="src">
             <div class="src-head"><a href="https://x.com/googlecloud/status/2130814754293711094" target="_blank">@googlecloud</a>
@@ -816,7 +821,7 @@ https://fal.ai/models/blackforestlabs/flux-3.1/reference-to-video https://fal.ai
               <span class="time">2026-12-10 23:00</span></div>
             <p class="zh">Supabase 发布 CLI v3 版本。新版 CLI 针对 AI 代理（agents）进行了优化，当由人类使用时会改变输出格式以保持一致性。此外，它通过统一的 ID 追踪日志，显著提升了调试能力。</p>
             <p class="sum">Supabase 发布 v3 CLI，优化了对 AI 代理的支持并改进日志追踪调试功能。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2131041482870005996/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2131041482870005996/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2131041482870005996/video_0.mp4"></video></div>
             <div class="meta">赞 3 · 转 0 · 评 0 · 阅 434</div>
           </div>
       </article>
@@ -872,7 +877,7 @@ https://fal.ai/models/blackforestlabs/flux-3.1/reference-to-video https://fal.ai
               <span class="time">2026-12-10 21:01</span></div>
             <p class="zh">🔐 n8n 现在支持节点和凭证策略。从设置中选择团队可以使用哪些节点和凭证。👉 每种类型的用法 👉 允许或限制每一个 👉 先查看受影响的工作流 企业预览版，从 2.50.1 开始</p>
             <p class="sum">n8n 在 v2.50.1 中推出企业版节点与凭证权限管理策略功能。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2131011502727676097/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v vgif" autoplay loop muted playsinline preload="metadata" poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2131011502727676097/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2131011502727676097/video_0.mp4"></video></div>
             <div class="meta">赞 1 · 转 0 · 评 1 · 阅 703</div>
           </div>
       </article>
@@ -912,7 +917,7 @@ https://fal.ai/models/blackforestlabs/flux-3.1/reference-to-video https://fal.ai
               <span class="time">2026-12-10 04:30</span></div>
             <p class="zh">让日常工作自动运行。看看 @deloitte 咨询领导如何使用 Gemini 在 30 分钟内处理重复请求，而不是数小时，同时自动保持年度目标在轨道上 → https://goo.gle/4CSwWRK</p>
             <p class="sum">Google Cloud 宣传 Deloitte 使用 Gemini 处理重复工作流的案例，强调效率提升。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130761908089159925/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130761908089159925/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130761908089159925/video_0.mp4"></video></div>
             <div class="meta">赞 1 · 转 0 · 评 0 · 阅 516</div>
           </div>
       </article>
@@ -928,7 +933,7 @@ https://fal.ai/models/blackforestlabs/flux-3.1/reference-to-video https://fal.ai
               <span class="time">2026-12-10 01:11</span></div>
             <p class="zh">LlamaIndex 宣布简化文档解析评估流程。以往需要数周的时间现在只需点击几下。由于各家文档 AI 提供商都有快慢、贵贱不同的模式菜单，仅靠基准测试无法判断哪种模式最适合你自己的文档（如券商报表）。现在你可以上传自己的文档进行直接评估。</p>
             <p class="sum">LlamaIndex 推出工具，允许用户通过上传自有文档快速评估不同 AI 解析模式的效果。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130711845593858452/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130711845593858452/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130711845593858452/video_0.mp4"></video></div>
             <div class="meta">赞 1 · 转 0 · 评 0 · 阅 256</div>
           </div>
       </article>
@@ -986,7 +991,7 @@ https://fal.ai/models/blackforestlabs/flux-3.1/reference-to-video https://fal.ai
               <span class="time">2026-12-10 00:01</span></div>
             <p class="zh">Nebius AI 团队在 NVIDIA Cosmos Labs 会议上展示了视频生成世界模型的推理性能。他们测试了 vLLM-Omni 在 NVIDIA HGX B200 和 H200 上运行 NVIDIA Cosmos 3 Super 的基准数据。结果显示，在单台 B200 节点上，使用 8 个单 GPU 副本比 1 个 8-GPU 副本每小时产生多 42.5% 的有效视频，尽管平均请求延迟增加了 5.5 倍。</p>
             <p class="sum">Nebius 展示视频模型在 B200 上多单卡副本比单多卡副本吞吐量更高但延迟增加的基准数据。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130694208499446163/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130694208499446163/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130694208499446163/video_0.mp4"></video></div>
             <div class="meta">赞 1 · 转 0 · 评 0 · 阅 -</div>
           </div>
       </article>
@@ -1008,6 +1013,12 @@ https://fal.ai/models/blackforestlabs/flux-3.1/reference-to-video https://fal.ai
       </article>
     <footer>由 ai-daily-xmon 自动生成 · 图片来源 X，已归档至 Cloudflare R2</footer>
   </main>
+  <aside class="toc toc-right" id="tocR">
+    <div class="toc-title" onclick="document.getElementById('tocR').classList.toggle('open')">
+      <span>序号</span><a href="#" onclick="event.stopPropagation();window.scrollTo({top:0});return false">↑ 顶部</a>
+    </div>
+    <div class="toc-body"><a class="toc-item" href="#e1" data-cat="产品"><b>1</b>阿里云发布HappyWan，支持45秒无拼接完整叙事视频生成。</a><a class="toc-item" href="#e2" data-cat="发布"><b>2</b>腾讯云联合 Omdia 发布电信云与 AI 转型白皮书</a><a class="toc-item" href="#e3" data-cat="生态"><b>3</b>Doxi AI在日本活动上展示机器人仿真学习，寻求与Qwen合作构建虚拟教室。</a><a class="toc-item" href="#e4" data-cat="产品"><b>4</b>腾讯云 Agent Runtime 支持任务暂停与恢复</a><a class="toc-item" href="#e5" data-cat="发布"><b>5</b>Midjourney 正式推出 V9 图像模型</a><a class="toc-item" href="#e6" data-cat="发布"><b>6</b>Sundar Pichai 宣布 Gemini 企业智能体开始全球正式推出。</a><a class="toc-item" href="#e7" data-cat="融资"><b>7</b>Black Forest Labs 收购机器人公司 Mimic，整合 AI 研究与机器人部署</a><a class="toc-item" href="#e8" data-cat="发布"><b>8</b>Meta 宣布 MUSE 智能体在 Facebook、Messenger、Instagram 和 WhatsApp 上线。</a><a class="toc-item" href="#e9" data-cat="发布"><b>9</b>Ideogram 发布 9B 开放权重图像模型 4.6 Dev，主打精确编辑与宽松许可。</a><a class="toc-item" href="#e10" data-cat="发布"><b>10</b>Intel 发布 GPU D270，提供 1.3 PFLOPS FP8 算力及大内存带宽以支持 AI 模型</a><a class="toc-item" href="#e11" data-cat="发布"><b>11</b>Databricks 发布 Agent Memory，加速智能体响应并提高准确性</a><a class="toc-item" href="#e12" data-cat="产品"><b>12</b>AWS 发布 Bedrock AgentCore payments 功能，支持商户 AI 代理在聊天中直接收款。</a><a class="toc-item" href="#e13" data-cat="产品"><b>13</b>Pika 平台集成 Nano Banana 3 模型，支持8k输出及透明背景等新特性。</a><a class="toc-item" href="#e14" data-cat="产品"><b>14</b>谷歌云推出GeminiForce，将Salesforce等工具集成至Gemini Agent中。</a><a class="toc-item" href="#e15" data-cat="研究"><b>15</b>Databricks 数据表明多数编码任务无需最强模型，其智能路由通过混合模型显著降低成本。</a><a class="toc-item" href="#e16" data-cat="产品"><b>16</b>Perplexity 推出 Teammates 多人协作模式</a><a class="toc-item" href="#e17" data-cat="研究"><b>17</b>多校发布评测机器人智能体能力的基准 EFE，涵盖 1156 个任务。</a><a class="toc-item" href="#e18" data-cat="产品"><b>18</b>黑森林实验室发布FLUX 3.1 Video，主打高质量参考图生视频且速度最快。</a><a class="toc-item" href="#e19" data-cat="发布"><b>19</b>Databricks 发布金融服务版 Genie，映射行业指标至私有数据</a><a class="toc-item" href="#e20" data-cat="研究"><b>20</b>复旦发布 F2G-Pose 框架，NeurIPS 2026 接收，高效预测物体姿态。</a><a class="toc-item" href="#e21" data-cat="研究"><b>21</b>中科大发布 BioMARS 2.0，多智能体辅助科研实验设计。</a><a class="toc-item" href="#e22" data-cat="研究"><b>22</b>多校发布 VideoMemBench 基准，测试视频上下文记忆，最佳模型得分低。</a><a class="toc-item" href="#e23" data-cat="产品"><b>23</b>Claude 发布新功能 Explore，支持浏览用户分享的 artifacts</a><a class="toc-item" href="#e24" data-cat="观点"><b>24</b>Natalie Lambert 观点：AI 滥用责任应归于推理服务方以保护开放权重生态。</a><a class="toc-item" href="#e25" data-cat="观点"><b>25</b>Soumith Chintala 反驳 Eric 观点，认为前沿模型训练算力远超公众认知。</a><a class="toc-item" href="#e26" data-cat="观点"><b>26</b>Sebastian 写 AI 书致谢 HF，引述国会开源模型监管法案。</a><a class="toc-item" href="#e27" data-cat="研究"><b>27</b>Ethan Mollick 提及 AI 研究中“搜索走私”失效模式，即搜索被模型偏见污染。</a><a class="toc-item" href="#e28" data-cat="产品"><b>28</b>Hi3D v3.0 Flash 上线 fal，支持单图转3D模型及多种格式导出</a><a class="toc-item" href="#e29" data-cat="产品"><b>29</b>fal 推出 MCP 接口，允许将生成式媒体能力集成到主流 AI 助手和编程代理中。</a><a class="toc-item" href="#e30" data-cat="产品"><b>30</b>Supabase 发布 v3 CLI，优化了对 AI 代理的支持并改进日志追踪调试功能。</a><a class="toc-item" href="#e31" data-cat="生态"><b>31</b>Zed 发布独立的 GPUI 开源仓库，Zed 和 Delta 编辑器现直接依赖该库。</a><a class="toc-item" href="#e32" data-cat="生态"><b>32</b>vLLM 与 NVIDIA 合作，通过 NIM 平台提供验证配置，支持单/多节点及自定义权重部署。</a><a class="toc-item" href="#e33" data-cat="产品"><b>33</b>n8n 在 v2.50.1 中推出企业版节点与凭证权限管理策略功能。</a><a class="toc-item" href="#e34" data-cat="产品"><b>34</b>Simon 演示 Qwen 模型用于 Datasette Agent 本地推理。</a><a class="toc-item" href="#e35" data-cat="产品"><b>35</b>Google Cloud 宣传 Deloitte 使用 Gemini 处理重复工作流的案例，强调效率提升。</a><a class="toc-item" href="#e36" data-cat="产品"><b>36</b>LlamaIndex 推出工具，允许用户通过上传自有文档快速评估不同 AI 解析模式的效果。</a><a class="toc-item" href="#e37" data-cat="产品"><b>37</b>Cohere Transcribe 2 向 20 多家合作伙伴开放早期访问</a><a class="toc-item" href="#e38" data-cat="产品"><b>38</b>Google 启动 30 天试点，允许开发者在不占用常规限额的情况下使用 Gemini 4 Neon。</a><a class="toc-item" href="#e39" data-cat="研究"><b>39</b>Nebius 展示视频模型在 B200 上多单卡副本比单多卡副本吞吐量更高但延迟增加的基准数据。</a><a class="toc-item" href="#e40" data-cat="观点"><b>40</b>支持 ASSURE 法案，认为降低前沿AI算力阈值及加强评估器权限和举报人保护是SB 53的升级。</a></div>
+  </aside>
 </div>
 <a class="backtop" href="#" title="回到顶部">↑</a>
 <div id="lb"><span class="close" title="关闭 (Esc)">×</span><span class="nav prev" title="上一张 (←)">‹</span><img id="lbimg" alt=""><span class="nav next" title="下一张 (→)">›</span><div class="cnt" id="lbcnt"></div></div>

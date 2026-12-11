@@ -25,7 +25,7 @@ a{color:inherit}
 .chip.on{background:#2563eb;border-color:#2563eb;color:#fff}
 .chip span{opacity:1;font-size:12px;color:#4b5563}
 /* 布局 */
-.layout{max-width:1180px;margin:0 auto;padding:24px 20px 80px;display:grid;grid-template-columns:268px 1fr;gap:28px;align-items:start}
+.layout{max-width:1440px;margin:0 auto;padding:24px 20px 80px;display:grid;grid-template-columns:236px minmax(0,1fr) 216px;gap:24px;align-items:start}
 /* 目录 */
 .toc{position:sticky;top:72px;max-height:calc(100vh - 100px);overflow:auto;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 14px;font-size:13px}
 .toc-title{font-weight:700;font-size:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
@@ -79,10 +79,17 @@ h2{font-size:18px;line-height:1.45;margin:0}
 #lb .nav:hover{opacity:1}
 #lb .prev{left:6px} #lb .next{right:6px}
 #lb .cnt{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:#cbd5e1;font-size:13px}
-.vids a{display:inline-block;margin:6px 8px 0 0;font-size:13px;color:#2563eb;padding:5px 10px;border:1px solid #dbeafe;border-radius:8px;min-height:30px;line-height:20px}
+.vids{margin:10px 0}
+.vids video{width:100%;max-width:520px;max-height:70vh;display:block;border-radius:10px;border:1px solid #e5e7eb;background:#000;margin:8px 0;object-fit:contain}
+.vids video.vgif{max-width:520px}
 .meta{color:#6b7280;font-size:12px;margin-top:6px}
 footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
 .backtop{position:fixed;right:24px;bottom:24px;width:42px;height:42px;border-radius:50%;background:#111827;color:#fff;display:grid;place-items:center;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18);font-size:18px;z-index:60}
+/* 平板：收起右侧序号目录，回到两栏 */
+@media(max-width:1180px){
+  .layout{grid-template-columns:236px minmax(0,1fr)}
+  .toc-right{display:none}
+}
 /* 移动端：目录折叠 */
 @media(max-width:900px){
   .layout{grid-template-columns:1fr;padding-top:16px}
@@ -96,8 +103,6 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
 <nav class="nav4"><div class="nav4-in">
   <a class="n on" href="./">今天的日报</a>
   <a class="n" href="./live.html">实时快讯</a>
-  <a class="n" href="./raw.html">原始推文</a>
-  <a class="n" href="./zh.html">只看中文</a>
   <a class="n" href="./bili.html">B站快讯</a>
   <a class="n" href="./agent.html">Agent 接入</a>
   <a class="n" href="./feed.xml">RSS</a>
@@ -119,7 +124,7 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
   <main>
     <h1>AI 日报 · 2026-12-11</h1>
     <div class="sub">采集窗口 2026-12-10T16:00:00.000Z → 2026-12-11T16:00:00.000Z（UTC+8）<br>
-    入库 793 条推文 · 初筛保留 100 条 · 剔除噪音 38 个 · 收录 40 个事件<br><a class="rawlink" href="https://ai-xmon-0.352388732.workers.dev/raw?date=2026-12-11" target="_blank">查看全部 793 条原始推文（未筛选）→</a></div>
+    入库 793 条推文 · 初筛保留 100 条 · 剔除噪音 38 个 · 收录 40 个事件<br></div>
     <div class="digest"><div class="digest-h">今日摘要</div>今日 AI 行业焦点集中在多模态能力扩展与推理效率优化。谷歌发布 <b>Gemini Transcribe</b> 系列模型，强化多语言实时转录；<b>Anthropic</b> 的 <b>Claude Duet</b> 结束预览，正式推出主动代理功能，标志其产品从对话向行动演进。在基础设施层，<b>vLLM</b> 针对 <b>Kimi K3.1 Pro</b> 及新模型优化推理效率，体现开源生态对高性能推理的持续投入。地缘政治影响显现，批评声指向美国 <b>TRACE 法案</b> 对开源模型的限制，同时分析预测 <b>华为昇腾</b> 将在 2027 年填补国内算力缺口，凸显算力自主的重要性。此外，<b>Nous</b> 推出数学证明助手，<b>MSL</b> 实现 MRI 视觉重建，显示 AI 在科学探索中的深入应用。</div>
     <article class="card" id="e1" data-cat="生态" data-imp="3">
         <header><span class="rank">1</span>
@@ -155,7 +160,7 @@ Gemini Transcribe 1：转录长达 8 小时的录音文件（支持词级时间�
 
 可通过 Gemini API 和 AI Studio 试用 http://ai.studio/transcribe-live</p>
             <p class="sum">谷歌发布 Gemini Transcribe Live 和 Gemini Transcribe 两个新音频转录模型，支持多语言及实时/离线场景。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2131074809622618221/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2131074809622618221/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2131074809622618221/video_0.mp4"></video></div>
             <div class="meta">赞 26 · 转 1 · 评 3 · 阅 1683</div>
           </div><div class="src">
             <div class="src-head"><a href="https://x.com/sundarpichai/status/2131077945620086944" target="_blank">@sundarpichai</a>
@@ -181,7 +186,7 @@ Gemini Transcribe 1：转录长达 8 小时的录音文件（支持词级时间�
 
 它们专为语音代理和长录音构建，帮助开发者和企业以更高的准确率捕获通话和会议内容。</p>
             <p class="sum">谷歌发布两款新语音转文本模型 Gemini Transcribe 1 和 Live 1。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2131074195765227562/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v vgif" autoplay loop muted playsinline preload="metadata" poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2131074195765227562/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2131074195765227562/video_0.mp4"></video></div>
             <div class="meta">赞 23 · 转 4 · 评 1 · 阅 2948</div>
           </div><div class="src">
             <div class="src-head"><a href="https://x.com/ArtificialAnlys/status/2131096601599033634" target="_blank">@artificialanlys</a>
@@ -239,7 +244,7 @@ Gemini Transcribe 1：转录长达 8 小时的录音文件（支持词级时间�
               <span class="time">2026-12-11 02:17</span></div>
             <p class="zh">Claude Duet 已结束研究预览。它是一个用于工作的主动代理，会检查已连接的工具，如电子邮件和日历，并无需等待询问即可接手任务。它面向 Pro、Max、Ultra 和 Team 计划，在 150 多个国家提供，且无等待名单。</p>
             <p class="sum">Claude Duet 结束研究预览，作为主动代理在多国提供</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2131090969177334183/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2131090969177334183/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2131090969177334183/video_0.mp4"></video></div>
             <div class="meta">赞 129 · 转 7 · 评 6 · 阅 13973</div>
           </div><div class="src">
             <div class="src-head"><a href="https://x.com/claudeai/status/2131090980371575010" target="_blank">@claudeai</a>
@@ -488,7 +493,7 @@ Nous 刚丢出 Hermes 的新插件 Proof Finder。说白了就是让 agent 自�
               <span class="time">2026-12-11 01:10</span></div>
             <p class="zh">vLLM 宣布支持 ZyphraAI 发布的 ZAYA1.5-8B-Diffusion 模型。该模型通过自推测扩散和自回归验证结合，在单块 GB300 上实现 2.2 倍吞吐量提升。</p>
             <p class="sum">vLLM 支持 ZyphraAI 新模型 ZAYA1.5-8B-Diffusion，显著提升推理效率。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2131074201629131137/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2131074201629131137/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2131074201629131137/video_0.mp4"></video></div>
             <div class="meta">赞 4 · 转 1 · 评 1 · 阅 223</div>
           </div>
       </article>
@@ -509,7 +514,7 @@ Agnes AI 是一家总部位于新加坡的实验室，开发文本、图像和�
 我们在测试中观察到的显著优势包括：
 ➤ Capa</p>
             <p class="sum">新加坡 Agnes AI 开放 Video 3.0 预览版 API，在 AA 文生视频榜单登顶，基于 MiniMax H3。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2131176054693961987/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v vgif" autoplay loop muted playsinline preload="metadata" poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2131176054693961987/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2131176054693961987/video_0.mp4"></video></div>
             <div class="meta">赞 3 · 转 0 · 评 2 · 阅 1436</div>
           </div>
       </article>
@@ -583,7 +588,7 @@ Agnes AI 是一家总部位于新加坡的实验室，开发文本、图像和�
               <span class="time">2026-12-11 04:51</span></div>
             <p class="zh">Grok Bot 现已在 Apple Watch 上可用。</p>
             <p class="sum">Grok Bot 登陆 Apple Watch。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2131129663707898296/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2131129663707898296/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2131129663707898296/video_0.mp4"></video></div>
             <div class="meta">赞 5705 · 转 430 · 评 492 · 阅 299488</div>
           </div>
       </article>
@@ -661,7 +666,7 @@ https://muse.ai/business</p>
               <span class="time">2026-12-11 06:32</span></div>
             <p class="zh">最新最先进的开源语音识别模型“Cohere Transcribe 2”针对 14 种语言（包括日语）进行训练。今天起可在 Superwhisper 中使用。</p>
             <p class="sum">Cohere 发布开源语音模型 Transcribe 2，支持 14 种语言</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2131155233594040333/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2131155233594040333/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2131155233594040333/video_0.mp4"></video></div>
             <div class="meta">赞 26 · 转 5 · 评 2 · 阅 2191</div>
           </div>
       </article>
@@ -693,7 +698,7 @@ https://muse.ai/business</p>
               <span class="time">2026-12-11 02:11</span></div>
             <p class="zh">Black Forest Labs 和 mimicrobotics 得出相同结论：需要非常强大的视频模型才能产生最好的机器人模型。双方团队讨论了共同愿景和未来合作方向。</p>
             <p class="sum">Black Forest Labs 与 mimicrobotics 探讨视频模型对机器人建模的重要性。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2131089554295623924/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2131089554295623924/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2131089554295623924/video_0.mp4"></video></div>
             <div class="meta">赞 6 · 转 3 · 评 0 · 阅 374</div>
           </div>
       </article>
@@ -729,7 +734,7 @@ https://muse.ai/business</p>
 
 这是 Canvas 的初览以及如何开始使用 fal。</p>
             <p class="sum">fal 生成式 AI 模型集成进入 Unreal Engine 5.9 编辑器。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2131089276083335415/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2131089276083335415/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2131089276083335415/video_0.mp4"></video></div>
             <div class="meta">赞 11 · 转 1 · 评 1 · 阅 518</div>
           </div>
       </article>
@@ -885,7 +890,7 @@ MiniMax Code 中的 PTC（Programmatic Tool Calling）改变了这种执行方�
               <span class="time">2026-12-11 03:25</span></div>
             <p class="zh">Together Compute 团队在 NeurIPS 会议上进行后训练技术演示和演讲，并计划举办有关强化学习的深入直播活动。</p>
             <p class="sum">Together Compute 在 NeurIPS 展示后训练技术，并预告 RL 直播。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2131107934348214302/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2131107934348214302/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2131107934348214302/video_0.mp4"></video></div>
             <div class="meta">赞 1 · 转 1 · 评 0 · 阅 211</div>
           </div>
       </article>
@@ -985,7 +990,7 @@ MiniMax Code 中的 PTC（Programmatic Tool Calling）改变了这种执行方�
               <span class="time">2026-12-11 07:40</span></div>
             <p class="zh">Tripo3D H3.5 已上线 fal，可为你的 3D 模型添加纹理。</p>
             <p class="sum">fal 平台上线 Tripo3D H3.5 模型，支持 3D 纹理生成。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2131172231254254009/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2131172231254254009/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2131172231254254009/video_0.mp4"></video></div>
             <div class="meta">赞 1 · 转 0 · 评 1 · 阅 -</div>
           </div>
       </article>
@@ -1029,7 +1034,7 @@ MiniMax Code 中的 PTC（Programmatic Tool Calling）改变了这种执行方�
               <span class="time">2026-12-11 00:00</span></div>
             <p class="zh">GPU、ComfyUI 和几个词。我们给 Z-Image Turbo 设置了一个场景：蓝色时刻安静的阿姆斯特丹运河，温暖窗户的光反射在水面上。我们在 Serverless Devlab 的 ComfyUI 中输入提示词，保存结果为 PNG。视频展示了我们使用的单词和生成的图像，你可以看到哪些细节从提示词进入了图片。轮到你了。你会制作什么？</p>
             <p class="sum">Nebius AI 展示 Z-Image Turbo 在 ComfyUI 生成图像案例。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2131056529876939153/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2131056529876939153/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2131056529876939153/video_0.mp4"></video></div>
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 226</div>
           </div>
       </article>
@@ -1055,7 +1060,7 @@ MiniMax Code 中的 PTC（Programmatic Tool Calling）改变了这种执行方�
 在 Hugging Face 上下载 OCRia-nano-1.5：
 https://huggingfac</p>
             <p class="sum">LlamaIndex 开源 32M 参数 OCR 模型 OCRia-nano-1.5，主打 CPU 性能。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2131068842017186024/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2131068842017186024/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2131068842017186024/video_0.mp4"></video></div>
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 164</div>
           </div>
       </article>
@@ -1071,7 +1076,7 @@ https://huggingfac</p>
               <span class="time">2026-12-11 01:09</span></div>
             <p class="zh">pg_pinecone 现在可以通过 Dokploy 和 CapRover 一键部署，这些是类似 Railway 或 Render 的开源 PaaS。在基准测试中，其索引比 pgvector HNSW with halfvec 小 15 倍，运行更快且成本更低。</p>
             <p class="sum">pg_pinecone 支持开源 PaaS 一键部署，索引体积更小运行更高效</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2131073743782903924/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v vgif" autoplay loop muted playsinline preload="metadata" poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2131073743782903924/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2131073743782903924/video_0.mp4"></video></div>
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 144</div>
           </div>
       </article>
@@ -1093,6 +1098,12 @@ https://huggingfac</p>
       </article>
     <footer>由 ai-daily-xmon 自动生成 · 图片来源 X，已归档至 Cloudflare R2</footer>
   </main>
+  <aside class="toc toc-right" id="tocR">
+    <div class="toc-title" onclick="document.getElementById('tocR').classList.toggle('open')">
+      <span>序号</span><a href="#" onclick="event.stopPropagation();window.scrollTo({top:0});return false">↑ 顶部</a>
+    </div>
+    <div class="toc-body"><a class="toc-item" href="#e1" data-cat="生态"><b>1</b>阿里云展示基于 AI 的安全攻防新范式及端到端安全方案。</a><a class="toc-item" href="#e2" data-cat="发布"><b>2</b>谷歌发布 Gemini Transcribe Live 和 Gemini Transcribe 两个新音频转录模型，支持多语言及实时/离线场景。</a><a class="toc-item" href="#e3" data-cat="爆料"><b>3</b>爆料称 Anthropic 报告展示 Model 5-7 内部可用时间及 AECI 分数。</a><a class="toc-item" href="#e4" data-cat="发布"><b>4</b>Claude Duet 结束研究预览，作为主动代理在多国提供</a><a class="toc-item" href="#e5" data-cat="发布"><b>5</b>vLLM 发布在 NVIDIA Vera Rubin 上优化 Kimi K3.1 Pro 服务的博客。</a><a class="toc-item" href="#e6" data-cat="观点"><b>6</b>Mustafa Suleyman 宣称 MAI Code 2.1 性能对标 GPT Astra 6.2，成本仅为后者十分之一</a><a class="toc-item" href="#e7" data-cat="爆料"><b>7</b>批评美国 TRACE 法案，指出其强制开源模型下载实名注册，针对性限制中国模型。</a><a class="toc-item" href="#e8" data-cat="研究"><b>8</b>MSL 团队发布 Brain Perception Decoder，利用 AI 从 MRI 重建视觉感知。</a><a class="toc-item" href="#e9" data-cat="爆料"><b>9</b>Nous 推出 Hermes 插件 Proof Finder，利用 AI Agent 自动运行形式化证明并解决多个数学及科学开放问题。</a><a class="toc-item" href="#e10" data-cat="发布"><b>10</b>vLLM 支持 ZyphraAI 新模型 ZAYA1.5-8B-Diffusion，显著提升推理效率。</a><a class="toc-item" href="#e11" data-cat="发布"><b>11</b>新加坡 Agnes AI 开放 Video 3.0 预览版 API，在 AA 文生视频榜单登顶，基于 MiniMax H3。</a><a class="toc-item" href="#e12" data-cat="爆料"><b>12</b>分析认为华为昇腾凭借国产替代优势和成本毛利，将在 2027 年成为核心利润来源，填补国内 AI 算力缺口。</a><a class="toc-item" href="#e13" data-cat="研究"><b>13</b>vLLM 解释单向前向解码机制，显著提升推理效率</a><a class="toc-item" href="#e14" data-cat="产品"><b>14</b>Grok Bot 登陆 Apple Watch。</a><a class="toc-item" href="#e15" data-cat="生态"><b>15</b>muse ember 1.1 发布两天后升至 OpenRouter 排名第二</a><a class="toc-item" href="#e16" data-cat="观点"><b>16</b>转发文章，呼吁反对禁止开源 AI</a><a class="toc-item" href="#e17" data-cat="发布"><b>17</b>Muse 发布新工具连接器以增强业务功能</a><a class="toc-item" href="#e18" data-cat="发布"><b>18</b>Cohere 发布开源语音模型 Transcribe 2，支持 14 种语言</a><a class="toc-item" href="#e19" data-cat="行业"><b>19</b>瑞士再保险数据分析显示 Waymo 自动驾驶事故率远低于人类驾驶。</a><a class="toc-item" href="#e20" data-cat="合作"><b>20</b>Black Forest Labs 与 mimicrobotics 探讨视频模型对机器人建模的重要性。</a><a class="toc-item" href="#e21" data-cat="产品"><b>21</b>Inkling 2 Small 模型上线 DigitalOcean 无服务器推理平台</a><a class="toc-item" href="#e22" data-cat="生态"><b>22</b>fal 生成式 AI 模型集成进入 Unreal Engine 5.9 编辑器。</a><a class="toc-item" href="#e23" data-cat="发布"><b>23</b>Databricks 庆祝金融版 Genie 发布并登上纳斯达克大屏。</a><a class="toc-item" href="#e24" data-cat="研究"><b>24</b>MiniMax Code 技术报告介绍 PTC 技术，通过生成代码在沙箱执行逻辑，大幅降低 Agent 任务中的模型调用次数。</a><a class="toc-item" href="#e25" data-cat="研究"><b>25</b>Nebius AI 分享加速强化学习训练的最佳实践。</a><a class="toc-item" href="#e26" data-cat="产品"><b>26</b>GLM-5.4 已上线多个 API 端点，未开源权重，支持 1M 上下文及多模态输入。</a><a class="toc-item" href="#e27" data-cat="研究"><b>27</b>发布 AA-CalendarBench 基准测试，评估 LLM 管理日历与收件箱的能力。</a><a class="toc-item" href="#e28" data-cat="产品"><b>28</b>Google Cloud 发布 Nano Banana 3 的提示词和开发者使用指南。</a><a class="toc-item" href="#e29" data-cat="生态"><b>29</b>Together Compute 在 NeurIPS 展示后训练技术，并预告 RL 直播。</a><a class="toc-item" href="#e30" data-cat="观点"><b>30</b>Emollick 评论智能体间通信及多人协作 AI 的挑战。</a><a class="toc-item" href="#e31" data-cat="观点"><b>31</b>Epoch AI 指出开源模型内存效率显著提升，每 GB 存储上下文翻倍周期缩短，推理成本持续下降。</a><a class="toc-item" href="#e32" data-cat="产品"><b>32</b>Baseten 支持工作负载身份联合功能以增强 API 安全</a><a class="toc-item" href="#e33" data-cat="研究"><b>33</b>清华团队发布机器人操作基准 Mind2Act World。</a><a class="toc-item" href="#e34" data-cat="产品"><b>34</b>Baseten 宣传用户后训练金融模型性能超越 Fable 5.1。</a><a class="toc-item" href="#e35" data-cat="产品"><b>35</b>fal 平台上线 Tripo3D H3.5 模型，支持 3D 纹理生成。</a><a class="toc-item" href="#e36" data-cat="爆料"><b>36</b>爆料称 Qwen4-Air 疑似 Qwen4 Flash，在 GitHub 仓库泄露早期基准测试分数，领先 DeepSeek Flash。</a><a class="toc-item" href="#e37" data-cat="产品"><b>37</b>Nebius AI 展示 Z-Image Turbo 在 ComfyUI 生成图像案例。</a><a class="toc-item" href="#e38" data-cat="发布"><b>38</b>LlamaIndex 开源 32M 参数 OCR 模型 OCRia-nano-1.5，主打 CPU 性能。</a><a class="toc-item" href="#e39" data-cat="发布"><b>39</b>pg_pinecone 支持开源 PaaS 一键部署，索引体积更小运行更高效</a><a class="toc-item" href="#e40" data-cat="研究"><b>40</b>清华与滴滴发布微调遗忘修复方法 JANUS。</a></div>
+  </aside>
 </div>
 <a class="backtop" href="#" title="回到顶部">↑</a>
 <div id="lb"><span class="close" title="关闭 (Esc)">×</span><span class="nav prev" title="上一张 (←)">‹</span><img id="lbimg" alt=""><span class="nav next" title="下一张 (→)">›</span><div class="cnt" id="lbcnt"></div></div>

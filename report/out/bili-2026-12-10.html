@@ -25,7 +25,7 @@ a{color:inherit}
 .chip.on{background:#2563eb;border-color:#2563eb;color:#fff}
 .chip span{opacity:1;font-size:12px;color:#4b5563}
 /* 布局 */
-.layout{max-width:1180px;margin:0 auto;padding:24px 20px 80px;display:grid;grid-template-columns:268px 1fr;gap:28px;align-items:start}
+.layout{max-width:1440px;margin:0 auto;padding:24px 20px 80px;display:grid;grid-template-columns:236px minmax(0,1fr) 216px;gap:24px;align-items:start}
 /* 目录 */
 .toc{position:sticky;top:72px;max-height:calc(100vh - 100px);overflow:auto;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 14px;font-size:13px}
 .toc-title{font-weight:700;font-size:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
@@ -79,10 +79,17 @@ h2{font-size:18px;line-height:1.45;margin:0}
 #lb .nav:hover{opacity:1}
 #lb .prev{left:6px} #lb .next{right:6px}
 #lb .cnt{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:#cbd5e1;font-size:13px}
-.vids a{display:inline-block;margin:6px 8px 0 0;font-size:13px;color:#2563eb;padding:5px 10px;border:1px solid #dbeafe;border-radius:8px;min-height:30px;line-height:20px}
+.vids{margin:10px 0}
+.vids video{width:100%;max-width:520px;max-height:70vh;display:block;border-radius:10px;border:1px solid #e5e7eb;background:#000;margin:8px 0;object-fit:contain}
+.vids video.vgif{max-width:520px}
 .meta{color:#6b7280;font-size:12px;margin-top:6px}
 footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
 .backtop{position:fixed;right:24px;bottom:24px;width:42px;height:42px;border-radius:50%;background:#111827;color:#fff;display:grid;place-items:center;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18);font-size:18px;z-index:60}
+/* 平板：收起右侧序号目录，回到两栏 */
+@media(max-width:1180px){
+  .layout{grid-template-columns:236px minmax(0,1fr)}
+  .toc-right{display:none}
+}
 /* 移动端：目录折叠 */
 @media(max-width:900px){
   .layout{grid-template-columns:1fr;padding-top:16px}
@@ -96,8 +103,6 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
 <nav class="nav4"><div class="nav4-in">
   <a class="n" href="./">今天的日报</a>
   <a class="n" href="./live.html">实时快讯</a>
-  <a class="n" href="./raw.html">原始推文</a>
-  <a class="n" href="./zh.html">只看中文</a>
   <a class="n on" href="./bili.html">B站快讯</a>
   <a class="n" href="./agent.html">Agent 接入</a>
   <a class="n" href="./feed.xml">RSS</a>
@@ -119,7 +124,7 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
   <main>
     <h1>B站快讯 · 2026-12-10</h1>
     <div class="sub">来源：85 条 B 站 AI 日报类 UP 主当天视频的置顶评论 · 已与 X 原文交叉核对 · 与日报同样的贴文卡片<br>
-    <a class="rawlink" href="https://ai-xmon-0.352388732.workers.dev/raw?date=2026-12-10" target="_blank">查看全部 1654 条原始推文（未筛选）→</a></div>
+    </div>
     
     <article class="card" id="e1" data-cat="快讯" data-imp="5">
         <header><span class="rank">1</span>
@@ -1610,6 +1615,12 @@ Qwen 4.0系列开源小模型被追平，韩国效率路线杀疯了！
       </article>
     <footer>由 ai-daily-xmon 自动生成 · 图片来源 X，已归档至 Cloudflare R2</footer>
   </main>
+  <aside class="toc toc-right" id="tocR">
+    <div class="toc-title" onclick="document.getElementById('tocR').classList.toggle('open')">
+      <span>序号</span><a href="#" onclick="event.stopPropagation();window.scrollTo({top:0});return false">↑ 顶部</a>
+    </div>
+    <div class="toc-body"><a class="toc-item" href="#e1" data-cat="快讯"><b>1</b>Ideogram 4.6 Dev在Hugging Face开放权重</a><a class="toc-item" href="#e2" data-cat="快讯"><b>2</b>Nano Banana 3上线Google搜索</a><a class="toc-item" href="#e3" data-cat="快讯"><b>3</b>OpenCode为已发布的DeepSeek-V4.1-Flash上线限时极速档Ultra Fast</a><a class="toc-item" href="#e4" data-cat="快讯"><b>4</b>腾讯混元3D发布Hy3D PolyGen 3.0</a><a class="toc-item" href="#e5" data-cat="快讯"><b>5</b>Meta发布Muse Ember 1.1，性能提升成本减半</a><a class="toc-item" href="#e6" data-cat="快讯"><b>6</b>英国AISI发布网络靶场实测：开放权重Kimi K3.1 Pro表现与6月版Mythos 5相当</a><a class="toc-item" href="#e7" data-cat="快讯"><b>7</b>Black Forest Labs发布FLUX 3.1 Video</a><a class="toc-item" href="#e8" data-cat="快讯"><b>8</b>方升榜Fable 5.2登顶</a><a class="toc-item" href="#e9" data-cat="快讯"><b>9</b>谷歌企业办公智能体全球分阶段扩大开放，管理员可选接 Claude 5.5 并开启团队 Minis 预览</a><a class="toc-item" href="#e10" data-cat="快讯"><b>10</b>GPT-6.3 Astra线索流出，预测概率超50%且Codex现踪影</a><a class="toc-item" href="#e11" data-cat="快讯"><b>11</b>Hugging Face开源逾1.3万个强化学习环境</a><a class="toc-item" href="#e12" data-cat="快讯"><b>12</b>Hugging Face Hub SSH升级抗量子加密</a><a class="toc-item" href="#e13" data-cat="快讯"><b>13</b>OpenAI与Moonshot为ChatGPT推出暴力风险干预措施</a><a class="toc-item" href="#e14" data-cat="快讯"><b>14</b>OpenAI披露未发布内部模型，仿真任务得分较前代翻倍</a><a class="toc-item" href="#e15" data-cat="快讯"><b>15</b>OpenAI升级ChatGPT健康功能，支持接入化验结果和查找预约</a><a class="toc-item" href="#e16" data-cat="快讯"><b>16</b>Notion升级与ChatGPT的集成，支持在对话旁编辑页面</a><a class="toc-item" href="#e17" data-cat="快讯"><b>17</b>OpenAI CFO称算力短缺仍在使用A100</a><a class="toc-item" href="#e18" data-cat="快讯"><b>18</b>Claude推出Explore页面，支持查找和制作Artifacts</a><a class="toc-item" href="#e19" data-cat="快讯"><b>19</b>Anthropic为Messages API推出async tools</a><a class="toc-item" href="#e20" data-cat="快讯"><b>20</b>Anthropic发布预训练数据与模型异常行为研究</a><a class="toc-item" href="#e21" data-cat="快讯"><b>21</b>Arena 2026美国实验室榜前2：Claude 1435分领跑、Gemini反超OpenAI</a><a class="toc-item" href="#e22" data-cat="快讯"><b>22</b>Claude 5小时挖出新矮行星</a><a class="toc-item" href="#e23" data-cat="快讯"><b>23</b>Claude Code发v2.1.341更新</a><a class="toc-item" href="#e24" data-cat="快讯"><b>24</b>Google宣布升级Gemini Notebook聊天功能</a><a class="toc-item" href="#e25" data-cat="快讯"><b>25</b>用户称Google仓库出现gemini-4.1-flash-live</a><a class="toc-item" href="#e26" data-cat="快讯"><b>26</b>Gemini-4 Carbon检查点现身Code Arena</a><a class="toc-item" href="#e27" data-cat="快讯"><b>27</b>Qwen-4-Air疑似现身Qwen仓库PR</a><a class="toc-item" href="#e28" data-cat="快讯"><b>28</b>ZCode 4.2.0接入M4</a><a class="toc-item" href="#e29" data-cat="快讯"><b>29</b>Arena榜中游追赶：Meta Muse居第4、Grok 4.7单代狂涨357分排第5</a><a class="toc-item" href="#e30" data-cat="快讯"><b>30</b>Meta发布通用大脑模型，覆盖五类脑信号</a><a class="toc-item" href="#e31" data-cat="快讯"><b>31</b>Kimi Code计划于12月18日下架K3、K3-256k服务</a><a class="toc-item" href="#e32" data-cat="快讯"><b>32</b>MiniMax发布MGraph论文，提出大模型训练诊断系统</a><a class="toc-item" href="#e33" data-cat="快讯"><b>33</b>MiniMax Code报告与开源</a><a class="toc-item" href="#e34" data-cat="快讯"><b>34</b>Zed将GPUI界面库以Apache 2.0独立开源，GitHub斩获3000星</a><a class="toc-item" href="#e35" data-cat="快讯"><b>35</b>Upstage发布Solar Mini 4.5，34B参数刷新韩国纪录</a><a class="toc-item" href="#e36" data-cat="快讯"><b>36</b>小米罗福莉团队公开700B循环架构论文MiMiMo，为计划开源的MiMo-V3预热</a><a class="toc-item" href="#e37" data-cat="快讯"><b>37</b>Midjourney V9发布，支持实时预览和4K放大器</a><a class="toc-item" href="#e38" data-cat="快讯"><b>38</b>南北阁实验室发布并开源Nanbeige4.3-3B</a><a class="toc-item" href="#e39" data-cat="快讯"><b>39</b>蚂蚁百灵Ling-3.2-flash上线DeepInfra，支持同传报错与录屏除错</a><a class="toc-item" href="#e40" data-cat="快讯"><b>40</b>ZGCM-1.5-27B：开源27B智能体刷榜研究</a><a class="toc-item" href="#e41" data-cat="快讯"><b>41</b>地平线发布具身基座世界模型HWM-0，八项仿真评测领跑</a><a class="toc-item" href="#e42" data-cat="快讯"><b>42</b>文远知行发布GENESIS 2.0</a><a class="toc-item" href="#e43" data-cat="快讯"><b>43</b>HF发布智能体记忆评测集</a><a class="toc-item" href="#e44" data-cat="快讯"><b>44</b>美国首次起诉英伟达芯片走私案涉及25亿美元</a><a class="toc-item" href="#e45" data-cat="快讯"><b>45</b>CNBC报道英伟达治理未跟上扩张步伐</a><a class="toc-item" href="#e46" data-cat="快讯"><b>46</b>OpenAI Codex代码现身Dot对话功能，或支持多Dot管理</a><a class="toc-item" href="#e47" data-cat="快讯"><b>47</b>ChatGPT Health接入Labcorp与Quest化验单，支持追踪趋势与约诊</a><a class="toc-item" href="#e48" data-cat="快讯"><b>48</b>OpenAI首次详细披露AI推理耗水与耗电数据</a><a class="toc-item" href="#e49" data-cat="快讯"><b>49</b>OpenAI与Anthropic推动杨-米尔斯千禧难题突破</a><a class="toc-item" href="#e50" data-cat="快讯"><b>50</b>Anthropic披露约三分之一代码变更已无需人工</a><a class="toc-item" href="#e51" data-cat="快讯"><b>51</b>Anthropic CEO批准下载500万本dao版书</a><a class="toc-item" href="#e52" data-cat="快讯"><b>52</b>Claude测试个人资料与用户名</a><a class="toc-item" href="#e53" data-cat="快讯"><b>53</b>Google启动Google AI Ultra第三方编程工具接入试点</a><a class="toc-item" href="#e54" data-cat="快讯"><b>54</b>Google Quantum AI与MIT达成量子计算机部署协议</a><a class="toc-item" href="#e55" data-cat="快讯"><b>55</b>Google修复Antigravity的system proxy问题</a><a class="toc-item" href="#e56" data-cat="快讯"><b>56</b>皮查伊宣布Gemini企业代理全球推送，打通Slack且可选Claude模型</a><a class="toc-item" href="#e57" data-cat="快讯"><b>57</b>谷歌借助Gemini证明对称q稳定性猜想</a><a class="toc-item" href="#e58" data-cat="快讯"><b>58</b>Antigravity CLI支持音视频提示</a><a class="toc-item" href="#e59" data-cat="快讯"><b>59</b>Gemini Ultra打通7款编程工具，OpenCode能用订阅登录</a><a class="toc-item" href="#e60" data-cat="快讯"><b>60</b>爆料称DeepSeek灰测截止2026年2月</a><a class="toc-item" href="#e61" data-cat="快讯"><b>61</b>DeepSeek新版是4.2还是5，Command Code再作暗示</a><a class="toc-item" href="#e62" data-cat="快讯"><b>62</b>Meta Muse登陆Facebook与Messenger，四大社交聊天应用全线打通</a><a class="toc-item" href="#e63" data-cat="快讯"><b>63</b>Codex CLI 源码出现 Dots 指令</a><a class="toc-item" href="#e64" data-cat="快讯"><b>64</b>2026-12-10｜Google 智能体，住进 Gmail 不加钱</a><a class="toc-item" href="#e65" data-cat="快讯"><b>65</b>Codex参与漏洞防御</a><a class="toc-item" href="#e66" data-cat="快讯"><b>66</b>小红书推出社区AI基模评测基准AgoraEthos</a><a class="toc-item" href="#e67" data-cat="快讯"><b>67</b>Perplexity推出Teammates多人模式，多AI队友共享上下文协同交接</a><a class="toc-item" href="#e68" data-cat="快讯"><b>68</b>昆仑万维发布全音频一体化模型SkyAudio</a><a class="toc-item" href="#e69" data-cat="快讯"><b>69</b>World Labs公开Atlas报告</a><a class="toc-item" href="#e70" data-cat="快讯"><b>70</b>vLLM-Omni首日支持FastPAN2模型</a><a class="toc-item" href="#e71" data-cat="快讯"><b>71</b>Notion推出Custom Blocks测试版</a><a class="toc-item" href="#e72" data-cat="快讯"><b>72</b>Manus在DesignArena幻灯片榜1315分夺冠，开放3天每天免费做1份</a><a class="toc-item" href="#e73" data-cat="快讯"><b>73</b>Cloudflare开源新版security-audit skill</a><a class="toc-item" href="#e74" data-cat="快讯"><b>74</b>Vercel：Vercel发2026生产级AI报告：开源权重词元占比攀升至62%</a><a class="toc-item" href="#e75" data-cat="快讯"><b>75</b>Tinker开放微调模型托管</a><a class="toc-item" href="#e76" data-cat="快讯"><b>76</b>AWS扩展Bedrock AgentCore智能体商务功能，首批覆盖美欧5个区域</a><a class="toc-item" href="#e77" data-cat="快讯"><b>77</b>小米与上海交通大学研究人员发表MiMiMo研究</a><a class="toc-item" href="#e78" data-cat="快讯"><b>78</b>Rivian车载AI接入两家模型</a><a class="toc-item" href="#e79" data-cat="快讯"><b>79</b>小米MiMo将循环模型扩展至7000亿参数</a><a class="toc-item" href="#e80" data-cat="快讯"><b>80</b>Artificial Analysis：Artificial Analysis AI 模型能力排行榜</a><a class="toc-item" href="#e81" data-cat="快讯"><b>81</b>实拍V4 Pro New：完整交互海岸网页</a><a class="toc-item" href="#e82" data-cat="快讯"><b>82</b>对照Flash Max：差距明显但缺提示词</a><a class="toc-item" href="#e83" data-cat="快讯"><b>83</b>华为否认调整传闻</a><a class="toc-item" href="#e84" data-cat="快讯"><b>84</b>秘塔H3视频降至1分钱每秒</a><a class="toc-item" href="#e85" data-cat="快讯"><b>85</b>03 Dots 试水外呼电话</a></div>
+  </aside>
 </div>
 <a class="backtop" href="#" title="回到顶部">↑</a>
 <div id="lb"><span class="close" title="关闭 (Esc)">×</span><span class="nav prev" title="上一张 (←)">‹</span><img id="lbimg" alt=""><span class="nav next" title="下一张 (→)">›</span><div class="cnt" id="lbcnt"></div></div>

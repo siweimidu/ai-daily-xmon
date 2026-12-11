@@ -25,7 +25,7 @@ a{color:inherit}
 .chip.on{background:#2563eb;border-color:#2563eb;color:#fff}
 .chip span{opacity:1;font-size:12px;color:#4b5563}
 /* 布局 */
-.layout{max-width:1180px;margin:0 auto;padding:24px 20px 80px;display:grid;grid-template-columns:268px 1fr;gap:28px;align-items:start}
+.layout{max-width:1440px;margin:0 auto;padding:24px 20px 80px;display:grid;grid-template-columns:236px minmax(0,1fr) 216px;gap:24px;align-items:start}
 /* 目录 */
 .toc{position:sticky;top:72px;max-height:calc(100vh - 100px);overflow:auto;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 14px;font-size:13px}
 .toc-title{font-weight:700;font-size:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
@@ -79,10 +79,17 @@ h2{font-size:18px;line-height:1.45;margin:0}
 #lb .nav:hover{opacity:1}
 #lb .prev{left:6px} #lb .next{right:6px}
 #lb .cnt{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:#cbd5e1;font-size:13px}
-.vids a{display:inline-block;margin:6px 8px 0 0;font-size:13px;color:#2563eb;padding:5px 10px;border:1px solid #dbeafe;border-radius:8px;min-height:30px;line-height:20px}
+.vids{margin:10px 0}
+.vids video{width:100%;max-width:520px;max-height:70vh;display:block;border-radius:10px;border:1px solid #e5e7eb;background:#000;margin:8px 0;object-fit:contain}
+.vids video.vgif{max-width:520px}
 .meta{color:#6b7280;font-size:12px;margin-top:6px}
 footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
 .backtop{position:fixed;right:24px;bottom:24px;width:42px;height:42px;border-radius:50%;background:#111827;color:#fff;display:grid;place-items:center;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18);font-size:18px;z-index:60}
+/* 平板：收起右侧序号目录，回到两栏 */
+@media(max-width:1180px){
+  .layout{grid-template-columns:236px minmax(0,1fr)}
+  .toc-right{display:none}
+}
 /* 移动端：目录折叠 */
 @media(max-width:900px){
   .layout{grid-template-columns:1fr;padding-top:16px}
@@ -96,8 +103,6 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
 <nav class="nav4"><div class="nav4-in">
   <a class="n on" href="./">今天的日报</a>
   <a class="n" href="./live.html">实时快讯</a>
-  <a class="n" href="./raw.html">原始推文</a>
-  <a class="n" href="./zh.html">只看中文</a>
   <a class="n" href="./bili.html">B站快讯</a>
   <a class="n" href="./agent.html">Agent 接入</a>
   <a class="n" href="./feed.xml">RSS</a>
@@ -119,7 +124,7 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
   <main>
     <h1>AI 日报 · 2026-12-05</h1>
     <div class="sub">采集窗口 2026-12-04T16:00:00.000Z → 2026-12-05T16:00:00.000Z（UTC+8）<br>
-    入库 1359 条推文 · 初筛保留 100 条 · 剔除噪音 45 个 · 收录 35 个事件<br><a class="rawlink" href="https://ai-xmon-0.352388732.workers.dev/raw?date=2026-12-05" target="_blank">查看全部 1359 条原始推文（未筛选）→</a></div>
+    入库 1359 条推文 · 初筛保留 100 条 · 剔除噪音 45 个 · 收录 35 个事件<br></div>
     <div class="digest"><div class="digest-h">今日摘要</div>今日AI行业焦点集中在顶级模型突破与开源生态竞争。<b>OpenAI</b>宣称其模型推翻4D光滑庞加莱猜想，标志着AI在复杂数学推理与形式化证明领域取得实质性突破。竞争格局方面，多项研究指出<b>Anthropic</b>内部模型性能领先<b>OpenAI</b>约两个月，且单位算力效率更高，显示其在模型优化上的优势。在开源赛道，<b>阿里</b>的<b>Qwen4</b>在Agent场景中表现优异且成本大幅降低，同时<b>亚马逊</b>开源的<b>Ergo</b>模型在编码性能上领先，加剧了闭源与开源模型的界限模糊。此外，<b>谷歌</b>发布的<b>Gemini 4</b>使用数据表明，大模型正通过高频订阅和Token消耗加速商业化落地，行业竞争已从单纯参数规模转向效率、Agent能力及成本控制的综合比拼。</div>
     <article class="card" id="e1" data-cat="产品" data-imp="3">
         <header><span class="rank">1</span>
@@ -467,7 +472,7 @@ Google 相关 VS Code 扩展代码显示：
               <span class="time">2026-12-05 22:35</span></div>
             <p class="zh">初步结果：Anthropic 的 Sonnet Next 和 Opus Next 有望成为重大飞跃，特别是许多近期输出中的创意火花。现在的问题是它们是否将在全球范围内发布。如果它们在 12 月落地，那将是 Anthropic 的巨大胜利！</p>
             <p class="sum">传闻 Anthropic 新一代模型 Sonnet Next 和 Opus Next 表现优异，或于 12 月发布。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129223221987647889/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129223221987647889/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129223221987647889/video_0.mp4"></video></div>
             <div class="meta">赞 657 · 转 25 · 评 45 · 阅 27978</div>
           </div>
       </article>
@@ -861,12 +866,18 @@ PaddleOCR-VL-1.8技术报告非常值得一读。它包含来自@Baidu_Inc团队
               <span class="time">2026-12-05 20:03</span></div>
             <p class="zh">“CoffeeBench: Benchmarking Long-Horizon LLM Agents in Heterogeneous Multi-Agent Economies”将在12月10日于悉尼举行的#NeurIPS2026的评估与数据集赛道上展示 论文：https://arxiv.org/abs/2606.16613 博客：https://pub.sakana.ai/coffeebench/ LLM 智能体能在多智能体经济中诚实经营一家公司吗？在 CoffeeBench 中，六个编程智能体各自经营一家咖啡店，在 90 天的模拟期内进行交易和谈判。Cl</p>
             <p class="sum">Sakana AI论文CoffeeBench入选NeurIPS2026，测试多智能体经济</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129184929766621459/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v vgif" autoplay loop muted playsinline preload="metadata" poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129184929766621459/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129184929766621459/video_0.mp4"></video></div>
             <div class="meta">赞 0 · 转 0 · 评 1 · 阅 43</div>
           </div>
       </article>
     <footer>由 ai-daily-xmon 自动生成 · 图片来源 X，已归档至 Cloudflare R2</footer>
   </main>
+  <aside class="toc toc-right" id="tocR">
+    <div class="toc-title" onclick="document.getElementById('tocR').classList.toggle('open')">
+      <span>序号</span><a href="#" onclick="event.stopPropagation();window.scrollTo({top:0});return false">↑ 顶部</a>
+    </div>
+    <div class="toc-body"><a class="toc-item" href="#e1" data-cat="产品"><b>1</b>阶跃 StepThesis 科研计划上线首日通过用户破千，覆盖计算机、物理、生命科学等多学科。</a><a class="toc-item" href="#e2" data-cat="研究"><b>2</b>OpenAI称其模型推翻4D光滑庞加莱猜想并附形式化证明。</a><a class="toc-item" href="#e3" data-cat="产品"><b>3</b>谷歌 CEO 发布 Gemini 4 Neon 两周使用数据：Token 量破 100T，订阅翻倍。</a><a class="toc-item" href="#e4" data-cat="观点"><b>4</b>研究者估算Anthropic内部模型性能领先OpenAI两个月。</a><a class="toc-item" href="#e5" data-cat="研究"><b>5</b>Qwen4-35B-A3B 在 Agent Arena 表现优异，成本大幅低于对标模型。</a><a class="toc-item" href="#e6" data-cat="爆料"><b>6</b>爆料称阿里 Wan 4.0 以 Black Falcon 代号在 Higgsfield 平台秘密测试，性能超 Seedance 2.5。</a><a class="toc-item" href="#e7" data-cat="发布"><b>7</b>Copilot Fusion 在 Agent Index 排名居首</a><a class="toc-item" href="#e8" data-cat="发布"><b>8</b>BFL 发布 8B 语言流模型 FLUNG，性能对标同规模模型。</a><a class="toc-item" href="#e9" data-cat="研究"><b>9</b>多所高校研究 SkillMaster，让 Agent 自提升技能，被 NeurIPS 2026 接收。</a><a class="toc-item" href="#e10" data-cat="发布"><b>10</b>亚马逊开源模型 Ergo 上线 Databricks，编码性能领先</a><a class="toc-item" href="#e11" data-cat="发布"><b>11</b>Salesforce 发布开源语音理解模型 SOV-Omni-1-Mini</a><a class="toc-item" href="#e12" data-cat="研究"><b>12</b>ARC Prize 2026 公布 ARC-AGI-2 大奖得主 Yi-Chia Chen。</a><a class="toc-item" href="#e13" data-cat="爆料"><b>13</b>传闻 Anthropic 新一代模型 Sonnet Next 和 Opus Next 表现优异，或于 12 月发布。</a><a class="toc-item" href="#e14" data-cat="观点"><b>14</b>分析 Anthropic 与 OpenAI 模型效率差异，指出 Anthropic 单位损失改进带来的能力提升更高。</a><a class="toc-item" href="#e15" data-cat="产品"><b>15</b>Grok Build 提供低成本安全评估</a><a class="toc-item" href="#e16" data-cat="产品"><b>16</b>Google Flow正在测试新的Agent及UI更新。</a><a class="toc-item" href="#e17" data-cat="产品"><b>17</b>Meta Glasses在欧洲地区开始支持Muse Spark。</a><a class="toc-item" href="#e18" data-cat="产品"><b>18</b>Grok Bot iOS版接入Apple Health，支持健康数据查询。</a><a class="toc-item" href="#e19" data-cat="生态"><b>19</b>xAI发布Grok for Builders计划，提供早期访问、Ultra订阅及直接沟通渠道</a><a class="toc-item" href="#e20" data-cat="产品"><b>20</b>Cognition推出Security Bot，自动聚类漏洞并跟进代码修复。</a><a class="toc-item" href="#e21" data-cat="爆料"><b>21</b>Sam Altman透露Claude模型训练算力低于1e26 FLOPs，外界高估其算力投入。</a><a class="toc-item" href="#e22" data-cat="产品"><b>22</b>Nebius 发布单行 Prompt 工具，支持 Agent 自动连接其云平台启动 VM</a><a class="toc-item" href="#e23" data-cat="研究"><b>23</b>多机构发布 Axion 1.0，研究 Agent 在解决科学问题时的训练机制。</a><a class="toc-item" href="#e24" data-cat="产品"><b>24</b>AWS 宣布 Bedrock 预算功能，用于控制智能体成本。</a><a class="toc-item" href="#e25" data-cat="研究"><b>25</b>介绍UC Berkeley研究，对比Claude Code、Codex、Pi等Harness的性能与成本</a><a class="toc-item" href="#e26" data-cat="产品"><b>26</b>GitHub Copilot 11月更新：Terminal-Bench第一，集成Azure DevOps，新增模型</a><a class="toc-item" href="#e27" data-cat="研究"><b>27</b>fchollet 分享 Keras 3 迁移案例的性能提升数据。</a><a class="toc-item" href="#e28" data-cat="生态"><b>28</b>swyx 发布播客讨论 FDE 领域及 OdeDevs 融资故事。</a><a class="toc-item" href="#e29" data-cat="研究"><b>29</b>清华港大提出 AKV 缓存引擎，降低 Agent 成本并提升基准测试得分。</a><a class="toc-item" href="#e30" data-cat="研究"><b>30</b>PaddleOCR-VL-1.8技术报告发布，VLLM提供推理支持。</a><a class="toc-item" href="#e31" data-cat="观点"><b>31</b>adaption 联创谈开放权重对企业自主掌控 AI 的重要性</a><a class="toc-item" href="#e32" data-cat="发布"><b>32</b>fal 发布 Image SR 2.0 模型，支持 4 倍放大至 8192 像素</a><a class="toc-item" href="#e33" data-cat="研究"><b>33</b>发布 USDCraft v2 模拟建模论文</a><a class="toc-item" href="#e34" data-cat="产品"><b>34</b>展示 Harvey 法律 AI 智能体处理 M&amp;A 尽调任务的工作流。</a><a class="toc-item" href="#e35" data-cat="研究"><b>35</b>Sakana AI论文CoffeeBench入选NeurIPS2026，测试多智能体经济</a></div>
+  </aside>
 </div>
 <a class="backtop" href="#" title="回到顶部">↑</a>
 <div id="lb"><span class="close" title="关闭 (Esc)">×</span><span class="nav prev" title="上一张 (←)">‹</span><img id="lbimg" alt=""><span class="nav next" title="下一张 (→)">›</span><div class="cnt" id="lbcnt"></div></div>

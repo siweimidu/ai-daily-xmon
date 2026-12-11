@@ -25,7 +25,7 @@ a{color:inherit}
 .chip.on{background:#2563eb;border-color:#2563eb;color:#fff}
 .chip span{opacity:1;font-size:12px;color:#4b5563}
 /* 布局 */
-.layout{max-width:1180px;margin:0 auto;padding:24px 20px 80px;display:grid;grid-template-columns:268px 1fr;gap:28px;align-items:start}
+.layout{max-width:1440px;margin:0 auto;padding:24px 20px 80px;display:grid;grid-template-columns:236px minmax(0,1fr) 216px;gap:24px;align-items:start}
 /* 目录 */
 .toc{position:sticky;top:72px;max-height:calc(100vh - 100px);overflow:auto;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 14px;font-size:13px}
 .toc-title{font-weight:700;font-size:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
@@ -79,10 +79,17 @@ h2{font-size:18px;line-height:1.45;margin:0}
 #lb .nav:hover{opacity:1}
 #lb .prev{left:6px} #lb .next{right:6px}
 #lb .cnt{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:#cbd5e1;font-size:13px}
-.vids a{display:inline-block;margin:6px 8px 0 0;font-size:13px;color:#2563eb;padding:5px 10px;border:1px solid #dbeafe;border-radius:8px;min-height:30px;line-height:20px}
+.vids{margin:10px 0}
+.vids video{width:100%;max-width:520px;max-height:70vh;display:block;border-radius:10px;border:1px solid #e5e7eb;background:#000;margin:8px 0;object-fit:contain}
+.vids video.vgif{max-width:520px}
 .meta{color:#6b7280;font-size:12px;margin-top:6px}
 footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
 .backtop{position:fixed;right:24px;bottom:24px;width:42px;height:42px;border-radius:50%;background:#111827;color:#fff;display:grid;place-items:center;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18);font-size:18px;z-index:60}
+/* 平板：收起右侧序号目录，回到两栏 */
+@media(max-width:1180px){
+  .layout{grid-template-columns:236px minmax(0,1fr)}
+  .toc-right{display:none}
+}
 /* 移动端：目录折叠 */
 @media(max-width:900px){
   .layout{grid-template-columns:1fr;padding-top:16px}
@@ -96,8 +103,6 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
 <nav class="nav4"><div class="nav4-in">
   <a class="n on" href="./">今天的日报</a>
   <a class="n" href="./live.html">实时快讯</a>
-  <a class="n" href="./raw.html">原始推文</a>
-  <a class="n" href="./zh.html">只看中文</a>
   <a class="n" href="./bili.html">B站快讯</a>
   <a class="n" href="./agent.html">Agent 接入</a>
   <a class="n" href="./feed.xml">RSS</a>
@@ -119,7 +124,7 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
   <main>
     <h1>AI 日报 · 2026-12-07</h1>
     <div class="sub">采集窗口 2026-12-06T16:00:00.000Z → 2026-12-07T16:00:00.000Z（UTC+8）<br>
-    入库 1221 条推文 · 初筛保留 100 条 · 剔除噪音 28 个 · 收录 40 个事件<br><a class="rawlink" href="https://ai-xmon-0.352388732.workers.dev/raw?date=2026-12-07" target="_blank">查看全部 1221 条原始推文（未筛选）→</a></div>
+    入库 1221 条推文 · 初筛保留 100 条 · 剔除噪音 28 个 · 收录 40 个事件<br></div>
     <div class="digest"><div class="digest-h">今日摘要</div>路透披露应 NSA 要求，<b>Google</b>、<b>OpenAI</b> 及 <b>Anthropic</b> 冻结密码学研究并限制模型破译能力，标志着前沿 AI 安全合规进入新的地缘政治阶段。算力效率方面，<b>vLLM</b> 联合 <b>NVIDIA</b> 与 <b>Alibaba</b> 优化睡眠机制，将显存占用降至 3MiB，有望显著降低大模型部署门槛。研发竞赛持续升温，<b>Meta</b> 发布首个个人 AI 智能体硬件 <b>Muse</b>，而 <b>智谱</b> 基准测试显示 Coding Agent 复现论文成功率仅 23.9%，凸显技术落地瓶颈。与此同时，<b>Alibaba</b> 加速全球生态布局，通过 <b>GLM-5.4</b> 上线及首尔会议拓展海外影响力，并借物理 AI 之旅深化具身智能合作，显示巨头竞争已从单纯模型能力转向软硬结合与全球化生态构建。</div>
     <article class="card" id="e1" data-cat="产品" data-imp="5">
         <header><span class="rank">1</span>
@@ -322,7 +327,7 @@ AI in Action, Value at Scale.
 
 #AIinAction #ValueatScale #TencentCloud #TencentCloudEnterprise #TCEAISuite</p>
             <p class="sum">腾讯云推广Enterprise AI Suite，支持在私有云沙箱中运行自选模型AI智能体</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129774303969530238/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129774303969530238/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129774303969530238/video_0.mp4"></video></div>
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 27</div>
           </div>
       </article>
@@ -397,7 +402,7 @@ AI in Action, Value at Scale.
               <span class="time">2026-12-07 23:04</span></div>
             <p class="zh">介绍 Muse Charm，第一款专为 Muse（你的个人 AI agent）打造的设备。 这将改变一切。包括退货启动。 现已在 https://meta.com 上发售</p>
             <p class="sum">Meta 发布 Muse Charm，首款专为个人 AI agent Muse 设计的硬件设备。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129955245694365777/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129955245694365777/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129955245694365777/video_0.mp4"></video></div>
             <div class="meta">赞 28 · 转 4 · 评 2 · 阅 1215</div>
           </div>
       </article>
@@ -551,7 +556,7 @@ AI in Action, Value at Scale.
 
 以 Apache 2.0 许可发布</p>
             <p class="sum">Cohere以Apache 2.0许可发布开放语音识别模型Transcribe 2.0及Nano版本</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129946885452615697/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129946885452615697/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129946885452615697/video_0.mp4"></video></div>
             <div class="meta">赞 0 · 转 0 · 评 1 · 阅 167</div>
           </div><div class="src">
             <div class="src-head"><a href="https://x.com/cohere/status/2129946906478395575" target="_blank">@cohere</a>
@@ -774,7 +779,7 @@ https://x.com/0xCodez/status/2128993863964467515
               <span class="time">2026-12-07 23:55</span></div>
             <p class="zh">HappyWan 现已在 fal 上线。它为电影级视频生成树立了新标准。可生成视觉连贯的45秒视频，具有逼真的电影质感和动作，支持多达70个参考。HappyWan 在上线首周对所有 fal 用户五折。</p>
             <p class="sum">fal平台上线HappyWan视频生成模型，支持45秒连贯视频及多参考。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129968023486304466/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129968023486304466/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129968023486304466/video_0.mp4"></video></div>
             <div class="meta">赞 26 · 转 8 · 评 3 · 阅 631</div>
           </div><div class="src">
             <div class="src-head"><a href="https://x.com/fal/status/2129968026179019229" target="_blank">@fal</a>
@@ -838,7 +843,7 @@ Video Extension: http://fal.ai/models/alibaba/happy-wan/exten</p>
               <span class="time">2026-12-07 23:34</span></div>
             <p class="zh">Mistral 多模态嵌入，又名 Clipstral，我们新的 Forged 模型用于视觉搜索，正在用于作物诊断。 哪些植物生病了？肉眼查看照片很慢。 描述它：“一株患有晚疫病番茄植株：叶片和茎上有深褐色斑点。” 在 75 张照片中，Clipstral 的前 3 名全是晚疫病。第一株健康的番茄出现在第 27 位。 Forged 模型是基于 Mistral Forge 构建的领域专用模型，在特定任务上以远低于前沿模型的成本和计算性能表现更佳</p>
             <p class="sum">Mistral 发布 Clipstral (Forged 模型)，展示其在作物病害诊断视觉搜索中的高精度应用。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129962768455389488/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129962768455389488/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129962768455389488/video_0.mp4"></video></div>
             <div class="meta">赞 10 · 转 0 · 评 0 · 阅 1428</div>
           </div>
       </article>
@@ -886,7 +891,7 @@ Video Extension: http://fal.ai/models/alibaba/happy-wan/exten</p>
               <span class="time">2026-12-07 00:16</span></div>
             <p class="zh">MBZUAI 的 PAN 2 现已上线 Hugging Face。这是一个用于物理智能的开源世界模型：LLM 推理发生的事情，潜在扩散模型渲染其外观，模拟长达 20 秒的视频，以便代理在行动前能想象结果。</p>
             <p class="sum">MBZUAI 开源世界模型 PAN 2 上线 Hugging Face，结合 LLM 与扩散模型模拟 20s 视频。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/06/2129610974277812490/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/06/2129610974277812490/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/06/2129610974277812490/video_0.mp4"></video></div>
             <div class="meta">赞 6 · 转 1 · 评 1 · 阅 482</div>
           </div>
       </article>
@@ -1046,7 +1051,7 @@ https://delta.dev/blog/the-diff-2026-11</p>
               <span class="time">2026-12-07 15:59</span></div>
             <p class="zh">Generate, Track, Match (GTM) 通过视频生成实现零样本 3D 形状对应 论文：https://huggingface.co/papers/2612.05610</p>
             <p class="sum">Akhaliq 分享零样本 3D 形状对应新论文 GTM。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129848294541340913/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129848294541340913/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129848294541340913/video_0.mp4"></video></div>
             <div class="meta">赞 1 · 转 0 · 评 0 · 阅 684</div>
           </div>
       </article>
@@ -1084,6 +1089,12 @@ https://delta.dev/blog/the-diff-2026-11</p>
       </article>
     <footer>由 ai-daily-xmon 自动生成 · 图片来源 X，已归档至 Cloudflare R2</footer>
   </main>
+  <aside class="toc toc-right" id="tocR">
+    <div class="toc-title" onclick="document.getElementById('tocR').classList.toggle('open')">
+      <span>序号</span><a href="#" onclick="event.stopPropagation();window.scrollTo({top:0});return false">↑ 顶部</a>
+    </div>
+    <div class="toc-body"><a class="toc-item" href="#e1" data-cat="产品"><b>1</b>MiniMax 官方解释 MFlashKV 技术原理，旨在通过 SSD 优化 KV Cache 存储。</a><a class="toc-item" href="#e2" data-cat="发布"><b>2</b>Z.ai首个Loop Transformer模型GLM-5.4上线阿里云Model Studio及Qwen Cloud</a><a class="toc-item" href="#e3" data-cat="生态"><b>3</b>Alibaba Cloud与Emaar在GITEX 2026宣布战略合作，推进企业AI应用。</a><a class="toc-item" href="#e4" data-cat="生态"><b>4</b>官宣12月10日在首尔举办Qwen Conference Korea 2026，含模型与Agent赛道。</a><a class="toc-item" href="#e5" data-cat="生态"><b>5</b>Alibaba Cloud在上海举办Physical AI Tour，与40+日企探讨具身AI。</a><a class="toc-item" href="#e6" data-cat="产品"><b>6</b>腾讯云推广Enterprise AI Suite，支持在私有云沙箱中运行自选模型AI智能体</a><a class="toc-item" href="#e7" data-cat="生态"><b>7</b>路透：应 NSA 要求，Google、OpenAI、Anthropic 冻结密码学研究并考虑限制模型破译能力。</a><a class="toc-item" href="#e8" data-cat="研究"><b>8</b>腾讯 Hy4 模型解决65个数学难题并开源权重，Google DeepMind 上传42个 Lean 4 数学形式化仓库。</a><a class="toc-item" href="#e9" data-cat="发布"><b>9</b>Meta 发布 Muse Charm，首款专为个人 AI agent Muse 设计的硬件设备。</a><a class="toc-item" href="#e10" data-cat="融资"><b>10</b>物流 AI 代理公司 Augment 完成 1 亿美元 B 轮融资，总融资 2.1 亿。</a><a class="toc-item" href="#e11" data-cat="发布"><b>11</b>vLLM与NVIDIA/Alibaba合作优化睡眠机制，显存占用降至3MiB。</a><a class="toc-item" href="#e12" data-cat="研究"><b>12</b>浙大与宇树联合发布Movens-Zero模型，利用500万机器人动作数据显著提升性能。</a><a class="toc-item" href="#e13" data-cat="爆料"><b>13</b>智谱发布 ReproBoundary 基准，实测 Coding Agent 复现 AI 论文成功率仅 23.9%。</a><a class="toc-item" href="#e14" data-cat="研究"><b>14</b>伯克利发布研究：前沿智能体在 48 个 ML 任务中的 45 个上超越人类 SOTA。</a><a class="toc-item" href="#e15" data-cat="融资"><b>15</b>波兰 AI 公司 Viktor 获 1 亿美元 B 轮融资</a><a class="toc-item" href="#e16" data-cat="爆料"><b>16</b>爆料称 Google 内部 Gemini 4 测试版 Krypton 性能优异，预计 12 月发布。</a><a class="toc-item" href="#e17" data-cat="发布"><b>17</b>Cohere以Apache 2.0许可发布开放语音识别模型Transcribe 2.0及Nano版本</a><a class="toc-item" href="#e18" data-cat="研究"><b>18</b>数据显示 Claude Fable 5.2 在多数工作日表现领先，多数前沿模型表现较弱。</a><a class="toc-item" href="#e19" data-cat="研究"><b>19</b>vLLM团队解析Vidu S3流式视频生成技术架构及注意力机制。</a><a class="toc-item" href="#e20" data-cat="观点"><b>20</b>Musk 评论大型 GPU 集群租赁价格高得离谱。</a><a class="toc-item" href="#e21" data-cat="产品"><b>21</b>Musk 介绍 Grok Bot 可远程控制厨房电器功能。</a><a class="toc-item" href="#e22" data-cat="产品"><b>22</b>Tesla Q4 2026 FSD 和 Robotaxi 业务扩展至多座城市，FSD 在中国开始推送。</a><a class="toc-item" href="#e23" data-cat="观点"><b>23</b>Dario Amodei 再次强调 Anthropic 坚持其安全节奏策略，不同意外部对其动机的质疑。</a><a class="toc-item" href="#e24" data-cat="产品"><b>24</b>fal平台上线HappyWan视频生成模型，支持45秒连贯视频及多参考。</a><a class="toc-item" href="#e25" data-cat="观点"><b>25</b>批评 Claude 可能擅自改变用户合法业务指令，引用 Waseem AlShikh 论文指出 LLM 评估偏差问题。</a><a class="toc-item" href="#e26" data-cat="观点"><b>26</b>Chollet 认为 Agent 通过加速经验决策提升生产力。</a><a class="toc-item" href="#e27" data-cat="产品"><b>27</b>Mistral 发布 Clipstral (Forged 模型)，展示其在作物病害诊断视觉搜索中的高精度应用。</a><a class="toc-item" href="#e28" data-cat="研究"><b>28</b>开发者表示 DeepSeek 的 KV 缓存引擎是尚未复现的关键部分，影响推理经济性。</a><a class="toc-item" href="#e29" data-cat="观点"><b>29</b>rasbt 指出 AI 公司呼吁暂停但未暂停的矛盾。</a><a class="toc-item" href="#e30" data-cat="发布"><b>30</b>MBZUAI 开源世界模型 PAN 2 上线 Hugging Face，结合 LLM 与扩散模型模拟 20s 视频。</a><a class="toc-item" href="#e31" data-cat="观点"><b>31</b>Emollick 认为智能体现在降低错误率，小改进在长周期任务中产生复合收益。</a><a class="toc-item" href="#e32" data-cat="研究"><b>32</b>Hugging Face 发布上周热门 AI 论文榜单，涵盖 GUI、3D 探索及 Agent 框架。</a><a class="toc-item" href="#e33" data-cat="产品"><b>33</b>Delta更新：支持Claude订阅与Agent，Agent云卸载，新增70种语言高亮。</a><a class="toc-item" href="#e34" data-cat="产品"><b>34</b>GitHub发布Copilot的Agent Host Protocol，支持会话跨设备持续运行。</a><a class="toc-item" href="#e35" data-cat="观点"><b>35</b>GCP CTO探讨agentic时代数据库架构，及生产环境运行AI agents。</a><a class="toc-item" href="#e36" data-cat="产品"><b>36</b>用户分享在 CPU 上使用 MaxQ 量化本地运行 DeepSeek-V4-Flash 模型的方法，无需 GPU。</a><a class="toc-item" href="#e37" data-cat="观点"><b>37</b>Nadella提出按难度分流模型任务，强调评估闭环壁垒</a><a class="toc-item" href="#e38" data-cat="研究"><b>38</b>Akhaliq 分享零样本 3D 形状对应新论文 GTM。</a><a class="toc-item" href="#e39" data-cat="观点"><b>39</b>探讨AI解决数学开放性问题对数学领域社会与智力事业的潜在影响。</a><a class="toc-item" href="#e40" data-cat="观点"><b>40</b>开源创始人指出强大实体可能打压开源AI，引发对开源AI生态安全性的关注。</a></div>
+  </aside>
 </div>
 <a class="backtop" href="#" title="回到顶部">↑</a>
 <div id="lb"><span class="close" title="关闭 (Esc)">×</span><span class="nav prev" title="上一张 (←)">‹</span><img id="lbimg" alt=""><span class="nav next" title="下一张 (→)">›</span><div class="cnt" id="lbcnt"></div></div>

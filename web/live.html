@@ -1,8 +1,197 @@
-﻿<!doctype html>
-<html lang="zh-CN">
+<!doctype html><html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI 实时快讯</title>
-<style>html,body{margin:0;height:100%;background:#f6f7f9}iframe{width:100%;height:100vh;border:0;display:block}</style>
-<iframe src="https://ai-xmon-0.352388732.workers.dev/live" title="AI 实时快讯" loading="eager"></iframe>
+<title>实时快讯 · AI 日报</title>
+<link rel="alternate" type="application/rss+xml" title="AI 日报 RSS" href="./feed.xml">
+<style>
+<!--DAILY_CSS-->
+/* ---- 实时快讯专用（复用日报所有组件，仅补一点状态色） ---- */
+.brand .lvdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;margin-right:6px;vertical-align:1px;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:lvpulse 1.8s infinite}
+@keyframes lvpulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.5)}70%{box-shadow:0 0 0 7px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.card .flag{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:#eef2ff;color:#4f46e5;margin-left:6px}
+.card .flag.big{background:#fff7ed;color:#c2410c}
+.card .flag.leak{background:#fef2f2;color:#dc2626}
+.lv-empty{padding:60px 20px;text-align:center;color:#94a3b8}
+.card.fresh{animation:lvfresh 1.2s ease}
+@keyframes lvfresh{0%{background:#f0fdf4}100%{background:#fff}}
+</style>
+<nav class="nav4"><div class="nav4-in">
+  <a class="n" href="./">今天的日报</a>
+  <a class="n on" href="./live.html">实时快讯</a>
+  <a class="n" href="./bili.html">B站快讯</a>
+  <a class="n" href="./agent.html">Agent 接入</a>
+  <a class="n" href="./feed.xml">RSS</a>
+  <a class="arc" href="./archive.html">历史日报 →</a>
+</div></nav>
+<div class="topbar"><div class="topbar-in">
+  <div class="brand"><span class="lvdot"></span>⚡ AI 实时快讯</div>
+  <div class="stats" id="lvStats">连接中…</div>
+  <div class="chips" id="lvChips"></div>
+</div></div>
+<div class="layout">
+  <aside class="toc" id="toc">
+    <div class="toc-title" onclick="document.getElementById('toc').classList.toggle('open')">
+      <span>目录</span><a href="#" onclick="event.stopPropagation();window.scrollTo({top:0});return false">↑ 顶部</a>
+    </div>
+    <div class="toc-body" id="tocBody"></div>
+  </aside>
+  <main>
+    <h1>⚡ AI 实时快讯</h1>
+    <div class="sub" id="lvSub">官方发帖 1~2 分钟内可见 · 每 30 秒自动刷新 · 版面与「今天的日报」一致</div>
+    <div id="list"><div class="lv-empty">正在拉取最新推文…</div></div>
+    <footer>由 ai-daily-xmon 实时渲染 · 数据来自 X · 图片经 Worker 代理</footer>
+  </main>
+  <aside class="toc toc-right" id="tocR">
+    <div class="toc-title" onclick="document.getElementById('tocR').classList.toggle('open')">
+      <span>序号</span><a href="#" onclick="event.stopPropagation();window.scrollTo({top:0});return false">↑ 顶部</a>
+    </div>
+    <div class="toc-body" id="tocRBody"></div>
+  </aside>
+</div>
+<a class="backtop" href="#" title="回到顶部" onclick="window.scrollTo({top:0});return false">↑</a>
+<div id="lb"><span class="close" title="关闭 (Esc)">×</span><span class="nav prev" title="上一张 (←)">‹</span><img id="lbimg" alt=""><span class="nav next" title="下一张 (→)">›</span><div class="cnt" id="lbcnt"></div></div>
+<script>
+(function(){
+  var API = '__API_BASE__';
+  var BUCKETS = ['大公司','图文','视频','爆料','快讯'];
+  var CHIP_LABEL = {'大公司':'大公司','图文':'图文','视频':'视频','爆料':'爆料','快讯':'快讯'};
+  var listEl = document.getElementById('list');
+  var chipsEl = document.getElementById('lvChips');
+  var statsEl = document.getElementById('lvStats');
+  var tocBody = document.getElementById('tocBody');
+  var tocRBody = document.getElementById('tocRBody');
+  var lb = document.getElementById('lb'), lbimg = document.getElementById('lbimg'), lbcnt = document.getElementById('lbcnt');
+  var current = [];
+  var activeCat = '__all';
+  var lbLinks = [], lbCur = 0;
+
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function pad(n){return String(n).padStart(2,'0');}
+  function cst(ts){var d=new Date(Number(ts)*1000);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes());}
+  function img(u){ if(!u) return ''; return API + '/img?u=' + encodeURIComponent(u); }
+  function bucketOf(it){
+    if(it.official) return '大公司';
+    if(it.leak) return '爆料';
+    if(it.hasMedia){ return (it.images && it.images.length) ? '图文' : '视频'; }
+    return '快讯';
+  }
+  function titleOf(it){
+    var t = String(it.zh || it.text || '').replace(/\s+/g,' ').trim();
+    if(!t) return '@' + (it.handle||'');
+    return t.length > 88 ? t.slice(0,88) + '…' : t;
+  }
+
+  function buildCard(it, i){
+    var cat = bucketOf(it);
+    var rank = i + 1;
+    var id = 'lv' + rank;
+    var title = titleOf(it);
+    var body = String(it.zh || it.text || '').replace(/\n/g,'<br>');
+    var flags = '';
+    if(it.official) flags += '<span class="flag big">官方号</span>';
+    if(it.leak) flags += '<span class="flag leak">爆料</span>';
+    var imgs = '';
+    if(it.images && it.images.length){
+      imgs = '<div class="imgs">' + it.images.map(function(u){
+        var s = img(u);
+        return '<a class="lb" href="'+esc(s)+'" data-src="'+esc(s)+'"><img loading="lazy" src="'+esc(s)+'" alt=""></a>';
+      }).join('') + '</div>';
+    } else if(it.hasMedia){
+      imgs = '<p class="sum">🎬 该帖含视频 / 动图，点「查看原推」观看</p>';
+    }
+    return '<article class="card" id="'+id+'" data-cat="'+esc(cat)+'">'+
+      '<header><span class="rank">'+rank+'</span><h2><a class="anchor" href="#'+id+'">'+esc(title)+'</a>'+flags+'</h2></header>'+
+      '<div class="tags"><span class="cat">'+esc(cat)+'</span></div>'+
+      '<div class="src">'+
+        '<div class="src-head"><a href="'+esc(it.url)+'" target="_blank">@'+esc(it.handle)+'</a>'+
+          (it.name?' <span class="tier">'+esc(it.name)+'</span>':'')+
+          '<span class="time">'+cst(it.created_at)+'</span></div>'+
+        '<p class="zh">'+body+'</p>'+
+        imgs+
+      '</div>'+
+      '<div class="meta">赞 '+((it.likes||0).toLocaleString())+' · <a href="'+esc(it.url)+'" target="_blank" rel="noopener">查看原推 ↗</a></div>'+
+    '</article>';
+  }
+
+  function render(items){
+    current = items;
+    // 分类统计
+    var catCount = {};
+    items.forEach(function(it){ var c = bucketOf(it); catCount[c] = (catCount[c]||0)+1; });
+    var present = BUCKETS.filter(function(c){ return catCount[c]; });
+    // chips
+    chipsEl.innerHTML = present.map(function(c){
+      return '<button class="chip'+(c===activeCat?' on':'')+'" data-cat="'+esc(c)+'">'+esc(CHIP_LABEL[c]||c)+' <span>'+catCount[c]+'</span></button>';
+    }).join('') + '<button class="chip'+(activeCat==='__all'?' on':'')+'" data-cat="__all">全部</button>';
+    Array.prototype.forEach.call(chipsEl.querySelectorAll('.chip'), function(b){
+      b.addEventListener('click', function(){ activeCat = b.dataset.cat; apply(activeCat); });
+    });
+    // 卡片
+    listEl.innerHTML = items.length ? items.map(buildCard).join('') : '<div class="lv-empty">暂无数据，稍候自动重试…</div>';
+    // 左目录（分类分组）
+    tocBody.innerHTML = present.map(function(c){
+      var links = items.map(function(it,i){return {it:it,i:i};}).filter(function(x){return bucketOf(x.it)===c;})
+        .map(function(x){ var id='lv'+(x.i+1); return '<a class="toc-item" href="#'+id+'" data-cat="'+esc(c)+'"><b>'+(x.i+1)+'</b>'+esc(titleOf(x.it))+'</a>'; }).join('');
+      return '<div class="toc-group" data-cat="'+esc(c)+'"><div class="toc-head">'+esc(c)+' <span>'+catCount[c]+'</span></div>'+links+'</div>';
+    }).join('');
+    // 右目录（序号顺序）
+    tocRBody.innerHTML = items.map(function(it,i){ var id='lv'+(i+1); return '<a class="toc-item" href="#'+id+'" data-cat="'+esc(bucketOf(it))+'"><b>'+(i+1)+'</b>'+esc(titleOf(it))+'</a>'; }).join('');
+    // 图片灯箱链接
+    lbLinks = Array.prototype.slice.call(document.querySelectorAll('#list a.lb'));
+    // 恢复筛选
+    apply(activeCat);
+    // 统计
+    var now = new Date();
+    statsEl.innerHTML = items.length + ' 条 · 更新 ' + pad(now.getHours())+':'+pad(now.getMinutes())+':'+pad(now.getSeconds()) + ' · <span class="tk">30 秒自动刷新</span>';
+    setupSpy();
+  }
+
+  function apply(cat){
+    Array.prototype.forEach.call(document.querySelectorAll('.card'), function(c){ c.classList.toggle('hide', cat!=='__all' && c.dataset.cat!==cat); });
+    Array.prototype.forEach.call(document.querySelectorAll('.toc-item'), function(t){ t.style.display = (cat==='__all'||t.dataset.cat===cat)?'':'none'; });
+    Array.prototype.forEach.call(document.querySelectorAll('.toc-group'), function(g){ g.style.display = (cat==='__all'||g.dataset.cat===cat)?'':'none'; });
+    Array.prototype.forEach.call(chipsEl.querySelectorAll('.chip'), function(b){ b.classList.toggle('on', b.dataset.cat===cat); });
+  }
+
+  var spy;
+  function setupSpy(){
+    if(spy) spy.disconnect();
+    spy = new IntersectionObserver(function(es){
+      es.forEach(function(en){ if(en.isIntersecting){
+        Array.prototype.forEach.call(document.querySelectorAll('.toc-item'), function(t){ t.classList.toggle('on', t.getAttribute('href')==='#'+en.target.id); });
+      }});
+    }, {rootMargin:'-80px 0px -70% 0px'});
+    Array.prototype.forEach.call(document.querySelectorAll('.card'), function(c){ spy.observe(c); });
+  }
+
+  // 灯箱
+  function lbShow(i){ if(!lbLinks.length) return; lbCur=(i+lbLinks.length)%lbLinks.length; lbimg.src = lbLinks[lbCur].getAttribute('data-src')||lbLinks[lbCur].href; lbcnt.textContent=(lbCur+1)+' / '+lbLinks.length; lb.classList.add('on'); }
+  function lbHide(){ lb.classList.remove('on'); }
+  document.addEventListener('click', function(e){ var a=e.target.closest && e.target.closest('#list a.lb'); if(a){ e.preventDefault(); lbShow(lbLinks.indexOf(a)); } });
+  lb.querySelector('.close').addEventListener('click', lbHide);
+  lb.querySelector('.nav.prev').addEventListener('click', function(e){ e.stopPropagation(); lbShow(lbCur-1); });
+  lb.querySelector('.nav.next').addEventListener('click', function(e){ e.stopPropagation(); lbShow(lbCur+1); });
+  lb.addEventListener('click', function(e){ if(e.target===lb) lbHide(); });
+  document.addEventListener('keydown', function(e){ if(!lb.classList.contains('on')) return; if(e.key==='Escape') lbHide(); else if(e.key==='ArrowLeft') lbShow(lbCur-1); else if(e.key==='ArrowRight') lbShow(lbCur+1); });
+
+  var lastSig = '';
+  function load(){
+    var ctl = new AbortController();
+    var to = setTimeout(function(){ ctl.abort(); }, 9000);
+    fetch(API + '/api/live?limit=200&f=all', {cache:'no-store', signal:ctl.signal}).then(function(r){return r.json();}).then(function(j){
+      clearTimeout(to);
+      var items = (j && j.items) || [];
+      var sig = items.map(function(x){return x.id;}).join(',');
+      if(sig !== lastSig){ lastSig = sig; render(items); }
+      else { var now=new Date(); statsEl.innerHTML = items.length + ' 条 · 更新 ' + pad(now.getHours())+':'+pad(now.getMinutes())+':'+pad(now.getSeconds()) + ' · <span class="tk">30 秒自动刷新</span>'; }
+    }).catch(function(){
+      clearTimeout(to);
+      statsEl.textContent = '连接失败，30 秒后重试…';
+      if(lastSig === ''){ listEl.innerHTML = '<div class="lv-empty">实时数据加载失败或当前环境无法联网。<br>用正常浏览器打开本页即可看到最新快讯。</div>'; }
+    });
+  }
+  load();
+  setInterval(load, 30000);
+})();
+</script>
 </html>

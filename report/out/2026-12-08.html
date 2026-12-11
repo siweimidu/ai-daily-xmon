@@ -25,7 +25,7 @@ a{color:inherit}
 .chip.on{background:#2563eb;border-color:#2563eb;color:#fff}
 .chip span{opacity:1;font-size:12px;color:#4b5563}
 /* 布局 */
-.layout{max-width:1180px;margin:0 auto;padding:24px 20px 80px;display:grid;grid-template-columns:268px 1fr;gap:28px;align-items:start}
+.layout{max-width:1440px;margin:0 auto;padding:24px 20px 80px;display:grid;grid-template-columns:236px minmax(0,1fr) 216px;gap:24px;align-items:start}
 /* 目录 */
 .toc{position:sticky;top:72px;max-height:calc(100vh - 100px);overflow:auto;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 14px;font-size:13px}
 .toc-title{font-weight:700;font-size:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
@@ -79,10 +79,17 @@ h2{font-size:18px;line-height:1.45;margin:0}
 #lb .nav:hover{opacity:1}
 #lb .prev{left:6px} #lb .next{right:6px}
 #lb .cnt{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:#cbd5e1;font-size:13px}
-.vids a{display:inline-block;margin:6px 8px 0 0;font-size:13px;color:#2563eb;padding:5px 10px;border:1px solid #dbeafe;border-radius:8px;min-height:30px;line-height:20px}
+.vids{margin:10px 0}
+.vids video{width:100%;max-width:520px;max-height:70vh;display:block;border-radius:10px;border:1px solid #e5e7eb;background:#000;margin:8px 0;object-fit:contain}
+.vids video.vgif{max-width:520px}
 .meta{color:#6b7280;font-size:12px;margin-top:6px}
 footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
 .backtop{position:fixed;right:24px;bottom:24px;width:42px;height:42px;border-radius:50%;background:#111827;color:#fff;display:grid;place-items:center;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18);font-size:18px;z-index:60}
+/* 平板：收起右侧序号目录，回到两栏 */
+@media(max-width:1180px){
+  .layout{grid-template-columns:236px minmax(0,1fr)}
+  .toc-right{display:none}
+}
 /* 移动端：目录折叠 */
 @media(max-width:900px){
   .layout{grid-template-columns:1fr;padding-top:16px}
@@ -96,8 +103,6 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
 <nav class="nav4"><div class="nav4-in">
   <a class="n on" href="./">今天的日报</a>
   <a class="n" href="./live.html">实时快讯</a>
-  <a class="n" href="./raw.html">原始推文</a>
-  <a class="n" href="./zh.html">只看中文</a>
   <a class="n" href="./bili.html">B站快讯</a>
   <a class="n" href="./agent.html">Agent 接入</a>
   <a class="n" href="./feed.xml">RSS</a>
@@ -119,7 +124,7 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
   <main>
     <h1>AI 日报 · 2026-12-08</h1>
     <div class="sub">采集窗口 2026-12-07T16:00:00.000Z → 2026-12-08T16:00:00.000Z（UTC+8）<br>
-    入库 1640 条推文 · 初筛保留 100 条 · 剔除噪音 32 个 · 收录 40 个事件<br><a class="rawlink" href="https://ai-xmon-0.352388732.workers.dev/raw?date=2026-12-08" target="_blank">查看全部 1640 条原始推文（未筛选）→</a></div>
+    入库 1640 条推文 · 初筛保留 100 条 · 剔除噪音 32 个 · 收录 40 个事件<br></div>
     <div class="digest"><div class="digest-h">今日摘要</div>今日AI行业聚焦于模型能力突破与安全治理的双重深化。在前沿研究方面，<b>Reflection AI</b> 完成 <b>839B参数MoE模型 Beam 2</b> 的预训练并公开评估结果，标志着大规模混合专家模型在开放生态中的进一步探索；<b>NVIDIA</b> 发布 <b>SEED</b> 架构以优化LLM预填充开销，<b>隆大</b> 与 <b>DeepMind</b> 合作提出的前向传播自适应方法获 <b>NeurIPS 2026</b> 接收，显示底层效率优化仍是竞争核心。在应用与工程侧，<b>Cursor</b> 团队利用 <b>Grok Build</b> 实现多人代理协作，核心代码性能提升3-10倍，验证了AI协作开发范式的有效性；<b>阿里云</b> 发布的 <b>HappyWan</b> 支持45秒长视频生成并接入 <b>Runway</b>，表明国内视频模型正加速融入国际创作生态。同时，<b>微软CEO</b> 纳德拉呼吁限制危险能力开发并加强监管，<b>Baseten</b> 联合 <b>Goodfire</b> 推出针对 <b>Kimi K3.1 Pro</b> 的安全监控，反映出随着模型能力跃升，安全合规已成为不可回避的行业基础设施。</div>
     <article class="card" id="e1" data-cat="发布" data-imp="5">
         <header><span class="rank">1</span>
@@ -133,7 +138,7 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
               <span class="time">2026-12-08 00:26</span></div>
             <p class="zh">我们正在发布 HappyWan，阿里巴巴 ATH 的下一代视频模型。HappyWan 专为下一波视觉叙事打造，结合更长的输出、更紧密的参考控制、精确编辑和电影级质量于一统合模型。在短剧、广告、社交内容等领域，它带来突破性的真实感和一致性，为创作者提供更多故事展开空间和对每一帧的更紧密控制。45 秒一次过：AI 视频的世界第一</p>
             <p class="sum">阿里云发布 HappyWan 视频模型，支持 45 秒长视频一次生成</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129975796445970693/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129975796445970693/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129975796445970693/video_0.mp4"></video></div>
             <div class="meta">赞 1 · 转 0 · 评 1 · 阅 639</div>
           </div><div class="src">
             <div class="src-head"><a href="https://x.com/alibaba_cloud/status/2130218096447152570" target="_blank">@alibaba_cloud</a>
@@ -141,7 +146,7 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
               <span class="time">2026-12-08 16:29</span></div>
             <p class="zh">HappyWan 可生成单条 45 秒镜头，支持最多 70 个参考输入（含 50 张图片）。由 @hq4ai 创作。申请 API 访问：QwenCloud 或 Model Studio。</p>
             <p class="sum">阿里 HappyWan 模型展示生成 45 秒长视频能力，支持 70 个参考输入。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130218096447152570/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130218096447152570/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130218096447152570/video_0.mp4"></video></div>
             <div class="meta">赞 0 · 转 0 · 评 2 · 阅 632</div>
           </div>
       </article>
@@ -157,7 +162,7 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
               <span class="time">2026-12-08 11:49</span></div>
             <p class="zh">边缘 AI 推理产品 EdgeOne Booster 能在靠近用户的云基础设施上运行推理，从而降低网络延迟。</p>
             <p class="sum">腾讯云发布边缘 AI 推理产品 EdgeOne Booster 以降低延迟</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130147786662592949/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130147786662592949/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130147786662592949/video_0.mp4"></video></div>
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 17</div>
           </div>
       </article>
@@ -246,7 +251,7 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
               <span class="time">2026-12-08 01:50</span></div>
             <p class="zh">🚨 MUSE 发布警报 🚨 欧洲的朋友们，你们的 muse 正式到来了！！快去打个招呼 🇪🇺</p>
             <p class="sum">Alexandr Wang宣布MUSE在欧盟地区正式上线。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129997081553371267/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129997081553371267/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129997081553371267/video_0.mp4"></video></div>
             <div class="meta">赞 88 · 转 6 · 评 13 · 阅 4577</div>
           </div><div class="src">
             <div class="src-head"><a href="https://x.com/alexandr_wang/status/2130324690472448230" target="_blank">@alexandr_wang</a>
@@ -254,7 +259,7 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
               <span class="time">2026-12-08 23:32</span></div>
             <p class="zh">buongiorno, italia 🇮🇹 如果你错过了，muse 现在在意大利可用了 ✨</p>
             <p class="sum">Alexandr Wang宣布MUSE正式在意大利上线。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130324690472448230/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130324690472448230/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130324690472448230/video_0.mp4"></video></div>
             <div class="meta">赞 40 · 转 0 · 评 13 · 阅 4828</div>
           </div><div class="src">
             <div class="src-head"><a href="https://x.com/alexandr_wang/status/2130326898362425455" target="_blank">@alexandr_wang</a>
@@ -262,7 +267,7 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
               <span class="time">2026-12-08 23:41</span></div>
             <p class="zh">guten tag, deutschland 🇩🇪 muse 到了。muse 现已在德国可用 ✨</p>
             <p class="sum">Alexandr Wang宣布MUSE正式在德国上线。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130326898362425455/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130326898362425455/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130326898362425455/video_0.mp4"></video></div>
             <div class="meta">赞 37 · 转 2 · 评 6 · 阅 2838</div>
           </div><div class="src">
             <div class="src-head"><a href="https://x.com/alexandr_wang/status/2129997501201879448" target="_blank">@alexandr_wang</a>
@@ -278,7 +283,7 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
               <span class="time">2026-12-08 23:48</span></div>
             <p class="zh">你好，法国。muse 已登陆 🇫🇷 如果你们错过了，muse 现在在法国可用了 🥐 被引用推文：欧盟 👀</p>
             <p class="sum">Meta 宣布其 AI 智能体产品 Muse 在法国上线。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130328548770828582/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130328548770828582/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130328548770828582/video_0.mp4"></video></div>
             <div class="meta">赞 24 · 转 3 · 评 3 · 阅 2730</div>
           </div><div class="src">
             <div class="src-head"><a href="https://x.com/alexandr_wang/status/2129997283093798983" target="_blank">@alexandr_wang</a>
@@ -342,7 +347,7 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
               <span class="time">2026-12-08 00:09</span></div>
             <p class="zh">物理 AI 来了：能在 3D 中感知、规划并实时行动的基础模型。由云驱动，这些机器人正在学习看、想和移动。在 #AWSreInvent 展示 @RLWRLD_ai 等。</p>
             <p class="sum">AWS 展示基于基础模型的物理 AI 机器人应用。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129971530192880123/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129971530192880123/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129971530192880123/video_0.mp4"></video></div>
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 2291</div>
           </div><div class="src">
             <div class="src-head"><a href="https://x.com/intel/status/2130018710786101359" target="_blank">@intel</a>
@@ -499,7 +504,7 @@ https://x.com/junie_ai/status/2128555215150555294</p>
               <span class="time">2026-12-08 05:58</span></div>
             <p class="zh">Grok Bot 现在可以通过您的评论编辑 Pages。在报告、备忘录或仪表板的任何部分发表评论，Bot 就会进行更改。Pages 还可以从您连接的应用程序获取实时数据。</p>
             <p class="sum">Grok Bot 更新支持通过评论编辑 Pages 及获取实时数据。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2130059351486570836/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2130059351486570836/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2130059351486570836/video_0.mp4"></video></div>
             <div class="meta">赞 349 · 转 28 · 评 35 · 阅 14988</div>
           </div><div class="src">
             <div class="src-head"><a href="https://x.com/bot/status/2130059352749076740" target="_blank">@bot</a>
@@ -523,7 +528,7 @@ https://x.com/junie_ai/status/2128555215150555294</p>
               <span class="time">2026-12-08 21:16</span></div>
             <p class="zh">在 Claude 中使用 QuickBooks，你可以对业务交易进行分类，核对账户，并管理账单。在保存前你可以审查和批准更改。</p>
             <p class="sum">Claude 新增 QuickBooks 集成，支持账务分类与核对</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130290328305565878/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130290328305565878/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130290328305565878/video_0.mp4"></video></div>
             <div class="meta">赞 94 · 转 12 · 评 16 · 阅 14884</div>
           </div><div class="src">
             <div class="src-head"><a href="https://x.com/claudeai/status/2130290330486337765" target="_blank">@claudeai</a>
@@ -629,7 +634,7 @@ https://x.com/junie_ai/status/2128555215150555294</p>
               <span class="time">2026-12-08 02:16</span></div>
             <p class="zh">CoRe 联合学习上下文表示以理解与生成 论文：https://huggingface.co/papers/2611.31397</p>
             <p class="sum">分享名为 CoRe 的新论文，旨在通过联合学习上下文表示来优化理解与生成任务。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2130003498003746949/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2130003498003746949/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2130003498003746949/video_0.mp4"></video></div>
             <div class="meta">赞 6 · 转 1 · 评 1 · 阅 1390</div>
           </div>
       </article>
@@ -699,7 +704,7 @@ PathSeer：来自 SIGMOD 2026 论文的第三种 HNSW 过滤策略，可切换</
               <span class="time">2026-12-08 06:14</span></div>
             <p class="zh">@Zai_org 的 GLM-5.4 成为你的新日常了吗？Rob 和 Marouane 检查模型在处理现有代码库时的表现 - 看它一次性修复了 Rob 的 bingo 卡牌应用。</p>
             <p class="sum">Nebius 团队演示 GLM-5.4 一次性修复代码应用，测试其在现有代码库上的表现。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2130063301094875608/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2130063301094875608/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2130063301094875608/video_0.mp4"></video></div>
             <div class="meta">赞 4 · 转 0 · 评 0 · 阅 404</div>
           </div><div class="src">
             <div class="src-head"><a href="https://x.com/nebiusai/status/2130311721029980205" target="_blank">@nebiusai</a>
@@ -707,7 +712,7 @@ PathSeer：来自 SIGMOD 2026 论文的第三种 HNSW 过滤策略，可切换</
               <span class="time">2026-12-08 22:41</span></div>
             <p class="zh">好奇 @Zai_org 的 GLM-5.4 在深度研究方面表现如何？我们用它配合 @NousResearch 的 Hermes Agent 找了一些古代食谱。sila 到底是个什么东西？</p>
             <p class="sum">Nebius 测试 GLM-5.4 深度研究能力，使用 Hermes Agent 查询古代食谱。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130311721029980205/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130311721029980205/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130311721029980205/video_0.mp4"></video></div>
             <div class="meta">赞 6 · 转 0 · 评 0 · 阅 431</div>
           </div>
       </article>
@@ -811,7 +816,7 @@ PathSeer：来自 SIGMOD 2026 论文的第三种 HNSW 过滤策略，可切换</
               <span class="time">2026-12-08 00:09</span></div>
             <p class="zh">越来越多的法律团队希望构建自己的 AI 工具，从内部应用到面向客户的产品。这就是为什么我们继续投资我们的 API。团队可以在为 Harvey 提供支持的基础设施上构建他们需要的应用。查看如何利用 Harvey 构建您的工具。</p>
             <p class="sum">Harvey 继续投资 API，支持法律团队基于其基础设施构建自定义 AI 工具。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129971560136020218/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129971560136020218/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129971560136020218/video_0.mp4"></video></div>
             <div class="meta">赞 3 · 转 0 · 评 0 · 阅 141</div>
           </div>
       </article>
@@ -831,7 +836,7 @@ PathSeer：来自 SIGMOD 2026 论文的第三种 HNSW 过滤策略，可切换</
 
 论文：https://huggingface.co/papers/2612.04855</p>
             <p class="sum">发布 BLIP-3D 论文，提供统一的文本/图像生成 3D 的开放配方和数据。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130220256451084794/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130220256451084794/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130220256451084794/video_0.mp4"></video></div>
             <div class="meta">赞 2 · 转 0 · 评 1 · 阅 1071</div>
           </div>
       </article>
@@ -851,7 +856,7 @@ PathSeer：来自 SIGMOD 2026 论文的第三种 HNSW 过滤策略，可切换</
 
 论文链接：https://huggingface.co/papers/2612.04874</p>
             <p class="sum">发布关于高效后训练终端智能体及奖励作弊研究的论文。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130218129876041753/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130218129876041753/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130218129876041753/video_0.mp4"></video></div>
             <div class="meta">赞 1 · 转 0 · 评 0 · 阅 656</div>
           </div>
       </article>
@@ -931,7 +936,7 @@ PathSeer：来自 SIGMOD 2026 论文的第三种 HNSW 过滤策略，可切换</
               <span class="time">2026-12-08 02:48</span></div>
             <p class="zh">这款基于浏览器的3D动作游戏 Voidlight 完全由 Tripo3D H3.5 和 fal 上的其他模型构建而成。我们的创意工程团队来自 @kevin_t_ngo 的这款游戏可以在浏览器中直接游玩。</p>
             <p class="sum">Fal团队展示用Tripo3D H3.5构建的3D浏览器游戏</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2130011535246279138/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2130011535246279138/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2130011535246279138/video_0.mp4"></video></div>
             <div class="meta">赞 0 · 转 0 · 评 1 · 阅 329</div>
           </div>
       </article>
@@ -947,12 +952,18 @@ PathSeer：来自 SIGMOD 2026 论文的第三种 HNSW 过滤策略，可切换</
               <span class="time">2026-12-08 01:00</span></div>
             <p class="zh">今年每 3.7 天发布一个新模型。开放权重 Token 占比从 7.3% 增长 4.4 倍至 32.6%。多服务商采用率从 36% 翻倍至 74%。99 分位 AI 重度用户每周花费 710 美元，年约 3.7 万美元。Databricks AI Index 追踪这一切：超 10,000 家企业的真实模型采用、消费模式和编码代理基准，每周更新。</p>
             <p class="sum">Databricks 发布年度 AI 指数报告，显示开源模型占比激增，重度用户年支出达 3.7 万美元。</p>
-            <div class="vids"><a href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129984452767953151/video_0.mp4" target="_blank">▶ 视频</a></div>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129984452767953151/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129984452767953151/video_0.mp4"></video></div>
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 166</div>
           </div>
       </article>
     <footer>由 ai-daily-xmon 自动生成 · 图片来源 X，已归档至 Cloudflare R2</footer>
   </main>
+  <aside class="toc toc-right" id="tocR">
+    <div class="toc-title" onclick="document.getElementById('tocR').classList.toggle('open')">
+      <span>序号</span><a href="#" onclick="event.stopPropagation();window.scrollTo({top:0});return false">↑ 顶部</a>
+    </div>
+    <div class="toc-body"><a class="toc-item" href="#e1" data-cat="发布"><b>1</b>阿里云发布 HappyWan 视频模型，支持 45 秒长视频一次生成</a><a class="toc-item" href="#e2" data-cat="产品"><b>2</b>腾讯云发布边缘 AI 推理产品 EdgeOne Booster 以降低延迟</a><a class="toc-item" href="#e3" data-cat="生态"><b>3</b>阿里通义万相（HappyWan）视频模型正式接入 Runway 平台，开放 API 访问。</a><a class="toc-item" href="#e4" data-cat="研究"><b>4</b>Reflection AI完成839B参数MoE模型Beam 2预训练，发布评估结果及预训练研究。</a><a class="toc-item" href="#e5" data-cat="观点"><b>5</b>微软CEO纳德拉呼吁在AI安全方面采取行动，包括限制危险能力开发和加强监管。</a><a class="toc-item" href="#e6" data-cat="发布"><b>6</b>Alexandr Wang宣布MUSE在欧盟地区正式上线。</a><a class="toc-item" href="#e7" data-cat="产品"><b>7</b>Cursor 团队利用 Grok Build 多人代理协作重写核心代码，性能提升 3-10 倍，验证了 AI 协作开发效率。</a><a class="toc-item" href="#e8" data-cat="发布"><b>8</b>Cognition 推出 Devin Red Teaming，提供 1 亿美元免费漏洞扫描服务。</a><a class="toc-item" href="#e9" data-cat="发布"><b>9</b>AWS re:Invent 2026 发布多款 AI 及算力新品</a><a class="toc-item" href="#e10" data-cat="发布"><b>10</b>GitHub 发布 Copilot Fusion 技术博客，称其以低成本在编码 Agent 指数排名第一</a><a class="toc-item" href="#e11" data-cat="产品"><b>11</b>Baseten 联合 Goodfire 发布针对 Kimi K3.1 Pro 的前沿安全监控功能。</a><a class="toc-item" href="#e12" data-cat="发布"><b>12</b>Google Cloud 发布 11 月 AI 产品发布回顾。</a><a class="toc-item" href="#e13" data-cat="研究"><b>13</b>隆大与DeepMind合作提出仅前向传播的LLM自适应方法，已被NeurIPS 2026接收。</a><a class="toc-item" href="#e14" data-cat="研究"><b>14</b>NVIDIA发布SEED架构优化LLM预填充计算开销</a><a class="toc-item" href="#e15" data-cat="研究"><b>15</b>康奈尔等机构提出STOPD蒸馏方法，通过随机截断前缀优化LLM在线策略蒸馏效率。</a><a class="toc-item" href="#e16" data-cat="产品"><b>16</b>Grok Bot 更新支持通过评论编辑 Pages 及获取实时数据。</a><a class="toc-item" href="#e17" data-cat="产品"><b>17</b>Claude 新增 QuickBooks 集成，支持账务分类与核对</a><a class="toc-item" href="#e18" data-cat="生态"><b>18</b>Nebius 与 Cloudflare 合作，将安全防护集成至 AI 基础设施，保障企业生产环境。</a><a class="toc-item" href="#e19" data-cat="产品"><b>19</b>Simon Willison 抱怨 Claude 在引用文档内容时因版权顾虑拒绝直接引文，认为直接引文有助于减少幻觉。</a><a class="toc-item" href="#e20" data-cat="产品"><b>20</b>Ollama 宣布支持云端部署并举办线下活动。</a><a class="toc-item" href="#e21" data-cat="产品"><b>21</b>Simon Willison 测试两款新开源 TTS 模型，使用 Claude 辅助开发实时转录 UI。</a><a class="toc-item" href="#e22" data-cat="观点"><b>22</b>作者建议弃用模糊的“软件工厂”术语，转而关注改善智能体效果的具体技术。</a><a class="toc-item" href="#e23" data-cat="研究"><b>23</b>分享名为 CoRe 的新论文，旨在通过联合学习上下文表示来优化理解与生成任务。</a><a class="toc-item" href="#e24" data-cat="产品"><b>24</b>OpenClaw 发布 Advisor 功能，用于审计 Agent 运行轨迹。</a><a class="toc-item" href="#e25" data-cat="观点"><b>25</b>分享NeurIPS 2026投稿趋势及AI生成论文占比数据</a><a class="toc-item" href="#e26" data-cat="产品"><b>26</b>Weaviate发布1.40版本，新增命名向量删除、4-bit量化及多向量嵌入等AI向量数据库功能。</a><a class="toc-item" href="#e27" data-cat="产品"><b>27</b>Nebius 团队演示 GLM-5.4 一次性修复代码应用，测试其在现有代码库上的表现。</a><a class="toc-item" href="#e28" data-cat="观点"><b>28</b>Ethan Mollick 探讨开放权重模型在能力提升背景下安全缓解措施的行业共识。</a><a class="toc-item" href="#e29" data-cat="研究"><b>29</b>发布新论文，提出使用代理技术进行 Nanolize 代码处理。</a><a class="toc-item" href="#e30" data-cat="观点"><b>30</b>Nathan Lambert 分析 RSI 背后的人类因素，指出组织设计与领导力是 AI 实验室竞争的关键。</a><a class="toc-item" href="#e31" data-cat="观点"><b>31</b>swyx 转发内容称 Anthropic 利用 Claude 辅助解决了数学猜想，暗示 AI 在数学推理上的突破。</a><a class="toc-item" href="#e32" data-cat="观点"><b>32</b>Ethan Mollick 指出 AI 早期采用者在科研中收益显著，仅拥有访问权限者收益有限。</a><a class="toc-item" href="#e33" data-cat="产品"><b>33</b>Harvey 继续投资 API，支持法律团队基于其基础设施构建自定义 AI 工具。</a><a class="toc-item" href="#e34" data-cat="研究"><b>34</b>发布 BLIP-3D 论文，提供统一的文本/图像生成 3D 的开放配方和数据。</a><a class="toc-item" href="#e35" data-cat="研究"><b>35</b>发布关于高效后训练终端智能体及奖励作弊研究的论文。</a><a class="toc-item" href="#e36" data-cat="产品"><b>36</b>n8n 回顾 2026 年发布，包括 Agents 等新功能</a><a class="toc-item" href="#e37" data-cat="产品"><b>37</b>Cohere 在 Superwhisper 推出 Transcribe 2 和 Nano ASR 模型</a><a class="toc-item" href="#e38" data-cat="产品"><b>38</b>Perplexity 发布博客，展示其 Agent 已承担几乎所有安全运营工作</a><a class="toc-item" href="#e39" data-cat="产品"><b>39</b>Fal团队展示用Tripo3D H3.5构建的3D浏览器游戏</a><a class="toc-item" href="#e40" data-cat="研究"><b>40</b>Databricks 发布年度 AI 指数报告，显示开源模型占比激增，重度用户年支出达 3.7 万美元。</a></div>
+  </aside>
 </div>
 <a class="backtop" href="#" title="回到顶部">↑</a>
 <div id="lb"><span class="close" title="关闭 (Esc)">×</span><span class="nav prev" title="上一张 (←)">‹</span><img id="lbimg" alt=""><span class="nav next" title="下一张 (→)">›</span><div class="cnt" id="lbcnt"></div></div>

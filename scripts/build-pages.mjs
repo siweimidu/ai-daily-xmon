@@ -18,11 +18,7 @@ for (const f of fs.readdirSync("report/out")) {
   if (f.endsWith(".html")) { fs.writeFileSync(`${OUT}/${f}`, stripOldNav(fs.readFileSync(`report/out/${f}`, "utf8"))); continue; }
 }
 
-// 实时快讯页（前端轮询 Worker 的 /api/live）
-if (fs.existsSync("web/live.html")) {
-  fs.copyFileSync("web/live.html", `${OUT}/live.html`);
-  console.log("已复制 live.html");
-}
+// 实时快讯页在下面「2)」处统一生成（复用日报 CSS，见 buildLive）
 // Agent 接入说明页（MCP + RSS）
 if (fs.existsSync("web/agent.html")) {
   fs.copyFileSync("web/agent.html", `${OUT}/agent.html`);
@@ -77,18 +73,22 @@ if (latest) {
   fs.writeFileSync(`${OUT}/index.html`, stripOldNav(fs.readFileSync(`report/out/${latest}`, "utf8")));
   console.log(`主页 = ${latest}`);
 }
-// 2) 实时快讯 iframe 包装页
-const frameCss = `html,body{height:100%}iframe{width:100%;height:calc(100vh - 45px);border:0;display:block;background:#f6f7f9}`;
-const frames = [
-  ["live.html", "实时快讯", "live", `${API_BASE}/live?embed=1`],
-];
-for (const [file, title, active, src] of frames) {
-  fs.writeFileSync(
-    `${OUT}/${file}`,
-    wrap(title + " · AI 日报", active, `<iframe src="${src}" title="${title}" loading="eager"></iframe>`, frameCss)
-  );
-}
-console.log("已生成 live 切换页");
+// 2) 实时快讯页：复用「今天的日报」那套 CSS，前端拉 Worker 的 /api/live 渲染
+//    （与日报 100% 同款版面：nav4 / topbar / 三栏 / 分类目录 + 序号目录 / 卡片 / 灯箱）
+(function buildLive() {
+  const tpl = fs.readFileSync("web/live.html", "utf8");
+  let dailyCss = "";
+  try {
+    const idx = fs.readFileSync(`${OUT}/index.html`, "utf8");
+    const m = idx.match(/<style>([\s\S]*?)<\/style>/);
+    if (m) dailyCss = m[1];
+  } catch {}
+  const html = tpl
+    .replace("<!--DAILY_CSS-->", dailyCss)
+    .replace(/__API_BASE__/g, API_BASE);
+  fs.writeFileSync(`${OUT}/live.html`, html);
+  console.log(`已生成 live.html（复用日报 CSS ${dailyCss.length} 字节 + /api/live）`);
+})();
 
 // 最新的 B 站快讯页 → bili.html
 const biliFiles = fs.readdirSync("report/out").filter((f) => /^bili-\d{4}-\d{2}-\d{2}\.html$/.test(f)).sort().reverse();
