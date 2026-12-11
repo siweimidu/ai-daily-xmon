@@ -56,13 +56,25 @@ export function createSources({ fetchImpl = globalThis.fetch, timeoutMs = 12000,
   }
 
   async function statusesOnce(handle, sinceSec, count) {
-    // 2026-12-11 实测：带 ?since=<unix> 会让接口大量返回 404 / 空 results（像是 since 语义改了或触发限流）；
-    // 改成不带 since 的 ?count=N，正常返回最近 N 条（200 + {results}），再在本地按时间过滤。
-    const url = `${FX}/2/profile/${encodeURIComponent(handle)}/statuses?count=${count}`;
-    const res = await req(url, UA);
+    const enc = encodeURIComponent(handle);
+    // 1) 优先带 since：如果接口接受，只回增量、响应最小、最不容易触发限流
+    if (sinceSec > 0) {
+      try {
+        const r1 = await req(`${FX}/2/profile/${enc}/statuses?since=${Math.floor(sinceSec)}&count=${count}`, UA);
+        if (r1.status === 204) return { source: "fxtwitter", items: [], empty: true };
+        if (r1.status === 200) {
+          const d1 = await r1.json();
+          const items = Array.isArray(d1?.results) ? d1.results : [];
+          return { source: "fxtwitter", items, empty: items.length === 0 };
+        }
+        // 其它状态（404/500…）继续走兜底
+      } catch { /* 继续走兜底 */ }
+    }
+    // 2) 兜底：不带 since，拿最近 N 条，再在本地按时间过滤（2026-12-11 实测 since 有时会 404）
+    const res = await req(`${FX}/2/profile/${enc}/statuses?count=${count}`, UA);
     if (res.status === 204) return { source: "fxtwitter", items: [], empty: true };
-    if (res.status === 404) throw new SourceError("profile-not-found", 404, url);
-    if (!res.ok) throw new SourceError(`http ${res.status}`, res.status, url);
+    if (res.status === 404) throw new SourceError("profile-not-found", 404, "");
+    if (!res.ok) throw new SourceError(`http ${res.status}`, res.status, "");
     const data = await res.json();
     const all = Array.isArray(data?.results) ? data.results : [];
     const items = sinceSec > 0 ? all.filter((it) => Number(it?.created_timestamp ?? 0) > sinceSec) : all;
