@@ -35,7 +35,6 @@ const files = fs
 const navHtml = (active) => `<nav class="nav4"><div class="nav4-in">
   <a class="n${active === "" ? " on" : ""}" href="./">今天的日报</a>
   <a class="n${active === "live.html" ? " on" : ""}" href="./live.html">实时快讯</a>
-  <a class="n${active === "wall.html" ? " on" : ""}" href="./wall.html">快讯墙</a>
   <a class="n${active === "bili.html" ? " on" : ""}" href="./bili.html">B站快讯</a>
   <a class="n${active === "agent.html" ? " on" : ""}" href="./agent.html">Agent 接入</a>
   <a class="n" href="./feed.xml">RSS</a>
@@ -91,24 +90,7 @@ if (latest) {
   console.log(`已生成 live.html（复用日报 CSS ${dailyCss.length} 字节 + /api/live）`);
 })();
 
-// 2.5) 全量「快讯墙」：静态读取当日 wall-<date>.json（生成时导出，零 D1 读）
-(function buildWall() {
-  const base = latest ? latest.replace(".html", "") : (files[0] || "").replace(".html", "");
-  let dailyCss = "";
-  try {
-    const idx = fs.readFileSync(`${OUT}/index.html`, "utf8");
-    const m = idx.match(/<style>([\s\S]*?)<\/style>/);
-    if (m) dailyCss = m[1];
-  } catch {}
-  let ok = false;
-  try {
-    fs.copyFileSync(`report/out/wall-${base}.json`, `${OUT}/wall.json`);
-    ok = true;
-  } catch {}
-  const tpl = fs.readFileSync("web/wall.html", "utf8");
-  fs.writeFileSync(`${OUT}/wall.html`, tpl.replace("<!--DAILY_CSS-->", dailyCss));
-  console.log(`已生成 wall.html（${ok ? "快照 wall-" + base + ".json" : "暂无 wall 数据"}）`);
-})();
+// 快讯墙页已移除（与「实时快讯」内容重复，用户要求不要重复页面；全量 AI 观感由实时快讯页承担）
 
 // 2.6) 漏斗调试页：静态读取当日 debug-<date>.json
 (function buildDebug() {

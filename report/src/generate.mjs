@@ -1030,7 +1030,6 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
 <nav class="nav4"><div class="nav4-in">
   <a class="n${opts.nav === "bili" ? "" : " on"}" href="./">今天的日报</a>
   <a class="n" href="./live.html">实时快讯</a>
-  <a class="n" href="./wall.html">快讯墙</a>
   <a class="n${opts.nav === "bili" ? " on" : ""}" href="./bili.html">B站快讯</a>
   <a class="n" href="./agent.html">Agent 接入</a>
   <a class="n" href="./feed.xml">RSS</a>
@@ -1181,7 +1180,7 @@ console.log(`取回 ${rows.length} 条推文`);
 const filteredAll = prefilter(rows);
 // 软召回：关注清单全收 + 分档配额(A优先, S≤64) + 每号上限 + 主题/发布/爆料/benchmark 信号。
 // 保证非官方关键声音(A/B/C)不被官方号刷屏挤掉（旧逻辑按 S 优先填满会挤掉 A/B/C）。
-const MAX_CANDIDATES = Number(process.env.MAX_CANDIDATES || 160);
+const MAX_CANDIDATES = Number(process.env.MAX_CANDIDATES || 260);
 const filtered = selectCandidates(filteredAll, { maxCandidates: MAX_CANDIDATES, forceHandles: ["nft_chen"] });
 
 console.log(`规则初筛保留 ${filteredAll.length} 条 → 软召回选 ${filtered.length} 条送模型（分档配额，watch 全收）`);
@@ -1235,7 +1234,7 @@ if (!NO_LLM) {
 // 模型会把个人动态判成 ai_related=false / importance 1-2（实测能到 37%），
 // 这些不进日报；再按重要度和来源数截断，保证日报长度可控。
 const MIN_IMPORTANCE = Number(process.env.MIN_IMPORTANCE || 3);
-const MAX_EVENTS = Number(process.env.MAX_EVENTS || 40);
+const MAX_EVENTS = Number(process.env.MAX_EVENTS || 200);
 
 const allEvents = cluster(enriched);
 const relevant = allEvents.filter((e) => e.ai_related !== false && e.importance >= MIN_IMPORTANCE);

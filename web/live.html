@@ -18,7 +18,6 @@
 <nav class="nav4"><div class="nav4-in">
   <a class="n" href="./">今天的日报</a>
   <a class="n on" href="./live.html">实时快讯</a>
-  <a class="n" href="./wall.html">快讯墙</a>
   <a class="n" href="./bili.html">B站快讯</a>
   <a class="n" href="./agent.html">Agent 接入</a>
   <a class="n" href="./feed.xml">RSS</a>
@@ -28,6 +27,7 @@
   <div class="brand"><span class="lvdot"></span>⚡ AI 实时快讯</div>
   <div class="stats" id="lvStats">连接中…</div>
   <div class="chips" id="lvChips"></div>
+  <div class="chips" id="lvSort" style="margin-left:auto"><button class="chip on" data-sort="importance">按重要性</button><button class="chip" data-sort="time">按时间（早→晚）</button></div>
 </div></div>
 <div class="layout">
   <aside class="toc" id="toc">
@@ -83,6 +83,8 @@
   }
   function cleanText(it){ return String(it.zh || it.text || '').replace(/https?:\/\/\S+/g,'').replace(/@[\w.]+/g,'').replace(/#\S+/g,'').replace(/\s+/g,' ').trim(); }
   var NOISE_RE = /(招聘|内推|we are hiring|join (our|the) team|giveaway|抽奖|转发抽|关注抽|link in bio|dm me|报名开启|webinar|subscribe|促销|优惠码)/i;
+  var AI_RE = /(\bAI\b|人工智能|大模型|模型|GPT|Claude|Gemini|Qwen|DeepSeek|Grok|Kimi|MiniMax|GLM|Llama|Mistral|OpenAI|Anthropic|xAI|字节|阿里|腾讯|百度|月之暗面|智谱|阶跃|芯片|算力|推理|多模态|智能体|agent|LLM|benchmark|开源|发布|上线|融资|收购|训练|数据|prompt|API|机器人)/i;
+  function looksAI(it){ return it.official || it.leak || (it.images&&it.images.length) || AI_RE.test((it.zh||'')+' '+(it.text||'')+' '+(it.handle||'')); }
   function isUrlOnly(it){ var t = cleanText(it); return t.length < 8 && !(it.images && it.images.length) && !it.hasMedia; }
   function interest(it, now){
     var all = (it.zh || '') + ' ' + (it.text || '');
@@ -96,10 +98,22 @@
     if (now && it.created_at) { var ageH = (now - it.created_at) / 3600; s += Math.max(0, 2 - ageH / 12); }
     return s;
   }
-  function prepare(items){
+  function isChinese(s){ if(!s) return false; var m=String(s).match(/[\u4e00-\u9fa5]/g); return !!m && m.length >= Math.min(6, String(s).length*0.3); }
+  function hasZh(it){ return it.zh && String(it.zh).trim().length>4 && String(it.zh)!==String(it.text); }
+  function prepare(items, mode){
     var now = Math.floor(Date.now() / 1000);
-    var arr = items.filter(function(it){ return !isUrlOnly(it) && !NOISE_RE.test((it.zh || '') + (it.text || '')); });
-    arr.sort(function(a, b){ return interest(b, now) - interest(a, now) || ((b.created_at || 0) - (a.created_at || 0)); });
+    var arr = items.filter(function(it){
+      if (isUrlOnly(it) || NOISE_RE.test((it.zh || '') + (it.text || ''))) return false;
+      if (!looksAI(it)) return false;
+      // 保证页面全中文：已翻译(有 zh) 或本身就是中文；未翻译的英文先不下发（等后台翻译补齐后自然出现）
+      if (!hasZh(it) && !isChinese(it.text)) return false;
+      return true;
+    });
+    if (mode === 'time') {
+      arr.sort(function(a, b){ return (a.created_at || 0) - (b.created_at || 0); }); // 时间早→晚
+    } else {
+      arr.sort(function(a, b){ return interest(b, now) - interest(a, now) || ((b.created_at || 0) - (a.created_at || 0)); });
+    }
     return arr;
   }
 
@@ -211,7 +225,8 @@
     var to = setTimeout(function(){ ctl.abort(); }, 9000);
     fetch(API + '/api/live?limit=200&f=all', {cache:'no-store', signal:ctl.signal}).then(function(r){return r.json();}).then(function(j){
       clearTimeout(to);
-      var items = prepare((j && j.items) || []);
+      allItems = (j && j.items) || [];
+      var items = prepare(allItems, sortMode);
       var sig = items.map(function(x){return x.id;}).join(',');
       if(sig !== lastSig){ lastSig = sig; render(items); }
       else { var now=new Date(); statsEl.innerHTML = items.length + ' 条 · 更新 ' + pad(now.getHours())+':'+pad(now.getMinutes())+':'+pad(now.getSeconds()) + ' · <span class="tk">30 秒自动刷新</span>'; }
@@ -221,6 +236,10 @@
       if(lastSig === ''){ listEl.innerHTML = '<div class="lv-empty">实时数据加载失败或当前环境无法联网。<br>用正常浏览器打开本页即可看到最新快讯。</div>'; }
     });
   }
+  var allItems = [], sortMode = 'importance';
+  var sortEl = document.getElementById('lvSort');
+  function buildList(){ render(prepare(allItems, sortMode)); }
+  if (sortEl) Array.prototype.forEach.call(sortEl.querySelectorAll('button'), function(b){ b.addEventListener('click', function(){ sortMode = b.dataset.sort; Array.prototype.forEach.call(sortEl.querySelectorAll('button'), function(x){ x.classList.toggle('on', x===b); }); buildList(); }); });
   load();
   setInterval(load, 30000);
 })();

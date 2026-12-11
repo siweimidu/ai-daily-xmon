@@ -125,7 +125,7 @@ async function translateDb(db) {
   const since = Math.floor(Date.now() / 1000) - HOURS * 3600;
   let rows = [];
   try {
-    rows = await d1(db, `SELECT id, handle, text FROM tweets WHERE zh IS NULL AND created_at > ? AND (keyword_hit = 1 OR has_media = 1${officialSql}) ORDER BY created_at DESC LIMIT ?`, [since, LIMIT]);
+    rows = await d1(db, `SELECT id, handle, text FROM tweets WHERE zh IS NULL AND created_at > ? ORDER BY created_at DESC LIMIT ?`, [since, LIMIT]);
   } catch (e) { console.error(`[${db.name}] 查询失败：${e.message}`); return; }
   if (!rows.length) { console.log(`[${db.name}] 无需翻译`); return; }
   let ok = 0, fail = 0, skip = 0, done = 0;
