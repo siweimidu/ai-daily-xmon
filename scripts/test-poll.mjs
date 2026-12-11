@@ -26,21 +26,14 @@ t("shardOf 分布不塌缩", () => {
   assert.equal(buckets.size, 4);
 });
 
-t("S/A 级每分钟都轮询", () => {
-  assert.equal(TIER_INTERVAL_MIN.S, 1);
-  assert.equal(TIER_INTERVAL_MIN.A, 3);
-  for (const m of [0, 1, 2, 999]) assert.equal(inThisMinute("OpenAI", "S", m), true);
-});
-
-t("B 级 6 分钟内命中 1 次，C 级 15 分钟内 3 次", () => {
-  let b = 0;
-  let c = 0;
-  for (let m = 0; m < 300; m++) {
-    if (inThisMinute("SomeAcct", "B", m)) b++;
-    if (inThisMinute("SomeAcct", "C", m)) c++;
+t("分级间隔按配置命中（S3/A6/B12/C30）", () => {
+  assert.equal(TIER_INTERVAL_MIN.S, 3);
+  assert.equal(TIER_INTERVAL_MIN.A, 6);
+  for (const [tier, interval] of Object.entries(TIER_INTERVAL_MIN)) {
+    let hits = 0;
+    for (let m = 0; m < 300; m++) if (inThisMinute("SomeAcct", tier, m)) hits++;
+    assert.equal(hits, 300 / interval, `${tier} 每 ${interval} 分钟一次`);
   }
-  assert.equal(b, 50, "6 分钟一次 → 300 分钟内 50 次");
-  assert.equal(c, 20, "15 分钟一次 → 300 分钟内 20 次");
 });
 
 t("视频变体：优先 ≤1080p 的最高码率，避免 4K 吃存储", () => {
