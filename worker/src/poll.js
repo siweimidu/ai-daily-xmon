@@ -3,6 +3,7 @@
 import { normalizeStatus, matchKeywords } from "./normalize.js";
 import { shouldAlert, dispatchFlash, ALERT_HANDLES, LEAK_HANDLES } from "./alerts.js";
 import { translateText } from "./translate.js";
+import { COMPANY_HANDLES } from "./brands.js";
 
 /** 分级轮询间隔（分钟）。2026-12-11 策略调整：用户选择「只追 46 个大公司官方号、免费源尽力」。
  *  做法：非官方长尾大幅降频（S15/A30/B60/C120），把省下来的请求预算全给官方号；
@@ -79,7 +80,7 @@ export async function runShard({
     ? accounts
     : accounts.filter((a) => {
         const h = String(a.handle).toLowerCase();
-        const isOfficial = ALERT_HANDLES.has(h) || LEAK_HANDLES.has(h);
+        const isOfficial = COMPANY_HANDLES.has(h);
         return isOfficial ? inThisMinute(a.handle, "S", minuteNum, OFFICIAL_INTERVAL_MIN) : inThisMinute(a.handle, a.tier, minuteNum);
       });
   const due = dueAll.slice(0, budget);
@@ -90,7 +91,7 @@ export async function runShard({
     let result;
     try {
       const h = String(acct.handle).toLowerCase();
-      const isOfficial = ALERT_HANDLES.has(h) || LEAK_HANDLES.has(h);
+      const isOfficial = COMPANY_HANDLES.has(h);
       result = await sources.statusesWithFallback(acct.handle, since, undefined, { allowSynd: isOfficial });
     } catch (e) {
       // 失败不写 accounts 表：FxTwitter 偶发 404 会让 80 个账号反复"失败→恢复"，

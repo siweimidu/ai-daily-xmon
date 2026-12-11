@@ -57,6 +57,7 @@ a{color:#2563eb;text-decoration:none}a:hover{text-decoration:underline}
 .who{font-size:14.5px}.who .hd{color:#8b93a1;font-weight:400}
 .bd{font-size:11px;padding:1px 7px;border-radius:999px;background:#eff6ff;color:#1d4ed8;font-weight:700}
 .bd.big{background:#fff7ed;color:#c2410c}
+.bd.leak{background:#fef3c7;color:#92400e}
 .tm{margin-left:auto;font-size:12.5px;color:#8b93a1;white-space:nowrap;display:flex;align-items:center;gap:5px}
 .tm.fresh{color:#059669;font-weight:600}
 .tm i{width:7px;height:7px;border-radius:50%;background:#10b981;display:inline-block;box-shadow:0 0 0 3px #d1fae5}
@@ -116,7 +117,7 @@ export function renderLivePage(items, { now = Math.floor(Date.now() / 1000), off
         <div class="ch">
           <span class="av">${esc(String(it.name || it.handle || "?").slice(0, 1).toUpperCase())}</span>
           <span class="who"><b>${esc(it.name || it.handle)}</b> <span class="hd">@${esc(it.handle)}</span></span>
-          ${it.official ? '<span class="bd big">🔥 大公司</span>' : ""}
+          ${it.official ? '<span class="bd big">🔥 大公司</span>' : it.leak ? '<span class="bd leak">📣 爆料</span>' : ""}
           <span class="tm ${fresh ? "fresh" : ""}" title="${cst(it.created_at)}">${fresh ? "<i></i>" : ""}${rel(it.created_at, now)}</span>
         </div>
         <div class="tx">${esc(zh || it.text)}</div>
