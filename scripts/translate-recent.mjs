@@ -9,7 +9,7 @@ import { COMPANY_HANDLES } from "../worker/src/brands.js";
 
 const HOURS = Number(process.argv[2] || 24);
 const LIMIT = Number(process.argv[3] || 250);
-const CONCURRENCY = 2;
+const CONCURRENCY = 3;
 const REQ_TIMEOUT_MS = 25000;
 const DEADLINE = Date.now() + 12 * 60 * 1000;
 const GROUP_PRIORITY = ["google", "groq", "agnes"];
@@ -99,8 +99,13 @@ async function callOne(c, text) {
 
 async function translateWithFailover(text) {
   for (const c of candidates) {
-    if (c.fails >= 3) continue;
-    try { const zh = await callOne(c, text); if (zh) return zh; c.fails += 1; } catch { c.fails += 1; }
+    if (c.dead) continue;
+    try {
+      const zh = await callOne(c, text);
+      if (zh) { c.fails = 0; return zh; }
+      c.fails += 1;
+    } catch { c.fails += 1; }
+    if (c.fails >= 8) c.dead = true; // 连续/累计 8 次才熔断；一旦成功即清零
   }
   return null;
 }
