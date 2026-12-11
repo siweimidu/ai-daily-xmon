@@ -1,18 +1,14 @@
-// 服务端渲染的实时快讯页（Worker 直接返回 HTML，不依赖前端 fetch / 跨域）。
-// 版面与「今天的日报」保持同一套视觉语言（顶部 nav4、蓝主色、白卡片），并做了实时场景的强化：
-//  - 大公司/官方高亮（左侧蓝条 + 🔥 大公司徽章）
-//  - 5 分钟内的条目带绿点
-//  - 顶部统计（共几条 / 大公司几条 / 5 分钟内几条 / 最新一条多久前）
-//  - 客户端筛选：全部 / 大公司 / 图文
-//  - 每 30 秒自动刷新
+// 服务端渲染的实时快讯页（Worker 直接返回 HTML）。
+// 版面直接复用「今天的日报」那套 CSS 与卡片结构（nav4 / card / src-head / zh / imgs / tier / time），
+// 做到「跟日报长得一样」。同时针对实时场景加了：大公司置顶条、5 分钟绿点、筛选、30 秒刷新。
+// 图片走 Worker 的 /img 代理（国内 pbs.twimg.com 直连打不开）。
 
 const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-
 const pad = (n) => String(n).padStart(2, "0");
 function cst(ts) {
   const d = new Date((Number(ts) || 0) * 1000 + 8 * 3600 * 1000);
-  return `${d.getUTCFullYear()}/${pad(d.getUTCMonth() + 1)}/${pad(d.getUTCDate())} ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`;
+  return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())} ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`;
 }
 function rel(ts, now) {
   const d = Math.max(0, now - (Number(ts) || 0));
@@ -21,6 +17,62 @@ function rel(ts, now) {
   if (d < 86400) return `${Math.floor(d / 3600)} 小时前`;
   return `${Math.floor(d / 86400)} 天前`;
 }
+
+// —— 复用日报的 CSS（与今天的日报完全同一套视觉）——
+const REPORT_CSS = `
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f6f7f9;color:#16181d;font:16px/1.65 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+a{color:inherit}
+.nav4{position:sticky;top:0;z-index:60;background:#fff;border-bottom:1px solid #e5e7eb}
+.nav4-in{max-width:1200px;margin:0 auto;padding:0 20px;display:flex;gap:4px;align-items:center;overflow-x:auto}
+.nav4 .n{padding:11px 14px;font-size:14px;color:#4b5563;text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent}
+.nav4 .n:hover{color:#111827}
+.nav4 .n.on{color:#2563eb;border-bottom-color:#2563eb;font-weight:600}
+.nav4 .arc{margin-left:auto;font-size:12.5px;color:#9ca3af;padding:11px 6px;text-decoration:none;white-space:nowrap}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:22px 24px;margin:0 0 18px}
+.card.off{border-left:4px solid #2563eb}
+.src{border-top:none;padding:0}
+.src-head{display:flex;gap:10px;align-items:center;font-size:14px;margin-bottom:5px;flex-wrap:wrap}
+.src-head a{color:#2563eb;text-decoration:none;font-weight:600;padding:3px 0;display:inline-block;min-height:24px;line-height:18px}
+.tier{font-size:12px;background:#eef2ff;color:#3730a3;padding:2px 8px;border-radius:999px;line-height:20px}
+.tier.big{background:#fff7ed;color:#c2410c}
+.tier.leak{background:#fef3c7;color:#92400e}
+.time{color:#6b7280;font-size:12px}
+.tm{color:#6b7280;font-size:12px;display:inline-flex;align-items:center;gap:5px}
+.tm.fresh{color:#059669;font-weight:600}
+.tm i{width:7px;height:7px;border-radius:50%;background:#10b981;display:inline-block;box-shadow:0 0 0 3px #d1fae5}
+.zh{margin:6px 0;font-size:16px;max-width:44em;overflow-wrap:anywhere;word-break:break-word;color:#111827}
+.orig{margin:6px 0}
+.orig summary{font-size:12.5px;color:#9ca3af;cursor:pointer}
+.orig div{margin-top:4px;font-size:14px;color:#6b7280;white-space:pre-wrap;border-left:2px solid #eef0f3;padding-left:9px;overflow-wrap:anywhere}
+.imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:10px 0}
+.imgs img{width:100%;height:170px;object-fit:cover;border-radius:10px;border:1px solid #e5e7eb;display:block;transition:transform .15s}
+.lb{cursor:zoom-in;display:block;line-height:0}
+.lb:hover img{transform:scale(1.03)}
+.meta{color:#6b7280;font-size:12px;margin-top:8px;display:flex;gap:14px;align-items:center}
+.meta a{margin-left:auto;color:#2563eb}
+.wrap{max-width:1200px;margin:0 auto;padding:24px 20px 80px}
+h1{font-size:28px;margin:0 0 6px}
+.sub{color:#6b7280;font-size:13px;margin-bottom:16px}
+.sub b{color:#111827}.sub .g{color:#059669}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px}
+.tab{border:1px solid #e5e7eb;background:#fff;border-radius:999px;padding:5px 13px;font-size:13px;color:#374151;cursor:pointer;transition:.15s}
+.tab:hover{border-color:#93c5fd}
+.tab.on{background:#2563eb;border-color:#2563eb;color:#fff}
+.pinned{background:linear-gradient(180deg,#fff7ed,#fffdf8);border:1px solid #fed7aa;border-radius:14px;padding:14px 18px 8px;margin:0 0 18px}
+.pinned h2{font-size:15px;margin:0 0 8px;color:#c2410c}
+.pin{display:flex;gap:10px;align-items:center;padding:7px 2px;border-top:1px dashed #fde6c8;color:#33251a;font-size:13.5px;white-space:nowrap;overflow:hidden;text-decoration:none}
+.pin:first-of-type{border-top:0}
+.pin .pw{font-weight:700;color:#9a3412;flex:0 0 auto}
+.pin .pt{color:#4b4238;overflow:hidden;text-overflow:ellipsis;flex:1 1 auto;min-width:0}
+.pin .pa{color:#b45309;flex:0 0 auto;font-size:12.5px;display:inline-flex;align-items:center;gap:4px}
+.pin.fresh .pa{color:#059669;font-weight:600}
+.pin .pa i{width:6px;height:6px;border-radius:50%;background:#10b981;display:inline-block}
+.empty{text-align:center;color:#8b93a1;padding:56px 0}
+footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
+@media(max-width:900px){.imgs img{height:150px}.wrap{padding:16px 12px 60px}}
+`;
 
 const NAV = `<nav class="nav4"><div class="nav4-in">
   <a class="n" href="./">今天的日报</a>
@@ -31,99 +83,51 @@ const NAV = `<nav class="nav4"><div class="nav4-in">
   <a class="arc" href="./archive.html">历史日报 →</a>
 </div></nav>`;
 
-const CSS = `
-*{box-sizing:border-box}
-body{margin:0;background:#f6f7f9;color:#16181d;font:16px/1.7 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
-a{color:#2563eb;text-decoration:none}a:hover{text-decoration:underline}
-.nav4{position:sticky;top:0;z-index:60;background:#fff;border-bottom:1px solid #e5e7eb}
-.nav4-in{max-width:1000px;margin:0 auto;display:flex;gap:4px;align-items:center;padding:0 12px;height:52px;overflow-x:auto}
-.nav4 .n{padding:8px 12px;border-radius:9px;color:#3f4652;font-size:14.5px;white-space:nowrap}
-.nav4 .n.on{background:#eff6ff;color:#2563eb;font-weight:700}
-.nav4 .arc{margin-left:auto;color:#6b7280;font-size:13.5px;white-space:nowrap}
-.wrap{max-width:1000px;margin:0 auto;padding:18px 14px 64px}
-.hero{margin:6px 0 14px}
-.hero h1{font-size:27px;margin:0 0 6px;letter-spacing:.5px}
-.hero .sub{color:#5b6472;font-size:14px;line-height:1.9}
-.hero .sub b{color:#111827}.hero .sub .g{color:#059669}
-.tabs{display:flex;gap:8px;margin:14px 0 4px;flex-wrap:wrap}
-.tab{border:1px solid #e5e7eb;background:#fff;color:#374151;border-radius:999px;padding:6px 15px;font-size:13.5px;cursor:pointer;transition:.15s}
-.tab:hover{border-color:#c7d2fe}
-.tab.on{background:#2563eb;border-color:#2563eb;color:#fff;font-weight:700}
-#list{display:flex;flex-direction:column;gap:12px;margin-top:8px}
-.card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:15px 17px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
-.card.off{border-left:4px solid #2563eb;padding-left:14px}
-.ch{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:7px}
-.av{width:30px;height:30px;border-radius:50%;background:#dbeafe;color:#1d4ed8;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px;flex:0 0 auto}
-.who{font-size:14.5px}.who .hd{color:#8b93a1;font-weight:400}
-.bd{font-size:11px;padding:1px 7px;border-radius:999px;background:#eff6ff;color:#1d4ed8;font-weight:700}
-.bd.big{background:#fff7ed;color:#c2410c}
-.bd.leak{background:#fef3c7;color:#92400e}
-.tm{margin-left:auto;font-size:12.5px;color:#8b93a1;white-space:nowrap;display:flex;align-items:center;gap:5px}
-.tm.fresh{color:#059669;font-weight:600}
-.tm i{width:7px;height:7px;border-radius:50%;background:#10b981;display:inline-block;box-shadow:0 0 0 3px #d1fae5}
-.tx{font-size:16.5px;line-height:1.72;white-space:pre-wrap;word-break:break-word;color:#111827}
-.orig{margin-top:7px}
-.orig summary{font-size:12.5px;color:#8b93a1;cursor:pointer}
-.orig div{margin-top:5px;font-size:14px;color:#6b7280;white-space:pre-wrap;border-left:2px solid #eef0f3;padding-left:9px}
-.imgs{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}
-.imgs img{height:158px;border-radius:10px;border:1px solid #eef0f3;object-fit:cover;max-width:100%}
-.cf{display:flex;gap:16px;align-items:center;margin-top:11px;font-size:12.5px;color:#8b93a1}
-.cf a{margin-left:auto}
-.empty{text-align:center;color:#8b93a1;padding:56px 0}
-.pinned{background:linear-gradient(180deg,#fff7ed,#fffdf8);border:1px solid #fed7aa;border-radius:14px;padding:12px 14px 6px;margin:4px 0 14px}
-.pinned h2{font-size:15px;margin:2px 0 8px;color:#c2410c;letter-spacing:.3px}
-.pin{display:flex;gap:10px;align-items:center;padding:7px 4px;border-top:1px dashed #fde6c8;color:#33251a;font-size:13.5px;white-space:nowrap;overflow:hidden}
-.pin:first-of-type{border-top:0}
-.pin .pw{font-weight:700;color:#9a3412;flex:0 0 auto}
-.pin .pt{color:#4b4238;overflow:hidden;text-overflow:ellipsis;flex:1 1 auto;min-width:0}
-.pin .pa{color:#b45309;flex:0 0 auto;font-size:12.5px;display:flex;align-items:center;gap:4px}
-.pin.fresh .pa{color:#059669;font-weight:600}
-.pin .pa i{width:6px;height:6px;border-radius:50%;background:#10b981;display:inline-block}
-footer{margin-top:28px;color:#9aa1ad;font-size:12.5px;text-align:center}
-@media(max-width:520px){.imgs img{height:112px}.hero h1{font-size:22px}.card{padding:13px 14px}}
-`;
-
 export function renderLivePage(items, { now = Math.floor(Date.now() / 1000), officialOnly = false, embed = false } = {}) {
   const officialCount = items.filter((it) => it.official).length;
   const freshCount = items.filter((it) => now - (it.created_at || 0) < 300).length;
+  const zhCount = items.filter((it) => it.zh).length;
   const newest = items.length ? rel(items[0].created_at, now) : "-";
 
-  // 置顶条：大公司官方号永远在最上面，不会被聊天号刷屏挤掉
   const officialItems = items.filter((it) => it.official);
   const pinned = officialItems
     .slice(0, 8)
     .map((it) => {
       const fresh = now - (it.created_at || 0) < 300;
-      const snippet = esc(String(it.zh || it.text || "").replace(/\s+/g, " ").slice(0, 72));
+      const snippet = esc(String(it.zh || it.text || "").replace(/\s+/g, " ").slice(0, 76));
       return `<a class="pin ${fresh ? "fresh" : ""}" href="${esc(it.url)}" target="_blank" rel="noopener">
-        <span class="pw">@${esc(it.handle)}</span>
-        <span class="pt">${snippet}</span>
-        <span class="pa">${fresh ? "<i></i>" : ""}${rel(it.created_at, now)}</span>
-      </a>`;
+        <span class="pw">@${esc(it.handle)}</span><span class="pt">${snippet}</span>
+        <span class="pa">${fresh ? "<i></i>" : ""}${rel(it.created_at, now)}</span></a>`;
     })
     .join("");
 
   const cards = items
     .map((it) => {
       const imgs = (it.images || [])
-        .slice(0, 3)
-        .map((u) => `<a class="im" href="${esc(u)}" target="_blank"><img loading="lazy" src="${esc(u)}" alt=""></a>`)
+        .slice(0, 4)
+        .map((u) => `<a class="lb" href="${esc(u)}" target="_blank"><img loading="lazy" src="${esc(u)}" alt=""></a>`)
         .join("");
-      const age = now - (it.created_at || 0);
-      const fresh = age < 300;
+      const fresh = now - (it.created_at || 0) < 300;
       const zh = it.zh || "";
       const orig = zh && zh !== it.text ? `<details class="orig"><summary>原文</summary><div>${esc(it.text)}</div></details>` : "";
+      const badge = it.official
+        ? '<span class="tier big">🔥 大公司</span>'
+        : it.leak
+        ? '<span class="tier leak">📣 爆料</span>'
+        : "";
       return `<article class="card ${it.official ? "off" : ""}" data-official="${it.official ? 1 : 0}" data-media="${(it.images || []).length ? 1 : 0}">
-        <div class="ch">
-          <span class="av">${esc(String(it.name || it.handle || "?").slice(0, 1).toUpperCase())}</span>
-          <span class="who"><b>${esc(it.name || it.handle)}</b> <span class="hd">@${esc(it.handle)}</span></span>
-          ${it.official ? '<span class="bd big">🔥 大公司</span>' : it.leak ? '<span class="bd leak">📣 爆料</span>' : ""}
-          <span class="tm ${fresh ? "fresh" : ""}" title="${cst(it.created_at)}">${fresh ? "<i></i>" : ""}${rel(it.created_at, now)}</span>
+        <div class="src">
+          <div class="src-head">
+            <a href="${esc(it.url)}" target="_blank">@${esc(it.handle)}</a>
+            ${badge}
+            <span class="time">${cst(it.created_at)}</span>
+            <span class="tm ${fresh ? "fresh" : ""}" style="margin-left:auto">${fresh ? "<i></i>" : ""}${rel(it.created_at, now)}</span>
+          </div>
+          <p class="zh">${esc(zh || it.text)}</p>
+          ${orig}
+          ${imgs ? `<div class="imgs">${imgs}</div>` : ""}
+          <div class="meta"><span>♥ ${it.likes || 0}</span><a href="${esc(it.url)}" target="_blank" rel="noopener">原文 ↗</a></div>
         </div>
-        <div class="tx">${esc(zh || it.text)}</div>
-        ${orig}
-        ${imgs ? `<div class="imgs">${imgs}</div>` : ""}
-        <div class="cf"><span>♥ ${it.likes || 0}</span><a href="${esc(it.url)}" target="_blank" rel="noopener">原文 ↗</a></div>
       </article>`;
     })
     .join("");
@@ -132,26 +136,23 @@ export function renderLivePage(items, { now = Math.floor(Date.now() / 1000), off
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="refresh" content="30">
 <title>AI 实时快讯 · ${items.length} 条</title>
-<style>${CSS}</style></head><body>
+<style>${REPORT_CSS}</style></head><body>
 ${embed ? "" : NAV}
 <div class="wrap">
-  <header class="hero">
-    <h1>⚡ AI 实时快讯</h1>
-    <div class="sub">共 <b>${items.length}</b> 条 · 大公司 <b>${officialCount}</b> 条 · 5 分钟内 <b class="g">${freshCount}</b> 条 · 最新 <b>${newest}</b> · 每 30 秒自动刷新</div>
-    <div class="tabs">
-      <button class="tab on" data-f="all">全部</button>
-      <button class="tab" data-f="big">🔥 大公司</button>
-      <button class="tab" data-f="media">🖼 图文</button>
-    </div>
-  </header>
+  <h1>⚡ AI 实时快讯</h1>
+  <div class="sub">共 <b>${items.length}</b> 条 · 大公司 <b>${officialCount}</b> 条 · 已翻译 <b>${zhCount}</b> 条 · 5 分钟内 <b class="g">${freshCount}</b> 条 · 最新 <b>${newest}</b> · 每 30 秒刷新</div>
+  <div class="tabs">
+    <button class="tab on" data-f="all">全部</button>
+    <button class="tab" data-f="big">🔥 大公司</button>
+    <button class="tab" data-f="media">🖼 图文</button>
+  </div>
   ${officialItems.length ? `<section class="pinned"><h2>🔥 大公司最新动态</h2>${pinned}</section>` : ""}
   <main id="list">${items.length ? cards : '<div class="empty">暂无数据，等待采集…</div>'}</main>
   <footer>数据源：356 个 AI 相关 X 账号 · Cloudflare Worker 每分钟采集 · 每 30 秒刷新 · 时间均为 UTC+8</footer>
 </div>
 <script>
 (function(){
-  var tabs=document.querySelectorAll('.tab');
-  var cards=document.querySelectorAll('.card');
+  var tabs=document.querySelectorAll('.tab');var cards=document.querySelectorAll('.card');
   tabs.forEach(function(t){t.addEventListener('click',function(){
     tabs.forEach(function(x){x.classList.remove('on')});t.classList.add('on');
     var f=t.getAttribute('data-f');

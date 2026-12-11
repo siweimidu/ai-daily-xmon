@@ -6,6 +6,8 @@ name: translate-live
 on:
   schedule:
     - cron: "*/10 * * * *"
+  repository_dispatch:
+    types: [translate]
   workflow_dispatch:
 
 concurrency:
@@ -34,4 +36,4 @@ jobs:
           CF_ACCOUNT_ID_B: ${{ secrets.CF_ACCOUNT_ID_B }}
           CF_API_TOKEN_B: ${{ secrets.CF_API_TOKEN_B }}
           CF_D1_DATABASE_ID_B: ${{ secrets.CF_D1_DATABASE_ID_B }}
-        run: node scripts/translate-recent.mjs 24 40
+        run: node scripts/translate-recent.mjs 24 300

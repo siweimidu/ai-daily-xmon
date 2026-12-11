@@ -11,10 +11,10 @@
 //   D1 A：CLOUDFLARE_ACCOUNT_ID / CLOUDFLARE_API_TOKEN / CF_D1_DATABASE_ID
 //   D1 B：CF_ACCOUNT_ID_B / CF_API_TOKEN_B / CF_D1_DATABASE_ID_B
 import fs from "node:fs";
-import { ALERT_HANDLES, LEAK_HANDLES } from "../worker/src/alerts.js";
+import { COMPANY_HANDLES } from "../worker/src/brands.js";
 
 const HOURS = Number(process.argv[2] || 24);
-const LIMIT = Number(process.argv[3] || 40);
+const LIMIT = Number(process.argv[3] || 300);
 const CONCURRENCY = 3;
 const REQ_TIMEOUT_MS = 25000;
 const DEADLINE = Date.now() + 8 * 60 * 1000; // 最多跑 8 分钟
@@ -79,7 +79,7 @@ async function d1(db, sql, params = []) {
   return j.result?.[0]?.results ?? [];
 }
 
-const official = [...new Set([...ALERT_HANDLES, ...LEAK_HANDLES].map((h) => String(h).toLowerCase()))];
+const official = [...new Set([...COMPANY_HANDLES].map((h) => String(h).toLowerCase()))];
 const officialSql = official.length ? ` OR LOWER(handle) IN (${official.map((h) => `'${h.replace(/'/g, "")}'`).join(",")})` : "";
 
 const isCJKText = (t) => ((t.match(/[\u4e00-\u9fa5]/g) || []).length > t.length * 0.2);
@@ -146,7 +146,7 @@ for (const db of DBs) {
   const since = Math.floor(Date.now() / 1000) - HOURS * 3600;
   let rows = [];
   try {
-    rows = await d1(db, `SELECT id, handle, text FROM tweets WHERE zh IS NULL AND created_at > ? AND (keyword_hit = 1${officialSql}) ORDER BY created_at DESC LIMIT ?`, [since, LIMIT]);
+    rows = await d1(db, `SELECT id, handle, text FROM tweets WHERE zh IS NULL AND created_at > ? AND (keyword_hit = 1 OR has_media = 1${officialSql}) ORDER BY created_at DESC LIMIT ?`, [since, LIMIT]);
   } catch (e) {
     console.error(`[${db.name}] 查询失败：${e.message}`);
     continue;

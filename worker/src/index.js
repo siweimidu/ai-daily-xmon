@@ -121,6 +121,8 @@ async function runOnce(env, startedAt, overrides = {}) {
       if (h === 1) jobs.push("daily-report");
       if (h === 2 || h === 8) jobs.push("bili-pins");
     }
+    // 每 5 分钟触发一次「实时快讯补翻译」（GitHub 自带 schedule 在本仓库不生效，只能靠 Worker 派发）
+    if (m % 5 === 0) jobs.push("translate");
     for (const ev of jobs) {
       try {
         const r = await fetch(`https://api.github.com/repos/${env.GH_REPO}/dispatches`, {
@@ -395,6 +397,9 @@ export default {
           ? items.filter((it) => it.official)
           : items.filter((it) => it.official || it.kw || it.hasMedia || (it.images || []).length);
         items = items.slice(0, 150);
+        // 图片走 Worker 的 /img 代理（国内直连 pbs.twimg.com 打不开）
+        const imgBase = url.origin + "/img?u=";
+        items = items.map((it) => ({ ...it, images: (it.images || []).map((u) => imgBase + encodeURIComponent(u)) }));
         const res = new Response(renderLivePage(items, { officialOnly, embed }), {
           headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=45" },
         });
