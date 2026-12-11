@@ -12,6 +12,11 @@
 .card .flag.big{background:#fff7ed;color:#c2410c}
 .card .flag.leak{background:#fef2f2;color:#dc2626}
 .lv-empty{padding:60px 20px;text-align:center;color:#94a3b8}
+.toc-items{display:none}
+.toc-group.open>.toc-items{display:block}
+.toc-head{cursor:pointer;display:flex;align-items:center;gap:5px}
+.toc-head .chev{display:inline-block;transition:transform .15s;color:#9ca3af;font-size:11px}
+.toc-group.open .toc-head .chev{transform:rotate(90deg)}
 .card.fresh{animation:lvfresh 1.2s ease}
 @keyframes lvfresh{0%{background:#f0fdf4}100%{background:#fff}}
 </style>
@@ -164,11 +169,11 @@
     });
     // 卡片
     listEl.innerHTML = items.length ? items.map(buildCard).join('') : '<div class="lv-empty">暂无数据，稍候自动重试…</div>';
-    // 左目录（分类分组）
+    // 左目录（分类分组，默认折叠：每个分类头始终可见，点开展开该分类条目）
     tocBody.innerHTML = present.map(function(c){
       var links = items.map(function(it,i){return {it:it,i:i};}).filter(function(x){return bucketOf(x.it)===c;})
         .map(function(x){ var id='lv'+(x.i+1); return '<a class="toc-item" href="#'+id+'" data-cat="'+esc(c)+'"><b>'+(x.i+1)+'</b>'+esc(titleOf(x.it))+'</a>'; }).join('');
-      return '<div class="toc-group" data-cat="'+esc(c)+'"><div class="toc-head">'+esc(c)+' <span>'+catCount[c]+'</span></div>'+links+'</div>';
+      return '<div class="toc-group" data-cat="'+esc(c)+'"><div class="toc-head" onclick="this.parentNode.classList.toggle(\'open\')"><span class="chev">▸</span>'+esc(CHIP_LABEL[c]||c)+' <span>'+catCount[c]+'</span></div><div class="toc-items">'+links+'</div></div>';
     }).join('');
     // 右目录（序号顺序）
     tocRBody.innerHTML = items.map(function(it,i){ var id='lv'+(i+1); return '<a class="toc-item" href="#'+id+'" data-cat="'+esc(bucketOf(it))+'"><b>'+(i+1)+'</b>'+esc(titleOf(it))+'</a>'; }).join('');
