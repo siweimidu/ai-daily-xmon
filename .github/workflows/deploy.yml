@@ -50,6 +50,9 @@ jobs:
           MEDIA_URL: ${{ secrets.MEDIA_URL }}
           GH_DISPATCH_TOKEN: ${{ secrets.GH_DISPATCH_TOKEN }}
           GH_REPO: ${{ secrets.GH_REPO }}
+          LLM_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE: ${{ secrets.LLM_BASE_URL }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
         run: node scripts/deploy.mjs
 
       # ── 第二个 Cloudflare 账号（B/C 档 202 个账号）────────────────
@@ -72,4 +75,7 @@ jobs:
           RUN_TOKEN: ${{ secrets.RUN_TOKEN }}
           GH_DISPATCH_TOKEN: ${{ secrets.GH_DISPATCH_TOKEN }}
           GH_REPO: ${{ secrets.GH_REPO }}
+          LLM_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE: ${{ secrets.LLM_BASE_URL }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
         run: node scripts/deploy-b.mjs

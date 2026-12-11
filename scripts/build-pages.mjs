@@ -2,12 +2,20 @@
 import fs from "node:fs";
 
 const OUT = "_site";
-// 动态页（实时/原始/只看中文）走哪个 Worker。账号 A 额度满时切到账号 B。
+// 实时快讯动态页走哪个 Worker。账号 A 额度满时切到账号 B。
 const API_BASE = process.env.API_BASE || "https://ai-xmon-b-0.aixmon-b352.workers.dev";
 fs.mkdirSync(OUT, { recursive: true });
 
+// 历史日报里可能还带着「原始推文/只看中文」的旧导航，复制时统一剥掉，避免死链
+const stripOldNav = (s) =>
+  s
+    .replace(/\n[ \t]*<a class="n" href="\.\/raw\.html">原始推文<\/a>/g, "")
+    .replace(/\n[ \t]*<a class="n" href="\.\/zh\.html">只看中文<\/a>/g, "")
+    .replace(/[ \t]*<a class="rawlink"[^>]*>查看全部[^<]*原始推文[^<]*<\/a>/g, "");
+
 for (const f of fs.readdirSync("report/out")) {
-  if (/\.(html|md|json|xml)$/.test(f)) fs.copyFileSync(`report/out/${f}`, `${OUT}/${f}`);
+  if (/\.(md|json|xml)$/.test(f)) { fs.copyFileSync(`report/out/${f}`, `${OUT}/${f}`); continue; }
+  if (f.endsWith(".html")) { fs.writeFileSync(`${OUT}/${f}`, stripOldNav(fs.readFileSync(`report/out/${f}`, "utf8"))); continue; }
 }
 
 // 实时快讯页（前端轮询 Worker 的 /api/live）
@@ -27,12 +35,10 @@ const files = fs
   .sort()
   .reverse();
 
-// 顶部四个切换按钮（静态页共用一套）
+// 顶部切换按钮（静态页共用一套）
 const navHtml = (active) => `<nav class="nav4"><div class="nav4-in">
   <a class="n${active === "" ? " on" : ""}" href="./">今天的日报</a>
   <a class="n${active === "live.html" ? " on" : ""}" href="./live.html">实时快讯</a>
-  <a class="n${active === "raw.html" ? " on" : ""}" href="./raw.html">原始推文</a>
-  <a class="n${active === "zh.html" ? " on" : ""}" href="./zh.html">只看中文</a>
   <a class="n${active === "bili.html" ? " on" : ""}" href="./bili.html">B站快讯</a>
   <a class="n${active === "agent.html" ? " on" : ""}" href="./agent.html">Agent 接入</a>
   <a class="n" href="./feed.xml">RSS</a>
@@ -71,12 +77,10 @@ if (latest) {
   fs.copyFileSync(`report/out/${latest}`, `${OUT}/index.html`);
   console.log(`主页 = ${latest}`);
 }
-// 2) 三个 iframe 包装页
+// 2) 实时快讯 iframe 包装页
 const frameCss = `html,body{height:100%}iframe{width:100%;height:calc(100vh - 45px);border:0;display:block;background:#f6f7f9}`;
 const frames = [
   ["live.html", "实时快讯", "live", `${API_BASE}/live?embed=1`],
-  ["raw.html", "原始推文", "raw", `${API_BASE}/raw?embed=1`],
-  ["zh.html", "只看中文", "zh", `${API_BASE}/raw?f=zh&embed=1`],
 ];
 for (const [file, title, active, src] of frames) {
   fs.writeFileSync(
@@ -84,7 +88,7 @@ for (const [file, title, active, src] of frames) {
     wrap(title + " · AI 日报", active, `<iframe src="${src}" title="${title}" loading="eager"></iframe>`, frameCss)
   );
 }
-console.log("已生成 live/raw/zh 三个切换页");
+console.log("已生成 live 切换页");
 
 // 最新的 B 站快讯页 → bili.html
 const biliFiles = fs.readdirSync("report/out").filter((f) => /^bili-\d{4}-\d{2}-\d{2}\.html$/.test(f)).sort().reverse();

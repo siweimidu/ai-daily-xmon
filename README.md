@@ -11,13 +11,11 @@
 |---|---|---|
 | **📰 今天的日报**（主页） | **https://siweimidu.github.io/ai-daily-xmon/** | 打开就是最新一期，39 个事件、带中文译文和配图 |
 | ⚡ 实时快讯 | https://siweimidu.github.io/ai-daily-xmon/live.html | 官方发帖 1~2 分钟内可见，60 秒自动刷新 |
-| 📋 原始推文 | https://siweimidu.github.io/ai-daily-xmon/raw.html | 当天全部推文，未筛选，可翻页核对 |
-| 🀄 只看中文 | https://siweimidu.github.io/ai-daily-xmon/zh.html | 只显示有中文译文的推文 |
 | 🗂 历史日报 | https://siweimidu.github.io/ai-daily-xmon/archive.html | 往期归档 |
 | 📡 RSS 订阅 | https://siweimidu.github.io/ai-daily-xmon/feed.xml | 带图文的 RSS（Feedly / Inoreader / Reeder 可直接订阅） |
 | 🤖 MCP 接口 | https://ai-xmon-0.352388732.workers.dev/mcp | AI 智能体读取本站数据的标准协议端点 |
 
-> **主页就是今天的日报**，顶部有四个切换按钮：今天的日报 / 实时快讯 / 原始推文 / 只看中文。
+> **主页就是今天的日报**，顶部切换按钮：今天的日报 / 实时快讯 / B站快讯 / Agent 接入 / RSS / 历史日报。
 
 ---
 
@@ -58,7 +56,7 @@
 │                                                             │
 │  ai-xmon-media   媒体下载 / R2 9GB 上限清理                  │
 │                                                             │
-│  /live  /raw  /mcp  /api/live   服务端渲染 + 标准协议        │
+│  /live  /mcp  /api/live   服务端渲染 + 标准协议             │
 └─────────────────────────────────────────────────────────────┘
 ┌─────────────────────────────────────────────────────────────┐
 │  Cloudflare 账号 B（第二个账号，分摊 B/C 档）                 │
@@ -226,7 +224,7 @@ node scripts/build-pages.mjs   # 输出到 _site/
 ```
 worker/
   src/
-    index.js        入口：cron、/live、/raw、/mcp、/health、/storage
+    index.js        入口：cron、/live、/mcp、/health、/storage
     poll.js         轮询分片逻辑、快讯派发、翻译
     d1-store.js     D1 读写（所有查询自动计入额度护栏）
     normalize.js    推文标准化、媒体挑选
@@ -235,7 +233,6 @@ worker/
     alerts.js       官方号白名单、快讯规则
     translate.js    推文翻译
     live-page.js    实时页服务端渲染
-    raw-page.js     原始推文列表渲染
     mcp.js          MCP 服务端（6 个工具）
     guard.js        读额度护栏（记账 + 双阈值拦截）
     schema.sql      表结构
@@ -276,13 +273,13 @@ MIT
 
 ---
 
-## ?? B վ�ö����ۣ�������Դ��
+## ?? B վ置顶评论（补充信源）
 
-> **��λ��������Դ����������·��** �������� 356 �� X �˺ŵ�ʵʱ�ɼ���
+> **定位：补充信源，不是主链路。** 主线仍是 356 个 X 账号的实时采集。
 
-- **Ƶ��**��ÿ������ ���� ����ʱ�� **10:00** �� **16:00**
-- **��Դ**��30 �� AI �ձ��� UP ��������Ƶ���ö�����
-- **����**��ץȡ �� �˶��Ƿ������� �� �� X ��ƥ��ԭ��/��ͼ �� ���뵱���ձ��ġ���Ѷ����Ŀ
-- **��Ҫ��**���� X �¼�ͬ����ͷ����˾ֱ�Ӹ� 5 �֣�
-- **Cookie ʧЧ**���Զ���������ģʽ�����߶�ʧ��ʱ�� incident issue ���Ѹ��� BILI_COOKIE
-- **����**��skills/bili-pins/�����ܣ�+ scripts/bili-run.mjs����������+ scripts/bili-pins.mjs��ƥ�䣩+ scripts/merge-bili.mjs���� token �ϲ���
+- **频率**：每天两次 —— 北京时间 **10:00** 和 **16:00**
+- **来源**：30 个 AI 日报类 UP 主当天视频的置顶评论
+- **流程**：抓取 → 核对是否当天内容 → 与 X 库匹配原文/配图 → 并入当天日报的「快讯」类目
+- **重要度**：与 X 事件同级（头部公司直接给 5 分）
+- **Cookie 失效**：自动降级匿名模式；两者都失败时开 incident issue 提醒更换 BILI_COOKIE
+- **代码**：skills/bili-pins/（技能）+ scripts/bili-run.mjs（含降级）+ scripts/bili-pins.mjs（匹配）+ scripts/merge-bili.mjs（零 token 合并）

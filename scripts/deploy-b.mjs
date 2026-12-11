@@ -1,4 +1,4 @@
-﻿// 部署第二个 Cloudflare 账号的 3 个分片（B/C 档账号）
+// 部署第二个 Cloudflare 账号的 3 个分片（B/C 档账号）
 // 用法: node scripts/deploy-b.mjs
 import { spawnSync } from "node:child_process";
 import path from "node:path";
@@ -12,6 +12,25 @@ const GH_REPO = process.env.GH_REPO || "siweimidu/ai-daily-xmon";
 const SHARDS = Number(process.env.SHARDS_B || 3);
 
 if (!RUN_TOKEN) { console.error("缺 RUN_TOKEN"); process.exit(1); }
+
+// 翻译用 LLM 与关键词：与账号 A 一致，从环境或本地密钥池读（仓库公开，不写入）
+let LLM_KEY = process.env.LLM_KEY || "";
+let LLM_BASE = process.env.LLM_BASE || "";
+let LLM_MODEL = process.env.LLM_MODEL || "";
+if (!LLM_KEY) {
+  try {
+    const pool = JSON.parse(fs.readFileSync(".llm-pool-final.json", "utf8"));
+    const p = pool.find((x) => x.group === "agnes") || pool[0];
+    if (p) { LLM_KEY = p.key; LLM_BASE = p.base; LLM_MODEL = p.model; }
+  } catch {}
+}
+if (LLM_KEY) console.log(`翻译模型: ${LLM_MODEL} @ ${LLM_BASE}`);
+else console.warn("⚠ 没有 LLM_KEY，账号 B 的 Worker 不会翻译推文");
+let KEYWORDS = "";
+try {
+  const rules = JSON.parse(fs.readFileSync("config/rules.json", "utf8"));
+  KEYWORDS = (rules.keywords || []).join(",");
+} catch (e) { console.warn("读取 config/rules.json 失败:", e.message); }
 
 let failed = 0;
 for (let i = 0; i < SHARDS; i++) {
@@ -30,6 +49,8 @@ for (let i = 0; i < SHARDS; i++) {
     "--var", `RUN_TOKEN:${RUN_TOKEN}`,
     "--var", `GH_REPO:${GH_REPO}`,
     ...(GH_TOKEN ? ["--var", `GH_DISPATCH_TOKEN:${GH_TOKEN}`] : []),
+    ...(KEYWORDS ? ["--var", `KEYWORDS:${KEYWORDS}`] : []),
+    ...(LLM_KEY ? ["--var", `LLM_KEY:${LLM_KEY}`, "--var", `LLM_BASE:${LLM_BASE}`, "--var", `LLM_MODEL:${LLM_MODEL}`] : []),
   ];
   const r = spawnSync(NPX, args, { cwd: WORKER_DIR, stdio: "pipe", encoding: "utf8", env: process.env });
   const combined = (r.stdout || "") + (r.stderr || "");

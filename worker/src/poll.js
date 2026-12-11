@@ -1,4 +1,4 @@
-﻿// 分片轮询编排：不碰 env / D1 / R2，只依赖注入进来的 store / sources，方便本地干跑验证。
+// 分片轮询编排：不碰 env / D1 / R2，只依赖注入进来的 store / sources，方便本地干跑验证。
 
 import { normalizeStatus, matchKeywords } from "./normalize.js";
 import { shouldAlert, dispatchFlash, ALERT_HANDLES, LEAK_HANDLES } from "./alerts.js";
@@ -132,23 +132,28 @@ export async function runShard({
     const inserted = await store.saveTweets(rows);
     if (mediaRows.length) await store.enqueueMedia(mediaRows);
 
-    // 官方号新推文顺手翻成中文（每天十几条，token 很省），存库供 /live 和 /raw 复用
+    // 官方号/命中关键词的新推文顺手翻成中文，存库供 /live 直接展示（与日报同一模型）
     if (envRef?.LLM_KEY) {
-      const ids = rows
-        .filter((r) => {
-          const h = String(r.handle).toLowerCase();
-          return ALERT_HANDLES.has(h) || LEAK_HANDLES.has(h);
-        })
-        .map((r) => r.id);
-      if (ids.length) {
-        const todo = await store.getUntranslated(ids, 2);
-        for (const t of todo) {
-          const zh = await translateText(envRef, t.text);
-          if (zh) {
-            await store.setZh(t.id, zh);
-            log(`zh @${t.handle}`);
+      try {
+        const ids = rows
+          .filter((r) => {
+            if (r.keyword_hit === 1) return true;
+            const h = String(r.handle).toLowerCase();
+            return ALERT_HANDLES.has(h) || LEAK_HANDLES.has(h);
+          })
+          .map((r) => r.id);
+        if (ids.length) {
+          const todo = await store.getUntranslated(ids, 2);
+          for (const t of todo) {
+            const zh = await translateText(envRef, t.text);
+            if (zh) {
+              await store.setZh(t.id, zh);
+              log(`zh @${t.handle}`);
+            }
           }
         }
+      } catch (e) {
+        log(`zh 翻译跳过: ${e.message}`);
       }
     }
 

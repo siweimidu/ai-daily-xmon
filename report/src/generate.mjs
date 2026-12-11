@@ -1001,8 +1001,6 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
 <nav class="nav4"><div class="nav4-in">
   <a class="n${opts.nav === "bili" ? "" : " on"}" href="./">今天的日报</a>
   <a class="n" href="./live.html">实时快讯</a>
-  <a class="n" href="./raw.html">原始推文</a>
-  <a class="n" href="./zh.html">只看中文</a>
   <a class="n${opts.nav === "bili" ? " on" : ""}" href="./bili.html">B站快讯</a>
   <a class="n" href="./agent.html">Agent 接入</a>
   <a class="n" href="./feed.xml">RSS</a>
@@ -1024,7 +1022,7 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
   <main>
     <h1>${opts.title || `AI 日报 · ${esc(report.date)}`}</h1>
     <div class="sub">${opts.sub ? opts.sub + "<br>" : `采集窗口 ${esc(report.window.start_iso)} → ${esc(report.window.end_iso)}（UTC+${TZ_OFFSET}）<br>`}
-    ${opts.noStats ? "" : `入库 ${report.stats.rows} 条推文 · 初筛保留 ${report.stats.prefiltered} 条 · 剔除噪音 ${report.stats.noise_dropped || 0} 个 · 收录 ${report.stats.events} 个事件<br>`}<a class="rawlink" href="https://ai-xmon-0.352388732.workers.dev/raw?date=${report.date}" target="_blank">查看全部 ${report.stats.rows} 条原始推文（未筛选）→</a></div>
+    ${opts.noStats ? "" : `入库 ${report.stats.rows} 条推文 · 初筛保留 ${report.stats.prefiltered} 条 · 剔除噪音 ${report.stats.noise_dropped || 0} 个 · 收录 ${report.stats.events} 个事件<br>`}</div>
     ${report.digest && !opts.noDigest ? `<div class="digest"><div class="digest-h">今日摘要</div>${report.digest.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>")}</div>` : ""}
     ${cards}
     <footer>由 ai-daily-xmon 自动生成 · 图片来源 X，已归档至 Cloudflare R2</footer>
@@ -1172,7 +1170,7 @@ for (const x of enriched) {
   if (NO_FILTER_HANDLES.has(String(x.handle || "").toLowerCase())) x.category = "爆料";
 }
 
-// 把模型翻好的中文写回 D1 的 tweets.zh，这样 /raw 和 /live 也能看到中文，
+// 把模型翻好的中文写回 D1 的 tweets.zh，这样 /live 也能看到中文，
 // 不用为同一条推文重复付费翻译。失败不影响出报。
 if (!NO_LLM) {
   const pairs = enriched.filter((x) => x.zh && x.id).map((x) => [String(x.id), x.zh]);

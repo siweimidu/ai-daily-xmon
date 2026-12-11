@@ -1,4 +1,4 @@
-﻿// Worker 入口。同一份代码部署 5 次：
+// Worker 入口。同一份代码部署 5 次：
 //   ai-xmon-0..3  ROLE=discover SHARD=0..3
 //   ai-xmon-media ROLE=media
 // 5 个 cron 正好是 Cloudflare 免费版的上限。
@@ -9,7 +9,6 @@ import { fetchToBucket, enforceStorageCap } from "./archive.js";
 import { dispatchFlash } from "./alerts.js";
 import { ALERT_HANDLES, LEAK_HANDLES } from "./alerts.js";
 import { renderLivePage } from "./live-page.js";
-import { renderRawPage } from "./raw-page.js";
 import { handleMcp } from "./mcp.js";
 import { getMeter, flushMeter } from "./guard.js";
 import { runShard, runMediaDrain } from "./poll.js";
@@ -239,7 +238,7 @@ export default {
     // ── 读额度硬护栏 ──────────────────────────────────────────
     // 70% 软线：重查询降级（走缓存）
     // 85% 硬线：直接停掉所有查 D1 的页面，避免把当天额度彻底打爆
-    const HEAVY = new Set(["/live", "/raw", "/api/live", "/mcp"]);
+    const HEAVY = new Set(["/live", "/api/live", "/mcp"]);
     let meter = null;
     if (HEAVY.has(url.pathname)) {
       try { meter = await getMeter(env.DB); } catch {}
@@ -252,7 +251,7 @@ export default {
     }
 
     // 缓存（软线后强制走缓存，正常时也缓存 90 秒，减少重复读）
-    const cacheable = url.pathname === "/live" || url.pathname === "/raw";
+    const cacheable = url.pathname === "/live";
     const cacheKey = cacheable ? new Request(`https://cache.internal${url.pathname}${url.search}`, { method: "GET" }) : null;
     if (cacheable && request.method === "GET") {
       const hit = await caches.default.match(cacheKey);
@@ -318,38 +317,6 @@ export default {
     // MCP 服务端：AI 智能体通过 JSON-RPC 读取本站全部内容
     if (url.pathname === "/mcp") {
       return handleMcp(request, env, { D1Store, ALERT_HANDLES, LEAK_HANDLES });
-    }
-
-    // 原始推文列表（不筛选，用于核对采集量）
-    if (url.pathname === "/raw") {
-      const dateStr = url.searchParams.get("date") || new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
-      const page = Math.max(1, Number(url.searchParams.get("page") || 1));
-      const filter = url.searchParams.get("f") || "all";
-      const PAGE_SIZE = 50;
-      // 北京时间 date 00:00 → 次日 00:00 对应的 UTC 秒
-      const start = Math.floor(new Date(`${dateStr}T00:00:00+08:00`).getTime() / 1000);
-      const end = start + 86400;
-      try {
-        const store = new D1Store(env.DB);
-        const { total, rows } = await store.rawTweets({
-          start,
-          end,
-          filter,
-          limit: PAGE_SIZE,
-          offset: (page - 1) * PAGE_SIZE,
-        });
-        const res = new Response(
-          renderRawPage({ date: dateStr, page, pageSize: PAGE_SIZE, total, rows, filter, baseUrl: "/raw", officialSet: ALERT_HANDLES, embed: url.searchParams.get("embed") === "1" }),
-          { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=90" } }
-        );
-        if (ctx) ctx.waitUntil(caches.default.put(cacheKey, res.clone()));
-        return res;
-      } catch (e) {
-        return new Response(errorPage("原始推文", e), {
-          status: 200,
-          headers: { "content-type": "text/html; charset=utf-8" },
-        });
-      }
     }
 
     // 图片代理：国内直连 pbs.twimg.com 打不开，浏览器只访问本 Worker，由它去取并缓存 30 天。
