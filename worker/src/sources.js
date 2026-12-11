@@ -194,14 +194,17 @@ export function createSources({ fetchImpl = globalThis.fetch, timeoutMs = 12000,
     return photos.length || videos.length ? { photos, videos } : {};
   }
 
-  /** 只在主通道真的挂了（网络错误 / 5xx / 限流）才降级；404 是账号本身的问题，降级没意义还会烧冷却 */
-  async function statusesWithFallback(handle, sinceSec, count = DEFAULT_COUNT) {
+  /** 主通道失败时降级：非官方只在网络/5xx/429 降级；官方大公司(allowSynd)连 404 也降级到 syndication
+   *  （官方号是用户最关心的、且只有 ~46 个，syndication 低频调用可控，带 10 分钟冷却） */
+  async function statusesWithFallback(handle, sinceSec, count = DEFAULT_COUNT, opts = {}) {
     try {
       return await statuses(handle, sinceSec, count);
     } catch (e) {
-      if (e.status !== 0 && e.status !== 429 && !(e.status >= 500)) throw e;
+      const transient = e.status === 0 || e.status === 429 || e.status >= 500;
+      const trySynd = transient || (opts.allowSynd && e.status === 404);
+      if (!trySynd) throw e;
       log(`primary failed @${handle}: ${e.message}, trying syndication`);
-      return await syndication(handle);
+      try { return await syndication(handle); } catch { throw e; }
     }
   }
 

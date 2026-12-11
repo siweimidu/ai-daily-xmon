@@ -80,7 +80,9 @@ export async function runShard({
     const since = acct.last_seen_ts > 0 ? acct.last_seen_ts : nowSec - coldStartMin * 60;
     let result;
     try {
-      result = await sources.statusesWithFallback(acct.handle, since);
+      const h = String(acct.handle).toLowerCase();
+      const isOfficial = ALERT_HANDLES.has(h) || LEAK_HANDLES.has(h);
+      result = await sources.statusesWithFallback(acct.handle, since, undefined, { allowSynd: isOfficial });
     } catch (e) {
       // 失败不写 accounts 表：FxTwitter 偶发 404 会让 80 个账号反复"失败→恢复"，
       // 每次都要 UPDATE 一次，D1 每日 10 万行写额度一半耗在这上面。
