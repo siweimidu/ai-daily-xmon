@@ -60,7 +60,7 @@ export const isFirstLine = (co) => !!co && FIRST_LINE.has(lower(co));
 
 // ---------- 检测器 ----------
 const RE = {
-  release: /发布|上线|推出|首发|开源|开放权重|正式推出|版本|release|launch|introduc|announc|now available|general availability|unveil|ship|open-source|rollout|available now/i,
+  release: /发布|上线|推出|首发|开源|开放|开放权重|正式推出|版本|release|launch|introduc|announc|now available|general availability|unveil|ship|open-source|rollout|available now/i,
   version: /\bv?\d+\.\d+(\.\d+)?([-_.a-zA-Z0-9]*)?\b|版本|v\d/i,
   research: /论文|研究|技术报告|预训练|训练|基准|评测|刷新|超越|登顶|第一|榜首|benchmark|sota|paper|research|arxiv|evaluation|leaderboard|state-of-the-art|结果|冷冻电镜|cryo-?em|实验/i,
   corporate: /设立|成立|注册|子公司|全资|重组|裁员|组织架构|总部|战略合作|战略投资|收购|并购|合并|融资|估值|ipo|上市|领投|轮融资|acquir|subsidiar|merg|raise|funding|valuation|series [a-z]/i,
@@ -69,7 +69,7 @@ const RE = {
   innerTest: /内测|灰度|小范围|邀请制|beta|preview|预览版|early access|waitlist/i,
   app: /应用|工具|助手|插件|小程序|客户端|功能|形象|工作流|落地|产品|\bapp\b|\bagent\b|workflow|copilot|extension|feature/i,
   eventNotice: /出席|演讲|参加|报名|直播预告|devcon|meetup|webinar|conference|summit|发布会预告|报名开启|展台|booth/i,
-  hasModel: /gpt|claude|gemini|qwen|llama|deepseek|grok|kimi|minimax|\bglm\b|ernie|doubao|mistral|\bphi\b|\bm\d\b|\bo[1-4]\b|sora|veo|kling|模型|大模型/i,
+  hasModel: /gpt|claude|gemini|qwen|llama|deepseek|grok|kimi|minimax|\bglm\b|ernie|doubao|mistral|\bphi\b|\bm\d\b|\bo[1-4]\b|sora|veo|kling|模型|大模型|千问|通义|混元|文心|豆包/i,
 };
 export const detectRelease = (t) => RE.release.test(t);
 export const detectVersion = (t) => RE.version.test(t);
@@ -207,9 +207,11 @@ export function selectCandidates(rows, opt = {}) {
 }
 
 // ---------- 规则合成重要度（替代纯 LLM 1-5）----------
-// 观点/评论/回顾/推荐类（即使提到大公司名，也不是"发布"）
+// 观点/评论/回顾/推荐/推广/汇总类（即使提到大公司名，也不是"发布"）
 const OPINION_RE = /吐槽|辟谣|澄清|并非|个人看法|我认为|觉得|预计|推测|为什么不|观点|评论|盘点|汇总|回顾|感慨|周年|纪念|文章列表|list of|roundup|weekly|thread|happy (friday|weekend|monday)|look at this week|hot take|unpopular opinion/i;
-// 「重大发布」门槛：带版本号 / 旗舰模型名 / 开源开放权重 / 全新首个 / 重要 benchmark 登顶
+// 合作/集成（次重要，降权）
+const PARTNER_RE = /合作|联手|携手|集成|入驻|接入|partner|integrat|collaborat/i;
+// 「重大发布」门槛：带版本号 / 旗舰模型名 / 开源开放权重 / 全新首个
 const MAJOR_RELEASE_RE = /\bv?\d+\.\d+(\.\d+)?([-_.a-zA-Z0-9]*)?\b|开源|开放权重|open.?weights|open.?source|全新|首次|首个|\bfirst\b|\b(gpt-?[4-9]|claude\s*[34]|gemini\s*[2-9]|qwen\s*\d|deepseek[- ]?v?\d|kimi\s*k?\d|llama\s*[3-9]|grok\s*[2-9]|minimax[-\s]?m?\d|\bo[1-5]\b|\bm[1-4]\b|sora\s*[2-9]|veo\s*[2-9])/i;
 
 // 官方来源判定：S 档（AI 公司/实验室官方号）才算"官方发布"。第三方提到公司名不算。
@@ -221,38 +223,50 @@ export function composeImportance(item) {
   const official = isOfficialSource(item);
   const release = detectRelease(T), version = detectVersion(T), corporate = detectCorporate(T);
   const rumor = !!(item.isRumor || item.rumor) || detectRumor(T);
-  const bench = detectBenchmark(T), inner = detectInnerTest(T), app = detectApp(T);
+  const bench = detectBenchmark(T), inner = detectInnerTest(T);
   const model = hasModel(T) || version;
   const research = item.type === "research" || detectResearch(T);
   const notice = detectEventNotice(T);
   const opinion = item.type === "opinion" || OPINION_RE.test(T);
+  const partnership = PARTNER_RE.test(T);
   const major = MAJOR_RELEASE_RE.test(T);
+  const bigBench = /登顶|第一|榜首|超越|sota|state-of-the-art|刷新|beats?/i.test(T);
+
+  if (notice) return { importance: 1, reason: "活动/报名预告", company: co };
+
+  // 加权分数：官方/发布/模型/版本/重大/benchmark/研究/公司动作 累加；合作降权、观点推广强降权
+  let s = 0;
+  if (official) s += 1;
+  if (release) s += 1;
+  if (model) s += 1;
+  if (version) s += 1;
+  if (major) s += 2;
+  if (bench) s += bigBench ? 3 : 2;
+  if (research) s += 1;
+  if (corporate) s += official ? 2 : 1;
+  if (inner) s += 1;
+  if (rumor) s += 1;
+  if (partnership) s -= 1;
+  if (opinion) s -= 4;
+
+  let imp = s >= 5 ? 5 : s >= 3 ? 4 : s >= 1 ? 3 : 2;
+
   const reasons = [];
-  let imp = 2;
+  if (opinion) reasons.push("观点/推广");
+  if (major && release && official) reasons.push("一线实验室重大发布");
+  else if (bench && bigBench) reasons.push("benchmark 登顶/异动");
+  else if (release && (model || version)) reasons.push("模型/产品发布");
+  else if (inner) reasons.push("内测/预览");
+  else if (research) reasons.push("研究/技术结果");
+  else if (corporate) reasons.push("公司动态");
+  else if (rumor) reasons.push("爆料/传闻(未经证实)");
+  else if (release) reasons.push("产品更新");
 
-  if (notice) { imp = 1; reasons.push("活动/报名预告"); }
-  else if (opinion && !(official && release && major)) { imp = 2; reasons.push("观点/评论"); }
-  else {
-    if (official && release && major) { imp = Math.max(imp, 5); reasons.push("一线实验室重大发布"); }
-    else if (official && release) { imp = Math.max(imp, 4); reasons.push("一线实验室发布"); }
-    else if (release && (model || version)) { imp = Math.max(imp, 4); reasons.push("模型/产品发布"); }
-    else if (release) { imp = Math.max(imp, 3); reasons.push("产品更新"); }
-
-    if (inner && (official || model)) { imp = Math.max(imp, 4); reasons.push("内测/预览"); }
-    if (bench && official && /超越|登顶|第一|榜首|sota|state-of-the-art|刷新|beats?/i.test(T)) { imp = Math.max(imp, 5); reasons.push("顶级 benchmark 登顶"); }
-    else if (bench && (model || official)) { imp = Math.max(imp, 4); reasons.push("benchmark 异动"); }
-    if (corporate && official) { imp = Math.max(imp, 4); reasons.push("一线公司重大动作"); }
-    else if (corporate) { imp = Math.max(imp, 3); reasons.push("公司动态"); }
-    if (research && official) { imp = Math.max(imp, 4); reasons.push("一线研究结果"); }
-    if (rumor && (official || model || bench)) { imp = Math.max(imp, 4); reasons.push("爆料/传闻(未经证实)"); }
-    else if (rumor) { imp = Math.max(imp, 3); reasons.push("传闻"); }
-    if (app && official && imp < 3) { imp = 3; reasons.push("产品/应用更新"); }
-  }
-  // 硬约束：观点类封顶 2（噪音）；传闻封顶 4；关注清单至少 3
-  if (opinion && !(official && release && major)) imp = Math.min(imp, 2);
+  // 硬约束：观点/推广封顶 2（噪音）；传闻封顶 4；关注清单（非观点）至少 3
+  if (opinion) imp = Math.min(imp, 2);
   if (rumor) imp = Math.min(imp, 4);
-  if (watchHit(item) && !opinion && imp < 3) { imp = 3; reasons.push("关注清单"); }
-  if (reasons.length === 0 && Number.isFinite(item.modelImportance)) imp = Math.max(imp, Math.min(3, item.modelImportance || 2));
+  if (watchHit(item) && !opinion && imp < 3) imp = 3;
+  if (reasons.length === 0) reasons.push("其他");
 
   imp = Math.max(1, Math.min(5, imp));
   const reason = rumor ? (reasons.find((x) => /传闻|爆料/.test(x)) || reasons[0] || "") : (reasons[0] || "");
