@@ -252,8 +252,8 @@ export function composeImportance(item) {
   // 基数按分数定档，5 分单独把关（只在"真·重大"时给，避免全文本信号叠加把一堆顶到 5）
   let imp = s >= 3 ? 4 : s >= 1 ? 3 : 2;
   const FLAGSHIP_RE = /\b(gpt-?[5-9]|claude\s*[45]|gemini\s*[3-9]|qwen\s*[3-9]|deepseek[- ]?v?[3-9]|kimi\s*k?[2-9]|llama\s*[4-9]|grok\s*[3-9]|minimax[-\s]?m?[2-9]|\bo[3-5]\b)/i;
-  const isMajorLaunch = official && release && !opinion && (version || FLAGSHIP_RE.test(T));
-  const isTopBench = official && bench && bigBench && model && !opinion;
+  const isMajorLaunch = release && !opinion && (version || FLAGSHIP_RE.test(T));
+  const isTopBench = bench && bigBench && model && !opinion;
   if (isMajorLaunch || isTopBench) imp = 5;
 
   // 硬约束：观点/推广封顶 2（噪音）；传闻封顶 4；关注清单（非观点）至少 3
