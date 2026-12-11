@@ -81,6 +81,27 @@
     if(!t) return '@' + (it.handle||'');
     return t.length > 88 ? t.slice(0,88) + '…' : t;
   }
+  function cleanText(it){ return String(it.zh || it.text || '').replace(/https?:\/\/\S+/g,'').replace(/@[\w.]+/g,'').replace(/#\S+/g,'').replace(/\s+/g,' ').trim(); }
+  var NOISE_RE = /(招聘|内推|we are hiring|join (our|the) team|giveaway|抽奖|转发抽|关注抽|link in bio|dm me|报名开启|webinar|subscribe|促销|优惠码)/i;
+  function isUrlOnly(it){ var t = cleanText(it); return t.length < 8 && !(it.images && it.images.length) && !it.hasMedia; }
+  function interest(it, now){
+    var all = (it.zh || '') + ' ' + (it.text || '');
+    var s = 0;
+    if (it.official) s += 3;
+    if (it.leak) s += 2;
+    if (/(发布|上线|推出|开源|权重|模型|基准|评测|登顶|超越|融资|收购|内测|预览|release|launch|open.?source|SOTA|GPT|Claude|Gemini|Qwen|DeepSeek|Grok|Kimi|MiniMax|GLM|Llama)/i.test(all)) s += 2.5;
+    if (it.images && it.images.length) s += 1.5;
+    if (it.hasMedia) s += 1;
+    s += Math.min(2.5, Math.log10(1 + ((it.likes || 0) + 3 * (it.reposts || 0))));
+    if (now && it.created_at) { var ageH = (now - it.created_at) / 3600; s += Math.max(0, 2 - ageH / 12); }
+    return s;
+  }
+  function prepare(items){
+    var now = Math.floor(Date.now() / 1000);
+    var arr = items.filter(function(it){ return !isUrlOnly(it) && !NOISE_RE.test((it.zh || '') + (it.text || '')); });
+    arr.sort(function(a, b){ return interest(b, now) - interest(a, now) || ((b.created_at || 0) - (a.created_at || 0)); });
+    return arr;
+  }
 
   function buildCard(it, i){
     var cat = bucketOf(it);
@@ -190,7 +211,7 @@
     var to = setTimeout(function(){ ctl.abort(); }, 9000);
     fetch(API + '/api/live?limit=200&f=all', {cache:'no-store', signal:ctl.signal}).then(function(r){return r.json();}).then(function(j){
       clearTimeout(to);
-      var items = (j && j.items) || [];
+      var items = prepare((j && j.items) || []);
       var sig = items.map(function(x){return x.id;}).join(',');
       if(sig !== lastSig){ lastSig = sig; render(items); }
       else { var now=new Date(); statsEl.innerHTML = items.length + ' 条 · 更新 ' + pad(now.getHours())+':'+pad(now.getMinutes())+':'+pad(now.getSeconds()) + ' · <span class="tk">30 秒自动刷新</span>'; }

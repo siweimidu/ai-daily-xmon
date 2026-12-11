@@ -8,7 +8,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { keyFor } from "../../worker/src/archive.js";
-import { isNoise, selectCandidates, composeImportance, watchHit, detectRumor, assignTiers } from "./score.mjs";
+import { isNoise, selectCandidates, composeImportance, watchHit, detectRumor, assignTiers, isRelevant } from "./score.mjs";
 
 const argv = process.argv.slice(2);
 const arg = (n, d) => {
@@ -1367,7 +1367,7 @@ fs.writeFileSync(path.join(OUT_DIR, "index.json"), JSON.stringify(updateIndex(in
 // ---------- 全量「快讯墙」静态快照（当日所有非转推推文；页面静态读取，零 D1 读）----------
 try {
   const wall = rows
-    .filter((r) => !r.is_retweet)
+    .filter((r) => !r.is_retweet && isRelevant((r.text || "") + " " + (r.zh || "")))
     .map((r) => {
       const m = (() => { try { return JSON.parse(r.metrics_json || "{}"); } catch { return {}; } })();
       let media = [];

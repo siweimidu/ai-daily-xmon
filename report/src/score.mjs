@@ -310,3 +310,18 @@ export function assignTiers(events) {
   scored.sort((a, b) => (b.e.importance - a.e.importance) || (b.ws - a.ws));
   return scored.map((x) => x.e);
 }
+
+// ---------- AI 相关性判定（快讯墙去噪用）：只留真正跟 AI 有关的内容 ----------
+const PROMO_RE = /招聘|内推|we are hiring|join (our|the) team|giveaway|抽奖|转发抽|关注抽|link in bio|dm me|报名开启|webinar reminder|subscribe|subscribe now|促销|优惠码|discount code/i;
+export function isRelevant(text) {
+  const T = String(text || "");
+  if (!T || T.trim().length < 15) return false;
+  if (isNoise({ text: T })) return false;
+  if (PROMO_RE.test(T)) return false;
+  if (topicHits(T).kw > 0) return true;
+  if (hasModel(T)) return true;
+  if (detectRelease(T) || detectResearch(T) || detectBenchmark(T) || detectCorporate(T) || detectApp(T) || detectRumor(T) || detectInnerTest(T)) return true;
+  const co = companyOf(T, "");
+  if (co && isFirstLine(co)) return true;
+  return false;
+}
