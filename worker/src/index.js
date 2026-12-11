@@ -379,9 +379,14 @@ export default {
             if (ar.ok) { const j = await ar.json(); if (Array.isArray(j.items)) items = items.concat(j.items); }
           } catch { /* ignore */ }
         }
-        // 去重（按 id）+ 时间倒序
-        const seen = new Set();
-        items = items.filter((it) => (it && it.id ? (seen.has(it.id) ? false : (seen.add(it.id), true)) : false));
+        // 去重（按 id）+ 时间倒序：重复时优先保留「有中文译文」的那条（A/B 两库同一推文只留翻好的）
+        const byId = new Map();
+        for (const it of items) {
+          if (!it || !it.id) continue;
+          const ex = byId.get(it.id);
+          if (!ex || (!ex.zh && it.zh)) byId.set(it.id, it);
+        }
+        items = [...byId.values()];
         items.sort((a, b) => (b.created_at || 0) - (a.created_at || 0));
         // 单号最多 5 条，避免高频号（如 @rainmaker1973）刷屏把大公司挤没
         const cap = new Map();

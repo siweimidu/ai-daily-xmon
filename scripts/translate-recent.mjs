@@ -1,23 +1,17 @@
-// 定时补翻译：把「会进实时快讯」的近期推文补上中文（官方号或命中关键词），写回 D1。
+// 定时补翻译：把「会进实时快讯」的近期推文补上中文（官方公司 / 命中关键词 / 带图），写回 D1。
 // 目的：让 /live 的每一条都是中文，与日报同源。
-// 设计：
-//  - 池子里模型良莠不齐（agnes 可能不翻、groq 可能 403、某些端点从 GitHub runner 连不通），
-//    所以按 google → groq → agnes 顺序试，输出必须含中文才采纳。
-//  - 每个请求 25s 超时；某候选连续失败 3 次就熔断，不再逐个试；总时长上限 8 分钟。
-//  - 可对两个 Cloudflare 账号的库都跑；缺哪个库凭据就跳过哪个。
-// 用法：node scripts/translate-recent.mjs [小时=24] [每库上限=40]
-// 环境变量：
-//   LLM：LLM_POOL_JSON（数组 [{group,key,base,model}]）或 LLM_API_KEY/LLM_BASE_URL/LLM_MODEL
-//   D1 A：CLOUDFLARE_ACCOUNT_ID / CLOUDFLARE_API_TOKEN / CF_D1_DATABASE_ID
-//   D1 B：CF_ACCOUNT_ID_B / CF_API_TOKEN_B / CF_D1_DATABASE_ID_B
+// 关键：池子里 agnes 可能不翻、groq 可能 403、某些端点从 runner 连不通，所以 google→groq→agnes 顺序试，
+//       输出必须含中文才采纳。请求 25s 超时、连续失败 3 次熔断、总时长上限 12 分钟。
+//       两个 Cloudflare 账号的库【并行】翻，避免先翻 A 把 B 的时长吃光。缺凭据的库跳过。
+// 用法：node scripts/translate-recent.mjs [小时=24] [每库上限=250]
 import fs from "node:fs";
 import { COMPANY_HANDLES } from "../worker/src/brands.js";
 
 const HOURS = Number(process.argv[2] || 24);
-const LIMIT = Number(process.argv[3] || 300);
-const CONCURRENCY = 3;
+const LIMIT = Number(process.argv[3] || 250);
+const CONCURRENCY = 2;
 const REQ_TIMEOUT_MS = 25000;
-const DEADLINE = Date.now() + 8 * 60 * 1000; // 最多跑 8 分钟
+const DEADLINE = Date.now() + 12 * 60 * 1000;
 const GROUP_PRIORITY = ["google", "groq", "agnes"];
 
 const SYS = `你是翻译引擎。把用户给的内容翻译成简体中文。
@@ -62,12 +56,8 @@ console.log("目标库:", DBs.map((d) => d.name).join(", "));
 async function reqJson(url, opts = {}) {
   const ac = new AbortController();
   const timer = setTimeout(() => ac.abort(), REQ_TIMEOUT_MS);
-  try {
-    const res = await fetch(url, { ...opts, signal: ac.signal });
-    return res;
-  } finally { clearTimeout(timer); }
+  try { return await fetch(url, { ...opts, signal: ac.signal }); } finally { clearTimeout(timer); }
 }
-
 async function d1(db, sql, params = []) {
   const res = await reqJson(`https://api.cloudflare.com/client/v4/accounts/${db.account}/d1/database/${db.db}/query`, {
     method: "POST",
@@ -75,13 +65,12 @@ async function d1(db, sql, params = []) {
     body: JSON.stringify({ sql, params }),
   });
   const j = await res.json();
-  if (!j.success) throw new Error(JSON.stringify(j.errors || j).slice(0, 250));
+  if (!j.success) throw new Error(JSON.stringify(j.errors || j).slice(0, 200));
   return j.result?.[0]?.results ?? [];
 }
 
 const official = [...new Set([...COMPANY_HANDLES].map((h) => String(h).toLowerCase()))];
 const officialSql = official.length ? ` OR LOWER(handle) IN (${official.map((h) => `'${h.replace(/'/g, "")}'`).join(",")})` : "";
-
 const isCJKText = (t) => ((t.match(/[\u4e00-\u9fa5]/g) || []).length > t.length * 0.2);
 
 function decide(text) {
@@ -97,20 +86,11 @@ async function callOne(c, text) {
   const res = await reqJson(`${c.base.replace(/\/$/, "")}/chat/completions`, {
     method: "POST",
     headers: { authorization: `Bearer ${c.key}`, "content-type": "application/json" },
-    body: JSON.stringify({
-      model: c.model,
-      messages: [
-        { role: "system", content: SYS },
-        { role: "user", content: String(text).slice(0, 1500) },
-      ],
-      temperature: 0.3,
-      max_tokens: 800,
-    }),
+    body: JSON.stringify({ model: c.model, temperature: 0.3, max_tokens: 800, messages: [{ role: "system", content: SYS }, { role: "user", content: String(text).slice(0, 1500) }] }),
   });
   if (!res.ok) throw new Error(`LLM ${res.status}`);
   const j = await res.json();
-  let out = String(j.choices?.[0]?.message?.content || "").trim();
-  out = out.replace(/^["'“”\s]+|["'“”\s]+$/g, "");
+  let out = String(j.choices?.[0]?.message?.content || "").trim().replace(/^["'“”\s]+|["'“”\s]+$/g, "");
   if (!out) return null;
   if (/您只提供|请提供|请粘贴|没有提供|无法翻译|cannot translate|please provide/i.test(out)) return null;
   if (!/[\u4e00-\u9fa5]/.test(out)) return null;
@@ -120,13 +100,7 @@ async function callOne(c, text) {
 async function translateWithFailover(text) {
   for (const c of candidates) {
     if (c.fails >= 3) continue;
-    try {
-      const zh = await callOne(c, text);
-      if (zh) return zh;
-      c.fails += 1; // 返回空/非中文也算不靠谱
-    } catch {
-      c.fails += 1;
-    }
+    try { const zh = await callOne(c, text); if (zh) return zh; c.fails += 1; } catch { c.fails += 1; }
   }
   return null;
 }
@@ -141,17 +115,13 @@ async function mapLimit(items, limit, fn) {
   return out;
 }
 
-for (const db of DBs) {
-  if (Date.now() > DEADLINE) { console.log("到总时长上限，提前结束"); break; }
+async function translateDb(db) {
   const since = Math.floor(Date.now() / 1000) - HOURS * 3600;
   let rows = [];
   try {
     rows = await d1(db, `SELECT id, handle, text FROM tweets WHERE zh IS NULL AND created_at > ? AND (keyword_hit = 1 OR has_media = 1${officialSql}) ORDER BY created_at DESC LIMIT ?`, [since, LIMIT]);
-  } catch (e) {
-    console.error(`[${db.name}] 查询失败：${e.message}`);
-    continue;
-  }
-  if (!rows.length) { console.log(`[${db.name}] 无需翻译`); continue; }
+  } catch (e) { console.error(`[${db.name}] 查询失败：${e.message}`); return; }
+  if (!rows.length) { console.log(`[${db.name}] 无需翻译`); return; }
   let ok = 0, fail = 0, skip = 0, done = 0;
   await mapLimit(rows, CONCURRENCY, async (r) => {
     if (Date.now() > DEADLINE) { fail++; return; }
@@ -164,8 +134,10 @@ for (const db of DBs) {
       } catch { fail++; }
     }
     done++;
-    if (done % 10 === 0) console.log(`[${db.name}] 进度 ${done}/${rows.length} …`);
+    if (done % 20 === 0) console.log(`[${db.name}] ${done}/${rows.length} …`);
   });
   console.log(`[${db.name}] 候选 ${rows.length} · 翻译 ${ok} · 跳过 ${skip} · 失败 ${fail}`);
 }
+
+await Promise.all(DBs.map((db) => translateDb(db)));
 console.log("补翻译完成");
