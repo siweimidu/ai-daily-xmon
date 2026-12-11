@@ -839,7 +839,7 @@ function renderHtml(report, opts = {}) {
           const mediaHtml = imgs.length
             ? `<div class="imgs">${imgs
                 .map((m) => {
-                  const u = mediaUrl(s, m);
+                  const u = (m && m.src_url && /r2\.dev/.test(m.src_url)) ? m.src_url : mediaUrl(s, m);
                   return `<a class="lb" href="${proxyImg(u)}" data-src="${proxyImg(u)}"><img loading="lazy" src="${proxyImg(u)}" alt=""></a>`;
                 })
                 .join("")}</div>`
