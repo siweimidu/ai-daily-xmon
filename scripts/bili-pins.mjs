@@ -1,4 +1,4 @@
-﻿// B站置顶评论 → 今日 AI 资讯清单 → 与 X 库匹配 → 生成 report/out/bili-YYYY-MM-DD.json
+// B站置顶评论 → 今日 AI 资讯清单 → 与 X 库匹配 → 生成 report/out/bili-YYYY-MM-DD.json
 //
 // 输入：技能目录下的 out/latest.md（按公司分组的编号清单）
 // 输出：结构化条目，每条尽量配上 X 原文链接 / 中文译文 / 配图
@@ -276,7 +276,20 @@ async function main() {
       const k = m.toLowerCase().replace(/[^a-z0-9]/g, "");
       if (k.length >= 4) keys.add(k);
     }
+    // 驼峰/专名（CryoAnalysisBench、AlphaFold、Transcribe…）——中文条目里也常有英文专名
+    for (const m of String(text).match(/[A-Za-z][A-Za-z0-9]*/g) || []) {
+      if (m.length >= 6 && /[a-z][A-Z]/.test(m)) keys.add(m.toLowerCase().replace(/[^a-z0-9]/g, ""));
+    }
     return keys;
+  }
+  // 强 key：带数字的型号 或 驼峰专名——命中即可直接配（不需要额外共同词），但仍限定在公司/聚合号范围防误配
+  function strongKeysOf(text) {
+    const s = new Set();
+    for (const k of modelKeysOf(text)) if (/\d/.test(k) && k.length >= 5) s.add(k);
+    for (const m of String(text).match(/[A-Za-z][A-Za-z0-9]*/g) || []) {
+      if (m.length >= 6 && /[a-z][A-Z]/.test(m)) s.add(m.toLowerCase().replace(/[^a-z0-9]/g, ""));
+    }
+    return s;
   }
 
   // ── 匹配：按型号名精确搜索（用户要求"调用搜索接口找对应贴文"）──────────
@@ -310,19 +323,23 @@ async function main() {
       return allowed.has(h) || x.t._fromReport;
     });
     const keys = [...modelKeysOf(items[i].text)].sort((a, b) => b.length - a.length);
+    const strongKs = strongKeysOf(items[i].text);
     const itTok = tokens(items[i].text);
     for (const key of keys) {
       if (key.length < 5) continue; // 太短的型号名容易误命中
+      const strong = strongKs.has(key) || (key.length >= 6 && /\d/.test(key));
       const cands = scoped.filter((x) => !usedTweet.has(x.t.id) && x.n.includes(key));
       for (const hit of cands) {
-        // 除了型号名，还要求至少 2 个"非型号"共同特征词，避免"都提到 MiniMax M4"就算同一条
-        const tt = tokens(`${hit.t.text} ${hit.t.author_handle || hit.t.handle}`);
-        const nonModel = new Set([...itTok].filter((t) => !modelKeysOf(t).size && !/^\d+$/.test(t)));
-        let shared = 0;
-        for (const t of nonModel) if (tt.has(t)) shared++;
-        if (shared < 2) continue;
+        // 强 key（带数字型号 / 驼峰专名）在公司范围内命中即可配；弱 key 仍要求≥1 个额外共同词
+        if (!strong) {
+          const tt = tokens(`${hit.t.text} ${hit.t.author_handle || hit.t.handle}`);
+          const nonModel = new Set([...itTok].filter((t) => !modelKeysOf(t).size && !/^\d+$/.test(t)));
+          let shared = 0;
+          for (const t of nonModel) if (tt.has(t)) shared++;
+          if (shared < 1) continue;
+        }
         usedTweet.add(hit.t.id);
-        assign.set(i, { k: -1, s: 1, ref: hit.t });
+        assign.set(i, { k: -1, s: strong ? 1.5 : 1, ref: hit.t });
         break;
       }
       if (assign.has(i)) break;
