@@ -360,16 +360,10 @@ export default {
       try {
         const store = new D1Store(env.DB);
         const nowSec = Math.floor(Date.now() / 1000);
-        const isBrand = (r) => {
-          const h = String(r.handle).toLowerCase();
-          const ah = String(r.author_handle || "").toLowerCase();
-          return COMPANY_HANDLES.has(h) || COMPANY_HANDLES.has(ah);
-        };
-        const isLeak = (r) => {
-          const h = String(r.handle).toLowerCase();
-          const ah = String(r.author_handle || "").toLowerCase();
-          return LEAK_HANDLES.has(h) || LEAK_HANDLES.has(ah);
-        };
+        // 按「实际展示的作者」判定是不是大公司（公司转发个人不算大公司）
+        const disp = (r) => String(r.author_handle || r.handle || "").toLowerCase();
+        const isBrand = (r) => COMPANY_HANDLES.has(disp(r));
+        const isLeak = (r) => LEAK_HANDLES.has(disp(r));
         // 取近 24h、足够多，避免“只显示几条”
         const rows = await store.recentForLive({ since: nowSec - 24 * 3600, limit: 400 });
         let items = rows.map((r) => { const it = toLiveItem(r, isBrand(r)); it.leak = isLeak(r); return it; });
@@ -424,15 +418,12 @@ export default {
       const nowSec = Math.floor(Date.now() / 1000);
       const sinceEff = since || nowSec - 24 * 3600;
       let rows = await store.recentForLive({ since: sinceEff, limit: 400 });
-      const isOfficial = (r) => {
-        const h = String(r.handle).toLowerCase();
-        const ah = String(r.author_handle || "").toLowerCase();
-        return COMPANY_HANDLES.has(h) || COMPANY_HANDLES.has(ah);
-      };
+      const disp = (r) => String(r.author_handle || r.handle || "").toLowerCase();
+      const isOfficial = (r) => COMPANY_HANDLES.has(disp(r));
       if (officialOnly) rows = rows.filter(isOfficial);
       else if (!all) rows = rows.filter((r) => isOfficial(r) || r.keyword_hit === 1 || r.has_media === 1);
       rows = rows.slice(0, limit);
-      const items = rows.map((r) => { const it = toLiveItem(r, isOfficial(r)); const hh = String(r.handle).toLowerCase(); const ah = String(r.author_handle || "").toLowerCase(); it.leak = LEAK_HANDLES.has(hh) || LEAK_HANDLES.has(ah); return it; });
+      const items = rows.map((r) => { const it = toLiveItem(r, isOfficial(r)); it.leak = LEAK_HANDLES.has(disp(r)); return it; });
       return new Response(
         JSON.stringify({ ok: true, now: nowSec, count: items.length, items }, null, 0),
         {
