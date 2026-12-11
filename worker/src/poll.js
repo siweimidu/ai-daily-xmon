@@ -4,8 +4,10 @@ import { normalizeStatus, matchKeywords } from "./normalize.js";
 import { shouldAlert, dispatchFlash, ALERT_HANDLES, LEAK_HANDLES } from "./alerts.js";
 import { translateText } from "./translate.js";
 
-/** 分级轮询间隔（分钟）。355 账号按这个配比算出约 105 次/分钟，5 分片 × 24 预算 = 120，余量 1.14x。 */
-export const TIER_INTERVAL_MIN = { S: 1, A: 3, B: 6, C: 15 };
+/** 分级轮询间隔（分钟）。2026-12-11 调整：S 档从 1 分钟放慢到 3 分钟——
+ *  实测「每分钟猛拉热门官方号」会被 fxtwitter 按账号限流成 404，反而抓不到；
+ *  放慢后总请求量大降、更容易命中，官方大公司可稳定在 3~4 分钟内进来。 */
+export const TIER_INTERVAL_MIN = { S: 3, A: 6, B: 12, C: 30 };
 
 /** 各档图片归档质量：S 存原图，其余存 1024px（省 80%+ 存储） */
 const TIER_IMAGE_QUALITY = { S: "orig", A: "large", B: "large", C: "large" };
