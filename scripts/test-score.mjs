@@ -46,5 +46,26 @@ ok(`A 档重要发布保留 ${aKept}/5（应=5）`, aKept === 5);
 const sKept = picked.filter((r) => r.id.startsWith("s")).length;
 ok(`S 档官号被限流（≤64，实=${sKept}；总数≤40）`, sKept <= 64 && picked.length <= 40);
 
+console.log("\n[6] 观点/评论/回顾/推荐（即使提到大公司名）应被压低，不能冒充发布");
+const opinionCases = [
+  { text: "用户吐槽 Google Gemini Notebook 漫画功能体验差，且功能迭代停滞，竞争力下降", handle: "someone", tier: "A", max: 2 },
+  { text: "Happy Friday 🎉 Here is a look at this week's AI news roundup", handle: "someco", tier: "S", max: 2 },
+  { text: "博主分享近期 AI 相关文章列表，涉及 LLM 就业市场与行业过度劳累", handle: "blogger", tier: "B", max: 2 },
+  { text: "用户澄清某合作扩展并非 GPT-6.3 相关公告，属辟谣", handle: "someone", tier: "A", max: 2 },
+];
+for (const c of opinionCases) {
+  const r = composeImportance({ text: c.text, handle: c.handle, tier: c.tier });
+  ok(`降级：${c.text.slice(0, 20)}… → imp=${r.importance}（期望≤${c.max}）`, r.importance <= c.max);
+}
+console.log("\n[7] 官方真发布仍要够高（不能被误降级）");
+const relCases = [
+  { text: "Google 发布内置 Gemini 的智能眼镜", handle: "googleai", tier: "S", min: 4 },
+  { text: "OpenAI 正式发布 GPT-5，多项 benchmark 登顶", handle: "openai", tier: "S", min: 5 },
+];
+for (const c of relCases) {
+  const r = composeImportance({ text: c.text, handle: c.handle, tier: c.tier });
+  ok(`真发布：${c.text.slice(0, 20)}… → imp=${r.importance}（期望≥${c.min}）`, r.importance >= c.min);
+}
+
 console.log(`\n结果：${pass} 通过 / ${fail} 失败\n`);
 process.exit(fail ? 1 : 0);

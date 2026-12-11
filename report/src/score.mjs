@@ -207,41 +207,51 @@ export function selectCandidates(rows, opt = {}) {
 }
 
 // ---------- 规则合成重要度（替代纯 LLM 1-5）----------
+// 观点/评论/回顾/推荐类（即使提到大公司名，也不是"发布"）
+const OPINION_RE = /吐槽|辟谣|澄清|并非|个人看法|我认为|觉得|预计|推测|为什么不|观点|评论|盘点|汇总|回顾|感慨|周年|纪念|文章列表|list of|roundup|weekly|thread|happy (friday|weekend|monday)|look at this week|hot take|unpopular opinion/i;
+// 「重大发布」门槛：带版本号 / 旗舰模型名 / 开源开放权重 / 全新首个 / 重要 benchmark 登顶
+const MAJOR_RELEASE_RE = /\bv?\d+\.\d+(\.\d+)?([-_.a-zA-Z0-9]*)?\b|开源|开放权重|open.?weights|open.?source|全新|首次|首个|\bfirst\b|\b(gpt-?[4-9]|claude\s*[34]|gemini\s*[2-9]|qwen\s*\d|deepseek[- ]?v?\d|kimi\s*k?\d|llama\s*[3-9]|grok\s*[2-9]|minimax[-\s]?m?\d|\bo[1-5]\b|\bm[1-4]\b|sora\s*[2-9]|veo\s*[2-9])/i;
+
+// 官方来源判定：S 档（AI 公司/实验室官方号）才算"官方发布"。第三方提到公司名不算。
+const isOfficialSource = (item) => String(item.tier || "") === "S";
+
 export function composeImportance(item) {
   const T = String(item.text || "");
   const co = item.company || companyOf(T, item.handle);
-  const first = isFirstLine(co);
+  const official = isOfficialSource(item);
   const release = detectRelease(T), version = detectVersion(T), corporate = detectCorporate(T);
   const rumor = !!(item.isRumor || item.rumor) || detectRumor(T);
   const bench = detectBenchmark(T), inner = detectInnerTest(T), app = detectApp(T);
-  const model = hasModel(T) || detectVersion(T);
+  const model = hasModel(T) || version;
   const research = item.type === "research" || detectResearch(T);
   const notice = detectEventNotice(T);
+  const opinion = item.type === "opinion" || OPINION_RE.test(T);
+  const major = MAJOR_RELEASE_RE.test(T);
   const reasons = [];
   let imp = 2;
 
   if (notice) { imp = 1; reasons.push("活动/报名预告"); }
+  else if (opinion && !(official && release && major)) { imp = 2; reasons.push("观点/评论"); }
   else {
-    if (release && first && (model || version)) { imp = Math.max(imp, 5); reasons.push("一线实验室重大发布"); }
-    else if (release && first) { imp = Math.max(imp, 4); reasons.push("一线实验室发布"); }
+    if (official && release && major) { imp = Math.max(imp, 5); reasons.push("一线实验室重大发布"); }
+    else if (official && release) { imp = Math.max(imp, 4); reasons.push("一线实验室发布"); }
     else if (release && (model || version)) { imp = Math.max(imp, 4); reasons.push("模型/产品发布"); }
     else if (release) { imp = Math.max(imp, 3); reasons.push("产品更新"); }
 
-    if (inner && (first || model)) { imp = Math.max(imp, 4); reasons.push("内测/预览"); }
-    if (bench && first && /超越|登顶|第一|榜首|sota|state-of-the-art|刷新/i.test(T)) { imp = Math.max(imp, 5); reasons.push("顶级 benchmark 登顶"); }
-    else if (bench && (model || first)) { imp = Math.max(imp, 4); reasons.push("benchmark 异动"); }
-    if (corporate && first) { imp = Math.max(imp, 4); reasons.push("一线公司重大动作"); }
+    if (inner && (official || model)) { imp = Math.max(imp, 4); reasons.push("内测/预览"); }
+    if (bench && official && /超越|登顶|第一|榜首|sota|state-of-the-art|刷新|beats?/i.test(T)) { imp = Math.max(imp, 5); reasons.push("顶级 benchmark 登顶"); }
+    else if (bench && (model || official)) { imp = Math.max(imp, 4); reasons.push("benchmark 异动"); }
+    if (corporate && official) { imp = Math.max(imp, 4); reasons.push("一线公司重大动作"); }
     else if (corporate) { imp = Math.max(imp, 3); reasons.push("公司动态"); }
-    if (research && first) { imp = Math.max(imp, 4); reasons.push("一线研究结果"); }
-    if (rumor && (first || model || bench)) { imp = Math.max(imp, 4); reasons.push("爆料/传闻(未经证实)"); }
+    if (research && official) { imp = Math.max(imp, 4); reasons.push("一线研究结果"); }
+    if (rumor && (official || model || bench)) { imp = Math.max(imp, 4); reasons.push("爆料/传闻(未经证实)"); }
     else if (rumor) { imp = Math.max(imp, 3); reasons.push("传闻"); }
-    if (app && first && imp < 3) { imp = 3; reasons.push("产品/应用更新"); }
+    if (app && official && imp < 3) { imp = 3; reasons.push("产品/应用更新"); }
   }
-  // 传闻不因发布信号冲到 5（未经证实封顶 4）
+  // 硬约束：观点类封顶 2（噪音）；传闻封顶 4；关注清单至少 3
+  if (opinion && !(official && release && major)) imp = Math.min(imp, 2);
   if (rumor) imp = Math.min(imp, 4);
-  // 关注清单：至少 3 分，确保能看到
-  if (watchHit(item) && imp < 3) { imp = 3; reasons.push("关注清单"); }
-  // 无强信号时，用模型建议兜底（≤3）
+  if (watchHit(item) && !opinion && imp < 3) { imp = 3; reasons.push("关注清单"); }
   if (reasons.length === 0 && Number.isFinite(item.modelImportance)) imp = Math.max(imp, Math.min(3, item.modelImportance || 2));
 
   imp = Math.max(1, Math.min(5, imp));
