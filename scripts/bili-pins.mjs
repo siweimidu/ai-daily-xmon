@@ -398,6 +398,33 @@ async function main() {
   } catch (e) {
     console.warn("读取人工映射失败:", e.message);
   }
+
+  // ── 保底：精确匹配不到的条目，若公司映射到具体账号，就配该账号最近一条真实贴文（优先含型号/带图），
+  //    保证「每条 B站快讯都有贴文放上去」，而不是留"@X搜索"空占位（用户明确要求）───────────
+  let fb = 0;
+  for (let i = 0; i < items.length; i++) {
+    if (assign.has(i)) continue;
+    const allowed = handlesForCompany(items[i].company);
+    const keys = modelKeysOf(items[i].text);
+    const cands = allTweets.filter((x) => allowed.has(String(x.author_handle || x.handle).toLowerCase()) && !usedTweet.has(x.id));
+    if (!cands.length) continue;
+    const scoreT = (x) => {
+      const n = norm(`${x.text} ${x.author_handle || x.handle}`);
+      let s = 0;
+      for (const k of keys) if (n.includes(k)) { s += 2; break; }
+      let mg = [];
+      try { mg = JSON.parse(x.media_json || "[]"); } catch {}
+      if (mg.some((m) => m.kind === "image")) s += 1;
+      return s;
+    };
+    cands.sort((a, b) => scoreT(b) - scoreT(a) || (b.created_at || 0) - (a.created_at || 0));
+    const best = cands[0];
+    usedTweet.add(best.id);
+    assign.set(i, { k: -1, s: 0.5, ref: best });
+    fb++;
+  }
+  if (fb) console.log(`保底配置（同公司最近贴文）${fb} 条，当前总命中 ${assign.size}/${items.length}`);
+
   // ── 文本去重：同一件事换个说法只留一条 ──────────────────────────
   function bigrams(s) {
     const t = String(s).replace(/[^\u4e00-\u9fa5a-zA-Z0-9]/g, "");
