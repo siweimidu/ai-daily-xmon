@@ -321,7 +321,14 @@ export default {
 
     // MCP 服务端：AI 智能体通过 JSON-RPC 读取本站全部内容
     if (url.pathname === "/mcp") {
-      return handleMcp(request, env, { D1Store, ALERT_HANDLES, LEAK_HANDLES });
+      try {
+        return await handleMcp(request, env, { D1Store, ALERT_HANDLES, LEAK_HANDLES });
+      } catch (e) {
+        return new Response(
+          JSON.stringify({ jsonrpc: "2.0", id: null, error: { code: -32603, message: `Internal error: ${(e && e.message) || e}` } }),
+          { status: 200, headers: { "content-type": "application/json; charset=utf-8", "access-control-allow-origin": "*" } }
+        );
+      }
     }
 
     // 图片代理：国内直连 pbs.twimg.com 打不开，浏览器只访问本 Worker，由它去取并缓存 30 天。
