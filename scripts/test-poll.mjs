@@ -27,8 +27,11 @@ t("shardOf 分布不塌缩", () => {
 });
 
 t("分级间隔按配置命中（长尾降频 + 官方专用高频道）", () => {
-  assert.equal(TIER_INTERVAL_MIN.S, 15);
-  assert.equal(OFFICIAL_INTERVAL_MIN, 2);
+  assert.equal(TIER_INTERVAL_MIN.S, 3);
+  assert.equal(TIER_INTERVAL_MIN.A, 7);
+  assert.equal(TIER_INTERVAL_MIN.B, 20);
+  assert.equal(TIER_INTERVAL_MIN.C, 45);
+  assert.equal(OFFICIAL_INTERVAL_MIN, 3);
   for (const [tier, interval] of Object.entries(TIER_INTERVAL_MIN)) {
     let hits = 0;
     for (let m = 0; m < interval * 10; m++) if (inThisMinute("SomeAcct", tier, m)) hits++;
@@ -36,7 +39,7 @@ t("分级间隔按配置命中（长尾降频 + 官方专用高频道）", () =>
   }
   let oh = 0;
   for (let m = 0; m < OFFICIAL_INTERVAL_MIN * 10; m++) if (inThisMinute("OpenAI", "S", m, OFFICIAL_INTERVAL_MIN)) oh++;
-  assert.equal(oh, 10, "官方号每 2 分钟一次");
+  assert.equal(oh, 10, "官方号每 3 分钟一次");
 });
 
 t("视频变体：优先 ≤1080p 的最高码率，避免 4K 吃存储", () => {
