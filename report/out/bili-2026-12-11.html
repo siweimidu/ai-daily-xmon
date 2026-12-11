@@ -27,7 +27,8 @@ a{color:inherit}
 /* 布局 */
 .layout{max-width:1440px;margin:0 auto;padding:24px 20px 80px;display:grid;grid-template-columns:236px minmax(0,1fr) 216px;gap:24px;align-items:start}
 /* 目录 */
-.toc{position:sticky;top:72px;max-height:calc(100vh - 100px);overflow:auto;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 14px;font-size:13px}
+.toc{position:sticky;top:72px;max-height:calc(100vh - 100px);background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 14px;font-size:13px;display:flex;flex-direction:column}
+.toc-body{overflow:auto;flex:1;min-height:0;scrollbar-width:thin}
 .toc-title{font-weight:700;font-size:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
 .toc-title a{font-size:12px;color:#6b7280;text-decoration:none;font-weight:400;padding:6px 8px;display:inline-block;min-height:24px}
 .toc-group{margin-bottom:14px}
@@ -941,10 +942,21 @@ Congratulations to the Google team on the launch! See more details below</p>
   }
   chips.forEach(function(b){ b.addEventListener('click', function(){ apply(b.dataset.cat); }); });
 
+  // 右侧「序号」目录要跟着页面一起滑动、保持同步：
+  // 滚动时把当前高亮的序号条目自动滚到右栏可视区中间，让右栏与正文位置一一对应。
+  var tocRBody = document.querySelector('#tocR .toc-body');
   var obs = new IntersectionObserver(function(es){
     es.forEach(function(en){
       if(en.isIntersecting){
         tocItems.forEach(function(t){ t.classList.toggle('on', t.getAttribute('href')==='#'+en.target.id); });
+        if(tocRBody){
+          var act = tocRBody.querySelector('.toc-item.on');
+          if(act){
+            var rb = tocRBody.getBoundingClientRect(), ab = act.getBoundingClientRect();
+            var delta = (ab.top - rb.top) - (rb.height/2 - ab.height/2);
+            if(Math.abs(delta) > 2) tocRBody.scrollTop += delta;
+          }
+        }
       }
     });
   }, {rootMargin:'-80px 0px -70% 0px'});

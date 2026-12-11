@@ -159,6 +159,15 @@
     spy = new IntersectionObserver(function(es){
       es.forEach(function(en){ if(en.isIntersecting){
         Array.prototype.forEach.call(document.querySelectorAll('.toc-item'), function(t){ t.classList.toggle('on', t.getAttribute('href')==='#'+en.target.id); });
+        // 右侧序号目录跟随页面滚动同步：当前高亮条目滚到右栏中间
+        if(tocRBody){
+          var act = tocRBody.querySelector('.toc-item.on');
+          if(act){
+            var rb=tocRBody.getBoundingClientRect(), ab=act.getBoundingClientRect();
+            var delta=(ab.top-rb.top)-(rb.height/2-ab.height/2);
+            if(Math.abs(delta)>2) tocRBody.scrollTop += delta;
+          }
+        }
       }});
     }, {rootMargin:'-80px 0px -70% 0px'});
     Array.prototype.forEach.call(document.querySelectorAll('.card'), function(c){ spy.observe(c); });
