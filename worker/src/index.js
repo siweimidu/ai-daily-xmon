@@ -381,6 +381,15 @@ export default {
         const seen = new Set();
         items = items.filter((it) => (it && it.id ? (seen.has(it.id) ? false : (seen.add(it.id), true)) : false));
         items.sort((a, b) => (b.created_at || 0) - (a.created_at || 0));
+        // 单号最多 5 条，避免高频号（如 @rainmaker1973）刷屏把大公司挤没
+        const cap = new Map();
+        items = items.filter((it) => {
+          const k = it.monitored || it.handle;
+          const n = cap.get(k) || 0;
+          if (n >= 5) return false;
+          cap.set(k, n + 1);
+          return true;
+        });
         // 默认只留有信息量的：官方(大公司) / 命中关键词 / 带图；official=1 只留官方
         items = officialOnly
           ? items.filter((it) => it.official)

@@ -25,7 +25,8 @@ export class SourceError extends Error {
     this.url = url;
   }
   get retryable() {
-    return this.status === 0 || this.status === 404 || this.status === 429 || this.status >= 500;
+    // 404 多半是 fxtwitter 限流伪装成未找到；不再狂重试（每次重试都是额外请求，越试越限），只等下一分钟再来
+    return this.status === 0 || this.status === 429 || this.status >= 500;
   }
 }
 
