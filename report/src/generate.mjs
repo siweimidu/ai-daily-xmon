@@ -1025,6 +1025,7 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
 <nav class="nav4"><div class="nav4-in">
   <a class="n${opts.nav === "bili" ? "" : " on"}" href="./">今天的日报</a>
   <a class="n" href="./live.html">实时快讯</a>
+  <a class="n" href="./wall.html">快讯墙</a>
   <a class="n${opts.nav === "bili" ? " on" : ""}" href="./bili.html">B站快讯</a>
   <a class="n" href="./agent.html">Agent 接入</a>
   <a class="n" href="./feed.xml">RSS</a>
@@ -1342,6 +1343,38 @@ if (biliEvents.length) {
   console.log(`B 站快讯页：report/out/bili-${DAY}.html（${biliEvents.length} 条）`);
 }
 fs.writeFileSync(path.join(OUT_DIR, "index.json"), JSON.stringify(updateIndex(index, finalEvents), null, 2));
+
+// ---------- 全量「快讯墙」静态快照（当日所有非转推推文；页面静态读取，零 D1 读）----------
+try {
+  const wall = rows
+    .filter((r) => !r.is_retweet)
+    .map((r) => {
+      const m = (() => { try { return JSON.parse(r.metrics_json || "{}"); } catch { return {}; } })();
+      let media = [];
+      try {
+        media = (JSON.parse(r.media_json || "[]") || []).map((x) => ({
+          kind: x.kind,
+          url: mediaUrl(r, x),
+          poster: x.kind === "video" ? mediaUrl(r, { kind: "thumb", idx: x.idx ?? 0, ext: "jpg" }) : null,
+          duration: x.duration || null,
+          w: x.w || null, h: x.h || null,
+        }));
+      } catch {}
+      const h = r.author_handle || r.handle || "";
+      return {
+        id: r.id, handle: h, name: r.author_name || r.name || "", tier: r.tier || "",
+        created_at: r.created_at, url: `https://x.com/${h}/status/${r.id}`,
+        text: r.text || "", zh: r.zh || "",
+        likes: m.likes || 0, reposts: m.reposts || 0, views: m.views || 0,
+        images: media.filter((x) => x.kind !== "video").map((x) => x.url).filter(Boolean),
+        video: media.find((x) => x.kind === "video") || null,
+        official: r.tier === "S",
+      };
+    })
+    .sort((a, b) => b.created_at - a.created_at);
+  fs.writeFileSync(path.join(OUT_DIR, `wall-${DAY}.json`), JSON.stringify({ date: DAY, count: wall.length, items: wall }));
+  console.log(`快讯墙：report/out/wall-${DAY}.json（${wall.length} 条全量）`);
+} catch (e) { console.warn("快讯墙导出失败：", e.message); }
 
 console.log(`\n输出 report/out/${DAY}.{json,md,html,xml}`);
 console.log(`事件 ${finalEvents.length} 个（重要度 5 的 ${finalEvents.filter((e) => e.importance === 5).length} 个，未经证实 ${finalEvents.filter((e) => e.rumor).length} 个）`);

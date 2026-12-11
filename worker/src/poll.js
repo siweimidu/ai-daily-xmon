@@ -8,9 +8,9 @@ import { COMPANY_HANDLES } from "./brands.js";
 /** 分级轮询间隔（分钟）。2026-12-11 策略调整：用户选择「只追 46 个大公司官方号、免费源尽力」。
  *  做法：非官方长尾大幅降频（S15/A30/B60/C120），把省下来的请求预算全给官方号；
  *  官方号走下方 OFFICIAL_INTERVAL_MIN 的专用高频道（2 分钟一次），总量很小、更不易被限流。 */
-export const TIER_INTERVAL_MIN = { S: 15, A: 30, B: 60, C: 120 };
+export const TIER_INTERVAL_MIN = { S: 3, A: 7, B: 20, C: 45 };
 /** 官方/大公司专用轮询间隔（分钟） */
-export const OFFICIAL_INTERVAL_MIN = 2;
+export const OFFICIAL_INTERVAL_MIN = 3;
 
 /** 各档图片归档质量：S 存原图，其余存 1024px（省 80%+ 存储） */
 const TIER_IMAGE_QUALITY = { S: "orig", A: "large", B: "large", C: "large" };

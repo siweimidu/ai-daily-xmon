@@ -1,0 +1,103 @@
+<!doctype html><html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>快讯墙 · AI 日报</title>
+<link rel="alternate" type="application/rss+xml" title="AI 日报 RSS" href="./feed.xml">
+<style>
+<!--DAILY_CSS-->
+.wall{max-width:920px;margin:0 auto;padding:14px 16px 90px}
+.wtool{position:sticky;top:44px;z-index:40;background:rgba(246,247,249,.96);backdrop-filter:blur(8px);padding:10px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-bottom:1px solid #e5e7eb;margin-bottom:6px}
+.wtool input{flex:1;min-width:150px;padding:8px 12px;border:1px solid #d1d5db;border-radius:10px;font-size:14px;outline:none}
+.wchip{border:1px solid #e5e7eb;background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;color:#374151}
+.wchip.on{background:#2563eb;color:#fff;border-color:#2563eb}
+.wrow{display:flex;gap:10px;padding:12px;background:#fff;border:1px solid #eef0f3;border-radius:12px;margin:8px 0}
+.wrow .av{width:34px;height:34px;border-radius:50%;background:#eef2ff;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-weight:700;color:#4f46e5;font-size:13px;text-transform:uppercase}
+.wrow .bd{min-width:0;flex:1}
+.wrow .hd{display:flex;gap:8px;align-items:center;font-size:13px;color:#6b7280;flex-wrap:wrap}
+.wrow .hd b{color:#111827}
+.wrow .tx{font-size:14px;line-height:1.55;margin:5px 0;color:#1f2937;white-space:pre-wrap;word-break:break-word}
+.wrow .thumbs{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.wrow .thumbs img{height:86px;border-radius:8px;border:1px solid #eee;cursor:zoom-in}
+.wrow video{max-width:340px;width:100%;border-radius:10px;margin-top:6px;background:#000}
+.wrow .mt{font-size:12px;color:#9ca3af;margin-top:6px}
+.wtag{font-size:11px;padding:1px 7px;border-radius:6px;background:#f3f4f6;color:#6b7280}
+.wtag.S{background:#fff7ed;color:#c2410c}.wtag.leak{background:#fef2f2;color:#dc2626}
+.wempty{padding:70px 20px;text-align:center;color:#94a3b8}
+</style>
+<nav class="nav4"><div class="nav4-in">
+  <a class="n" href="./">今天的日报</a>
+  <a class="n" href="./live.html">实时快讯</a>
+  <a class="n on" href="./wall.html">快讯墙</a>
+  <a class="n" href="./bili.html">B站快讯</a>
+  <a class="n" href="./agent.html">Agent 接入</a>
+  <a class="n" href="./feed.xml">RSS</a>
+  <a class="arc" href="./archive.html">历史日报 →</a>
+</div></nav>
+<div class="topbar"><div class="topbar-in">
+  <div class="brand">📜 快讯墙 <span id="wdate"></span></div>
+  <div class="stats" id="wstat">加载中…</div>
+</div></div>
+<div class="wall">
+  <div class="wtool">
+    <input id="wq" placeholder="搜索：公司 / 模型 / 关键词 / @账号">
+    <button class="wchip on" data-f="all">全部</button>
+    <button class="wchip" data-f="S">官方</button>
+    <button class="wchip" data-f="video">含视频</button>
+    <button class="wchip" data-f="leak">爆料</button>
+  </div>
+  <div id="wlist"><div class="wempty">正在载入当日全部推文…</div></div>
+</div>
+<div id="lb"><span class="close" title="关闭 (Esc)">×</span><span class="nav prev">‹</span><img id="lbimg" alt=""><span class="nav next">›</span><div class="cnt" id="lbcnt"></div></div>
+<script>
+(function(){
+  var data = { items: [] };
+  var filter = "all", q = "";
+  var listEl = document.getElementById('wlist'), statEl = document.getElementById('wstat'), dateEl = document.getElementById('wdate');
+  var lb = document.getElementById('lb'), lbimg = document.getElementById('lbimg'), lbcnt = document.getElementById('lbcnt');
+  var lbLinks = [], lbCur = 0;
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function pad(n){return String(n).padStart(2,'0');}
+  function cst(ts){var d=new Date(Number(ts)*1000);return pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes());}
+  function isVideo(it){ return it.video && it.video.url; }
+  function isLeak(it){ return /\b(爆料|传闻|据悉|网传|疑|未经证实)\b/.test((it.zh||it.text||'')) || it.leak; }
+
+  function match(it){
+    if (filter === "S" && !it.official) return false;
+    if (filter === "video" && !isVideo(it)) return false;
+    if (filter === "leak" && !isLeak(it)) return false;
+    if (q){ var t=((it.zh||'')+' '+(it.text||'')+' '+(it.handle||'')+' '+(it.name||'')).toLowerCase(); if(t.indexOf(q)<0) return false; }
+    return true;
+  }
+  function row(it){
+    var who = '@'+esc(it.handle) + (it.name?(' · '+esc(it.name)):'');
+    var imgs = (it.images||[]).slice(0,4).map(function(u){return '<img loading="lazy" class="lb" src="'+esc(u)+'" data-src="'+esc(u)+'">';}).join('');
+    var vid = isVideo(it) ? '<video controls preload="none" playsinline poster="'+esc(it.video.poster||'')+'" src="'+esc(it.video.url)+'"></video>' : '';
+    var tag = (it.tier==='S'?'<span class="wtag S">官方</span> ':'') + (isLeak(it)?'<span class="wtag leak">爆料</span> ':'') + (isVideo(it)?'<span class="wtag">视频</span> ':'');
+    return '<div class="wrow"><div class="av">'+esc((it.handle||'?').slice(0,2))+'</div><div class="bd">'+
+      '<div class="hd"><b>'+who+'</b> '+tag+'<span>'+cst(it.created_at)+'</span></div>'+
+      '<div class="tx">'+esc(it.zh||it.text||'').replace(/\n/g,'<br>')+'</div>'+
+      (imgs?('<div class="thumbs">'+imgs+'</div>'):'')+ vid +
+      '<div class="mt">赞 '+((it.likes||0).toLocaleString())+' · <a href="'+esc(it.url)+'" target="_blank" rel="noopener">查看原推 ↗</a></div>'+
+    '</div></div>';
+  }
+  function render(){
+    var arr = (data.items||[]).filter(match);
+    statEl.textContent = arr.length + ' / ' + (data.items||[]).length + ' 条';
+    dateEl.textContent = data.date || '';
+    listEl.innerHTML = arr.length ? arr.map(row).join('') : '<div class="wempty">没有匹配的推文</div>';
+    lbLinks = Array.prototype.slice.call(document.querySelectorAll('#wlist img.lb'));
+  }
+  document.getElementById('wq').addEventListener('input', function(e){ q = this.value.trim().toLowerCase(); render(); });
+  Array.prototype.forEach.call(document.querySelectorAll('.wtool .wchip'), function(b){ b.addEventListener('click', function(){ filter=b.dataset.f; Array.prototype.forEach.call(document.querySelectorAll('.wtool .wchip'),function(x){x.classList.toggle('on',x===b);}); render(); }); });
+  function lbShow(i){ if(!lbLinks.length)return; lbCur=(i+lbLinks.length)%lbLinks.length; lbimg.src=lbLinks[lbCur].getAttribute('data-src'); lbcnt.textContent=(lbCur+1)+' / '+lbLinks.length; lb.classList.add('on'); }
+  function lbHide(){ lb.classList.remove('on'); }
+  document.addEventListener('click', function(e){ var a=e.target.closest&&e.target.closest('#wlist img.lb'); if(a){ e.preventDefault(); lbShow(lbLinks.indexOf(a)); } });
+  lb.querySelector('.close').addEventListener('click', lbHide);
+  lb.querySelector('.nav.prev').addEventListener('click',function(e){e.stopPropagation();lbShow(lbCur-1);});
+  lb.querySelector('.nav.next').addEventListener('click',function(e){e.stopPropagation();lbShow(lbCur+1);});
+  lb.addEventListener('click',function(e){if(e.target===lb)lbHide();});
+  document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')lbHide();else if(e.key==='ArrowLeft')lbShow(lbCur-1);else if(e.key==='ArrowRight')lbShow(lbCur+1);});
+  fetch('./wall.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){ data=j; render(); }).catch(function(){ listEl.innerHTML='<div class="wempty">暂无快讯墙数据（下次生成日报后自动可用）。</div>'; statEl.textContent='无数据'; });
+})();
+</script>
+</html>
