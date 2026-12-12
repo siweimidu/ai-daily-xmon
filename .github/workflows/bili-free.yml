@@ -4,7 +4,7 @@ name: bili-free
 # 三处按序取时间轴清单；再交给 LLM 合并去重、按优先级+置信度排序成编号资讯清单。全程不用 Apify、零费用。
 on:
   schedule:
-    - cron: "30 0 * * *"   # 每天 00:30 UTC = 08:30 北京时间
+    - cron: "7 * * * *"   # 每小时第 7 分钟跑一次 = 每天 24 次
   workflow_dispatch:
 
 permissions:
@@ -31,16 +31,16 @@ jobs:
           LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
           LLM_MODEL: ${{ secrets.LLM_MODEL }}
         run: node scripts/bili-curate.mjs
-      - name: 用 Apify 给每条快讯找对应贴文（kaitoeasyapi $0.14/1000，预算阈值内）
+      - name: 用 Apify 给每条快讯找对应贴文（5 个账号轮换，kaitoeasyapi $0.14/1000，预算阈值内）
         env:
-          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
-          APIFY_MAX_TWEETS: "300"
+          APIFY_TOKENS: ${{ secrets.APIFY_TOKEN }},${{ secrets.APIFY_TOKEN2 }},${{ secrets.APIFY_TOKEN3 }},${{ secrets.APIFY_TOKEN4 }},${{ secrets.APIFY_TOKEN5 }}
+          APIFY_MAX_TWEETS: "400"
         run: node scripts/bili-tweet.mjs
       - name: 提交结果
         run: |
           git config user.name "bili-free-bot"
           git config user.email "bili-free-bot@users.noreply.github.com"
-          git add report/out/bili-apify-*.json || true
+          git add report/out/bili-apify-*.json report/out/bili-tweet-cache.json || true
           if git diff --staged --quiet; then
             echo "no change"
           else

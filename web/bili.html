@@ -17,8 +17,10 @@
 .bq .pill{padding:1px 7px;border-radius:6px;background:#eef2ff;color:#4f46e5;font-weight:600}
 .bq .pill.hi{background:#fee2e2;color:#b91c1c}
 .bq .tw{margin-top:8px;display:flex;gap:10px;align-items:flex-start;background:#fafafa;border:1px solid #f0f0f0;border-radius:10px;padding:8px}
-.bq .tw img{height:56px;width:56px;object-fit:cover;border-radius:8px;border:1px solid #eee;flex:0 0 auto}
+.bq .tw .media{display:flex;gap:6px;flex-wrap:wrap;flex:0 0 auto}
+.bq .tw .media img{height:60px;width:60px;object-fit:cover;border-radius:6px;border:1px solid #eee}
 .bq .tw .txt{font-size:12.5px;color:#374151;line-height:1.5;flex:1;min-width:0}
+.bq .tw .txt video{max-height:180px;max-width:100%;border-radius:8px;margin-top:6px;display:block}
 .bq .tw a.src{font-size:12px;color:#2563eb;text-decoration:none;white-space:nowrap}
 .bq .muted{color:#9ca3af}
 </style>
@@ -54,7 +56,12 @@
     document.getElementById('qlist').innerHTML=list.map(function(x){
       var pr=Number(x.priority)||3, cf=(x.confidence!=null?Number(x.confidence):0.5);
       var prCls=pr>=5?'pill hi':'pill';
-      var tw=x.tweet?('<div class="tw">'+(x.tweet.images&&x.tweet.images[0]?'<img loading="lazy" src="'+IMG+encodeURIComponent(x.tweet.images[0])+'">':'')+'<div class="txt">'+esc((x.tweet.text||'').slice(0,140))+(x.tweet.author?' <span class="muted">@'+esc(x.tweet.author)+'</span>':'')+'</div><a class="src" href="'+esc(x.tweet.url)+'" target="_blank" rel="noopener">来源↗</a></div>'):'';
+      var tw='';
+      if(x.tweet){
+        var imgs=(x.tweet.images||[]).slice(0,3).map(function(u){return '<img loading="lazy" src="'+IMG+encodeURIComponent(u)+'">';}).join('');
+        var vid=x.tweet.video?('<video controls preload="none" src="'+esc(x.tweet.video)+'"></video>'):'';
+        tw='<div class="tw"><div class="media">'+imgs+'</div><div class="txt">'+esc((x.tweet.text||'').slice(0,160))+(x.tweet.author?' <span class="muted">@'+esc(x.tweet.author)+'</span>':'')+vid+'</div><a class="src" href="'+esc(x.tweet.url)+'" target="_blank" rel="noopener">来源↗</a></div>';
+      }
       return '<div class="item"><div class="rank">'+(x.no||'')+'</div><div class="main"><div class="h">'+esc(x.title)+'</div>'+
         (x.summary?'<div class="sum">'+esc(x.summary)+'</div>':'')+
         '<div class="meta"><span class="'+prCls+'">P'+pr+'</span><span class="muted">置信度 '+(cf*100).toFixed(0)+'%</span>'+(x.ups&&x.ups.length?'<span>@'+esc(x.ups.slice(0,4).join(' @'))+'</span>':'')+'</div>'+tw+'</div></div>';
