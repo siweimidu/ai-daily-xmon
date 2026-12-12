@@ -221,13 +221,36 @@ async function llmQuery(it) {
   }
   console.log("Apify 补图:", imgAttached, "| Apify+LLM 新配:", fromApify);
 
-  // 5) 按推文 id 抓原始推文的【全部】配图：有图全附、无图不配（绝不用 B 站封面凑图）
+  // 5) 按推文 id 抓原始推文的【全部】配图，并下载到 web/bili-media/<date>/ 随 Pages 托管（与页面同域，最稳）。
+  //    有图全附、无图不配；下载失败的图回退原始 URL（走 worker 代理）。
   {
+    const DATE = rep.date || DAY;
+    const base = "web/bili-media";
+    try { fs.mkdirSync(`${base}/${DATE}`, { recursive: true }); } catch {}
+    const dl = async (u) => { try { const r = await fetch(u); if (!r.ok) return null; const b = Buffer.from(await r.arrayBuffer()); if (b.length < 400) return null; return b; } catch { return null; } };
     const tws = cur.filter((x) => x.tweet && x.tweet.url);
     let si = 0; const SP = 8;
-    const w = async () => { while (si < tws.length) { const it = tws[si++]; const id = idq(it.tweet.url); if (!id) continue; const m = await syndMedia(id); if (m) { it.tweet.images = m.images; it.tweet.video = ""; } } };
+    const w = async () => {
+      while (si < tws.length) {
+        const it = tws[si++]; const id = idq(it.tweet.url); if (!id) continue;
+        const m = await syndMedia(id); if (!m) continue;
+        const outImgs = [];
+        for (let i = 0; i < m.images.length; i++) {
+          const u = m.images[i];
+          const ext = (String(u).match(/\.(jpg|jpeg|png|webp|gif)/i)?.[1] || "jpg").toLowerCase().replace("jpeg", "jpg");
+          const rel = `./bili-media/${DATE}/${id}_${i}.${ext}`;
+          const buf = await dl(u);
+          if (buf) { try { fs.writeFileSync(`${base}/${DATE}/${id}_${i}.${ext}`, buf); outImgs.push(rel); } catch { outImgs.push(u); } }
+          else outImgs.push(u);
+        }
+        it.tweet.images = outImgs; it.tweet.video = "";
+      }
+    };
     await Promise.all(Array.from({ length: SP }, w));
-    console.log("按推文id补全原图(全部配图):", cur.filter((x) => x.tweet && x.tweet.images && x.tweet.images.length).length, "条带图");
+    // 只保留最近 3 天，控制仓库体积
+    try { const ds = fs.readdirSync(base).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort().reverse(); for (const d of ds.slice(3)) fs.rmSync(`${base}/${d}`, { recursive: true, force: true }); } catch {}
+    const localN = cur.filter((x) => x.tweet && x.tweet.images && x.tweet.images.some((u) => String(u).startsWith("./bili-media/"))).length;
+    console.log("配图(本地托管):", cur.filter((x) => x.tweet && x.tweet.images && x.tweet.images.length).length, "条带图 | 已落地:", localN, "| 多图:", cur.filter((x) => x.tweet && x.tweet.images && x.tweet.images.length > 1).length);
   }
 
   const keep = {}; for (const it of cur) if (it.tweet) keep[norm(it.title)] = it.tweet;

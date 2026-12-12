@@ -126,6 +126,7 @@ if (latest) {
   const qTpl = fs.readFileSync("web/bili.html", "utf8");
   fs.writeFileSync(`${OUT}/bili.html`, qTpl.replace("<!--DAILY_CSS-->", dailyCss));
   console.log(`已生成 bili-timeline.html + bili.html（${pickF || "暂无 bili-apify 数据"}）`);
+  try { if (fs.existsSync("web/bili-media")) fs.cpSync("web/bili-media", `${OUT}/bili-media`, { recursive: true }); } catch {}
 })();
 
 // 兜底：只有当上面没生成 bili.html 时，才用技能产物或占位符（避免覆盖 web/bili.html 生成的快讯页）
