@@ -141,7 +141,14 @@ async function llmPick(it, cands) {
   } catch (e) { console.log("live 池跳过:", e.message); }
 
   // 4) Apify Top 逐条：覆盖/live 条目补图（按 id 命中），未配条目用 LLM 选贴
-  let need = cur.filter((x) => !x.tweet || !((x.tweet.images && x.tweet.images.length) || x.tweet.video));
+  const idq = (u) => (String(u || "").match(/status\/(\d+)/) || [])[1];
+  let need = cur.filter((x) => {
+    if (!x.tweet) return true;
+    if ((x.tweet.images && x.tweet.images.length) || x.tweet.video) return false;
+    const c = cache[norm(x.title)];
+    if (c && c.url && idq(c.url) && idq(c.url) === idq(x.tweet.url)) return false; // 同一贴文已解析过，无图也不再重复搜
+    return true;
+  });
   if (TEST_NOS.length) need = need.filter((x) => TEST_NOS.includes(x.no));
   let fromApify = 0, imgAttached = 0;
   if (need.length && TOKENS.length) {
