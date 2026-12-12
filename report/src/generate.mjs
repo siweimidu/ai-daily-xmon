@@ -8,7 +8,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { keyFor } from "../../worker/src/archive.js";
-import { isNoise, selectCandidates, composeImportance, watchHit, detectRumor, assignTiers, isRelevant, relevanceOf, RELEVANCE_MIN } from "./score.mjs";
+import { isNoise, selectCandidates, composeImportance, watchHit, detectRumor, assignTiers, isRelevant, relevanceOf, RELEVANCE_MIN, dedupeEvents } from "./score.mjs";
 
 const argv = process.argv.slice(2);
 const arg = (n, d) => {
@@ -1324,8 +1324,8 @@ let biliEvents = [];
     }
   }
 }
-// 按当天分数排名的分档（前10%必看/前45%重点/其余值得一看），保证每天层次合理、不出现"全是4分/没有5分"
-let finalEvents = assignTiers(fresh);
+// 先按标题相似度做事件级去重（合并同一件事的重复/近似条目），再按置信度+重要性排名分档
+let finalEvents = assignTiers(dedupeEvents(fresh));
 if (biliEvents.length) {
   // 关键：B 站快讯**不混进主日报**。主日报保持原来的精华（30-40 条），
   // B 站清单单独存 report.bili_items，渲染成独立页面（bili-<date>.html）。

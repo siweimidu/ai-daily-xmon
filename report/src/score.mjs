@@ -324,6 +324,30 @@ export function assignTiers(events) {
   return scored.map((x) => x.e);
 }
 
+// ---------- 事件级去重：同一件事换个说法（标题高度相似）只留一条，合并来源 ----------
+function _bg(s) { const t = String(s || "").toLowerCase().replace(/[^\u4e00-\u9fa5a-z0-9]/g, ""); const g = new Set(); for (let i = 0; i < t.length - 1; i++) g.add(t.slice(i, i + 2)); return g; }
+function _jac(a, b) { let n = 0; for (const x of a) if (b.has(x)) n++; const u = a.size + b.size - n; return u ? n / u : 0; }
+export function dedupeEvents(events, threshold = 0.7) {
+  const sorted = events.slice().sort((a, b) => (b.importance || 0) - (a.importance || 0) || (b.confidence || 0) - (a.confidence || 0));
+  const kept = [];
+  for (const e of sorted) {
+    const c = { e, bg: _bg(e.title_zh || "") };
+    let merged = false;
+    for (const k of kept) {
+      if (_jac(k.bg, c.bg) >= threshold) {
+        const ids = new Set((k.e.sources || []).map((s) => s.id));
+        for (const s of (e.sources || [])) if (!ids.has(s.id)) { k.e.sources.push(s); ids.add(s.id); }
+        k.e.merged_from = (k.e.merged_from || 1) + 1;
+        k.e.importance = Math.max(k.e.importance || 0, e.importance || 0);
+        merged = true;
+        break;
+      }
+    }
+    if (!merged) kept.push(c);
+  }
+  return kept.map((k) => k.e);
+}
+
 // ---------- AI 相关性判定（快讯墙去噪用）：只留真正跟 AI 有关的内容 ----------
 const PROMO_RE = /招聘|内推|we are hiring|join (our|the) team|giveaway|抽奖|转发抽|关注抽|link in bio|dm me|报名开启|webinar reminder|subscribe|subscribe now|促销|优惠码|discount code/i;
 export function isRelevant(text) {
