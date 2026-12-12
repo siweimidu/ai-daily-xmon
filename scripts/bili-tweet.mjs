@@ -102,6 +102,23 @@ async function runSearch(token, terms, maxItems) {
     for (const p of pool) { let sh = 0; for (const x of itk) if (p.tok.has(x)) sh++; const entHit = ents.some((e) => e && keyOf(p.text).includes(e)); if (!entHit && sh < 3) continue; const sc = sh + (entHit ? 4 : 0) + (p.images && p.images.length ? 5 : 0) + (p.video ? 2 : 0); if (sc > bs) { bs = sc; best = p; } }
     if (best && bs >= 3) { const tw = { url: best.url, author: best.handle, text: best.text.slice(0, 200), images: best.images, video: best.video || "", dur: best.dur || "" }; it.tweet = tw; cache[norm(it.title)] = tw; matched++; }
   }
+  // 二次补齐：仍无图的条目 → 匹配当天日报事件(取该事件带 R2 图的来源)补图
+  try {
+    const rep2 = JSON.parse(fs.readFileSync(`report/out/${DAY}.json`, "utf8"));
+    const R2 = "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev";
+    const r2u = (s, m) => { const d = new Date(s.created_at * 1000); const y = d.getUTCFullYear(), mo = String(d.getUTCMonth() + 1).padStart(2, "0"), da = String(d.getUTCDate()).padStart(2, "0"); return `${R2}/media/${y}/${mo}/${da}/${s.id}/${m.kind}_${m.idx ?? 0}.${m.ext || "jpg"}`; };
+    const evs = (rep2.events || []).map((e) => ({ e, tk: tok((e.title_zh || "") + " " + (e.summary || "") + " " + (e.digest || "") + " " + (e.reason || "")) }));
+    for (const it of cur) {
+      if (it.tweet && ((it.tweet.images && it.tweet.images.length) || it.tweet.video)) continue;
+      const itk = tok((it.title || "") + " " + (it.summary || ""));
+      let best = null, bs = 0;
+      for (const { e, tk: evtk } of evs) { let sh = 0; for (const x of itk) if (evtk.has(x)) sh++; if (sh > bs) { bs = sh; best = e; } }
+      if (best && bs >= 2) {
+        const cand = (best.sources || []).map((s) => ({ s, imgs: (s.media || []).filter((m) => m.kind === "image" || m.kind === "thumb").map((m) => r2u(s, m)) })).filter((x) => x.s.id && x.s.url && x.imgs.length).sort((a, b) => b.imgs.length - a.imgs.length);
+        if (cand.length) { const { s, imgs } = cand[0]; it.tweet = { url: s.url, author: s.handle || "", text: (s.summary || s.zh || "").slice(0, 200), images: imgs.slice(0, 3), video: "" }; }
+      }
+    }
+  } catch (e) {}
   // 清缓存：只保留今天 curated 且有图/视频的命中（无图的不缓存，下一轮重试）
   const keep = {}; for (const it of cur) { const k = norm(it.title); if (it.tweet && ((it.tweet.images && it.tweet.images.length) || it.tweet.video)) keep[k] = it.tweet; }
   fs.writeFileSync(FILE, JSON.stringify(rep, null, 2));
