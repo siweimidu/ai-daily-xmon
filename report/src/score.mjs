@@ -294,9 +294,20 @@ export function eventScore(e) {
 }
 
 /** 按当天分数排名分档：前 10% → 5，前 45% → 4，其余 → 3；观点/推广 → 2；传闻封顶 4。就地改 importance 并重排。 */
+export function confidence(e) {
+  const srcs = e.sources || [];
+  let c = 0;
+  if (srcs.some((s) => String(s.tier) === "S")) c += 2;      // 官方号来源
+  if (srcs.length >= 2) c += 1.5;                             // 多源互证
+  if (srcs.some((s) => s.media && s.media.length)) c += 1;    // 有配图/视频(可核验)
+  if (e.rumor) c -= 2;                                        // 传闻未证实
+  return c;
+}
 export function assignTiers(events) {
-  const scored = events.map((e) => ({ e, ws: eventScore(e) }));
-  scored.sort((a, b) => b.ws - a.ws);
+  const scored = events.map((e) => ({ e, ws: eventScore(e), cf: confidence(e) }));
+  // 综合分 = 新闻价值 + 置信度权重（置信度高的同类事件排前）
+  const composite = (x) => x.ws + x.cf * 1.2;
+  scored.sort((a, b) => composite(b) - composite(a));
   const n = scored.length;
   const i5 = Math.max(1, Math.round(n * 0.1));
   const i4 = Math.max(i5, Math.round(n * 0.45));
@@ -306,8 +317,10 @@ export function assignTiers(events) {
     if (/观点|推广/.test(r)) imp = 2;
     if (x.e.rumor) imp = Math.min(imp, 4);
     x.e.importance = imp;
+    x.e.confidence = Math.round(x.cf * 100) / 100;
   });
-  scored.sort((a, b) => (b.e.importance - a.e.importance) || (b.ws - a.ws));
+  // 展示排序：先重要度降序，再置信度降序，再综合分
+  scored.sort((a, b) => (b.e.importance - a.e.importance) || (composite(b) - composite(a)));
   return scored.map((x) => x.e);
 }
 
