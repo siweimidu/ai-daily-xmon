@@ -77,6 +77,11 @@ async function runSearch(token, terms, maxItems) {
     const durText = (tw.duration || tw.videoDuration || "").toString();
     return { url, handle: m ? m[1] : "", text: tw.text || tw.full_text || "", images: imgs.slice(0, 3), video: video || "", dur: durText, tok: tok(tw.text || tw.full_text || "") };
   }).filter((t) => t.url && t.text);
+  // 免费增强：并入站点已采集的 X 贴文（含 R2 图片），提高"每条看到贴文图片"的覆盖（Apify 仍为主）
+  try {
+    const live = await (await fetch("https://ai-xmon-b-0.aixmon-b352.workers.dev/api/live?limit=200&f=all")).json();
+    for (const it of live.items || []) { const tx = it.zh || it.text || ""; if (!tx || !it.url) continue; pool.push({ url: it.url, handle: it.handle || "", text: tx, images: (it.images || []).slice(0, 3), video: "", dur: "", tok: tok(tx + " " + (it.text || "")) }); }
+  } catch (e) {}
   let matched = 0;
   for (const it of need) {
     const itk = tok((it.title || "") + " " + (it.summary || "")); const ents = (String((it.title || "") + (it.summary || "")).match(ENT) || []).map(keyOf);
