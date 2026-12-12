@@ -5,24 +5,6 @@
 <link rel="alternate" type="application/rss+xml" title="AI 日报 RSS" href="./feed.xml">
 <style>
 <!--DAILY_CSS-->
-.bq{max-width:900px;margin:0 auto;padding:16px 16px 90px}
-.bq .tool{position:sticky;top:44px;z-index:30;background:rgba(246,247,249,.96);padding:10px 0;border-bottom:1px solid #e5e7eb}
-.bq input{width:100%;padding:8px 12px;border:1px solid #d1d5db;border-radius:10px;font-size:14px}
-.bq .item{background:#fff;border:1px solid #eef0f3;border-radius:12px;padding:12px 14px;margin:10px 0;display:flex;gap:12px}
-.bq .rank{flex:0 0 34px;font-weight:800;font-size:18px;color:#2563eb;text-align:center;line-height:1.4}
-.bq .main{flex:1;min-width:0}
-.bq .h{font-weight:700;font-size:15px;color:#111827;line-height:1.4}
-.bq .sum{color:#4b5563;font-size:13px;margin-top:3px}
-.bq .meta{margin-top:6px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12px;color:#6b7280}
-.bq .pill{padding:1px 7px;border-radius:6px;background:#eef2ff;color:#4f46e5;font-weight:600}
-.bq .pill.hi{background:#fee2e2;color:#b91c1c}
-.bq .tw{margin-top:8px;display:flex;gap:10px;align-items:flex-start;background:#fafafa;border:1px solid #f0f0f0;border-radius:10px;padding:8px}
-.bq .tw .media{display:flex;gap:6px;flex-wrap:wrap;flex:0 0 auto}
-.bq .tw .media img{height:60px;width:60px;object-fit:cover;border-radius:6px;border:1px solid #eee}
-.bq .tw .txt{font-size:12.5px;color:#374151;line-height:1.5;flex:1;min-width:0}
-.bq .tw .txt video{max-height:180px;max-width:100%;border-radius:8px;margin-top:6px;display:block}
-.bq .tw a.src{font-size:12px;color:#2563eb;text-decoration:none;white-space:nowrap}
-.bq .muted{color:#9ca3af}
 </style>
 <nav class="nav4"><div class="nav4-in">
   <a class="n" href="./">今天的日报</a>
@@ -34,42 +16,73 @@
   <a class="arc" href="./archive.html">历史日报 →</a>
 </div></nav>
 <div class="topbar"><div class="topbar-in">
-  <div class="brand">📣 B站快讯 <span id="qdate"></span></div>
+  <div class="brand">B站快讯 · <span id="qdate"></span></div>
   <div class="stats" id="qstat">加载中…</div>
+  <div class="chips" id="qchips"></div>
 </div></div>
-<div class="bq">
-  <div class="tool"><input id="qq" placeholder="搜索：关键词 / 模型 / UP…"></div>
-  <div id="qlist"><div class="muted">正在载入…</div></div>
+<div class="layout">
+  <aside class="toc" id="toc">
+    <div class="toc-title" onclick="document.getElementById('toc').classList.toggle('open')">
+      <span>目录</span><a href="#" onclick="event.stopPropagation();window.scrollTo({top:0});return false">↑ 顶部</a>
+    </div>
+    <div class="toc-body" id="q-toc"></div>
+  </aside>
+  <main>
+    <h1>B站快讯 · <span id="qdate2"></span></h1>
+    <div class="sub" id="qsub"></div>
+    <div id="qlist"><div class="sub">正在载入…</div></div>
+  </main>
 </div>
 <script>
 (function(){
-  var data={}, q="";
+  var data={}, filt="__all";
   var IMG="https://ai-xmon-b-0.aixmon-b352.workers.dev/img?u=";
   var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
-  function match(s){return !q||String(s||'').toLowerCase().indexOf(q)>=0;}
+  function imgSrc(u){ if(!u) return ""; return (/twimg|pbs\.twimg/.test(u))? (IMG+encodeURIComponent(u)) : u; }
+  var TIERS=[{p:5,t:"🔴 必看"},{p:4,t:"🟠 重点"},{p:3,t:"⚪ 值得一看"}];
+  function hasMedia(x){return x.tweet&&((x.tweet.images&&x.tweet.images.length)||x.tweet.video);}
   function render(){
-    document.getElementById('qdate').textContent=data.date||'';
-    var cur=data.curated||[];
-    var hasImg=function(x){return x.tweet&&((x.tweet.images&&x.tweet.images.length)||x.tweet.video);};
-    var shown=cur.filter(hasImg);
-    document.getElementById('qstat').textContent=shown.length+' 条（均含贴文图片） · 共 '+cur.length+' 条';
-    var list=shown.filter(function(x){return !q||match(x.title)||match(x.summary)||(x.ups||[]).some(match);});
-    document.getElementById('qlist').innerHTML=list.map(function(x){
-      var pr=Number(x.priority)||3, cf=(x.confidence!=null?Number(x.confidence):0.5);
-      var prCls=pr>=5?'pill hi':'pill';
-      var tw='';
-      if(x.tweet){
-        var imgs=(x.tweet.images||[]).slice(0,3).map(function(u){return '<img loading="lazy" src="'+IMG+encodeURIComponent(u)+'">';}).join('');
-        var vid=x.tweet.video?('<video controls preload="none" src="'+esc(x.tweet.video)+'"></video>'):'';
-        tw='<div class="tw"><div class="media">'+imgs+'</div><div class="txt">'+esc((x.tweet.text||'').slice(0,160))+(x.tweet.author?' <span class="muted">@'+esc(x.tweet.author)+'</span>':'')+vid+'</div><a class="src" href="'+esc(x.tweet.url)+'" target="_blank" rel="noopener">来源↗</a></div>';
-      }
-      return '<div class="item"><div class="rank">'+(x.no||'')+'</div><div class="main"><div class="h">'+esc(x.title)+'</div>'+
-        (x.summary?'<div class="sum">'+esc(x.summary)+'</div>':'')+
-        '<div class="meta"><span class="'+prCls+'">P'+pr+'</span><span class="muted">置信度 '+(cf*100).toFixed(0)+'%</span>'+(x.ups&&x.ups.length?'<span>@'+esc(x.ups.slice(0,4).join(' @'))+'</span>':'')+'</div>'+tw+'</div></div>';
-    }).join('')||'<div class="muted">无匹配</div>';
+    var d=data.date||"";
+    document.getElementById('qdate').textContent=d; document.getElementById('qdate2').textContent=d;
+    var cur=(data.curated||[]).filter(hasMedia);
+    cur.sort(function(a,b){ return (Number(b.priority)||0)-(Number(a.priority)||0) || (Number(b.confidence)||0)-(Number(a.confidence)||0); });
+    cur.forEach(function(x,i){ x._i=i+1; });
+    // 顶部 chips
+    var cnt={}; cur.forEach(function(x){var p=Number(x.priority)||3; cnt[p]=(cnt[p]||0)+1;});
+    var chips=''; TIERS.forEach(function(t){ if(cnt[t.p]) chips+='<button class="chip'+(filt===String(t.p)?' on':'')+'" data-p="'+t.p+'">'+t.t+' <span>'+cnt[t.p]+'</span></button>'; });
+    chips+='<button class="chip'+(filt==="__all"?' on':'')+'" data-p="__all">全部</button>';
+    document.getElementById('qchips').innerHTML=chips;
+    document.getElementById('qstat').textContent=cur.length+' 条（均含贴文图片） · 共 '+(data.curated||[]).length+' 条';
+    document.getElementById('qsub').innerHTML='来源：B站 30 位 UP 当天视频时间轴清单 → 大模型去重/打分/排序 → Apify 匹配推特贴文（图文+来源链接）';
+    // 目录 + 列表，按重要度分档
+    var tocHtml='', listHtml='';
+    TIERS.forEach(function(t){
+      var items=cur.filter(function(x){return (Number(x.priority)||3)===t.p;});
+      if(!items.length) return;
+      tocHtml+='<div class="toc-group"><div class="toc-head">'+t.t.replace(/^\S+\s*/,'')+' <span>'+items.length+'</span></div>';
+      items.forEach(function(x){ tocHtml+='<a class="toc-item" href="#e'+x._i+'"><b>'+x._i+'</b>'+esc(x.title)+'</a>'; });
+      tocHtml+='</div>';
+      if(filt!=="__all" && filt!==String(t.p)) return;
+      listHtml+='<div class="sec sec-'+t.p+'" data-imp="'+t.p+'"><span>'+t.t+'</span><em>'+items.length+' 条</em></div>';
+      items.forEach(function(x){
+        var cf=(x.confidence!=null?Number(x.confidence):0.5);
+        var imgs=(x.tweet.images||[]).map(function(u){return '<a class="lb" href="'+esc(imgSrc(u))+'" data-src="'+esc(imgSrc(u))+'"><img loading="lazy" src="'+esc(imgSrc(u))+'" alt=""></a>';}).join('');
+        var vid=x.tweet.video?('<video controls preload="none" src="'+esc(x.tweet.video)+'" style="max-width:100%;max-height:260px;border-radius:8px;margin-top:6px"></video>'):'';
+        listHtml+='<article class="card" id="e'+x._i+'" data-imp="'+t.p+'">'+
+          '<header><span class="rank">'+x._i+'</span><h2><a class="anchor" href="#e'+x._i+'">'+esc(x.title)+'</a></h2></header>'+
+          '<div class="tags"><span class="cat">B站</span><span class="imp imp-'+t.p+'">重要度 '+t.p+'/5</span><span class="cat">置信度 '+(cf*100).toFixed(0)+'%</span></div>'+
+          '<div class="src"><div class="src-head"><a href="'+esc(x.tweet.url)+'" target="_blank" rel="noopener">@'+esc(x.tweet.author||'tweet')+'</a><span class="tier">贴文</span><span class="time">来源↗</span></div>'+
+          '<p class="zh">'+esc((x.tweet.text||'').slice(0,400))+'</p>'+
+          (x.summary?'<p class="sum">'+esc(x.summary)+'</p>':'')+
+          (imgs?'<div class="imgs">'+imgs+'</div>':'')+ vid +
+          '</div></article>';
+      });
+    });
+    document.getElementById('q-toc').innerHTML=tocHtml||'<div class="sub">暂无</div>';
+    document.getElementById('qlist').innerHTML=listHtml||'<div class="sub">暂无（等待云端跑完生成）</div>';
   }
-  document.getElementById('qq').addEventListener('input',function(){q=(this.value||'').trim().toLowerCase();render();});
-  fetch('./bili-quick.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){data=j||{};render();}).catch(function(){document.getElementById('qlist').innerHTML='<div class="muted">暂无 B站快讯数据（云端跑完即生成）。</div>';document.getElementById('qstat').textContent='无数据';});
+  document.getElementById('qchips').addEventListener('click',function(e){var b=e.target.closest('.chip'); if(!b)return; filt=b.getAttribute('data-p'); render();});
+  fetch('./bili-quick.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){data=j||{};render();}).catch(function(){document.getElementById('qlist').innerHTML='<div class="sub">暂无 B站快讯数据（云端跑完即生成）。</div>';document.getElementById('qstat').textContent='无数据';});
 })();
 </script>
 </html>
