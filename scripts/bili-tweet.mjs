@@ -194,7 +194,7 @@ async function llmQuery(it) {
         if (scored.length) chosen = scored[0].c;
       }
       if (chosen) {
-        it.tweet = { url: chosen.url, author: chosen.handle, text: zh || String(chosen.text || "").slice(0, 180), images: chosen.images, video: chosen.video, via: "apify", sim: 0.6 };
+        it.tweet = { url: chosen.url, author: chosen.handle, text: zh || String(chosen.text || "").slice(0, 180), images: chosen.images, video: "", via: "apify", sim: 0.6 };
         fromApify++; return true;
       }
       return false;
