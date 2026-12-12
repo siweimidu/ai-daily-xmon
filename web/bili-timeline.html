@@ -39,7 +39,7 @@
 </div></div>
 <div class="bt">
   <div class="tool"><input id="bq" placeholder="搜索：关键词 / UP / 模型…"></div>
-  <h3>跨 UP 去重汇总清单</h3>
+  <h3>编号资讯清单（LLM 整理 · 按优先级 + 置信度排序）</h3>
   <div id="buniq"><div class="muted">正在载入…</div></div>
   <h3>各 UP 原始时间轴</h3>
   <div id="bups"></div>
@@ -53,13 +53,19 @@
     document.getElementById('bdate').textContent=data.date||'';
     var ups=data.ups||[], items=data.items||[];
     var okUps=ups.filter(function(u){return u.entries>0;}).length;
-    document.getElementById('bstat').textContent=ups.length+' 个 UP · '+items.length+' 条去重 · '+okUps+' 个有清单';
-    // 去重汇总
-    var u=items.filter(function(it){return match(it.title)||match(it.up);});
-    document.getElementById('buniq').innerHTML = u.length ? u.map(function(it){
-      var tw = it.tweet ? ('<a class="tw" href="'+esc(it.tweet.url)+'" target="_blank" rel="noopener">'+(it.tweet.images&&it.tweet.images[0]?'<img class="thumb" loading="lazy" src="https://ai-xmon-b-0.aixmon-b352.workers.dev/img?u='+encodeURIComponent(it.tweet.images[0])+'">':'')+'图文↗</a>') : '<span class="tw" style="color:#cbd5e1">—</span>';
-      return '<div class="urow"><span class="t">'+esc(it.time)+'</span><span class="ti">'+esc(it.title)+'</span><span class="up">@'+esc(it.up)+'</span>'+tw+'</div>';
-    }).join('') : '<div class="muted">无匹配</div>';
+    document.getElementById('bstat').textContent=ups.length+' 个 UP · '+(data.curated&&data.curated.length?data.curated.length+' 条资讯':items.length+' 条去重')+' · '+okUps+' 个有清单';
+    // 编号资讯清单（LLM 整理优先）
+    var cu=data.curated;
+    if(cu&&cu.length){
+      document.getElementById('buniq').innerHTML = cu.filter(function(x){return match(x.title)||match((x.ups||[]).join(','));}).map(function(x){
+        return '<div class="urow"><span class="t" style="font-weight:700">'+x.no+'</span><span class="ti"><b>'+esc(x.title)+'</b>'+(x.summary?('<br><span style="color:#6b7280;font-size:12px">'+esc(x.summary)+'</span>'):'')+'</span><span class="up">P'+x.priority+' · 置信'+Math.round((x.confidence||0)*100)+'%<br>'+esc((x.ups||[]).join('、'))+'</span></div>';
+      }).join('')||'<div class="muted">无匹配</div>';
+    } else {
+      var u=items.filter(function(it){return match(it.title)||match(it.up);});
+      document.getElementById('buniq').innerHTML = u.length ? u.map(function(it){
+        return '<div class="urow"><span class="t">'+esc(it.time)+'</span><span class="ti">'+esc(it.title)+'</span><span class="up">@'+esc(it.up)+'</span></div>';
+      }).join('') : '<div class="muted">无匹配</div>';
+    }
     // 各UP
     var withT=ups.filter(function(x){return x.entries>0 && (match(x.name)||match(x.title)||x.timeline.some(function(t){return match(t.title);}));});
     document.getElementById('bups').innerHTML = withT.map(function(x){

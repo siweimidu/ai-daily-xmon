@@ -1,7 +1,7 @@
 name: bili-free
 
-# 免 Cookie 的 B站时间轴抓取（零成本、不用 Apify）：直连 api.bilibili.com，匿名凭借 buvid3 抓
-# 最新视频简介 / 置顶评论 / 置顶评论下 UP 主第一条回复，三处按序提取时间轴清单。
+# 免 Cookie、零成本：直连 api.bilibili.com 抓 30 个 UP 的「最新视频简介 / 置顶评论 / 置顶评论下UP第一条回复」，
+# 三处按序取时间轴清单；再交给 LLM 合并去重、按优先级+置信度排序成编号资讯清单。全程不用 Apify、零费用。
 on:
   schedule:
     - cron: "30 0 * * *"   # 每天 00:30 UTC = 08:30 北京时间
@@ -24,19 +24,21 @@ jobs:
           node-version: "20"
       - name: 免 Cookie 抓 B站时间轴（简介/置顶评论/UP回复）
         run: node scripts/bili-free.mjs
-      - name: 用 Apify 搜清单对应的具体贴文（预算阈值内，$0.0004/条）
+      - name: LLM 整理成编号资讯清单（合并去重·按优先级+置信度排序）
         env:
-          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
-          APIFY_MAX_TWEETS: "350"
-        run: node scripts/apify-tweets.mjs
+          LLM_POOL_JSON: ${{ secrets.LLM_POOL_JSON }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+        run: node scripts/bili-curate.mjs
       - name: 提交结果
         run: |
           git config user.name "bili-free-bot"
           git config user.email "bili-free-bot@users.noreply.github.com"
           git add report/out/bili-apify-*.json || true
           if git diff --staged --quiet; then
-            echo "无变化"
+            echo "no change"
           else
-            git commit -m "bili-free: 免cookie时间轴清单 $(date -u +%F)"
+            git commit -m "bili-free: 免cookie时间轴+LLM资讯清单 $(date -u +%F)"
             git push
           fi

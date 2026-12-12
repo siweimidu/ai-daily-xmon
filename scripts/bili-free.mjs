@@ -36,14 +36,16 @@ const jac = (a, b) => { let n = 0; for (const x of a) if (b.has(x)) n++; const u
       const ownerMid = (vd && vd.owner && vd.owner.mid) || mid;
       const nm = (vd && vd.owner && vd.owner.name) || "";
       const pc = await pinnedComment(aid, v.bvid, ownerMid);
-      let source = null, tl = [];
-      if (pc.pin && pc.pin.content && isTL(pc.pin.content.message)) { source = "置顶评论"; tl = parseTimeline(pc.pin.content.message); }
-      else if (isTL(desc)) { source = "简介"; tl = parseTimeline(desc); }
+      const pinTxt = (pc.pin && pc.pin.content && pc.pin.content.message) || "";
+      let source = null, tl = [], rawText = "";
+      if (pinTxt && isTL(pinTxt)) { source = "置顶评论"; tl = parseTimeline(pinTxt); rawText = pinTxt; }
+      else if (isTL(desc)) { source = "简介"; tl = parseTimeline(desc); rawText = desc; }
       else if (pc.pin && Number(pc.pin.rcount || 0) > 0) {
         const rr = await commentReplies(aid, v.bvid, pc.pin.rpid, ownerMid);
-        if (rr.upReply && rr.upReply.content && isTL(rr.upReply.content.message)) { source = "UP主回复"; tl = parseTimeline(rr.upReply.content.message); }
+        const rt = (rr.upReply && rr.upReply.content && rr.upReply.content.message) || "";
+        if (isTL(rt)) { source = "UP主回复"; tl = parseTimeline(rt); rawText = rt; }
       }
-      results.push({ mid: String(ownerMid), name: nm, bvid: v.bvid, title: v.title, publishedAt: v.created ? new Date(v.created * 1000).toISOString() : "", url: "https://www.bilibili.com/video/" + v.bvid, source: source || "未找到", entries: tl.length, timeline: tl });
+      results.push({ mid: String(ownerMid), name: nm, bvid: v.bvid, title: v.title, publishedAt: v.created ? new Date(v.created * 1000).toISOString() : "", url: "https://www.bilibili.com/video/" + v.bvid, source: source || "未找到", entries: tl.length, rawText, timeline: tl });
       console.log(`@${nm || mid} ${v.bvid} 来源=${source || "未找到"} 条目=${tl.length}`);
     } catch (e) { console.log("mid " + mid + " ERR " + String(e.message || e).slice(0, 80)); results.push({ mid, name: "", bvid: "", source: "error", entries: 0, timeline: [] }); }
   }
