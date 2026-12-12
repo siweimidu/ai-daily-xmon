@@ -63,19 +63,18 @@ function bestSource(e, itemText) { const ib = bg(itemText || ""); const cand = (
   } catch (e) {}
   console.log("站点live池补充(≥0.30):", fromLive);
   // Apify：默认关闭(免费actor搜索质量差,易张冠李戴)；如需启用设 env APIFY_MATCH=1
-  const need = cur.filter((x) => !x.tweet && specOf((x.title || "") + (x.summary || "")).size > 0);
+  const need = cur.filter((x) => !x.tweet);
   let fromApify = 0, pulled = 0;
-  if (process.env.APIFY_MATCH === "1" && need.length && TOKENS.length) {
-    const terms = new Set(); for (const it of need) for (const x of (String((it.title || "") + " " + (it.summary || "")).match(ENT) || [])) { const t = x.trim(); if (t.length >= 3 && !GENERIC.has(normk(t))) terms.add(t); }
-    const termList = [...terms].slice(0, MAX_TERMS); let tweets = [];
+  if (need.length && TOKENS.length) {
+    const termList = need.map((x) => String(x.title || "").trim()).filter((s) => s.length >= 4).slice(0, MAX_TERMS); let tweets = [];
     if (termList.length) for (const token of TOKENS) { console.log("  apify …" + token.slice(-4)); const got = await runSearch(token, termList, MAX_TWEETS); if (got !== null) { tweets = got; break; } }
     pulled = tweets.length; console.log("  apify 拉取", pulled, "词", termList.length);
     const pool = tweets.map((tw) => { const url = tw.url || tw.twitterUrl || ""; const m = url.match(/x\.com\/([^/]+)\/status/); const media = Array.isArray(tw.media) ? tw.media : []; const imgs = media.filter((x) => !/video/i.test(x.type || "") && !/\.mp4/.test(x.url || "")).map((x) => x.url || x.media_url_https).filter(Boolean); if (!imgs.length && Array.isArray(tw.photos)) for (const x of tw.photos) imgs.push(x.url || x); const vid = media.find((x) => /video/i.test(x.type || "") || /\.mp4/.test(x.url || "")); return { url, handle: m ? m[1] : "", text: tw.text || tw.full_text || "", images: imgs.slice(0, 3), video: vid ? (vid.url || "") : "", norm: normk(tw.text || tw.full_text || ""), bg: bg(tw.text || tw.full_text || "") }; }).filter((t) => t.url && t.text);
     for (const it of need) {
-      const ib = bg((it.title || "") + " " + (it.summary || "")); const ispec = [...specOf((it.title || "") + (it.summary || ""))];
-      let best = null, bs = -1;
-      for (const p of pool) { if (!ispec.some((k) => p.norm.includes(k))) continue; const j = jac(ib, p.bg); const score = j + (p.images.length ? 0.1 : 0) + (p.video ? 0.05 : 0); if (score > bs) { bs = score; best = p; } }
-      if (best) { it.tweet = { url: best.url, author: best.handle, text: best.text.slice(0, 400), images: best.images, video: best.video, via: "apify", sim: Math.round(bs * 100) / 100 }; fromApify++; }
+      const ib = bg((it.title || "") + " " + (it.summary || ""));
+      let best = null, bj = 0;
+      for (const p of pool) { const j = jac(ib, p.bg); if (j > bj) { bj = j; best = p; } }
+      if (best && bj >= 0.22) { it.tweet = { url: best.url, author: best.handle, text: best.text.slice(0, 400), images: best.images, video: best.video, via: "apify", sim: Math.round(bj * 100) / 100 }; fromApify++; }
     }
   }
   console.log("apify 补充(含实体校验):", fromApify);
