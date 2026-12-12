@@ -12,7 +12,7 @@ a{color:inherit}
 .nav4 .n{padding:11px 14px;font-size:14px;color:#4b5563;text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent}
 .nav4 .n:hover{color:#111827}
 .nav4 .n.on{color:#2563eb;border-bottom-color:#2563eb;font-weight:600}
-.nav4 .arc{margin-left:auto;font-size:12.5px;color:#9ca3af;padding:11px 6px;text-decoration:none;white-space:nowrap}
+.nav4 .arc{margin-left:auto;font-size:12.5px;color:#6b7280;padding:11px 6px;text-decoration:none;white-space:nowrap}
 .topbar{position:sticky;top:44px;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid #e5e7eb}
 .topbar-in{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .brand{font-weight:700;font-size:17px;white-space:nowrap}
@@ -83,6 +83,14 @@ h2{font-size:18px;line-height:1.45;margin:0}
 .vids{margin:10px 0}
 .vids video{width:100%;max-width:520px;max-height:70vh;display:block;border-radius:10px;border:1px solid #e5e7eb;background:#000;margin:8px 0;object-fit:contain}
 .vids video.vgif{max-width:520px}
+.sec{display:flex;align-items:center;gap:10px;margin:26px 0 14px;font-size:15px;font-weight:700;color:#111827}
+.sec em{font-style:normal;font-weight:500;font-size:12px;color:#6b7280}
+.sec.sec-5 span{color:#b91c1c}.sec.sec-4 span{color:#9a3412}.sec.sec-3 span{color:#854d0e}
+.why{margin:2px 0 12px;font-size:13px;color:#4b5563;background:#f8fafc;border-left:3px solid #93c5fd;padding:6px 10px;border-radius:6px}
+.vote{display:flex;gap:8px;margin-top:10px}
+.vote button{border:1px solid #e5e7eb;background:#fff;border-radius:8px;padding:4px 10px;font-size:12px;cursor:pointer;color:#374151;min-height:28px}
+.vote button.on{background:#2563eb;color:#fff;border-color:#2563eb}
+.vote button.vdown.on{background:#ef4444;border-color:#ef4444}
 .meta{color:#6b7280;font-size:12px;margin-top:6px}
 footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
 .backtop{position:fixed;right:24px;bottom:24px;width:42px;height:42px;border-radius:50%;background:#111827;color:#fff;display:grid;place-items:center;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18);font-size:18px;z-index:60}
@@ -105,6 +113,7 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
   <a class="n on" href="./">今天的日报</a>
   <a class="n" href="./live.html">实时快讯</a>
   <a class="n" href="./bili.html">B站快讯</a>
+  <a class="n" href="./bili-timeline.html">B站时间轴</a>
   <a class="n" href="./agent.html">Agent 接入</a>
   <a class="n" href="./feed.xml">RSS</a>
   <a class="arc" href="./archive.html">历史日报 →</a>
@@ -127,12 +136,13 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
     <div class="sub">采集窗口 2026-12-06T16:00:00.000Z → 2026-12-07T16:00:00.000Z（UTC+8）<br>
     入库 1221 条推文 · 初筛保留 100 条 · 剔除噪音 28 个 · 收录 40 个事件<br></div>
     <div class="digest"><div class="digest-h">今日摘要</div>路透披露应 NSA 要求，<b>Google</b>、<b>OpenAI</b> 及 <b>Anthropic</b> 冻结密码学研究并限制模型破译能力，标志着前沿 AI 安全合规进入新的地缘政治阶段。算力效率方面，<b>vLLM</b> 联合 <b>NVIDIA</b> 与 <b>Alibaba</b> 优化睡眠机制，将显存占用降至 3MiB，有望显著降低大模型部署门槛。研发竞赛持续升温，<b>Meta</b> 发布首个个人 AI 智能体硬件 <b>Muse</b>，而 <b>智谱</b> 基准测试显示 Coding Agent 复现论文成功率仅 23.9%，凸显技术落地瓶颈。与此同时，<b>Alibaba</b> 加速全球生态布局，通过 <b>GLM-5.4</b> 上线及首尔会议拓展海外影响力，并借物理 AI 之旅深化具身智能合作，显示巨头竞争已从单纯模型能力转向软硬结合与全球化生态构建。</div>
-    <article class="card" id="e1" data-cat="产品" data-imp="5">
+    <div class="sec sec-5" data-imp="5"><span>🔴 必看</span><em>2 条</em></div><article class="card" id="e1" data-cat="产品" data-imp="5">
         <header><span class="rank">1</span>
           <h2><a class="anchor" href="#e1">MiniMax 官方解释 MFlashKV 技术原理，旨在通过 SSD 优化 KV Cache 存储。</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-5">重要度 5/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/MiniMax_AI/status/2129781908368441380" target="_blank">@minimax_ai</a>
               <span class="tier"></span>
@@ -210,13 +220,14 @@ MiniMax M4（2.74T）自研异构算力系统正式落地，华为昇腾950DT、
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129846411361722601/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129846411361722601/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129846411361722601/image_0.jpg" alt=""></a></div>
             <div class="meta">赞 3 · 转 0 · 评 1 · 阅 949</div>
           </div>
-      </article>
-<article class="card" id="e2" data-cat="发布" data-imp="4">
+        <div class="vote" data-key="MiniMax-MFlashKV开源" data-title="MiniMax 官方解释 MFlashKV 技术原理，旨在通过 SSD 优化 KV Cache 存储。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-4" data-imp="4"><span>🟠 重点</span><em>13 条</em></div><article class="card" id="e2" data-cat="发布" data-imp="4">
         <header><span class="rank">2</span>
           <h2><a class="anchor" href="#e2">Z.ai首个Loop Transformer模型GLM-5.4上线阿里云Model Studio及Qwen Cloud</a></h2></header>
         <div class="tags"><span class="cat">发布</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/alibaba_cloud/status/2129853108285039060" target="_blank">@alibaba_cloud</a>
               <span class="tier">A</span>
@@ -245,13 +256,14 @@ http://Z.ai 的首个 Loop Transformer 旗舰：
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129897136485789967/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129897136485789967/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129897136485789967/image_0.jpg" alt=""></a></div>
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 142</div>
           </div>
-      </article>
-<article class="card" id="e3" data-cat="生态" data-imp="3">
+        <div class="vote" data-key="Z.ai-GLM5.4上线" data-title="Z.ai首个Loop Transformer模型GLM-5.4上线阿里云Model Studio及Qwen Cloud"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-3" data-imp="3"><span>🟡 值得一看</span><em>25 条</em></div><article class="card" id="e3" data-cat="生态" data-imp="3">
         <header><span class="rank">3</span>
           <h2><a class="anchor" href="#e3">Alibaba Cloud与Emaar在GITEX 2026宣布战略合作，推进企业AI应用。</a></h2></header>
         <div class="tags"><span class="cat">生态</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/alibaba_cloud/status/2129887671765844125" target="_blank">@alibaba_cloud</a>
               <span class="tier">A</span>
@@ -267,13 +279,14 @@ http://Z.ai 的首个 Loop Transformer 旗舰：
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129887671765844125/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129887671765844125/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129887671765844125/image_0.jpg" alt=""></a></div>
             <div class="meta">赞 1 · 转 0 · 评 0 · 阅 499</div>
           </div>
-      </article>
-<article class="card" id="e4" data-cat="生态" data-imp="3">
+        <div class="vote" data-key="AlibabaCloud-Emaar合作" data-title="Alibaba Cloud与Emaar在GITEX 2026宣布战略合作，推进企业AI应用。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e4" data-cat="生态" data-imp="3">
         <header><span class="rank">4</span>
           <h2><a class="anchor" href="#e4">官宣12月10日在首尔举办Qwen Conference Korea 2026，含模型与Agent赛道。</a></h2></header>
         <div class="tags"><span class="cat">生态</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/alibaba_cloud/status/2129891059253612980" target="_blank">@alibaba_cloud</a>
               <span class="tier">A</span>
@@ -283,13 +296,14 @@ http://Z.ai 的首个 Loop Transformer 旗舰：
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129891059253612980/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129891059253612980/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129891059253612980/image_0.jpg" alt=""></a></div>
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 641</div>
           </div>
-      </article>
-<article class="card" id="e5" data-cat="生态" data-imp="3">
+        <div class="vote" data-key="Alibaba-QwenKorea2026" data-title="官宣12月10日在首尔举办Qwen Conference Korea 2026，含模型与Agent赛道。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e5" data-cat="生态" data-imp="3">
         <header><span class="rank">5</span>
           <h2><a class="anchor" href="#e5">Alibaba Cloud在上海举办Physical AI Tour，与40+日企探讨具身AI。</a></h2></header>
         <div class="tags"><span class="cat">生态</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/alibaba_cloud/status/2129822799749636260" target="_blank">@alibaba_cloud</a>
               <span class="tier">A</span>
@@ -307,13 +321,14 @@ http://Z.ai 的首个 Loop Transformer 旗舰：
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129822078111006758/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129822078111006758/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129822078111006758/image_0.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129822078111006758/image_1.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129822078111006758/image_1.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129822078111006758/image_1.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129822078111006758/image_2.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129822078111006758/image_2.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129822078111006758/image_2.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129822078111006758/image_3.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129822078111006758/image_3.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129822078111006758/image_3.jpg" alt=""></a></div>
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 453</div>
           </div>
-      </article>
-<article class="card" id="e6" data-cat="产品" data-imp="3">
+        <div class="vote" data-key="Alibaba-PhysicalAITour" data-title="Alibaba Cloud在上海举办Physical AI Tour，与40+日企探讨具身AI。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e6" data-cat="产品" data-imp="3">
         <header><span class="rank">6</span>
           <h2><a class="anchor" href="#e6">腾讯云推广Enterprise AI Suite，支持在私有云沙箱中运行自选模型AI智能体</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/tencentcloud/status/2129774303969530238" target="_blank">@tencentcloud</a>
               <span class="tier">S</span>
@@ -331,13 +346,14 @@ AI in Action, Value at Scale.
             <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129774303969530238/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129774303969530238/video_0.mp4"></video></div>
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 27</div>
           </div>
-      </article>
-<article class="card" id="e7" data-cat="生态" data-imp="5">
+        <div class="vote" data-key="TencentCloud-EnterpriseAISuite" data-title="腾讯云推广Enterprise AI Suite，支持在私有云沙箱中运行自选模型AI智能体"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-5" data-imp="5"><span>🔴 必看</span><em>2 条</em></div><article class="card" id="e7" data-cat="生态" data-imp="5">
         <header><span class="rank">7</span>
           <h2><a class="anchor" href="#e7">路透：应 NSA 要求，Google、OpenAI、Anthropic 冻结密码学研究并考虑限制模型破译能力。</a></h2></header>
         <div class="tags"><span class="cat">生态</span>
           <span class="imp imp-5">重要度 5/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/AndrewCurran_/status/2129694722918900210" target="_blank">@andrewcurran_</a>
               <span class="tier"></span>
@@ -368,13 +384,14 @@ AI in Action, Value at Scale.
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129963022097743975/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129963022097743975/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129963022097743975/image_0.jpg" alt=""></a></div>
             <div class="meta">赞 2 · 转 0 · 评 0 · 阅 313</div>
           </div>
-      </article>
-<article class="card" id="e8" data-cat="研究" data-imp="4">
+        <div class="vote" data-key="NSA-AI密码学限制" data-title="路透：应 NSA 要求，Google、OpenAI、Anthropic 冻结密码学研究并考虑限制模型破译能力。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-4" data-imp="4"><span>🟠 重点</span><em>13 条</em></div><article class="card" id="e8" data-cat="研究" data-imp="4">
         <header><span class="rank">8</span>
           <h2><a class="anchor" href="#e8">腾讯 Hy4 模型解决65个数学难题并开源权重，Google DeepMind 上传42个 Lean 4 数学形式化仓库。</a></h2></header>
         <div class="tags"><span class="cat">研究</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/Dr_Singularity/status/2129743623491321954" target="_blank">@dr_singularity</a>
               <span class="tier"></span>
@@ -390,13 +407,14 @@ AI in Action, Value at Scale.
             
             <div class="meta">赞 39 · 转 7 · 评 9 · 阅 1939</div>
           </div>
-      </article>
-<article class="card" id="e9" data-cat="发布" data-imp="4">
+        <div class="vote" data-key="Tencent-MathAI" data-title="腾讯 Hy4 模型解决65个数学难题并开源权重，Google DeepMind 上传42个 Lean 4 数学形式化仓库。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e9" data-cat="发布" data-imp="4">
         <header><span class="rank">9</span>
           <h2><a class="anchor" href="#e9">Meta 发布 Muse Charm，首款专为个人 AI agent Muse 设计的硬件设备。</a></h2></header>
         <div class="tags"><span class="cat">发布</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/Muse/status/2129955245694365777" target="_blank">@muse</a>
               <span class="tier"></span>
@@ -406,13 +424,14 @@ AI in Action, Value at Scale.
             <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129955245694365777/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129955245694365777/video_0.mp4"></video></div>
             <div class="meta">赞 28 · 转 4 · 评 2 · 阅 1215</div>
           </div>
-      </article>
-<article class="card" id="e10" data-cat="融资" data-imp="4">
+        <div class="vote" data-key="Meta-Muse-Charm" data-title="Meta 发布 Muse Charm，首款专为个人 AI agent Muse 设计的硬件设备。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e10" data-cat="融资" data-imp="4">
         <header><span class="rank">10</span>
           <h2><a class="anchor" href="#e10">物流 AI 代理公司 Augment 完成 1 亿美元 B 轮融资，总融资 2.1 亿。</a></h2></header>
         <div class="tags"><span class="cat">融资</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/Techmeme/status/2129798267781398568" target="_blank">@techmeme</a>
               <span class="tier"></span>
@@ -422,13 +441,14 @@ AI in Action, Value at Scale.
             
             <div class="meta">赞 2 · 转 1 · 评 0 · 阅 1347</div>
           </div>
-      </article>
-<article class="card" id="e11" data-cat="发布" data-imp="4">
+        <div class="vote" data-key="Augment-B轮融资" data-title="物流 AI 代理公司 Augment 完成 1 亿美元 B 轮融资，总融资 2.1 亿。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e11" data-cat="发布" data-imp="4">
         <header><span class="rank">11</span>
           <h2><a class="anchor" href="#e11">vLLM与NVIDIA/Alibaba合作优化睡眠机制，显存占用降至3MiB。</a></h2></header>
         <div class="tags"><span class="cat">发布</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/vllm_project/status/2129957084586537082" target="_blank">@vllm_project</a>
               <span class="tier">A</span>
@@ -438,13 +458,14 @@ AI in Action, Value at Scale.
             
             <div class="meta">赞 1 · 转 0 · 评 0 · 阅 224</div>
           </div>
-      </article>
-<article class="card" id="e12" data-cat="研究" data-imp="4">
+        <div class="vote" data-key="vLLM-SleepMemory" data-title="vLLM与NVIDIA/Alibaba合作优化睡眠机制，显存占用降至3MiB。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e12" data-cat="研究" data-imp="4">
         <header><span class="rank">12</span>
           <h2><a class="anchor" href="#e12">浙大与宇树联合发布Movens-Zero模型，利用500万机器人动作数据显著提升性能。</a></h2></header>
         <div class="tags"><span class="cat">研究</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/jiqizhixin/status/2129845365373599768" target="_blank">@jiqizhixin</a>
               <span class="tier">B</span>
@@ -454,13 +475,14 @@ AI in Action, Value at Scale.
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129845365373599768/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129845365373599768/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129845365373599768/image_0.jpg" alt=""></a></div>
             <div class="meta">赞 1 · 转 0 · 评 0 · 阅 71</div>
           </div>
-      </article>
-<article class="card" id="e13" data-cat="爆料" data-imp="4">
+        <div class="vote" data-key="Unitree-MovensZero发布" data-title="浙大与宇树联合发布Movens-Zero模型，利用500万机器人动作数据显著提升性能。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e13" data-cat="爆料" data-imp="4">
         <header><span class="rank">13</span>
           <h2><a class="anchor" href="#e13">智谱发布 ReproBoundary 基准，实测 Coding Agent 复现 AI 论文成功率仅 23.9%。</a></h2></header>
         <div class="tags"><span class="cat">爆料</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/NFT_Chen/status/2129809362164322367" target="_blank">@nft_chen</a>
               <span class="tier"></span>
@@ -490,13 +512,14 @@ AI in Action, Value at Scale.
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129809362164322367/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129809362164322367/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129809362164322367/image_0.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129809362164322367/image_1.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129809362164322367/image_1.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129809362164322367/image_1.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129809362164322367/image_2.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129809362164322367/image_2.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129809362164322367/image_2.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129809362164322367/image_3.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129809362164322367/image_3.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129809362164322367/image_3.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129809362164322367/image_4.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129809362164322367/image_4.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129809362164322367/image_4.jpg" alt=""></a></div>
             <div class="meta">赞 1 · 转 0 · 评 1 · 阅 69</div>
           </div>
-      </article>
-<article class="card" id="e14" data-cat="研究" data-imp="4">
+        <div class="vote" data-key="智谱-ReproBoundary基准" data-title="智谱发布 ReproBoundary 基准，实测 Coding Agent 复现 AI 论文成功率仅 23.9%。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e14" data-cat="研究" data-imp="4">
         <header><span class="rank">14</span>
           <h2><a class="anchor" href="#e14">伯克利发布研究：前沿智能体在 48 个 ML 任务中的 45 个上超越人类 SOTA。</a></h2></header>
         <div class="tags"><span class="cat">研究</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/BrianRoemmele/status/2129800209777725452" target="_blank">@brianroemmele</a>
               <span class="tier"></span>
@@ -506,13 +529,14 @@ AI in Action, Value at Scale.
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129800209777725452/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129800209777725452/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129800209777725452/image_0.jpg" alt=""></a></div>
             <div class="meta">赞 0 · 转 0 · 评 1 · 阅 1017</div>
           </div>
-      </article>
-<article class="card" id="e15" data-cat="融资" data-imp="4">
+        <div class="vote" data-key="Berkeley-ML" data-title="伯克利发布研究：前沿智能体在 48 个 ML 任务中的 45 个上超越人类 SOTA。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e15" data-cat="融资" data-imp="4">
         <header><span class="rank">15</span>
           <h2><a class="anchor" href="#e15">波兰 AI 公司 Viktor 获 1 亿美元 B 轮融资</a></h2></header>
         <div class="tags"><span class="cat">融资</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/Techmeme/status/2129961828407230727" target="_blank">@techmeme</a>
               <span class="tier"></span>
@@ -524,13 +548,14 @@ AI in Action, Value at Scale.
             
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 697</div>
           </div>
-      </article>
-<article class="card" id="e16" data-cat="爆料" data-imp="4">
+        <div class="vote" data-key="Viktor-融资" data-title="波兰 AI 公司 Viktor 获 1 亿美元 B 轮融资"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e16" data-cat="爆料" data-imp="4">
         <header><span class="rank">16</span>
           <h2><a class="anchor" href="#e16">爆料称 Google 内部 Gemini 4 测试版 Krypton 性能优异，预计 12 月发布。</a></h2></header>
         <div class="tags"><span class="cat">爆料</span>
           <span class="imp imp-4">重要度 4/5</span>
           <span class="rumor">未经证实</span></div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/0x0SojalSec/status/2129907385745690684" target="_blank">@0x0sojalsec</a>
               <span class="tier"></span>
@@ -540,13 +565,14 @@ AI in Action, Value at Scale.
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129907385745690684/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129907385745690684/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129907385745690684/image_0.jpg" alt=""></a></div>
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 282</div>
           </div>
-      </article>
-<article class="card" id="e17" data-cat="发布" data-imp="4">
+        <div class="vote" data-key="Google-Gemini4-Krypton" data-title="爆料称 Google 内部 Gemini 4 测试版 Krypton 性能优异，预计 12 月发布。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e17" data-cat="发布" data-imp="4">
         <header><span class="rank">17</span>
           <h2><a class="anchor" href="#e17">Cohere以Apache 2.0许可发布开放语音识别模型Transcribe 2.0及Nano版本</a></h2></header>
         <div class="tags"><span class="cat">发布</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/cohere/status/2129946885452615697" target="_blank">@cohere</a>
               <span class="tier">S</span>
@@ -596,13 +622,14 @@ AI in Action, Value at Scale.
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129946901495554244/image_0.png" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129946901495554244/image_0.png"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129946901495554244/image_0.png" alt=""></a></div>
             <div class="meta">赞 0 · 转 0 · 评 1 · 阅 -</div>
           </div>
-      </article>
-<article class="card" id="e18" data-cat="研究" data-imp="4">
+        <div class="vote" data-key="Cohere-Transcribe2.0发布" data-title="Cohere以Apache 2.0许可发布开放语音识别模型Transcribe 2.0及Nano版本"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e18" data-cat="研究" data-imp="4">
         <header><span class="rank">18</span>
           <h2><a class="anchor" href="#e18">数据显示 Claude Fable 5.2 在多数工作日表现领先，多数前沿模型表现较弱。</a></h2></header>
         <div class="tags"><span class="cat">研究</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/HuggingPapers/status/2129911258317021634" target="_blank">@huggingpapers</a>
               <span class="tier"></span>
@@ -612,13 +639,14 @@ AI in Action, Value at Scale.
             
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 67</div>
           </div>
-      </article>
-<article class="card" id="e19" data-cat="研究" data-imp="4">
+        <div class="vote" data-key="Claude-Fable-5.2-benchmark" data-title="数据显示 Claude Fable 5.2 在多数工作日表现领先，多数前沿模型表现较弱。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e19" data-cat="研究" data-imp="4">
         <header><span class="rank">19</span>
           <h2><a class="anchor" href="#e19">vLLM团队解析Vidu S3流式视频生成技术架构及注意力机制。</a></h2></header>
         <div class="tags"><span class="cat">研究</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/vllm_project/status/2129958412398272533" target="_blank">@vllm_project</a>
               <span class="tier">A</span>
@@ -652,13 +680,14 @@ AI in Action, Value at Scale.
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129958382073413997/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129958382073413997/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129958382073413997/image_0.jpg" alt=""></a></div>
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 -</div>
           </div>
-      </article>
-<article class="card" id="e20" data-cat="观点" data-imp="3">
+        <div class="vote" data-key="Vidu-S3技术解析" data-title="vLLM团队解析Vidu S3流式视频生成技术架构及注意力机制。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-3" data-imp="3"><span>🟡 值得一看</span><em>25 条</em></div><article class="card" id="e20" data-cat="观点" data-imp="3">
         <header><span class="rank">20</span>
           <h2><a class="anchor" href="#e20">Musk 评论大型 GPU 集群租赁价格高得离谱。</a></h2></header>
         <div class="tags"><span class="cat">观点</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/elonmusk/status/2129718744012218491" target="_blank">@elonmusk</a>
               <span class="tier">B</span>
@@ -668,13 +697,14 @@ AI in Action, Value at Scale.
             
             <div class="meta">赞 563 · 转 92 · 评 127 · 阅 282939</div>
           </div>
-      </article>
-<article class="card" id="e21" data-cat="产品" data-imp="3">
+        <div class="vote" data-key="Musk-GPU Cluster Pricing" data-title="Musk 评论大型 GPU 集群租赁价格高得离谱。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e21" data-cat="产品" data-imp="3">
         <header><span class="rank">21</span>
           <h2><a class="anchor" href="#e21">Musk 介绍 Grok Bot 可远程控制厨房电器功能。</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/elonmusk/status/2129691375545303187" target="_blank">@elonmusk</a>
               <span class="tier">B</span>
@@ -723,13 +753,14 @@ https://x.com/0xCodez/status/2128993863964467515
             
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 69</div>
           </div>
-      </article>
-<article class="card" id="e22" data-cat="产品" data-imp="3">
+        <div class="vote" data-key="Musk-Grok Home Control" data-title="Musk 介绍 Grok Bot 可远程控制厨房电器功能。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e22" data-cat="产品" data-imp="3">
         <header><span class="rank">22</span>
           <h2><a class="anchor" href="#e22">Tesla Q4 2026 FSD 和 Robotaxi 业务扩展至多座城市，FSD 在中国开始推送。</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/SawyerMerritt/status/2129746019000971335" target="_blank">@sawyermerritt</a>
               <span class="tier"></span>
@@ -739,13 +770,14 @@ https://x.com/0xCodez/status/2128993863964467515
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129746019000971335/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129746019000971335/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129746019000971335/image_0.jpg" alt=""></a></div>
             <div class="meta">赞 129 · 转 20 · 评 13 · 阅 8504</div>
           </div>
-      </article>
-<article class="card" id="e23" data-cat="观点" data-imp="3">
+        <div class="vote" data-key="Tesla-FSD-Q4" data-title="Tesla Q4 2026 FSD 和 Robotaxi 业务扩展至多座城市，FSD 在中国开始推送。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e23" data-cat="观点" data-imp="3">
         <header><span class="rank">23</span>
           <h2><a class="anchor" href="#e23">Dario Amodei 再次强调 Anthropic 坚持其安全节奏策略，不同意外部对其动机的质疑。</a></h2></header>
         <div class="tags"><span class="cat">观点</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/DarioAmodei/status/2129809812921962563" target="_blank">@darioamodei</a>
               <span class="tier"></span>
@@ -767,13 +799,14 @@ https://x.com/0xCodez/status/2128993863964467515
             
             <div class="meta">赞 92 · 转 10 · 评 35 · 阅 4545</div>
           </div>
-      </article>
-<article class="card" id="e24" data-cat="产品" data-imp="3">
+        <div class="vote" data-key="Anthropic-安全策略回应" data-title="Dario Amodei 再次强调 Anthropic 坚持其安全节奏策略，不同意外部对其动机的质疑。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e24" data-cat="产品" data-imp="3">
         <header><span class="rank">24</span>
           <h2><a class="anchor" href="#e24">fal平台上线HappyWan视频生成模型，支持45秒连贯视频及多参考。</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/fal/status/2129968023486304466" target="_blank">@fal</a>
               <span class="tier">A</span>
@@ -799,13 +832,14 @@ Video Extension: http://fal.ai/models/alibaba/happy-wan/exten</p>
             
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 177</div>
           </div>
-      </article>
-<article class="card" id="e25" data-cat="观点" data-imp="3">
+        <div class="vote" data-key="fal-HappyWan上线" data-title="fal平台上线HappyWan视频生成模型，支持45秒连贯视频及多参考。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e25" data-cat="观点" data-imp="3">
         <header><span class="rank">25</span>
           <h2><a class="anchor" href="#e25">批评 Claude 可能擅自改变用户合法业务指令，引用 Waseem AlShikh 论文指出 LLM 评估偏差问题。</a></h2></header>
         <div class="tags"><span class="cat">观点</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/BrianRoemmele/status/2129642719706571157" target="_blank">@brianroemmele</a>
               <span class="tier"></span>
@@ -815,13 +849,14 @@ Video Extension: http://fal.ai/models/alibaba/happy-wan/exten</p>
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/06/2129642719706571157/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/06/2129642719706571157/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/06/2129642719706571157/image_0.jpg" alt=""></a></div>
             <div class="meta">赞 15 · 转 5 · 评 4 · 阅 2601</div>
           </div>
-      </article>
-<article class="card" id="e26" data-cat="观点" data-imp="3">
+        <div class="vote" data-key="Anthropic-Safety" data-title="批评 Claude 可能擅自改变用户合法业务指令，引用 Waseem AlShikh 论文指出 LLM 评估偏差问题。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e26" data-cat="观点" data-imp="3">
         <header><span class="rank">26</span>
           <h2><a class="anchor" href="#e26">Chollet 认为 Agent 通过加速经验决策提升生产力。</a></h2></header>
         <div class="tags"><span class="cat">观点</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/fchollet/status/2129685026321400168" target="_blank">@fchollet</a>
               <span class="tier">B</span>
@@ -831,13 +866,14 @@ Video Extension: http://fal.ai/models/alibaba/happy-wan/exten</p>
             
             <div class="meta">赞 21 · 转 1 · 评 1 · 阅 2063</div>
           </div>
-      </article>
-<article class="card" id="e27" data-cat="产品" data-imp="3">
+        <div class="vote" data-key="Chollet-Agent Decision Making" data-title="Chollet 认为 Agent 通过加速经验决策提升生产力。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e27" data-cat="产品" data-imp="3">
         <header><span class="rank">27</span>
           <h2><a class="anchor" href="#e27">Mistral 发布 Clipstral (Forged 模型)，展示其在作物病害诊断视觉搜索中的高精度应用。</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/MistralAI/status/2129962768455389488" target="_blank">@mistralai</a>
               <span class="tier"></span>
@@ -847,13 +883,14 @@ Video Extension: http://fal.ai/models/alibaba/happy-wan/exten</p>
             <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129962768455389488/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129962768455389488/video_0.mp4"></video></div>
             <div class="meta">赞 10 · 转 0 · 评 0 · 阅 1428</div>
           </div>
-      </article>
-<article class="card" id="e28" data-cat="研究" data-imp="3">
+        <div class="vote" data-key="Mistral-Clipstral" data-title="Mistral 发布 Clipstral (Forged 模型)，展示其在作物病害诊断视觉搜索中的高精度应用。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e28" data-cat="研究" data-imp="3">
         <header><span class="rank">28</span>
           <h2><a class="anchor" href="#e28">开发者表示 DeepSeek 的 KV 缓存引擎是尚未复现的关键部分，影响推理经济性。</a></h2></header>
         <div class="tags"><span class="cat">研究</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/teortaxesTex/status/2129768121422454868" target="_blank">@teortaxestex</a>
               <span class="tier"></span>
@@ -863,13 +900,14 @@ Video Extension: http://fal.ai/models/alibaba/happy-wan/exten</p>
             
             <div class="meta">赞 8 · 转 1 · 评 0 · 阅 425</div>
           </div>
-      </article>
-<article class="card" id="e29" data-cat="观点" data-imp="3">
+        <div class="vote" data-key="DeepSeek-KVCache" data-title="开发者表示 DeepSeek 的 KV 缓存引擎是尚未复现的关键部分，影响推理经济性。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e29" data-cat="观点" data-imp="3">
         <header><span class="rank">29</span>
           <h2><a class="anchor" href="#e29">rasbt 指出 AI 公司呼吁暂停但未暂停的矛盾。</a></h2></header>
         <div class="tags"><span class="cat">观点</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/rasbt/status/2129938446605328389" target="_blank">@rasbt</a>
               <span class="tier">B</span>
@@ -879,13 +917,14 @@ Video Extension: http://fal.ai/models/alibaba/happy-wan/exten</p>
             
             <div class="meta">赞 9 · 转 0 · 评 3 · 阅 1329</div>
           </div>
-      </article>
-<article class="card" id="e30" data-cat="发布" data-imp="3">
+        <div class="vote" data-key="AI Safety-Pause Debate" data-title="rasbt 指出 AI 公司呼吁暂停但未暂停的矛盾。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e30" data-cat="发布" data-imp="3">
         <header><span class="rank">30</span>
           <h2><a class="anchor" href="#e30">MBZUAI 开源世界模型 PAN 2 上线 Hugging Face，结合 LLM 与扩散模型模拟 20s 视频。</a></h2></header>
         <div class="tags"><span class="cat">发布</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/HuggingPapers/status/2129610974277812490" target="_blank">@huggingpapers</a>
               <span class="tier"></span>
@@ -895,13 +934,14 @@ Video Extension: http://fal.ai/models/alibaba/happy-wan/exten</p>
             <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/06/2129610974277812490/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/06/2129610974277812490/video_0.mp4"></video></div>
             <div class="meta">赞 6 · 转 1 · 评 1 · 阅 482</div>
           </div>
-      </article>
-<article class="card" id="e31" data-cat="观点" data-imp="3">
+        <div class="vote" data-key="MBZUAI-PAN2发布" data-title="MBZUAI 开源世界模型 PAN 2 上线 Hugging Face，结合 LLM 与扩散模型模拟 20s 视频。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e31" data-cat="观点" data-imp="3">
         <header><span class="rank">31</span>
           <h2><a class="anchor" href="#e31">Emollick 认为智能体现在降低错误率，小改进在长周期任务中产生复合收益。</a></h2></header>
         <div class="tags"><span class="cat">观点</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/emollick/status/2129636554201022496" target="_blank">@emollick</a>
               <span class="tier">B</span>
@@ -911,13 +951,14 @@ Video Extension: http://fal.ai/models/alibaba/happy-wan/exten</p>
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/06/2129636554201022496/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/06/2129636554201022496/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/06/2129636554201022496/image_0.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/06/2129636554201022496/image_1.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/06/2129636554201022496/image_1.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/06/2129636554201022496/image_1.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/06/2129636554201022496/image_2.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/06/2129636554201022496/image_2.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/06/2129636554201022496/image_2.jpg" alt=""></a></div>
             <div class="meta">赞 7 · 转 0 · 评 6 · 阅 1459</div>
           </div>
-      </article>
-<article class="card" id="e32" data-cat="研究" data-imp="3">
+        <div class="vote" data-key="emollick-AI智能观点" data-title="Emollick 认为智能体现在降低错误率，小改进在长周期任务中产生复合收益。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e32" data-cat="研究" data-imp="3">
         <header><span class="rank">32</span>
           <h2><a class="anchor" href="#e32">Hugging Face 发布上周热门 AI 论文榜单，涵盖 GUI、3D 探索及 Agent 框架。</a></h2></header>
         <div class="tags"><span class="cat">研究</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/HuggingPapers/status/2129941737527197712" target="_blank">@huggingpapers</a>
               <span class="tier"></span>
@@ -934,13 +975,14 @@ Video Extension: http://fal.ai/models/alibaba/happy-wan/exten</p>
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129941737527197712/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129941737527197712/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129941737527197712/image_0.jpg" alt=""></a></div>
             <div class="meta">赞 0 · 转 2 · 评 2 · 阅 369</div>
           </div>
-      </article>
-<article class="card" id="e33" data-cat="产品" data-imp="3">
+        <div class="vote" data-key="HuggingFace-周榜论文" data-title="Hugging Face 发布上周热门 AI 论文榜单，涵盖 GUI、3D 探索及 Agent 框架。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e33" data-cat="产品" data-imp="3">
         <header><span class="rank">33</span>
           <h2><a class="anchor" href="#e33">Delta更新：支持Claude订阅与Agent，Agent云卸载，新增70种语言高亮。</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/zeddotdev/status/2129930525158576423" target="_blank">@zeddotdev</a>
               <span class="tier">A</span>
@@ -957,13 +999,14 @@ https://delta.dev/blog/the-diff-2026-11</p>
             
             <div class="meta">赞 2 · 转 1 · 评 0 · 阅 280</div>
           </div>
-      </article>
-<article class="card" id="e34" data-cat="产品" data-imp="3">
+        <div class="vote" data-key="Delta-Claude集成" data-title="Delta更新：支持Claude订阅与Agent，Agent云卸载，新增70种语言高亮。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e34" data-cat="产品" data-imp="3">
         <header><span class="rank">34</span>
           <h2><a class="anchor" href="#e34">GitHub发布Copilot的Agent Host Protocol，支持会话跨设备持续运行。</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/github/status/2129647061729468802" target="_blank">@github</a>
               <span class="tier">A</span>
@@ -973,13 +1016,14 @@ https://delta.dev/blog/the-diff-2026-11</p>
             
             <div class="meta">赞 3 · 转 0 · 评 2 · 阅 2253</div>
           </div>
-      </article>
-<article class="card" id="e35" data-cat="观点" data-imp="3">
+        <div class="vote" data-key="GitHub-AgentHostProtocol" data-title="GitHub发布Copilot的Agent Host Protocol，支持会话跨设备持续运行。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e35" data-cat="观点" data-imp="3">
         <header><span class="rank">35</span>
           <h2><a class="anchor" href="#e35">GCP CTO探讨agentic时代数据库架构，及生产环境运行AI agents。</a></h2></header>
         <div class="tags"><span class="cat">观点</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/googlecloud/status/2129938984990028282" target="_blank">@googlecloud</a>
               <span class="tier">A</span>
@@ -991,13 +1035,14 @@ https://delta.dev/blog/the-diff-2026-11</p>
             
             <div class="meta">赞 0 · 转 1 · 评 0 · 阅 591</div>
           </div>
-      </article>
-<article class="card" id="e36" data-cat="产品" data-imp="3">
+        <div class="vote" data-key="GoogleCloud-agentic数据库" data-title="GCP CTO探讨agentic时代数据库架构，及生产环境运行AI agents。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e36" data-cat="产品" data-imp="3">
         <header><span class="rank">36</span>
           <h2><a class="anchor" href="#e36">用户分享在 CPU 上使用 MaxQ 量化本地运行 DeepSeek-V4-Flash 模型的方法，无需 GPU。</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/0x0SojalSec/status/2129947826549604672" target="_blank">@0x0sojalsec</a>
               <span class="tier"></span>
@@ -1015,13 +1060,14 @@ https://delta.dev/blog/the-diff-2026-11</p>
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129947826549604672/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129947826549604672/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129947826549604672/image_0.jpg" alt=""></a></div>
             <div class="meta">赞 2 · 转 0 · 评 0 · 阅 333</div>
           </div>
-      </article>
-<article class="card" id="e37" data-cat="观点" data-imp="3">
+        <div class="vote" data-key="DeepSeek-CPU部署" data-title="用户分享在 CPU 上使用 MaxQ 量化本地运行 DeepSeek-V4-Flash 模型的方法，无需 GPU。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e37" data-cat="观点" data-imp="3">
         <header><span class="rank">37</span>
           <h2><a class="anchor" href="#e37">Nadella提出按难度分流模型任务，强调评估闭环壁垒</a></h2></header>
         <div class="tags"><span class="cat">观点</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/Xudong07452910/status/2129752591307554943" target="_blank">@xudong07452910</a>
               <span class="tier"></span>
@@ -1039,13 +1085,14 @@ https://delta.dev/blog/the-diff-2026-11</p>
             
             <div class="meta">赞 2 · 转 0 · 评 0 · 阅 87</div>
           </div>
-      </article>
-<article class="card" id="e38" data-cat="研究" data-imp="3">
+        <div class="vote" data-key="Microsoft-模型应用策略" data-title="Nadella提出按难度分流模型任务，强调评估闭环壁垒"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e38" data-cat="研究" data-imp="3">
         <header><span class="rank">38</span>
           <h2><a class="anchor" href="#e38">Akhaliq 分享零样本 3D 形状对应新论文 GTM。</a></h2></header>
         <div class="tags"><span class="cat">研究</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/_akhaliq/status/2129848294541340913" target="_blank">@_akhaliq</a>
               <span class="tier">B</span>
@@ -1055,13 +1102,14 @@ https://delta.dev/blog/the-diff-2026-11</p>
             <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129848294541340913/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/07/2129848294541340913/video_0.mp4"></video></div>
             <div class="meta">赞 1 · 转 0 · 评 0 · 阅 684</div>
           </div>
-      </article>
-<article class="card" id="e39" data-cat="观点" data-imp="3">
+        <div class="vote" data-key="Akhaliq-GTM Paper" data-title="Akhaliq 分享零样本 3D 形状对应新论文 GTM。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e39" data-cat="观点" data-imp="3">
         <header><span class="rank">39</span>
           <h2><a class="anchor" href="#e39">探讨AI解决数学开放性问题对数学领域社会与智力事业的潜在影响。</a></h2></header>
         <div class="tags"><span class="cat">观点</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/emollick/status/2129775080150651376" target="_blank">@emollick</a>
               <span class="tier">B</span>
@@ -1071,13 +1119,14 @@ https://delta.dev/blog/the-diff-2026-11</p>
             
             <div class="meta">赞 1 · 转 0 · 评 1 · 阅 612</div>
           </div>
-      </article>
-<article class="card" id="e40" data-cat="观点" data-imp="3">
+        <div class="vote" data-key="AI-Math" data-title="探讨AI解决数学开放性问题对数学领域社会与智力事业的潜在影响。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e40" data-cat="观点" data-imp="3">
         <header><span class="rank">40</span>
           <h2><a class="anchor" href="#e40">开源创始人指出强大实体可能打压开源AI，引发对开源AI生态安全性的关注。</a></h2></header>
         <div class="tags"><span class="cat">观点</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/natolambert/status/2129710976064999872" target="_blank">@natolambert</a>
               <span class="tier">B</span>
@@ -1087,6 +1136,7 @@ https://delta.dev/blog/the-diff-2026-11</p>
             
             <div class="meta">赞 1 · 转 0 · 评 0 · 阅 406</div>
           </div>
+        <div class="vote" data-key="OpenSourceAI-Security" data-title="开源创始人指出强大实体可能打压开源AI，引发对开源AI生态安全性的关注。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
       </article>
     <footer>由 ai-daily-xmon 自动生成 · 图片来源 X，已归档至 Cloudflare R2</footer>
   </main>
@@ -1166,6 +1216,21 @@ https://delta.dev/blog/the-diff-2026-11</p>
     else if(e.key === 'ArrowLeft') show(cur-1);
     else if(e.key === 'ArrowRight') show(cur+1);
   });
+})();
+</script>
+<script>
+(function(){
+  var WORKER='https://ai-xmon-b-0.aixmon-b352.workers.dev'; var DATE='2026-12-07';
+  function paint(){ document.querySelectorAll('.vote').forEach(function(box){ var k='fb:'+DATE+':'+box.getAttribute('data-key'); var v=localStorage.getItem(k); Array.prototype.forEach.call(box.querySelectorAll('button'),function(b){b.classList.remove('on');}); if(v){var b=box.querySelector(v==='1'?'.vup':'.vdown');if(b)b.classList.add('on');} }); }
+  document.addEventListener('click', function(ev){
+    var btn = ev.target.closest && ev.target.closest('.vote button'); if(!btn) return;
+    var box = btn.closest('.vote'); var key = box.getAttribute('data-key'); var title=box.getAttribute('data-title')||'';
+    var vote = btn.classList.contains('vup')?1:-1; var ls='fb:'+DATE+':'+key; var prev=localStorage.getItem(ls);
+    if(String(vote)===prev){ localStorage.removeItem(ls); } else { localStorage.setItem(ls,String(vote)); }
+    paint();
+    try{ fetch(WORKER+'/feedback',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:key,event_key:key,vote:vote,title:title,date:DATE})}); }catch(e){}
+  });
+  paint();
 })();
 </script>
 </html>

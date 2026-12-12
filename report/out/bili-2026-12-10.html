@@ -12,7 +12,7 @@ a{color:inherit}
 .nav4 .n{padding:11px 14px;font-size:14px;color:#4b5563;text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent}
 .nav4 .n:hover{color:#111827}
 .nav4 .n.on{color:#2563eb;border-bottom-color:#2563eb;font-weight:600}
-.nav4 .arc{margin-left:auto;font-size:12.5px;color:#9ca3af;padding:11px 6px;text-decoration:none;white-space:nowrap}
+.nav4 .arc{margin-left:auto;font-size:12.5px;color:#6b7280;padding:11px 6px;text-decoration:none;white-space:nowrap}
 .topbar{position:sticky;top:44px;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid #e5e7eb}
 .topbar-in{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .brand{font-weight:700;font-size:17px;white-space:nowrap}
@@ -83,6 +83,14 @@ h2{font-size:18px;line-height:1.45;margin:0}
 .vids{margin:10px 0}
 .vids video{width:100%;max-width:520px;max-height:70vh;display:block;border-radius:10px;border:1px solid #e5e7eb;background:#000;margin:8px 0;object-fit:contain}
 .vids video.vgif{max-width:520px}
+.sec{display:flex;align-items:center;gap:10px;margin:26px 0 14px;font-size:15px;font-weight:700;color:#111827}
+.sec em{font-style:normal;font-weight:500;font-size:12px;color:#6b7280}
+.sec.sec-5 span{color:#b91c1c}.sec.sec-4 span{color:#9a3412}.sec.sec-3 span{color:#854d0e}
+.why{margin:2px 0 12px;font-size:13px;color:#4b5563;background:#f8fafc;border-left:3px solid #93c5fd;padding:6px 10px;border-radius:6px}
+.vote{display:flex;gap:8px;margin-top:10px}
+.vote button{border:1px solid #e5e7eb;background:#fff;border-radius:8px;padding:4px 10px;font-size:12px;cursor:pointer;color:#374151;min-height:28px}
+.vote button.on{background:#2563eb;color:#fff;border-color:#2563eb}
+.vote button.vdown.on{background:#ef4444;border-color:#ef4444}
 .meta{color:#6b7280;font-size:12px;margin-top:6px}
 footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
 .backtop{position:fixed;right:24px;bottom:24px;width:42px;height:42px;border-radius:50%;background:#111827;color:#fff;display:grid;place-items:center;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18);font-size:18px;z-index:60}
@@ -105,13 +113,14 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
   <a class="n" href="./">今天的日报</a>
   <a class="n" href="./live.html">实时快讯</a>
   <a class="n on" href="./bili.html">B站快讯</a>
+  <a class="n" href="./bili-timeline.html">B站时间轴</a>
   <a class="n" href="./agent.html">Agent 接入</a>
   <a class="n" href="./feed.xml">RSS</a>
   <a class="arc" href="./archive.html">历史日报 →</a>
 </div></nav>
 <div class="topbar"><div class="topbar-in">
   <div class="brand">B站快讯 · <span>2026-12-10</span></div>
-  <div class="stats">85 条 B 站快讯 · 11 条带贴文 · <span class="tk">本次 0 tokens</span></div>
+  <div class="stats">85 条 B 站快讯（新闻条目）· <span class="tk">对应原贴见「B站时间轴」页</span></div>
   <div class="chips"><button class="chip" data-cat="快讯">快讯 <span>85</span></button><button class="chip" data-cat="__all">全部</button></div>
 </div></div>
 
@@ -124,1495 +133,774 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
   </aside>
   <main>
     <h1>B站快讯 · 2026-12-10</h1>
-    <div class="sub">来源：85 条 B 站 AI 日报类 UP 主当天视频的置顶评论 · 已与 X 原文交叉核对 · 与日报同样的贴文卡片<br>
+    <div class="sub">来源：85 条 B 站 AI 日报类 UP 主当天视频的置顶评论（新闻条目）。对应原贴/时间轴见「B站时间轴」页<br>
     </div>
     
-    <article class="card" id="e1" data-cat="快讯" data-imp="5">
+    <div class="sec sec-5" data-imp="5"><span>🔴 必看</span><em>26 条</em></div><article class="card" id="e1" data-cat="快讯" data-imp="5">
         <header><span class="rank">1</span>
           <h2><a class="anchor" href="#e1">Ideogram 4.6 Dev在Hugging Face开放权重</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-5">重要度 5/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/_akhaliq/status/2130912416246685843" target="_blank">@_akhaliq</a>
-              <span class="tier">X</span>
-              <span class="time">2026-12-10 14:28</span></div>
-            <p class="zh">Ideogram 4.6 Dev TurboTime LoRA  2-Step Editing
-模型：https://huggingface.co/akhaliq/Ideogram-4.6-dev-TurboTime</p>
-            <p class="sum">Ideogram 4.6 Dev TurboTime LoRA  2-Step Editing
-
-model: https://huggingface.co/akhaliq/Ideogram-4.6-dev-TurboTime</p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e2" data-cat="快讯" data-imp="5">
+        
+        
+        <div class="vote" data-key="bili-0-Ideogram 4.6" data-title="Ideogram 4.6 Dev在Hugging Face开放权重"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e2" data-cat="快讯" data-imp="5">
         <header><span class="rank">2</span>
           <h2><a class="anchor" href="#e2">Nano Banana 3上线Google搜索</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-5">重要度 5/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/ArtificialAnlys/status/2130782311302197494" target="_blank">@artificialanlys</a>
-              <span class="tier">X</span>
-              <span class="time">2026-12-10 05:51</span></div>
-            <p class="zh">在 Artificial Analysis 图像排行榜上亲自体验 Nano Banana 3：文生图 https://artificialanalysis.ai/image/leaderboard/text-to-image 图像编辑 https://artificialanalysis.ai/image/leaderboard/editing 或者在图像竞技场投票：https://artificialanalysis.ai/image/arena</p>
-            <p class="sum">Check out Nano Banana 3 for yourself on the Artificial Analysis Image Leaderboards:
-
-Text to Image
- https://artificialanalysis.ai/image/leaderboard/text-to-image
-
-Image Editing
- https://artificialanalysis.ai/image/leaderboard/editing
-
-Or vote in the Image Arena:
- https://artificialanalysis.ai/image/arena</p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e3" data-cat="快讯" data-imp="5">
+        
+        
+        <div class="vote" data-key="bili-1-Nano Banana " data-title="Nano Banana 3上线Google搜索"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e3" data-cat="快讯" data-imp="5">
         <header><span class="rank">3</span>
           <h2><a class="anchor" href="#e3">OpenCode为已发布的DeepSeek-V4.1-Flash上线限时极速档Ultra Fast</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-5">重要度 5/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/NFT_Chen/status/2130923644494950525" target="_blank">@nft_chen</a>
-              <span class="tier">X</span>
-              <span class="time">2026-12-10 15:12</span></div>
-            <p class="zh">译文无需转换，原文即为中文。</p>
-            <p class="sum">👀DeepSeek V4.1 Flash Ultra Fast 上线 OpenCode！不是 V5，贵到离谱但确实快！
-
-🔹新模型：V4.1 Flash 的 Ultra Fast 临时版，官方标注限时上线
-
-🔹定价：输入 $1.20 / 输出 $4.80 / 缓存 $0.024（每百万）
-◦比折扣普通 Flash 贵约 10 倍
-◦比 V4 Pro 输出价（$3.48）还贵近 40%
-
-🔹限制：只能按量付费，订阅套餐用不了
-
-🔹速度：同权重加速，官方演示修 bug 几乎秒完成；同类端点可达 1000+ tok/s
-实测体感：
- 提问修失败测试 → 读文件 → 定位 → 改代码 → 测试通过，全程几秒刷完。体感像本地跑，等待感基本消失。
-
-适合急活和反复迭代，复杂大重构还需再验证。
-
-#DeepSeek #OpenCode #AICoding #UltraFast #V41Flash #V41Pro #梁文峰</p>
-            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2130923644494950525/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2130923644494950525/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2130923644494950525/image_0.jpg" alt=""></a></div>
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e4" data-cat="快讯" data-imp="5">
+        
+        
+        <div class="vote" data-key="bili-2-OpenCode为已发布" data-title="OpenCode为已发布的DeepSeek-V4.1-Flash上线限时极速档Ultra Fast"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e4" data-cat="快讯" data-imp="5">
         <header><span class="rank">4</span>
           <h2><a class="anchor" href="#e4">腾讯混元3D发布Hy3D PolyGen 3.0</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-5">重要度 5/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/NFT_Chen/status/2130671184983609855" target="_blank">@nft_chen</a>
-              <span class="tier">X</span>
-              <span class="time">2026-12-09 22:29</span></div>
-            <p class="zh">译文无需转换，原文即为中文。</p>
-            <p class="sum">🔥炫酷！腾讯混元3D发布智能拓扑模型Hy3D PolyGen 3.0！旗舰版+快速版（flash）同步上线，3D资产生产直接进入“秒级时代”！
-
-亮点拆解：
-🔹极速出模：最快15秒生成高质量原生四边面中低模，flash版狂刷方案，旗舰版30秒出终版资产
-
-🔹多模态一键：一张图或一个高模都能直接输入，一键完成拓扑，告别复杂流程
-
-🔹精度狂飙：几何空间精度提升至4K，面数自由可控，上限直接拉到6万面
-
-🔹生成即可用：自动完成组件拆分，边线走向与面片分布同步优化，布线规整到可直接进引擎
-
-真正把“重拓扑”从手工苦力活变成一键操作，游戏、影视、资产管线效率直接起飞！
-
-混元3D Studio：https://3d.hunyuan.tencent.com/studio/creation/model/low
-
-腾讯云TokenHub API：https://cloud.tencent.com/act/pro/hy3d#polygen
-
-#腾讯混元3D #3D造物 #Hy3DPolyGen #AI3D #重拓扑 #游戏开发 #3D建模 #姚顺雨
-
-https://x.com/nft_chen/status/2126699754939924959?a=JOPm7__mwN8Pld7UXzs&amp;s=46 https://x.com/TencentHunyuan/status/2130603359417541069/video/1</p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e5" data-cat="快讯" data-imp="5">
+        
+        
+        <div class="vote" data-key="bili-3-腾讯混元3D发布Hy3D" data-title="腾讯混元3D发布Hy3D PolyGen 3.0"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e5" data-cat="快讯" data-imp="5">
         <header><span class="rank">5</span>
           <h2><a class="anchor" href="#e5">Meta发布Muse Ember 1.1，性能提升成本减半</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-5">重要度 5/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/ArtificialAnlys/status/2130859333584069057" target="_blank">@artificialanlys</a>
-              <span class="tier">X</span>
-              <span class="time">2026-12-10 10:57</span></div>
-            <p class="zh">在 API 安全措施处于生产环境设置下，Muse Wonder 和 Muse Ember 1.1 的拒绝请求中，约有 60% 来自 API，发生在有害提示词到达模型之前。</p>
-            <p class="sum">With API safety measures in production settings, about 60% of refusals for both Muse Wonder and Muse Ember 1.1 came from the API before the a harmful prompt reached the model</p>
-            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2130859333584069057/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2130859333584069057/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2130859333584069057/image_0.jpg" alt=""></a></div>
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e6" data-cat="快讯" data-imp="4">
+        
+        
+        <div class="vote" data-key="bili-4-Meta发布Muse E" data-title="Meta发布Muse Ember 1.1，性能提升成本减半"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-4" data-imp="4"><span>🟠 重点</span><em>34 条</em></div><article class="card" id="e6" data-cat="快讯" data-imp="4">
         <header><span class="rank">6</span>
           <h2><a class="anchor" href="#e6">英国AISI发布网络靶场实测：开放权重Kimi K3.1 Pro表现与6月版Mythos 5相当</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/Techmeme/status/2130350692607115479" target="_blank">@techmeme</a>
-              <span class="tier">X</span>
-              <span class="time">2026-12-09 01:15</span></div>
-            <p class="zh">英国 AISI 称 Kimi K3.1 Pro 在三个新的网络范围上与 Claude Mythos 5 持平，这是开放权重模型首次达到这种级别的攻击性能力（AI 安全研究所）（请访问 Techmeme 点 com 获取链接和完整背景！）</p>
-            <p class="sum">The UK AISI says Kimi K3.1 Pro matches Claude Mythos 5 on three new cyber ranges, the first time an open-weight model hit this level of offensive capability (AI Security Institute)
-
-(Visit Techmeme dot com for the link and full context!)</p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e7" data-cat="快讯" data-imp="4">
+        
+        
+        <div class="vote" data-key="bili-5-英国AISI发布网络靶场" data-title="英国AISI发布网络靶场实测：开放权重Kimi K3.1 Pro表现与6月版Mythos 5相当"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e7" data-cat="快讯" data-imp="4">
         <header><span class="rank">7</span>
           <h2><a class="anchor" href="#e7">Black Forest Labs发布FLUX 3.1 Video</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/fal/status/2130708497218073027" target="_blank">@fal</a>
-              <span class="tier">X</span>
-              <span class="time">2026-12-10 00:57</span></div>
-            <p class="zh">@bfl_ai 在fal上尝试FLUX 3.1 Video
-文生视频
-https://fal.ai/models/blackforestlabs/flux-3.1/text-to-video https://fal.ai/models/blackforestlabs/flux-3.1/fast/text-to-video
-图生视频
-https://fal.ai/models/blackforestlabs/flux-3.1/image-to-video https://fal.ai/models/blackforestlabs/flux-3.1/fast/image-to-video
-参考生视频
-https://fal.ai/models/blackforestlabs/flux-3.1/reference-to-video https://fal.ai/models/blackforestlabs/flux-3.1/fast/reference-to-video</p>
-            <p class="sum">@bfl_ai Try FLUX 3.1 Video on fal
-
-Text-to-video
-https://fal.ai/models/blackforestlabs/flux-3.1/text-to-video https://fal.ai/models/blackforestlabs/flux-3.1/fast/text-to-video
-
-Image-to-video
-https://fal.ai/models/blackforestlabs/flux-3.1/image-to-video https://fal.ai/models/blackforestlabs/flux-3.1/fast/image-to-video
-
-Reference-to-video
-https://fal.ai/models/blackforestlabs/flux-3.1/reference-to-video https://fal.ai/models/blackforestlabs/flux-3.1/fast/reference-to-video</p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e8" data-cat="快讯" data-imp="4">
+        
+        
+        <div class="vote" data-key="bili-6-Black Forest" data-title="Black Forest Labs发布FLUX 3.1 Video"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e8" data-cat="快讯" data-imp="4">
         <header><span class="rank">8</span>
           <h2><a class="anchor" href="#e8">方升榜Fable 5.2登顶</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/arena/status/2130823375933317629" target="_blank">@arena</a>
-              <span class="tier">X</span>
-              <span class="time">2026-12-10 08:34</span></div>
-            <p class="zh">2026 年 AI 竞赛：追踪今年 Agent Arena 启动以来前 9 家美国实验室的进步。- @AnthropicAI 在 6 月拿下第一名，目前仍凭借 Claude Fable 5.2（1435 分）保持领先，比排名第二的美国实验室高出 121 分。- @GoogleDeepMind 获得第二名，超越了 @OpenAI，使用的是 Gemini 4 Carbon（1311 分）。- @SpaceXSI 在 Grok 发布版本中累计增加了 357 分，这是任何一家美国实验室从单一版本到另一版本的最高增幅（从 Grok 4.3 到 4.7）。Grok 4.7 目前使他们排名第五（1121 分）。- @AIatMeta 在 9 月超越了 @SpaceXSI，目前以 Muse Wonder Full（1199 分）排名第四。- @thinkymachines 首次亮相于第</p>
-            <p class="sum">AI Race 2026: Track the gains from the top 9 U.S. labs since the launch of Agent Arena this year.
-
-- @AnthropicAI took #1 in June, and remains with Claude Fable 5.2 (1435 pts), at +121 ahead of the #2 U.S. lab.
-
-- @GoogleDeepMind landed the #2 spot, surpassing @OpenAI, with Gemini 4 Carbon (1311 pts).
-
-- @SpaceXSI gained +357 points across Grok releases, the largest gain from one release to another of any U.S. lab (Grok 4.3 to 4.7). Grok 4.7 currently lands them #5 (1121 pts).
-
-- @AIatMeta passed @SpaceXSI in September, and is now #4 with Muse Wonder Full (1199 pts).
-
-- @thinkymachines debuted at #6 in July with Inkling (955 points) and remains with Inkling 2 Small (1100 pts).
-
-Dive into more milestones from 2026, and vote for who will win 2027 at the link in thread.</p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e9" data-cat="快讯" data-imp="5">
+        
+        
+        <div class="vote" data-key="bili-7-方升榜Fable 5.2" data-title="方升榜Fable 5.2登顶"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-5" data-imp="5"><span>🔴 必看</span><em>26 条</em></div><article class="card" id="e9" data-cat="快讯" data-imp="5">
         <header><span class="rank">9</span>
           <h2><a class="anchor" href="#e9">谷歌企业办公智能体全球分阶段扩大开放，管理员可选接 Claude 5.5 并开启团队 Minis 预览</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-5">重要度 5/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=claude55&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">谷歌企业办公智能体全球分阶段扩大开放，管理员可选接 Claude 5.5 并开启团队 Minis 预览</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e10" data-cat="快讯" data-imp="4">
+        
+        
+        <div class="vote" data-key="bili-8-谷歌企业办公智能体全球分" data-title="谷歌企业办公智能体全球分阶段扩大开放，管理员可选接 Claude 5.5 并开启团队 Minis 预览"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-4" data-imp="4"><span>🟠 重点</span><em>34 条</em></div><article class="card" id="e10" data-cat="快讯" data-imp="4">
         <header><span class="rank">10</span>
           <h2><a class="anchor" href="#e10">GPT-6.3 Astra线索流出，预测概率超50%且Codex现踪影</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/NFT_Chen/status/2130917530302853220" target="_blank">@nft_chen</a>
-              <span class="tier">X</span>
-              <span class="time">2026-12-10 14:48</span></div>
-            <p class="zh">译文无需转换，原文即为中文。</p>
-            <p class="sum">🚨突发！新匿名模型 branzino 疑似GPT-6.3 Astra/Sol！
-
-Code Arena刚上线的隐身模型，证据链指向OpenAI未发布前沿模型：
-1️⃣Tokenizer锁定：8/8 OpenAI o200k专属token glitch，其他lab 0 glitch
-
-2️⃣知识探针：9/10，排除gpt-oss与Inkling
-
-3️⃣风格匹配：符合OpenAI post-6.1前沿签名
-
-4️⃣时间巧合：上线时Codex Enterprise短暂出现并scrub gpt-6.3-astra
-
-官方仍称6.2为旗舰，但灰测迹象明显。关掉联网问“GLM-5.4何时发布”，看是否被路由。
-来源：@aitrackerbot 
-#GPT63 #branzino #OpenAI #Astra #CodeArena #灰测 #SamAltman #Sol</p>
-            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2130917530302853220/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2130917530302853220/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/10/2130917530302853220/image_0.jpg" alt=""></a></div>
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e11" data-cat="快讯" data-imp="5">
+        
+        
+        <div class="vote" data-key="bili-9-GPT-6.3 Astr" data-title="GPT-6.3 Astra线索流出，预测概率超50%且Codex现踪影"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-5" data-imp="5"><span>🔴 必看</span><em>26 条</em></div><article class="card" id="e11" data-cat="快讯" data-imp="5">
         <header><span class="rank">11</span>
           <h2><a class="anchor" href="#e11">Hugging Face开源逾1.3万个强化学习环境</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-5">重要度 5/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=Hugging%20Face%E5%BC%80%E6%BA%90%E9%80%BE1.3%E4%B8%87%E4%B8%AA%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">Hugging Face开源逾1.3万个强化学习环境</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e12" data-cat="快讯" data-imp="5">
+        
+        
+        <div class="vote" data-key="bili-10-Hugging Face" data-title="Hugging Face开源逾1.3万个强化学习环境"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e12" data-cat="快讯" data-imp="5">
         <header><span class="rank">12</span>
           <h2><a class="anchor" href="#e12">Hugging Face Hub SSH升级抗量子加密</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-5">重要度 5/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=Hugging%20Face%20Hub%20SSH%E5%8D%87%E7%BA%A7%E6%8A%97%E9%87%8F&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">Hugging Face Hub SSH升级抗量子加密</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e13" data-cat="快讯" data-imp="4">
+        
+        
+        <div class="vote" data-key="bili-11-Hugging Face" data-title="Hugging Face Hub SSH升级抗量子加密"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-4" data-imp="4"><span>🟠 重点</span><em>34 条</em></div><article class="card" id="e13" data-cat="快讯" data-imp="4">
         <header><span class="rank">13</span>
           <h2><a class="anchor" href="#e13">OpenAI与Moonshot为ChatGPT推出暴力风险干预措施</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=OpenAI%E4%B8%8EMoonshot%E4%B8%BAChatGPT%E6%8E%A8&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">OpenAI与Moonshot为ChatGPT推出暴力风险干预措施</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e14" data-cat="快讯" data-imp="4">
+        
+        
+        <div class="vote" data-key="bili-12-OpenAI与Moons" data-title="OpenAI与Moonshot为ChatGPT推出暴力风险干预措施"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e14" data-cat="快讯" data-imp="4">
         <header><span class="rank">14</span>
           <h2><a class="anchor" href="#e14">OpenAI披露未发布内部模型，仿真任务得分较前代翻倍</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=OpenAI%E6%8A%AB%E9%9C%B2%E6%9C%AA%E5%8F%91%E5%B8%83%E5%86%85%E9%83%A8%E6%A8%A1%E5%9E%8B%EF%BC%8C%E4%BB%BF%E7%9C%9F%E4%BB%BB%E5%8A%A1%E5%BE%97%E5%88%86%E8%BE%83%E5%89%8D&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">OpenAI披露未发布内部模型，仿真任务得分较前代翻倍</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e15" data-cat="快讯" data-imp="4">
+        
+        
+        <div class="vote" data-key="bili-13-OpenAI披露未发布内" data-title="OpenAI披露未发布内部模型，仿真任务得分较前代翻倍"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e15" data-cat="快讯" data-imp="4">
         <header><span class="rank">15</span>
           <h2><a class="anchor" href="#e15">OpenAI升级ChatGPT健康功能，支持接入化验结果和查找预约</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=OpenAI%E5%8D%87%E7%BA%A7ChatGPT%E5%81%A5%E5%BA%B7%E5%8A%9F%E8%83%BD%EF%BC%8C%E6%94%AF%E6%8C%81%E6%8E%A5%E5%85%A5&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">OpenAI升级ChatGPT健康功能，支持接入化验结果和查找预约</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e16" data-cat="快讯" data-imp="4">
+        
+        
+        <div class="vote" data-key="bili-14-OpenAI升级Chat" data-title="OpenAI升级ChatGPT健康功能，支持接入化验结果和查找预约"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e16" data-cat="快讯" data-imp="4">
         <header><span class="rank">16</span>
           <h2><a class="anchor" href="#e16">Notion升级与ChatGPT的集成，支持在对话旁编辑页面</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=Notion%E5%8D%87%E7%BA%A7%E4%B8%8EChatGPT%E7%9A%84%E9%9B%86%E6%88%90%EF%BC%8C%E6%94%AF%E6%8C%81%E5%9C%A8%E5%AF%B9&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">Notion升级与ChatGPT的集成，支持在对话旁编辑页面</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e17" data-cat="快讯" data-imp="4">
+        
+        
+        <div class="vote" data-key="bili-15-Notion升级与Cha" data-title="Notion升级与ChatGPT的集成，支持在对话旁编辑页面"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e17" data-cat="快讯" data-imp="4">
         <header><span class="rank">17</span>
           <h2><a class="anchor" href="#e17">OpenAI CFO称算力短缺仍在使用A100</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=a100&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">OpenAI CFO称算力短缺仍在使用A100</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e18" data-cat="快讯" data-imp="4">
+        
+        
+        <div class="vote" data-key="bili-16-OpenAI CFO称算" data-title="OpenAI CFO称算力短缺仍在使用A100"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e18" data-cat="快讯" data-imp="4">
         <header><span class="rank">18</span>
           <h2><a class="anchor" href="#e18">Claude推出Explore页面，支持查找和制作Artifacts</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=Claude%E6%8E%A8%E5%87%BAExplore%E9%A1%B5%E9%9D%A2%EF%BC%8C%E6%94%AF%E6%8C%81%E6%9F%A5%E6%89%BE%E5%92%8C%E5%88%B6&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">Claude推出Explore页面，支持查找和制作Artifacts</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e19" data-cat="快讯" data-imp="4">
+        
+        
+        <div class="vote" data-key="bili-17-Claude推出Expl" data-title="Claude推出Explore页面，支持查找和制作Artifacts"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e19" data-cat="快讯" data-imp="4">
         <header><span class="rank">19</span>
           <h2><a class="anchor" href="#e19">Anthropic为Messages API推出async tools</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=Anthropic%E4%B8%BAMessages%20API%E6%8E%A8%E5%87%BA&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">Anthropic为Messages API推出async tools</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e20" data-cat="快讯" data-imp="4">
+        
+        
+        <div class="vote" data-key="bili-18-Anthropic为Me" data-title="Anthropic为Messages API推出async tools"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e20" data-cat="快讯" data-imp="4">
         <header><span class="rank">20</span>
           <h2><a class="anchor" href="#e20">Anthropic发布预训练数据与模型异常行为研究</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=Anthropic%E5%8F%91%E5%B8%83%E9%A2%84%E8%AE%AD%E7%BB%83%E6%95%B0%E6%8D%AE%E4%B8%8E%E6%A8%A1%E5%9E%8B%E5%BC%82%E5%B8%B8%E8%A1%8C%E4%B8%BA%E7%A0%94&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">Anthropic发布预训练数据与模型异常行为研究</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e21" data-cat="快讯" data-imp="4">
+        
+        
+        <div class="vote" data-key="bili-19-Anthropic发布预" data-title="Anthropic发布预训练数据与模型异常行为研究"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e21" data-cat="快讯" data-imp="4">
         <header><span class="rank">21</span>
           <h2><a class="anchor" href="#e21">Arena 2026美国实验室榜前2：Claude 1435分领跑、Gemini反超OpenAI</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=arena2026%20OR%20claude1435&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">Arena 2026美国实验室榜前2：Claude 1435分领跑、Gemini反超OpenAI</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e22" data-cat="快讯" data-imp="4">
+        
+        
+        <div class="vote" data-key="bili-20-Arena 2026美国" data-title="Arena 2026美国实验室榜前2：Claude 1435分领跑、Gemini反超OpenAI"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e22" data-cat="快讯" data-imp="4">
         <header><span class="rank">22</span>
           <h2><a class="anchor" href="#e22">Claude 5小时挖出新矮行星</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=claude5&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">Claude 5小时挖出新矮行星</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e23" data-cat="快讯" data-imp="4">
+        
+        
+        <div class="vote" data-key="bili-21-Claude 5小时挖出" data-title="Claude 5小时挖出新矮行星"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e23" data-cat="快讯" data-imp="4">
         <header><span class="rank">23</span>
           <h2><a class="anchor" href="#e23">Claude Code发v2.1.341更新</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=Claude%20Code%E5%8F%91v2.1.341%E6%9B%B4%E6%96%B0&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">Claude Code发v2.1.341更新</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e24" data-cat="快讯" data-imp="5">
+        
+        
+        <div class="vote" data-key="bili-22-Claude Code发" data-title="Claude Code发v2.1.341更新"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-5" data-imp="5"><span>🔴 必看</span><em>26 条</em></div><article class="card" id="e24" data-cat="快讯" data-imp="5">
         <header><span class="rank">24</span>
           <h2><a class="anchor" href="#e24">Google宣布升级Gemini Notebook聊天功能</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-5">重要度 5/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=Google%E5%AE%A3%E5%B8%83%E5%8D%87%E7%BA%A7Gemini%20Noteboo&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">Google宣布升级Gemini Notebook聊天功能</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e25" data-cat="快讯" data-imp="5">
+        
+        
+        <div class="vote" data-key="bili-23-Google宣布升级Ge" data-title="Google宣布升级Gemini Notebook聊天功能"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e25" data-cat="快讯" data-imp="5">
         <header><span class="rank">25</span>
           <h2><a class="anchor" href="#e25">用户称Google仓库出现gemini-4.1-flash-live</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-5">重要度 5/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=gemini41flashlive&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">用户称Google仓库出现gemini-4.1-flash-live</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e26" data-cat="快讯" data-imp="5">
+        
+        
+        <div class="vote" data-key="bili-24-用户称Google仓库出" data-title="用户称Google仓库出现gemini-4.1-flash-live"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e26" data-cat="快讯" data-imp="5">
         <header><span class="rank">26</span>
           <h2><a class="anchor" href="#e26">Gemini-4 Carbon检查点现身Code Arena</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-5">重要度 5/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=gemini4carbon&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">Gemini-4 Carbon检查点现身Code Arena</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e27" data-cat="快讯" data-imp="4">
+        
+        
+        <div class="vote" data-key="bili-25-Gemini-4 Car" data-title="Gemini-4 Carbon检查点现身Code Arena"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-4" data-imp="4"><span>🟠 重点</span><em>34 条</em></div><article class="card" id="e27" data-cat="快讯" data-imp="4">
         <header><span class="rank">27</span>
           <h2><a class="anchor" href="#e27">Qwen-4-Air疑似现身Qwen仓库PR</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=qwen4air&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">Qwen-4-Air疑似现身Qwen仓库PR</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e28" data-cat="快讯" data-imp="4">
+        
+        
+        <div class="vote" data-key="bili-26-Qwen-4-Air疑似" data-title="Qwen-4-Air疑似现身Qwen仓库PR"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e28" data-cat="快讯" data-imp="4">
         <header><span class="rank">28</span>
           <h2><a class="anchor" href="#e28">ZCode 4.2.0接入M4</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=zcode42&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">ZCode 4.2.0接入M4</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e29" data-cat="快讯" data-imp="5">
+        
+        
+        <div class="vote" data-key="bili-27-ZCode 4.2.0接" data-title="ZCode 4.2.0接入M4"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-5" data-imp="5"><span>🔴 必看</span><em>26 条</em></div><article class="card" id="e29" data-cat="快讯" data-imp="5">
         <header><span class="rank">29</span>
           <h2><a class="anchor" href="#e29">Arena榜中游追赶：Meta Muse居第4、Grok 4.7单代狂涨357分排第5</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-5">重要度 5/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=grok47&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">Arena榜中游追赶：Meta Muse居第4、Grok 4.7单代狂涨357分排第5</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e30" data-cat="快讯" data-imp="5">
+        
+        
+        <div class="vote" data-key="bili-28-Arena榜中游追赶：M" data-title="Arena榜中游追赶：Meta Muse居第4、Grok 4.7单代狂涨357分排第5"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e30" data-cat="快讯" data-imp="5">
         <header><span class="rank">30</span>
           <h2><a class="anchor" href="#e30">Meta发布通用大脑模型，覆盖五类脑信号</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-5">重要度 5/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=Meta%E5%8F%91%E5%B8%83%E9%80%9A%E7%94%A8%E5%A4%A7%E8%84%91%E6%A8%A1%E5%9E%8B%EF%BC%8C%E8%A6%86%E7%9B%96%E4%BA%94%E7%B1%BB%E8%84%91%E4%BF%A1%E5%8F%B7&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">Meta发布通用大脑模型，覆盖五类脑信号</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e31" data-cat="快讯" data-imp="4">
+        
+        
+        <div class="vote" data-key="bili-29-Meta发布通用大脑模型" data-title="Meta发布通用大脑模型，覆盖五类脑信号"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-4" data-imp="4"><span>🟠 重点</span><em>34 条</em></div><article class="card" id="e31" data-cat="快讯" data-imp="4">
         <header><span class="rank">31</span>
           <h2><a class="anchor" href="#e31">Kimi Code计划于12月18日下架K3、K3-256k服务</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=k3256&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">Kimi Code计划于12月18日下架K3、K3-256k服务</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e32" data-cat="快讯" data-imp="4">
+        
+        
+        <div class="vote" data-key="bili-30-Kimi Code计划于" data-title="Kimi Code计划于12月18日下架K3、K3-256k服务"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e32" data-cat="快讯" data-imp="4">
         <header><span class="rank">32</span>
           <h2><a class="anchor" href="#e32">MiniMax发布MGraph论文，提出大模型训练诊断系统</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=MiniMax%E5%8F%91%E5%B8%83MGraph%E8%AE%BA%E6%96%87%EF%BC%8C%E6%8F%90%E5%87%BA%E5%A4%A7%E6%A8%A1%E5%9E%8B%E8%AE%AD&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">MiniMax发布MGraph论文，提出大模型训练诊断系统</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e33" data-cat="快讯" data-imp="4">
+        
+        
+        <div class="vote" data-key="bili-31-MiniMax发布MGr" data-title="MiniMax发布MGraph论文，提出大模型训练诊断系统"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e33" data-cat="快讯" data-imp="4">
         <header><span class="rank">33</span>
           <h2><a class="anchor" href="#e33">MiniMax Code报告与开源</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=MiniMax%20Code%E6%8A%A5%E5%91%8A%E4%B8%8E%E5%BC%80%E6%BA%90&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">MiniMax Code报告与开源</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e34" data-cat="快讯" data-imp="4">
+        
+        
+        <div class="vote" data-key="bili-32-MiniMax Code" data-title="MiniMax Code报告与开源"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e34" data-cat="快讯" data-imp="4">
         <header><span class="rank">34</span>
           <h2><a class="anchor" href="#e34">Zed将GPUI界面库以Apache 2.0独立开源，GitHub斩获3000星</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/NFT_Chen/status/2130607847298023524" target="_blank">@nft_chen</a>
-              <span class="tier">X</span>
-              <span class="time">2026-12-09 18:17</span></div>
-            <p class="zh">译文无需转换，原文即为中文。</p>
-            <p class="sum">🚨重磅！BOSS直聘南北阁发布并开源Nanbeige4.3-3B！3B小模型性能碾压所有低于40 亿的模型，总体上领先于 90 亿至 150 亿的大型模型！本地党最好用的小模型来了！
-
-基于Looped Transformer循环框架，经On-Policy Distillation从33B教师模型蒸馏+RL强化，直接拿下Artificial Analysis Intelligence Index 15分，成为20B以下开源模型第一！
-
-核心亮点：
-🔹循环架构以小博大：层堆栈复用，不增参数大幅提升有效深度，专为Agent优化。
-
-🔹蒸馏黑科技加持：精准迁移长程Agent能力，再经RL打磨，跨尺度碾压。
-
-🔹帕累托最优：智能指数新纪录，领先一众更大模型，参数效率拉满。
-
-🔹全面领先：编程、工具调用、办公协作、深度研究、推理等41项基准超越所有≤4B，整体反超9B-15B；长程任务尤其亮眼。
-
-🔹本地友好：跨Harness强泛化，支持快速Non-Thinking模式，Apache 2.0开源，已上HF多量化版本。
-
-3B级小模型再被重新定义！
- 模型：https://huggingface.co/Nanbeige/Nanbeige4.3-3B
-
-#Nanbeige #Nanbeige43 #BOSS直聘 #南北阁 #开源大模型 #小模型 #Agent #AI</p>
-            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130607847298023524/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130607847298023524/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130607847298023524/image_0.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130607847298023524/image_1.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130607847298023524/image_1.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130607847298023524/image_1.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130607847298023524/image_2.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130607847298023524/image_2.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130607847298023524/image_2.jpg" alt=""></a></div>
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e35" data-cat="快讯" data-imp="4">
+        
+        
+        <div class="vote" data-key="bili-33-Zed将GPUI界面库以" data-title="Zed将GPUI界面库以Apache 2.0独立开源，GitHub斩获3000星"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e35" data-cat="快讯" data-imp="4">
         <header><span class="rank">35</span>
           <h2><a class="anchor" href="#e35">Upstage发布Solar Mini 4.5，34B参数刷新韩国纪录</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/NFT_Chen/status/2130560205289402792" target="_blank">@nft_chen</a>
-              <span class="tier">X</span>
-              <span class="time">2026-12-09 15:08</span></div>
-            <p class="zh">🤯卧槽？！韩国34B小模型打平Qwen 4.0-35B-A3B ？！全面碾压inKling 2 Mini和Qwen 3.8！ Upstage Solar Mini 4.5（总参34B/激活仅3B）刚发布技术报告，AA Intelligence Index得分为24.45，几乎打平Qwen4-35B-A3B的24.7，甚至在多项指标上实现反超！ 尽管Qwen4 Max得分更高（约43），但这可是能在单卡上运行的效率怪兽。 亮点数据对比： 🔹OfficeQA Pro：69.9 vs Qwen4-35B的40.6（提升72%） 🔹HLE-Diamond：16.4 vs 11.1（提升48%） 🔹AutomationBench：63.7 vs 57.9（Agent能力更强） 🔹Terminal-Bench 2.1：82.4 vs 80.2 🔹在科学、安全及韩国本土基准测试中全面领先，CritPt Hard得分直接翻倍。 混合注意力机制（75% Delta + 25% Sparse）使其速度提升约1.5倍，支持单张A100 FP8运行，上下文窗口达512K。 Qwen 4.0系列开源小模型被追平，韩国的效率路线简直杀疯了！ 权重尚未开源……@upstageai 是否打算开放权重供本地开发者试用？ 技术博客：https://www.upstage.ai/blog/en/solar-mini-4-5-tech-blog #SolarMini45 #Qwen4 #Qwe</p>
-            <p class="sum">🤯卧槽？！韩国34B小模型打平Qwen 4.0-35B-A3B ？！全面碾压lnkling 2 Mini和Qwen 3.8！
-
-Upstage Solar Mini 4.5（34B总/仅3B激活）刚发技术报告，AA Intelligence Index 24.45，几乎打平Qwen4-35B-A3B的24.7，甚至在多项目上反超！
-
-而Qwen4 Max 虽然更高（约43），但这可是单卡可跑的效率怪兽。
-
-亮点对比： 🔹OfficeQA Pro：69.9 vs Qwen4-35B 40.6（+72%）
- 🔹HLE-Diamond：16.4 vs 11.1（+48%）
- 🔹AutomationBench：63.7 vs 57.9（Agent更强）
- 🔹Terminal-Bench 2.1：82.4 vs 80.2
- 🔹科学/安全/韩国基准全面领先，CritPt Hard直接翻倍
-
-混合注意力（75% Delta + 25% Sparse）让它速度约快1.5倍，单A100 FP8可跑，512K上下文。
-
-Qwen 4.0系列开源小模型被追平，韩国效率路线杀疯了！
-
-权重还没开源……@upstageai 放出来让本地玩家试试？
-
-技术博客：https://www.upstage.ai/blog/en/solar-mini-4-5-tech-blog
-
-#SolarMini45 #Qwen4 #Qwen40 #LocalAI #AIBenchmark</p>
-            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130560205289402792/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130560205289402792/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130560205289402792/image_0.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130560205289402792/image_1.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130560205289402792/image_1.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130560205289402792/image_1.jpg" alt=""></a></div>
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e36" data-cat="快讯" data-imp="4">
+        
+        
+        <div class="vote" data-key="bili-34-Upstage发布Sol" data-title="Upstage发布Solar Mini 4.5，34B参数刷新韩国纪录"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e36" data-cat="快讯" data-imp="4">
         <header><span class="rank">36</span>
           <h2><a class="anchor" href="#e36">小米罗福莉团队公开700B循环架构论文MiMiMo，为计划开源的MiMo-V3预热</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=mimov3&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">小米罗福莉团队公开700B循环架构论文MiMiMo，为计划开源的MiMo-V3预热</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e37" data-cat="快讯" data-imp="3">
+        
+        
+        <div class="vote" data-key="bili-35-小米罗福莉团队公开700" data-title="小米罗福莉团队公开700B循环架构论文MiMiMo，为计划开源的MiMo-V3预热"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-3" data-imp="3"><span>🟡 值得一看</span><em>25 条</em></div><article class="card" id="e37" data-cat="快讯" data-imp="3">
         <header><span class="rank">37</span>
           <h2><a class="anchor" href="#e37">Midjourney V9发布，支持实时预览和4K放大器</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=midjourneyv9&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">Midjourney V9发布，支持实时预览和4K放大器</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e38" data-cat="快讯" data-imp="3">
+        
+        
+        <div class="vote" data-key="bili-36-Midjourney V" data-title="Midjourney V9发布，支持实时预览和4K放大器"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e38" data-cat="快讯" data-imp="3">
         <header><span class="rank">38</span>
           <h2><a class="anchor" href="#e38">南北阁实验室发布并开源Nanbeige4.3-3B</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=nanbeige433b&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">南北阁实验室发布并开源Nanbeige4.3-3B</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e39" data-cat="快讯" data-imp="3">
+        
+        
+        <div class="vote" data-key="bili-37-南北阁实验室发布并开源N" data-title="南北阁实验室发布并开源Nanbeige4.3-3B"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e39" data-cat="快讯" data-imp="3">
         <header><span class="rank">39</span>
           <h2><a class="anchor" href="#e39">蚂蚁百灵Ling-3.2-flash上线DeepInfra，支持同传报错与录屏除错</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=ling32flash&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">蚂蚁百灵Ling-3.2-flash上线DeepInfra，支持同传报错与录屏除错</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e40" data-cat="快讯" data-imp="3">
+        
+        
+        <div class="vote" data-key="bili-38-蚂蚁百灵Ling-3.2" data-title="蚂蚁百灵Ling-3.2-flash上线DeepInfra，支持同传报错与录屏除错"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e40" data-cat="快讯" data-imp="3">
         <header><span class="rank">40</span>
           <h2><a class="anchor" href="#e40">ZGCM-1.5-27B：开源27B智能体刷榜研究</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=zgcm1527b&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">ZGCM-1.5-27B：开源27B智能体刷榜研究</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e41" data-cat="快讯" data-imp="3">
+        
+        
+        <div class="vote" data-key="bili-39-ZGCM-1.5-27B" data-title="ZGCM-1.5-27B：开源27B智能体刷榜研究"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e41" data-cat="快讯" data-imp="3">
         <header><span class="rank">41</span>
           <h2><a class="anchor" href="#e41">地平线发布具身基座世界模型HWM-0，八项仿真评测领跑</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=hwm0&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">地平线发布具身基座世界模型HWM-0，八项仿真评测领跑</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e42" data-cat="快讯" data-imp="3">
+        
+        
+        <div class="vote" data-key="bili-40-地平线发布具身基座世界模" data-title="地平线发布具身基座世界模型HWM-0，八项仿真评测领跑"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e42" data-cat="快讯" data-imp="3">
         <header><span class="rank">42</span>
           <h2><a class="anchor" href="#e42">文远知行发布GENESIS 2.0</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=genesis20&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">文远知行发布GENESIS 2.0</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e43" data-cat="快讯" data-imp="3">
+        
+        
+        <div class="vote" data-key="bili-41-文远知行发布GENESI" data-title="文远知行发布GENESIS 2.0"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e43" data-cat="快讯" data-imp="3">
         <header><span class="rank">43</span>
           <h2><a class="anchor" href="#e43">HF发布智能体记忆评测集</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=HF%E5%8F%91%E5%B8%83%E6%99%BA%E8%83%BD%E4%BD%93%E8%AE%B0%E5%BF%86%E8%AF%84%E6%B5%8B%E9%9B%86&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">HF发布智能体记忆评测集</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e44" data-cat="快讯" data-imp="5">
+        
+        
+        <div class="vote" data-key="bili-42-HF发布智能体记忆评测集" data-title="HF发布智能体记忆评测集"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-5" data-imp="5"><span>🔴 必看</span><em>26 条</em></div><article class="card" id="e44" data-cat="快讯" data-imp="5">
         <header><span class="rank">44</span>
           <h2><a class="anchor" href="#e44">美国首次起诉英伟达芯片走私案涉及25亿美元</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-5">重要度 5/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=%E7%BE%8E%E5%9B%BD%E9%A6%96%E6%AC%A1%E8%B5%B7%E8%AF%89%E8%8B%B1%E4%BC%9F%E8%BE%BE%E8%8A%AF%E7%89%87%E8%B5%B0%E7%A7%81%E6%A1%88%E6%B6%89%E5%8F%8A25%E4%BA%BF%E7%BE%8E%E5%85%83&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">美国首次起诉英伟达芯片走私案涉及25亿美元</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e45" data-cat="快讯" data-imp="5">
+        
+        
+        <div class="vote" data-key="bili-43-美国首次起诉英伟达芯片走" data-title="美国首次起诉英伟达芯片走私案涉及25亿美元"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e45" data-cat="快讯" data-imp="5">
         <header><span class="rank">45</span>
           <h2><a class="anchor" href="#e45">CNBC报道英伟达治理未跟上扩张步伐</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-5">重要度 5/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=CNBC%E6%8A%A5%E9%81%93%E8%8B%B1%E4%BC%9F%E8%BE%BE%E6%B2%BB%E7%90%86%E6%9C%AA%E8%B7%9F%E4%B8%8A%E6%89%A9%E5%BC%A0%E6%AD%A5%E4%BC%90&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">CNBC报道英伟达治理未跟上扩张步伐</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e46" data-cat="快讯" data-imp="4">
+        
+        
+        <div class="vote" data-key="bili-44-CNBC报道英伟达治理未" data-title="CNBC报道英伟达治理未跟上扩张步伐"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-4" data-imp="4"><span>🟠 重点</span><em>34 条</em></div><article class="card" id="e46" data-cat="快讯" data-imp="4">
         <header><span class="rank">46</span>
           <h2><a class="anchor" href="#e46">OpenAI Codex代码现身Dot对话功能，或支持多Dot管理</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=OpenAI%20Codex%E4%BB%A3%E7%A0%81%E7%8E%B0%E8%BA%ABDot%E5%AF%B9%E8%AF%9D%E5%8A%9F%E8%83%BD%EF%BC%8C&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">OpenAI Codex代码现身Dot对话功能，或支持多Dot管理</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e47" data-cat="快讯" data-imp="4">
+        
+        
+        <div class="vote" data-key="bili-45-OpenAI Codex" data-title="OpenAI Codex代码现身Dot对话功能，或支持多Dot管理"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e47" data-cat="快讯" data-imp="4">
         <header><span class="rank">47</span>
           <h2><a class="anchor" href="#e47">ChatGPT Health接入Labcorp与Quest化验单，支持追踪趋势与约诊</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=ChatGPT%20Health%E6%8E%A5%E5%85%A5Labcorp%E4%B8%8E&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">ChatGPT Health接入Labcorp与Quest化验单，支持追踪趋势与约诊</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e48" data-cat="快讯" data-imp="4">
+        
+        
+        <div class="vote" data-key="bili-46-ChatGPT Heal" data-title="ChatGPT Health接入Labcorp与Quest化验单，支持追踪趋势与约诊"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e48" data-cat="快讯" data-imp="4">
         <header><span class="rank">48</span>
           <h2><a class="anchor" href="#e48">OpenAI首次详细披露AI推理耗水与耗电数据</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=OpenAI%E9%A6%96%E6%AC%A1%E8%AF%A6%E7%BB%86%E6%8A%AB%E9%9C%B2AI%E6%8E%A8%E7%90%86%E8%80%97%E6%B0%B4%E4%B8%8E%E8%80%97%E7%94%B5%E6%95%B0%E6%8D%AE&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">OpenAI首次详细披露AI推理耗水与耗电数据</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e49" data-cat="快讯" data-imp="4">
+        
+        
+        <div class="vote" data-key="bili-47-OpenAI首次详细披露" data-title="OpenAI首次详细披露AI推理耗水与耗电数据"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e49" data-cat="快讯" data-imp="4">
         <header><span class="rank">49</span>
           <h2><a class="anchor" href="#e49">OpenAI与Anthropic推动杨-米尔斯千禧难题突破</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=OpenAI%E4%B8%8EAnthropic%E6%8E%A8%E5%8A%A8%E6%9D%A8-%E7%B1%B3%E5%B0%94%E6%96%AF%E5%8D%83&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">OpenAI与Anthropic推动杨-米尔斯千禧难题突破</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e50" data-cat="快讯" data-imp="4">
+        
+        
+        <div class="vote" data-key="bili-48-OpenAI与Anthr" data-title="OpenAI与Anthropic推动杨-米尔斯千禧难题突破"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e50" data-cat="快讯" data-imp="4">
         <header><span class="rank">50</span>
           <h2><a class="anchor" href="#e50">Anthropic披露约三分之一代码变更已无需人工</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=Anthropic%E6%8A%AB%E9%9C%B2%E7%BA%A6%E4%B8%89%E5%88%86%E4%B9%8B%E4%B8%80%E4%BB%A3%E7%A0%81%E5%8F%98%E6%9B%B4%E5%B7%B2%E6%97%A0%E9%9C%80%E4%BA%BA&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">Anthropic披露约三分之一代码变更已无需人工</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e51" data-cat="快讯" data-imp="4">
+        
+        
+        <div class="vote" data-key="bili-49-Anthropic披露约" data-title="Anthropic披露约三分之一代码变更已无需人工"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e51" data-cat="快讯" data-imp="4">
         <header><span class="rank">51</span>
           <h2><a class="anchor" href="#e51">Anthropic CEO批准下载500万本dao版书</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=Anthropic%20CEO%E6%89%B9%E5%87%86%E4%B8%8B%E8%BD%BD500%E4%B8%87%E6%9C%ACda&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">Anthropic CEO批准下载500万本dao版书</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e52" data-cat="快讯" data-imp="4">
+        
+        
+        <div class="vote" data-key="bili-50-Anthropic CE" data-title="Anthropic CEO批准下载500万本dao版书"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e52" data-cat="快讯" data-imp="4">
         <header><span class="rank">52</span>
           <h2><a class="anchor" href="#e52">Claude测试个人资料与用户名</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=Claude%E6%B5%8B%E8%AF%95%E4%B8%AA%E4%BA%BA%E8%B5%84%E6%96%99%E4%B8%8E%E7%94%A8%E6%88%B7%E5%90%8D&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">Claude测试个人资料与用户名</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e53" data-cat="快讯" data-imp="5">
+        
+        
+        <div class="vote" data-key="bili-51-Claude测试个人资料" data-title="Claude测试个人资料与用户名"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-5" data-imp="5"><span>🔴 必看</span><em>26 条</em></div><article class="card" id="e53" data-cat="快讯" data-imp="5">
         <header><span class="rank">53</span>
           <h2><a class="anchor" href="#e53">Google启动Google AI Ultra第三方编程工具接入试点</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-5">重要度 5/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=Google%E5%90%AF%E5%8A%A8Google%20AI%20Ultra%E7%AC%AC&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">Google启动Google AI Ultra第三方编程工具接入试点</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e54" data-cat="快讯" data-imp="5">
+        
+        
+        <div class="vote" data-key="bili-52-Google启动Goog" data-title="Google启动Google AI Ultra第三方编程工具接入试点"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e54" data-cat="快讯" data-imp="5">
         <header><span class="rank">54</span>
           <h2><a class="anchor" href="#e54">Google Quantum AI与MIT达成量子计算机部署协议</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-5">重要度 5/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=Google%20Quantum%20AI%E4%B8%8EMIT%E8%BE%BE%E6%88%90%E9%87%8F&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">Google Quantum AI与MIT达成量子计算机部署协议</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e55" data-cat="快讯" data-imp="5">
+        
+        
+        <div class="vote" data-key="bili-53-Google Quant" data-title="Google Quantum AI与MIT达成量子计算机部署协议"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e55" data-cat="快讯" data-imp="5">
         <header><span class="rank">55</span>
           <h2><a class="anchor" href="#e55">Google修复Antigravity的system proxy问题</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-5">重要度 5/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=Google%E4%BF%AE%E5%A4%8DAntigravity%E7%9A%84syst&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">Google修复Antigravity的system proxy问题</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e56" data-cat="快讯" data-imp="5">
+        
+        
+        <div class="vote" data-key="bili-54-Google修复Anti" data-title="Google修复Antigravity的system proxy问题"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e56" data-cat="快讯" data-imp="5">
         <header><span class="rank">56</span>
           <h2><a class="anchor" href="#e56">皮查伊宣布Gemini企业代理全球推送，打通Slack且可选Claude模型</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-5">重要度 5/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=%E7%9A%AE%E6%9F%A5%E4%BC%8A%E5%AE%A3%E5%B8%83Gemini%E4%BC%81%E4%B8%9A%E4%BB%A3%E7%90%86%E5%85%A8%E7%90%83%E6%8E%A8%E9%80%81%EF%BC%8C%E6%89%93%E9%80%9ASl&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">皮查伊宣布Gemini企业代理全球推送，打通Slack且可选Claude模型</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e57" data-cat="快讯" data-imp="5">
+        
+        
+        <div class="vote" data-key="bili-55-皮查伊宣布Gemini企" data-title="皮查伊宣布Gemini企业代理全球推送，打通Slack且可选Claude模型"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e57" data-cat="快讯" data-imp="5">
         <header><span class="rank">57</span>
           <h2><a class="anchor" href="#e57">谷歌借助Gemini证明对称q稳定性猜想</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-5">重要度 5/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=%E8%B0%B7%E6%AD%8C%E5%80%9F%E5%8A%A9Gemini%E8%AF%81%E6%98%8E%E5%AF%B9%E7%A7%B0q%E7%A8%B3%E5%AE%9A%E6%80%A7%E7%8C%9C%E6%83%B3&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">谷歌借助Gemini证明对称q稳定性猜想</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e58" data-cat="快讯" data-imp="5">
+        
+        
+        <div class="vote" data-key="bili-56-谷歌借助Gemini证明" data-title="谷歌借助Gemini证明对称q稳定性猜想"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e58" data-cat="快讯" data-imp="5">
         <header><span class="rank">58</span>
           <h2><a class="anchor" href="#e58">Antigravity CLI支持音视频提示</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-5">重要度 5/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=Antigravity%20CLI%E6%94%AF%E6%8C%81%E9%9F%B3%E8%A7%86%E9%A2%91%E6%8F%90%E7%A4%BA&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">Antigravity CLI支持音视频提示</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e59" data-cat="快讯" data-imp="5">
+        
+        
+        <div class="vote" data-key="bili-57-Antigravity " data-title="Antigravity CLI支持音视频提示"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e59" data-cat="快讯" data-imp="5">
         <header><span class="rank">59</span>
           <h2><a class="anchor" href="#e59">Gemini Ultra打通7款编程工具，OpenCode能用订阅登录</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-5">重要度 5/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=Gemini%20Ultra%E6%89%93%E9%80%9A7%E6%AC%BE%E7%BC%96%E7%A8%8B%E5%B7%A5%E5%85%B7%EF%BC%8COpe&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">Gemini Ultra打通7款编程工具，OpenCode能用订阅登录</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e60" data-cat="快讯" data-imp="5">
+        
+        
+        <div class="vote" data-key="bili-58-Gemini Ultra" data-title="Gemini Ultra打通7款编程工具，OpenCode能用订阅登录"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e60" data-cat="快讯" data-imp="5">
         <header><span class="rank">60</span>
           <h2><a class="anchor" href="#e60">爆料称DeepSeek灰测截止2026年2月</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-5">重要度 5/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=%E7%88%86%E6%96%99%E7%A7%B0DeepSeek%E7%81%B0%E6%B5%8B%E6%88%AA%E6%AD%A22026%E5%B9%B42%E6%9C%88&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">爆料称DeepSeek灰测截止2026年2月</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e61" data-cat="快讯" data-imp="5">
+        
+        
+        <div class="vote" data-key="bili-59-爆料称DeepSeek灰" data-title="爆料称DeepSeek灰测截止2026年2月"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e61" data-cat="快讯" data-imp="5">
         <header><span class="rank">61</span>
           <h2><a class="anchor" href="#e61">DeepSeek新版是4.2还是5，Command Code再作暗示</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-5">重要度 5/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=DeepSeek%E6%96%B0%E7%89%88%E6%98%AF4.2%E8%BF%98%E6%98%AF5%EF%BC%8CComman&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">DeepSeek新版是4.2还是5，Command Code再作暗示</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e62" data-cat="快讯" data-imp="5">
+        
+        
+        <div class="vote" data-key="bili-60-DeepSeek新版是4" data-title="DeepSeek新版是4.2还是5，Command Code再作暗示"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e62" data-cat="快讯" data-imp="5">
         <header><span class="rank">62</span>
           <h2><a class="anchor" href="#e62">Meta Muse登陆Facebook与Messenger，四大社交聊天应用全线打通</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-5">重要度 5/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=Meta%20Muse%E7%99%BB%E9%99%86Facebook%E4%B8%8EMess&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">Meta Muse登陆Facebook与Messenger，四大社交聊天应用全线打通</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e63" data-cat="快讯" data-imp="4">
+        
+        
+        <div class="vote" data-key="bili-61-Meta Muse登陆F" data-title="Meta Muse登陆Facebook与Messenger，四大社交聊天应用全线打通"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-4" data-imp="4"><span>🟠 重点</span><em>34 条</em></div><article class="card" id="e63" data-cat="快讯" data-imp="4">
         <header><span class="rank">63</span>
           <h2><a class="anchor" href="#e63">Codex CLI 源码出现 Dots 指令</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=Codex%20CLI%20%E6%BA%90%E7%A0%81%E5%87%BA%E7%8E%B0%20Dots%20%E6%8C%87%E4%BB%A4&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">Codex CLI 源码出现 Dots 指令</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e64" data-cat="快讯" data-imp="5">
+        
+        
+        <div class="vote" data-key="bili-62-Codex CLI 源码" data-title="Codex CLI 源码出现 Dots 指令"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-5" data-imp="5"><span>🔴 必看</span><em>26 条</em></div><article class="card" id="e64" data-cat="快讯" data-imp="5">
         <header><span class="rank">64</span>
           <h2><a class="anchor" href="#e64">2026-12-10｜Google 智能体，住进 Gmail 不加钱</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-5">重要度 5/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=2026-12-10%EF%BD%9CGoogle%20%E6%99%BA%E8%83%BD%E4%BD%93%EF%BC%8C%E4%BD%8F%E8%BF%9B&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">2026-12-10｜Google 智能体，住进 Gmail 不加钱</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e65" data-cat="快讯" data-imp="4">
+        
+        
+        <div class="vote" data-key="bili-63-2026-12-10｜G" data-title="2026-12-10｜Google 智能体，住进 Gmail 不加钱"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-4" data-imp="4"><span>🟠 重点</span><em>34 条</em></div><article class="card" id="e65" data-cat="快讯" data-imp="4">
         <header><span class="rank">65</span>
           <h2><a class="anchor" href="#e65">Codex参与漏洞防御</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=Codex%E5%8F%82%E4%B8%8E%E6%BC%8F%E6%B4%9E%E9%98%B2%E5%BE%A1&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">Codex参与漏洞防御</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e66" data-cat="快讯" data-imp="3">
+        
+        
+        <div class="vote" data-key="bili-64-Codex参与漏洞防御" data-title="Codex参与漏洞防御"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-3" data-imp="3"><span>🟡 值得一看</span><em>25 条</em></div><article class="card" id="e66" data-cat="快讯" data-imp="3">
         <header><span class="rank">66</span>
           <h2><a class="anchor" href="#e66">小红书推出社区AI基模评测基准AgoraEthos</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=%E5%B0%8F%E7%BA%A2%E4%B9%A6%E6%8E%A8%E5%87%BA%E7%A4%BE%E5%8C%BAAI%E5%9F%BA%E6%A8%A1%E8%AF%84%E6%B5%8B%E5%9F%BA%E5%87%86AgoraEtho&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">小红书推出社区AI基模评测基准AgoraEthos</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e67" data-cat="快讯" data-imp="3">
+        
+        
+        <div class="vote" data-key="bili-65-小红书推出社区AI基模评" data-title="小红书推出社区AI基模评测基准AgoraEthos"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e67" data-cat="快讯" data-imp="3">
         <header><span class="rank">67</span>
           <h2><a class="anchor" href="#e67">Perplexity推出Teammates多人模式，多AI队友共享上下文协同交接</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=Perplexity%E6%8E%A8%E5%87%BATeammates%E5%A4%9A%E4%BA%BA%E6%A8%A1&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">Perplexity推出Teammates多人模式，多AI队友共享上下文协同交接</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e68" data-cat="快讯" data-imp="3">
+        
+        
+        <div class="vote" data-key="bili-66-Perplexity推出" data-title="Perplexity推出Teammates多人模式，多AI队友共享上下文协同交接"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e68" data-cat="快讯" data-imp="3">
         <header><span class="rank">68</span>
           <h2><a class="anchor" href="#e68">昆仑万维发布全音频一体化模型SkyAudio</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=%E6%98%86%E4%BB%91%E4%B8%87%E7%BB%B4%E5%8F%91%E5%B8%83%E5%85%A8%E9%9F%B3%E9%A2%91%E4%B8%80%E4%BD%93%E5%8C%96%E6%A8%A1%E5%9E%8BSkyAudio&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">昆仑万维发布全音频一体化模型SkyAudio</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e69" data-cat="快讯" data-imp="3">
+        
+        
+        <div class="vote" data-key="bili-67-昆仑万维发布全音频一体化" data-title="昆仑万维发布全音频一体化模型SkyAudio"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e69" data-cat="快讯" data-imp="3">
         <header><span class="rank">69</span>
           <h2><a class="anchor" href="#e69">World Labs公开Atlas报告</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=World%20Labs%E5%85%AC%E5%BC%80Atlas%E6%8A%A5%E5%91%8A&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">World Labs公开Atlas报告</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e70" data-cat="快讯" data-imp="3">
+        
+        
+        <div class="vote" data-key="bili-68-World Labs公开" data-title="World Labs公开Atlas报告"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e70" data-cat="快讯" data-imp="3">
         <header><span class="rank">70</span>
           <h2><a class="anchor" href="#e70">vLLM-Omni首日支持FastPAN2模型</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=fastpan2&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">vLLM-Omni首日支持FastPAN2模型</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e71" data-cat="快讯" data-imp="3">
+        
+        
+        <div class="vote" data-key="bili-69-vLLM-Omni首日支" data-title="vLLM-Omni首日支持FastPAN2模型"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e71" data-cat="快讯" data-imp="3">
         <header><span class="rank">71</span>
           <h2><a class="anchor" href="#e71">Notion推出Custom Blocks测试版</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=Notion%E6%8E%A8%E5%87%BACustom%20Blocks%E6%B5%8B%E8%AF%95%E7%89%88&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">Notion推出Custom Blocks测试版</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e72" data-cat="快讯" data-imp="3">
+        
+        
+        <div class="vote" data-key="bili-70-Notion推出Cust" data-title="Notion推出Custom Blocks测试版"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e72" data-cat="快讯" data-imp="3">
         <header><span class="rank">72</span>
           <h2><a class="anchor" href="#e72">Manus在DesignArena幻灯片榜1315分夺冠，开放3天每天免费做1份</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=Manus%E5%9C%A8DesignArena%E5%B9%BB%E7%81%AF%E7%89%87%E6%A6%9C131&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">Manus在DesignArena幻灯片榜1315分夺冠，开放3天每天免费做1份</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e73" data-cat="快讯" data-imp="3">
+        
+        
+        <div class="vote" data-key="bili-71-Manus在Design" data-title="Manus在DesignArena幻灯片榜1315分夺冠，开放3天每天免费做1份"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e73" data-cat="快讯" data-imp="3">
         <header><span class="rank">73</span>
           <h2><a class="anchor" href="#e73">Cloudflare开源新版security-audit skill</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=Cloudflare%E5%BC%80%E6%BA%90%E6%96%B0%E7%89%88security-a&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">Cloudflare开源新版security-audit skill</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e74" data-cat="快讯" data-imp="3">
+        
+        
+        <div class="vote" data-key="bili-72-Cloudflare开源" data-title="Cloudflare开源新版security-audit skill"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e74" data-cat="快讯" data-imp="3">
         <header><span class="rank">74</span>
           <h2><a class="anchor" href="#e74">Vercel：Vercel发2026生产级AI报告：开源权重词元占比攀升至62%</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=Vercel%EF%BC%9AVercel%E5%8F%912026%E7%94%9F%E4%BA%A7%E7%BA%A7AI%E6%8A%A5&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">Vercel：Vercel发2026生产级AI报告：开源权重词元占比攀升至62%</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e75" data-cat="快讯" data-imp="3">
+        
+        
+        <div class="vote" data-key="bili-73-Vercel：Verce" data-title="Vercel：Vercel发2026生产级AI报告：开源权重词元占比攀升至62%"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e75" data-cat="快讯" data-imp="3">
         <header><span class="rank">75</span>
           <h2><a class="anchor" href="#e75">Tinker开放微调模型托管</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=Tinker%E5%BC%80%E6%94%BE%E5%BE%AE%E8%B0%83%E6%A8%A1%E5%9E%8B%E6%89%98%E7%AE%A1&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">Tinker开放微调模型托管</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e76" data-cat="快讯" data-imp="3">
+        
+        
+        <div class="vote" data-key="bili-74-Tinker开放微调模型" data-title="Tinker开放微调模型托管"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e76" data-cat="快讯" data-imp="3">
         <header><span class="rank">76</span>
           <h2><a class="anchor" href="#e76">AWS扩展Bedrock AgentCore智能体商务功能，首批覆盖美欧5个区域</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=AWS%E6%89%A9%E5%B1%95Bedrock%20AgentCore%E6%99%BA%E8%83%BD&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">AWS扩展Bedrock AgentCore智能体商务功能，首批覆盖美欧5个区域</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e77" data-cat="快讯" data-imp="4">
+        
+        
+        <div class="vote" data-key="bili-75-AWS扩展Bedrock" data-title="AWS扩展Bedrock AgentCore智能体商务功能，首批覆盖美欧5个区域"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-4" data-imp="4"><span>🟠 重点</span><em>34 条</em></div><article class="card" id="e77" data-cat="快讯" data-imp="4">
         <header><span class="rank">77</span>
           <h2><a class="anchor" href="#e77">小米与上海交通大学研究人员发表MiMiMo研究</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=%E5%B0%8F%E7%B1%B3%E4%B8%8E%E4%B8%8A%E6%B5%B7%E4%BA%A4%E9%80%9A%E5%A4%A7%E5%AD%A6%E7%A0%94%E7%A9%B6%E4%BA%BA%E5%91%98%E5%8F%91%E8%A1%A8MiMiMo%E7%A0%94%E7%A9%B6&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">小米与上海交通大学研究人员发表MiMiMo研究</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e78" data-cat="快讯" data-imp="3">
+        
+        
+        <div class="vote" data-key="bili-76-小米与上海交通大学研究人" data-title="小米与上海交通大学研究人员发表MiMiMo研究"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-3" data-imp="3"><span>🟡 值得一看</span><em>25 条</em></div><article class="card" id="e78" data-cat="快讯" data-imp="3">
         <header><span class="rank">78</span>
           <h2><a class="anchor" href="#e78">Rivian车载AI接入两家模型</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=Rivian%E8%BD%A6%E8%BD%BDAI%E6%8E%A5%E5%85%A5%E4%B8%A4%E5%AE%B6%E6%A8%A1%E5%9E%8B&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">Rivian车载AI接入两家模型</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e79" data-cat="快讯" data-imp="4">
+        
+        
+        <div class="vote" data-key="bili-77-Rivian车载AI接入" data-title="Rivian车载AI接入两家模型"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-4" data-imp="4"><span>🟠 重点</span><em>34 条</em></div><article class="card" id="e79" data-cat="快讯" data-imp="4">
         <header><span class="rank">79</span>
           <h2><a class="anchor" href="#e79">小米MiMo将循环模型扩展至7000亿参数</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=%E5%B0%8F%E7%B1%B3MiMo%E5%B0%86%E5%BE%AA%E7%8E%AF%E6%A8%A1%E5%9E%8B%E6%89%A9%E5%B1%95%E8%87%B37000%E4%BA%BF%E5%8F%82%E6%95%B0&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">小米MiMo将循环模型扩展至7000亿参数</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e80" data-cat="快讯" data-imp="3">
+        
+        
+        <div class="vote" data-key="bili-78-小米MiMo将循环模型扩" data-title="小米MiMo将循环模型扩展至7000亿参数"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-3" data-imp="3"><span>🟡 值得一看</span><em>25 条</em></div><article class="card" id="e80" data-cat="快讯" data-imp="3">
         <header><span class="rank">80</span>
           <h2><a class="anchor" href="#e80">Artificial Analysis：Artificial Analysis AI 模型能力排行榜</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=Artificial%20Analysis%EF%BC%9AArti&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">Artificial Analysis：Artificial Analysis AI 模型能力排行榜</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e81" data-cat="快讯" data-imp="3">
+        
+        
+        <div class="vote" data-key="bili-79-Artificial A" data-title="Artificial Analysis：Artificial Analysis AI 模型能力排行榜"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e81" data-cat="快讯" data-imp="3">
         <header><span class="rank">81</span>
           <h2><a class="anchor" href="#e81">实拍V4 Pro New：完整交互海岸网页</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=%E5%AE%9E%E6%8B%8DV4%20Pro%20New%EF%BC%9A%E5%AE%8C%E6%95%B4%E4%BA%A4%E4%BA%92%E6%B5%B7%E5%B2%B8%E7%BD%91%E9%A1%B5&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">实拍V4 Pro New：完整交互海岸网页</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e82" data-cat="快讯" data-imp="3">
+        
+        
+        <div class="vote" data-key="bili-80-实拍V4 Pro New" data-title="实拍V4 Pro New：完整交互海岸网页"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e82" data-cat="快讯" data-imp="3">
         <header><span class="rank">82</span>
           <h2><a class="anchor" href="#e82">对照Flash Max：差距明显但缺提示词</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=%E5%AF%B9%E7%85%A7Flash%20Max%EF%BC%9A%E5%B7%AE%E8%B7%9D%E6%98%8E%E6%98%BE%E4%BD%86%E7%BC%BA%E6%8F%90%E7%A4%BA%E8%AF%8D&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">对照Flash Max：差距明显但缺提示词</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e83" data-cat="快讯" data-imp="3">
+        
+        
+        <div class="vote" data-key="bili-81-对照Flash Max：" data-title="对照Flash Max：差距明显但缺提示词"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e83" data-cat="快讯" data-imp="3">
         <header><span class="rank">83</span>
           <h2><a class="anchor" href="#e83">华为否认调整传闻</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=%E5%8D%8E%E4%B8%BA%E5%90%A6%E8%AE%A4%E8%B0%83%E6%95%B4%E4%BC%A0%E9%97%BB&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">华为否认调整传闻</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e84" data-cat="快讯" data-imp="3">
+        
+        
+        <div class="vote" data-key="bili-82-华为否认调整传闻" data-title="华为否认调整传闻"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e84" data-cat="快讯" data-imp="3">
         <header><span class="rank">84</span>
           <h2><a class="anchor" href="#e84">秘塔H3视频降至1分钱每秒</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=%E7%A7%98%E5%A1%94H3%E8%A7%86%E9%A2%91%E9%99%8D%E8%87%B31%E5%88%86%E9%92%B1%E6%AF%8F%E7%A7%92&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">秘塔H3视频降至1分钱每秒</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
-      </article>
-<article class="card" id="e85" data-cat="快讯" data-imp="3">
+        
+        
+        <div class="vote" data-key="bili-83-秘塔H3视频降至1分钱每" data-title="秘塔H3视频降至1分钱每秒"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e85" data-cat="快讯" data-imp="3">
         <header><span class="rank">85</span>
           <h2><a class="anchor" href="#e85">03 Dots 试水外呼电话</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
-        <div class="src">
-            <div class="src-head"><a href="https://x.com/search?q=03%20Dots%20%E8%AF%95%E6%B0%B4%E5%A4%96%E5%91%BC%E7%94%B5%E8%AF%9D&amp;f=live" target="_blank">@X搜索</a>
-              <span class="tier">BILI</span>
-              <span class="time">2026-12-11 09:02</span></div>
-            <p class="zh">03 Dots 试水外呼电话</p>
-            <p class="sum"></p>
-            
-            <div class="meta">赞 - · 转 - · 评 - · 阅 -</div>
-          </div>
+        
+        
+        <div class="vote" data-key="bili-84-03 Dots 试水外呼" data-title="03 Dots 试水外呼电话"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
       </article>
     <footer>由 ai-daily-xmon 自动生成 · 图片来源 X，已归档至 Cloudflare R2</footer>
   </main>
@@ -1692,6 +980,21 @@ Qwen 4.0系列开源小模型被追平，韩国效率路线杀疯了！
     else if(e.key === 'ArrowLeft') show(cur-1);
     else if(e.key === 'ArrowRight') show(cur+1);
   });
+})();
+</script>
+<script>
+(function(){
+  var WORKER='https://ai-xmon-b-0.aixmon-b352.workers.dev'; var DATE='2026-12-10';
+  function paint(){ document.querySelectorAll('.vote').forEach(function(box){ var k='fb:'+DATE+':'+box.getAttribute('data-key'); var v=localStorage.getItem(k); Array.prototype.forEach.call(box.querySelectorAll('button'),function(b){b.classList.remove('on');}); if(v){var b=box.querySelector(v==='1'?'.vup':'.vdown');if(b)b.classList.add('on');} }); }
+  document.addEventListener('click', function(ev){
+    var btn = ev.target.closest && ev.target.closest('.vote button'); if(!btn) return;
+    var box = btn.closest('.vote'); var key = box.getAttribute('data-key'); var title=box.getAttribute('data-title')||'';
+    var vote = btn.classList.contains('vup')?1:-1; var ls='fb:'+DATE+':'+key; var prev=localStorage.getItem(ls);
+    if(String(vote)===prev){ localStorage.removeItem(ls); } else { localStorage.setItem(ls,String(vote)); }
+    paint();
+    try{ fetch(WORKER+'/feedback',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:key,event_key:key,vote:vote,title:title,date:DATE})}); }catch(e){}
+  });
+  paint();
 })();
 </script>
 </html>

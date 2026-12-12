@@ -12,7 +12,7 @@ a{color:inherit}
 .nav4 .n{padding:11px 14px;font-size:14px;color:#4b5563;text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent}
 .nav4 .n:hover{color:#111827}
 .nav4 .n.on{color:#2563eb;border-bottom-color:#2563eb;font-weight:600}
-.nav4 .arc{margin-left:auto;font-size:12.5px;color:#9ca3af;padding:11px 6px;text-decoration:none;white-space:nowrap}
+.nav4 .arc{margin-left:auto;font-size:12.5px;color:#6b7280;padding:11px 6px;text-decoration:none;white-space:nowrap}
 .topbar{position:sticky;top:44px;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid #e5e7eb}
 .topbar-in{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .brand{font-weight:700;font-size:17px;white-space:nowrap}
@@ -83,6 +83,14 @@ h2{font-size:18px;line-height:1.45;margin:0}
 .vids{margin:10px 0}
 .vids video{width:100%;max-width:520px;max-height:70vh;display:block;border-radius:10px;border:1px solid #e5e7eb;background:#000;margin:8px 0;object-fit:contain}
 .vids video.vgif{max-width:520px}
+.sec{display:flex;align-items:center;gap:10px;margin:26px 0 14px;font-size:15px;font-weight:700;color:#111827}
+.sec em{font-style:normal;font-weight:500;font-size:12px;color:#6b7280}
+.sec.sec-5 span{color:#b91c1c}.sec.sec-4 span{color:#9a3412}.sec.sec-3 span{color:#854d0e}
+.why{margin:2px 0 12px;font-size:13px;color:#4b5563;background:#f8fafc;border-left:3px solid #93c5fd;padding:6px 10px;border-radius:6px}
+.vote{display:flex;gap:8px;margin-top:10px}
+.vote button{border:1px solid #e5e7eb;background:#fff;border-radius:8px;padding:4px 10px;font-size:12px;cursor:pointer;color:#374151;min-height:28px}
+.vote button.on{background:#2563eb;color:#fff;border-color:#2563eb}
+.vote button.vdown.on{background:#ef4444;border-color:#ef4444}
 .meta{color:#6b7280;font-size:12px;margin-top:6px}
 footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
 .backtop{position:fixed;right:24px;bottom:24px;width:42px;height:42px;border-radius:50%;background:#111827;color:#fff;display:grid;place-items:center;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18);font-size:18px;z-index:60}
@@ -105,6 +113,7 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
   <a class="n on" href="./">今天的日报</a>
   <a class="n" href="./live.html">实时快讯</a>
   <a class="n" href="./bili.html">B站快讯</a>
+  <a class="n" href="./bili-timeline.html">B站时间轴</a>
   <a class="n" href="./agent.html">Agent 接入</a>
   <a class="n" href="./feed.xml">RSS</a>
   <a class="arc" href="./archive.html">历史日报 →</a>
@@ -127,12 +136,13 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
     <div class="sub">采集窗口 2026-12-08T16:00:00.000Z → 2026-12-09T16:00:00.000Z（UTC+8）<br>
     入库 1658 条推文 · 初筛保留 100 条 · 剔除噪音 34 个 · 收录 40 个事件<br></div>
     <div class="digest"><div class="digest-h">今日摘要</div>今日 AI 行业呈现多线并进的竞争格局。视频生成领域迎来密集更新，<b>阿里 HappyWan</b> 实现单次 45 秒多语言生成，<b>fal Nano Banana 3</b> 支持 SVG 图层编辑，而 <b>腾讯云 Hy3D</b> 快速产出游戏级低模，显示该赛道正从单纯时长竞赛转向质量与交互体验的精细比拼。在智能体（Agent）应用层面，<b>GitHub Copilot Fusion Max</b> 在科学基准测试中超越 <b>GPT-6</b> 且成本更低，结合 <b>Base Ten Operator-1</b> 的低成本优势，表明开源及垂直领域模型正在挑战通用大模型的成本壁垒。此外，<b>Google 与 MIT 签署量子计算协议</b> 标志前沿硬件商业化加速，<b>Salesforce Geminiforce</b> 则深化了 CRM 与 AI 的融合，暗示企业级 AI 正从单点工具向全流程业务整合演进。</div>
-    <article class="card" id="e1" data-cat="发布" data-imp="4">
+    <div class="sec sec-4" data-imp="4"><span>🟠 重点</span><em>17 条</em></div><article class="card" id="e1" data-cat="发布" data-imp="4">
         <header><span class="rank">1</span>
           <h2><a class="anchor" href="#e1">阿里发布 HappyWan 视频模型，支持单次生成 45 秒视频及多语言。</a></h2></header>
         <div class="tags"><span class="cat">发布</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/alibaba_cloud/status/2130593929875603507" target="_blank">@alibaba_cloud</a>
               <span class="tier">A</span>
@@ -150,13 +160,14 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
             <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130569607178002840/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130569607178002840/video_0.mp4"></video></div>
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 -</div>
           </div>
-      </article>
-<article class="card" id="e2" data-cat="发布" data-imp="4">
+        <div class="vote" data-key="Alibaba-HappyWan视频模型" data-title="阿里发布 HappyWan 视频模型，支持单次生成 45 秒视频及多语言。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e2" data-cat="发布" data-imp="4">
         <header><span class="rank">2</span>
           <h2><a class="anchor" href="#e2">阿里云发布QwenWork 2.0，支持语音输入、应用连接、云电脑研究及远程控制等功能。</a></h2></header>
         <div class="tags"><span class="cat">发布</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/alibaba_cloud/status/2130474972451647544" target="_blank">@alibaba_cloud</a>
               <span class="tier">A</span>
@@ -170,13 +181,14 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
             <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130474972451647544/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130474972451647544/video_0.mp4"></video></div>
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 449</div>
           </div>
-      </article>
-<article class="card" id="e3" data-cat="产品" data-imp="4">
+        <div class="vote" data-key="AlibabaCloud-QwenWork2.0发布" data-title="阿里云发布QwenWork 2.0，支持语音输入、应用连接、云电脑研究及远程控制等功能。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e3" data-cat="产品" data-imp="4">
         <header><span class="rank">3</span>
           <h2><a class="anchor" href="#e3">腾讯云上线Hy3D PolyGen 3.0，实现15秒生成游戏级低模</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/tencentcloud/status/2130615829557662040" target="_blank">@tencentcloud</a>
               <span class="tier">S</span>
@@ -196,13 +208,14 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
             <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130578256906903704/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130578256906903704/video_0.mp4"></video></div>
             <div class="meta">赞 0 · 转 0 · 评 1 · 阅 21</div>
           </div>
-      </article>
-<article class="card" id="e4" data-cat="发布" data-imp="4">
+        <div class="vote" data-key="TencentCloud-Hy3D PolyGen 3.0发布" data-title="腾讯云上线Hy3D PolyGen 3.0，实现15秒生成游戏级低模"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e4" data-cat="发布" data-imp="4">
         <header><span class="rank">4</span>
           <h2><a class="anchor" href="#e4">Google 宣布与 MIT 达成首份商用本地量子计算协议，标志量子计算商业化进展。</a></h2></header>
         <div class="tags"><span class="cat">发布</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/sundarpichai/status/2130676355394322647" target="_blank">@sundarpichai</a>
               <span class="tier">B</span>
@@ -222,13 +235,14 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
             
             <div class="meta">赞 21 · 转 1 · 评 5 · 阅 3469</div>
           </div>
-      </article>
-<article class="card" id="e5" data-cat="发布" data-imp="4">
+        <div class="vote" data-key="Google-量子计算合作" data-title="Google 宣布与 MIT 达成首份商用本地量子计算协议，标志量子计算商业化进展。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e5" data-cat="发布" data-imp="4">
         <header><span class="rank">5</span>
           <h2><a class="anchor" href="#e5">Muse Ember 1.1 以更低成本在 Agent Arena 击败竞争对手。</a></h2></header>
         <div class="tags"><span class="cat">发布</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/alexandr_wang/status/2130415262721794129" target="_blank">@alexandr_wang</a>
               <span class="tier">B</span>
@@ -275,13 +289,14 @@ https://research.meta.ai/blog/muse-ember-1-1</p>
             
             <div class="meta">赞 14 · 转 1 · 评 0 · 阅 883</div>
           </div>
-      </article>
-<article class="card" id="e6" data-cat="观点" data-imp="4">
+        <div class="vote" data-key="Meta-MuseEmber1.1" data-title="Muse Ember 1.1 以更低成本在 Agent Arena 击败竞争对手。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e6" data-cat="观点" data-imp="4">
         <header><span class="rank">6</span>
           <h2><a class="anchor" href="#e6">纳德拉提出主权与商业双前沿概念，呼吁制定AI安全规则。</a></h2></header>
         <div class="tags"><span class="cat">观点</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/satyanadella/status/2130367291191968139" target="_blank">@satyanadella</a>
               <span class="tier">B</span>
@@ -291,13 +306,14 @@ https://research.meta.ai/blog/muse-ember-1-1</p>
             
             <div class="meta">赞 76 · 转 17 · 评 15 · 阅 9290</div>
           </div>
-      </article>
-<article class="card" id="e7" data-cat="发布" data-imp="4">
+        <div class="vote" data-key="Microsoft-观点" data-title="纳德拉提出主权与商业双前沿概念，呼吁制定AI安全规则。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e7" data-cat="发布" data-imp="4">
         <header><span class="rank">7</span>
           <h2><a class="anchor" href="#e7">fal 上线图像模型 Nano Banana 3，支持 SVG 图层编辑、透明背景及多轮一致性编辑。</a></h2></header>
         <div class="tags"><span class="cat">发布</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/fal/status/2130367462692512030" target="_blank">@fal</a>
               <span class="tier">A</span>
@@ -365,13 +381,14 @@ https://research.meta.ai/blog/muse-ember-1-1</p>
             <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130354457565421885/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130354457565421885/video_0.mp4"></video></div>
             <div class="meta">赞 2 · 转 0 · 评 0 · 阅 4619</div>
           </div>
-      </article>
-<article class="card" id="e8" data-cat="产品" data-imp="4">
+        <div class="vote" data-key="fal-NanoBanana3" data-title="fal 上线图像模型 Nano Banana 3，支持 SVG 图层编辑、透明背景及多轮一致性编辑。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e8" data-cat="产品" data-imp="4">
         <header><span class="rank">8</span>
           <h2><a class="anchor" href="#e8">Salesforce 推出 Geminiforce，整合 Gemini 与 CRM 管理。</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/salesforce/status/2130675148084691131" target="_blank">@salesforce</a>
               <span class="tier">A</span>
@@ -395,13 +412,14 @@ https://research.meta.ai/blog/muse-ember-1-1</p>
             
             <div class="meta">赞 4 · 转 0 · 评 1 · 阅 365</div>
           </div>
-      </article>
-<article class="card" id="e9" data-cat="发布" data-imp="4">
+        <div class="vote" data-key="Salesforce-Geminiforce" data-title="Salesforce 推出 Geminiforce，整合 Gemini 与 CRM 管理。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e9" data-cat="发布" data-imp="4">
         <header><span class="rank">9</span>
           <h2><a class="anchor" href="#e9">Base Ten 发布开源模型 Operator-1，在团队通信任务上表现优异且成本低。</a></h2></header>
         <div class="tags"><span class="cat">发布</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/baseten/status/2130374576710549971" target="_blank">@baseten</a>
               <span class="tier">B</span>
@@ -411,13 +429,14 @@ https://research.meta.ai/blog/muse-ember-1-1</p>
             
             <div class="meta">赞 4 · 转 0 · 评 1 · 阅 98</div>
           </div>
-      </article>
-<article class="card" id="e10" data-cat="产品" data-imp="4">
+        <div class="vote" data-key="BaseTen-Operator1" data-title="Base Ten 发布开源模型 Operator-1，在团队通信任务上表现优异且成本低。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e10" data-cat="产品" data-imp="4">
         <header><span class="rank">10</span>
           <h2><a class="anchor" href="#e10">GitHub 称 Copilot Fusion Max 在 Terminal-Bench-Science 基准测试中登顶，性能超 GPT-6 且成本更低。</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/github/status/2130398686069035060" target="_blank">@github</a>
               <span class="tier">A</span>
@@ -430,13 +449,14 @@ https://docs.github.com/en/copilot/concepts/models/copilot-fusion?utm_source=x-t
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130398686069035060/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130398686069035060/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130398686069035060/image_0.jpg" alt=""></a></div>
             <div class="meta">赞 2 · 转 0 · 评 1 · 阅 -</div>
           </div>
-      </article>
-<article class="card" id="e11" data-cat="产品" data-imp="4">
+        <div class="vote" data-key="GitHub-CopilotFusionMax" data-title="GitHub 称 Copilot Fusion Max 在 Terminal-Bench-Science 基准测试中登顶，性能超 GPT-6 且成本更低。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e11" data-cat="产品" data-imp="4">
         <header><span class="rank">11</span>
           <h2><a class="anchor" href="#e11">Perplexity Teammates扩展至安全栈威胁响应</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/perplexity_ai/status/2130375391915442686" target="_blank">@perplexity_ai</a>
               <span class="tier">S</span>
@@ -458,13 +478,14 @@ https://www.perplexity.ai/explore/security</p>
             
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 219</div>
           </div>
-      </article>
-<article class="card" id="e12" data-cat="产品" data-imp="4">
+        <div class="vote" data-key="Perplexity-安全Teammates功能更新" data-title="Perplexity Teammates扩展至安全栈威胁响应"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e12" data-cat="产品" data-imp="4">
         <header><span class="rank">12</span>
           <h2><a class="anchor" href="#e12">Cohere在OpenRouter上线Transcribe 2系列模型</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/cohere/status/2130413086062346464" target="_blank">@cohere</a>
               <span class="tier">S</span>
@@ -487,13 +508,14 @@ https://openrouter.ai/cohere/transcribe-2-nano</p>
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130413082547777635/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130413082547777635/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130413082547777635/image_0.jpg" alt=""></a></div>
             <div class="meta">赞 1 · 转 0 · 评 2 · 阅 296</div>
           </div>
-      </article>
-<article class="card" id="e13" data-cat="生态" data-imp="4">
+        <div class="vote" data-key="Cohere-Transcribe 2上线OpenRouter" data-title="Cohere在OpenRouter上线Transcribe 2系列模型"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e13" data-cat="生态" data-imp="4">
         <header><span class="rank">13</span>
           <h2><a class="anchor" href="#e13">vLLM 团队宣布提供 Vidu S3 实时视频模型的 Day-0 支持。</a></h2></header>
         <div class="tags"><span class="cat">生态</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/vllm_project/status/2130525013761761516" target="_blank">@vllm_project</a>
               <span class="tier">A</span>
@@ -503,13 +525,14 @@ https://openrouter.ai/cohere/transcribe-2-nano</p>
             
             <div class="meta">赞 1 · 转 0 · 评 0 · 阅 154</div>
           </div>
-      </article>
-<article class="card" id="e14" data-cat="产品" data-imp="4">
+        <div class="vote" data-key="vLLM-ViduS3支持" data-title="vLLM 团队宣布提供 Vidu S3 实时视频模型的 Day-0 支持。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e14" data-cat="产品" data-imp="4">
         <header><span class="rank">14</span>
           <h2><a class="anchor" href="#e14">Salesforce 在 re:invent 发布与 AWS 集成的 AI 产品并通报销售里程碑。</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/salesforce/status/2130407151138992234" target="_blank">@salesforce</a>
               <span class="tier">A</span>
@@ -519,13 +542,14 @@ https://openrouter.ai/cohere/transcribe-2-nano</p>
             <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130407151138992234/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130407151138992234/video_0.mp4"></video></div>
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 250</div>
           </div>
-      </article>
-<article class="card" id="e15" data-cat="研究" data-imp="4">
+        <div class="vote" data-key="Salesforce-AWS集成发布" data-title="Salesforce 在 re:invent 发布与 AWS 集成的 AI 产品并通报销售里程碑。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e15" data-cat="研究" data-imp="4">
         <header><span class="rank">15</span>
           <h2><a class="anchor" href="#e15">NWPU研究人员提出ROSE框架用于终身多模态知识编辑，成为NeurIPS 2026 Spotlight。</a></h2></header>
         <div class="tags"><span class="cat">研究</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/jiqizhixin/status/2130660738234724417" target="_blank">@jiqizhixin</a>
               <span class="tier">B</span>
@@ -541,13 +565,14 @@ https://openrouter.ai/cohere/transcribe-2-nano</p>
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130660738234724417/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130660738234724417/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130660738234724417/image_0.jpg" alt=""></a></div>
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 67</div>
           </div>
-      </article>
-<article class="card" id="e16" data-cat="研究" data-imp="4">
+        <div class="vote" data-key="NWPU-ROSE研究" data-title="NWPU研究人员提出ROSE框架用于终身多模态知识编辑，成为NeurIPS 2026 Spotlight。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e16" data-cat="研究" data-imp="4">
         <header><span class="rank">16</span>
           <h2><a class="anchor" href="#e16">上海AI实验室等发布320B参数MoE模型Sage S2.1 Flash，面向科学Agent场景，已发表arXiv报告。</a></h2></header>
         <div class="tags"><span class="cat">研究</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/jiqizhixin/status/2130334589000516032" target="_blank">@jiqizhixin</a>
               <span class="tier">B</span>
@@ -563,13 +588,14 @@ https://openrouter.ai/cohere/transcribe-2-nano</p>
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130334589000516032/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130334589000516032/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130334589000516032/image_0.jpg" alt=""></a></div>
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 44</div>
           </div>
-      </article>
-<article class="card" id="e17" data-cat="研究" data-imp="4">
+        <div class="vote" data-key="ShanghaiAILab-SageS2.1Flash发布" data-title="上海AI实验室等发布320B参数MoE模型Sage S2.1 Flash，面向科学Agent场景，已发表arXiv报告。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e17" data-cat="研究" data-imp="4">
         <header><span class="rank">17</span>
           <h2><a class="anchor" href="#e17">RoboScience和NUS提出WorldFlow方法，在SpatialCog上降低位移误差54.2%，已发表arXiv预印本。</a></h2></header>
         <div class="tags"><span class="cat">研究</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/jiqizhixin/status/2130416126253248969" target="_blank">@jiqizhixin</a>
               <span class="tier">B</span>
@@ -583,13 +609,14 @@ RoboScience 和新加坡国立大学的研究人员在 arXiv 预印本中介绍�
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130416126253248969/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130416126253248969/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130416126253248969/image_0.jpg" alt=""></a></div>
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 42</div>
           </div>
-      </article>
-<article class="card" id="e18" data-cat="产品" data-imp="3">
+        <div class="vote" data-key="RoboScience-WorldFlow研究" data-title="RoboScience和NUS提出WorldFlow方法，在SpatialCog上降低位移误差54.2%，已发表arXiv预印本。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-3" data-imp="3"><span>🟡 值得一看</span><em>23 条</em></div><article class="card" id="e18" data-cat="产品" data-imp="3">
         <header><span class="rank">18</span>
           <h2><a class="anchor" href="#e18">Grok Imagine 在 Vercel AI Gateway 视频生成排行榜位居第一。</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/elonmusk/status/2130335523961233497" target="_blank">@elonmusk</a>
               <span class="tier">B</span>
@@ -599,13 +626,14 @@ RoboScience 和新加坡国立大学的研究人员在 arXiv 预印本中介绍�
             
             <div class="meta">赞 142 · 转 23 · 评 42 · 阅 249126</div>
           </div>
-      </article>
-<article class="card" id="e19" data-cat="产品" data-imp="3">
+        <div class="vote" data-key="xAI-GrokImagine" data-title="Grok Imagine 在 Vercel AI Gateway 视频生成排行榜位居第一。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e19" data-cat="产品" data-imp="3">
         <header><span class="rank">19</span>
           <h2><a class="anchor" href="#e19">高效模型使 Muse 服务扩展至全球更多地区。</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/alexandr_wang/status/2130337790332457430" target="_blank">@alexandr_wang</a>
               <span class="tier">B</span>
@@ -615,13 +643,14 @@ RoboScience 和新加坡国立大学的研究人员在 arXiv 预印本中介绍�
             
             <div class="meta">赞 89 · 转 5 · 评 15 · 阅 6711</div>
           </div>
-      </article>
-<article class="card" id="e20" data-cat="观点" data-imp="3">
+        <div class="vote" data-key="Meta-Muse" data-title="高效模型使 Muse 服务扩展至全球更多地区。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e20" data-cat="观点" data-imp="3">
         <header><span class="rank">20</span>
           <h2><a class="anchor" href="#e20">NVIDIA CEO Jensen Huang 称其为 Perplexity 用户，内部团队用于构建仪表盘等。</a></h2></header>
         <div class="tags"><span class="cat">观点</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/perplexity_ai/status/2130335640760062113" target="_blank">@perplexity_ai</a>
               <span class="tier">S</span>
@@ -644,13 +673,14 @@ RoboScience 和新加坡国立大学的研究人员在 arXiv 预印本中介绍�
             
             <div class="meta">赞 2 · 转 0 · 评 0 · 阅 400</div>
           </div>
-      </article>
-<article class="card" id="e21" data-cat="生态" data-imp="3">
+        <div class="vote" data-key="NVIDIA-Perplexity使用" data-title="NVIDIA CEO Jensen Huang 称其为 Perplexity 用户，内部团队用于构建仪表盘等。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e21" data-cat="生态" data-imp="3">
         <header><span class="rank">21</span>
           <h2><a class="anchor" href="#e21">RFE 发起机器人训练竞赛，提供 $1M+ 算力与硬件，邀请 100 支队伍测试物理世界技能。</a></h2></header>
         <div class="tags"><span class="cat">生态</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/tinkerapi/status/2130478970357596376" target="_blank">@tinkerapi</a>
               <span class="tier">B</span>
@@ -660,13 +690,14 @@ RoboScience 和新加坡国立大学的研究人员在 arXiv 预印本中介绍�
             
             <div class="meta">赞 20 · 转 5 · 评 3 · 阅 419</div>
           </div>
-      </article>
-<article class="card" id="e22" data-cat="观点" data-imp="3">
+        <div class="vote" data-key="RFE-机器人竞赛" data-title="RFE 发起机器人训练竞赛，提供 $1M+ 算力与硬件，邀请 100 支队伍测试物理世界技能。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e22" data-cat="观点" data-imp="3">
         <header><span class="rank">22</span>
           <h2><a class="anchor" href="#e22">认为 AI 目前无法端到端自动完成报税任务。</a></h2></header>
         <div class="tags"><span class="cat">观点</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/dwarkesh_sp/status/2130365455772856729" target="_blank">@dwarkesh_sp</a>
               <span class="tier">B</span>
@@ -676,13 +707,14 @@ RoboScience 和新加坡国立大学的研究人员在 arXiv 预印本中介绍�
             
             <div class="meta">赞 27 · 转 1 · 评 9 · 阅 2683</div>
           </div>
-      </article>
-<article class="card" id="e23" data-cat="研究" data-imp="3">
+        <div class="vote" data-key="AI-能力观点" data-title="认为 AI 目前无法端到端自动完成报税任务。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e23" data-cat="研究" data-imp="3">
         <header><span class="rank">23</span>
           <h2><a class="anchor" href="#e23">博主分析 OpenAI 预训练损失与后训练贡献，指出推理时代基准提升主要靠后训练。</a></h2></header>
         <div class="tags"><span class="cat">研究</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/rasbt/status/2130668790702825665" target="_blank">@rasbt</a>
               <span class="tier">B</span>
@@ -698,13 +730,14 @@ RoboScience 和新加坡国立大学的研究人员在 arXiv 预印本中介绍�
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130668790702825665/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130668790702825665/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130668790702825665/image_0.jpg" alt=""></a></div>
             <div class="meta">赞 13 · 转 2 · 评 4 · 阅 1703</div>
           </div>
-      </article>
-<article class="card" id="e24" data-cat="观点" data-imp="3">
+        <div class="vote" data-key="LLM-预训练分析" data-title="博主分析 OpenAI 预训练损失与后训练贡献，指出推理时代基准提升主要靠后训练。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e24" data-cat="观点" data-imp="3">
         <header><span class="rank">24</span>
           <h2><a class="anchor" href="#e24">Mustafa Suleyman 观点：AI 能力与意识无关，模型智能不必然赋予其道德地位。</a></h2></header>
         <div class="tags"><span class="cat">观点</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/mustafasuleyman/status/2130353356547756367" target="_blank">@mustafasuleyman</a>
               <span class="tier">B</span>
@@ -718,13 +751,14 @@ https://fortune.com/2026/12/07/microsoft-ai-mustafa-suleyman-claude-chatgpt-suff
             
             <div class="meta">赞 16 · 转 0 · 评 1 · 阅 1168</div>
           </div>
-      </article>
-<article class="card" id="e25" data-cat="观点" data-imp="3">
+        <div class="vote" data-key="Mustafa-意识观点" data-title="Mustafa Suleyman 观点：AI 能力与意识无关，模型智能不必然赋予其道德地位。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e25" data-cat="观点" data-imp="3">
         <header><span class="rank">25</span>
           <h2><a class="anchor" href="#e25">Mustafa Suleyman 预测 2027 年 AI Agent 生成 token 量将再增 100 倍。</a></h2></header>
         <div class="tags"><span class="cat">观点</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/mustafasuleyman/status/2130418019352392024" target="_blank">@mustafasuleyman</a>
               <span class="tier">B</span>
@@ -734,13 +768,14 @@ https://fortune.com/2026/12/07/microsoft-ai-mustafa-suleyman-claude-chatgpt-suff
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130418019352392024/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130418019352392024/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130418019352392024/image_0.jpg" alt=""></a></div>
             <div class="meta">赞 12 · 转 0 · 评 3 · 阅 1208</div>
           </div>
-      </article>
-<article class="card" id="e26" data-cat="研究" data-imp="3">
+        <div class="vote" data-key="Mustafa Suleyman-Agent用量预测" data-title="Mustafa Suleyman 预测 2027 年 AI Agent 生成 token 量将再增 100 倍。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e26" data-cat="研究" data-imp="3">
         <header><span class="rank">26</span>
           <h2><a class="anchor" href="#e26">Nebius 称 LayerStream 在 H200 上微调 Qwen 模型吞吐量提升 3.15 倍。</a></h2></header>
         <div class="tags"><span class="cat">研究</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/nebiusai/status/2130393489464553879" target="_blank">@nebiusai</a>
               <span class="tier">A</span>
@@ -758,13 +793,14 @@ https://fortune.com/2026/12/07/microsoft-ai-mustafa-suleyman-claude-chatgpt-suff
             
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 8</div>
           </div>
-      </article>
-<article class="card" id="e27" data-cat="研究" data-imp="3">
+        <div class="vote" data-key="Nebius-LayerStream性能测试" data-title="Nebius 称 LayerStream 在 H200 上微调 Qwen 模型吞吐量提升 3.15 倍。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e27" data-cat="研究" data-imp="3">
         <header><span class="rank">27</span>
           <h2><a class="anchor" href="#e27">发布用于世界建模的多模态数据集 WorldRender 及论文。</a></h2></header>
         <div class="tags"><span class="cat">研究</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/_akhaliq/status/2130569264251961653" target="_blank">@_akhaliq</a>
               <span class="tier">B</span>
@@ -774,13 +810,14 @@ https://fortune.com/2026/12/07/microsoft-ai-mustafa-suleyman-claude-chatgpt-suff
             <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130569264251961653/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130569264251961653/video_0.mp4"></video></div>
             <div class="meta">赞 5 · 转 1 · 评 0 · 阅 1078</div>
           </div>
-      </article>
-<article class="card" id="e28" data-cat="观点" data-imp="3">
+        <div class="vote" data-key="HuggingFace-WorldRender数据集" data-title="发布用于世界建模的多模态数据集 WorldRender 及论文。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e28" data-cat="观点" data-imp="3">
         <header><span class="rank">28</span>
           <h2><a class="anchor" href="#e28">Dwarkesh 总结 ML 进展代理指标，强调困惑度等范式无关指标及 Transformer 的多领域突破。</a></h2></header>
         <div class="tags"><span class="cat">观点</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/dwarkesh_sp/status/2130363914903036292" target="_blank">@dwarkesh_sp</a>
               <span class="tier">B</span>
@@ -794,13 +831,14 @@ https://fortune.com/2026/12/07/microsoft-ai-mustafa-suleyman-claude-chatgpt-suff
             <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130363914903036292/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130363914903036292/video_0.mp4"></video></div>
             <div class="meta">赞 6 · 转 0 · 评 2 · 阅 2095</div>
           </div>
-      </article>
-<article class="card" id="e29" data-cat="生态" data-imp="3">
+        <div class="vote" data-key="Dwarkesh-ML指标" data-title="Dwarkesh 总结 ML 进展代理指标，强调困惑度等范式无关指标及 Transformer 的多领域突破。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e29" data-cat="生态" data-imp="3">
         <header><span class="rank">29</span>
           <h2><a class="anchor" href="#e29">Nebius 祝贺 vLLM 发布 v0.35.0，并回顾其 MoNE 剪枝贡献。</a></h2></header>
         <div class="tags"><span class="cat">生态</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/nebiusai/status/2130448589583196664" target="_blank">@nebiusai</a>
               <span class="tier">A</span>
@@ -811,13 +849,14 @@ https://fortune.com/2026/12/07/microsoft-ai-mustafa-suleyman-claude-chatgpt-suff
             
             <div class="meta">赞 3 · 转 0 · 评 0 · 阅 263</div>
           </div>
-      </article>
-<article class="card" id="e30" data-cat="生态" data-imp="3">
+        <div class="vote" data-key="vLLM-v0.35.0发布" data-title="Nebius 祝贺 vLLM 发布 v0.35.0，并回顾其 MoNE 剪枝贡献。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e30" data-cat="生态" data-imp="3">
         <header><span class="rank">30</span>
           <h2><a class="anchor" href="#e30">Supabase 推出受信任合作伙伴计划，允许合作伙伴使用独立 Postgres 角色和 OAuth 令牌访问数据库。</a></h2></header>
         <div class="tags"><span class="cat">生态</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/supabase/status/2130679254220488967" target="_blank">@supabase</a>
               <span class="tier">A</span>
@@ -831,13 +870,14 @@ https://fortune.com/2026/12/07/microsoft-ai-mustafa-suleyman-claude-chatgpt-suff
             <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130679254220488967/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130679254220488967/video_0.mp4"></video></div>
             <div class="meta">赞 2 · 转 0 · 评 2 · 阅 504</div>
           </div>
-      </article>
-<article class="card" id="e31" data-cat="发布" data-imp="3">
+        <div class="vote" data-key="Supabase-TrustedPartner" data-title="Supabase 推出受信任合作伙伴计划，允许合作伙伴使用独立 Postgres 角色和 OAuth 令牌访问数据库。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e31" data-cat="发布" data-imp="3">
         <header><span class="rank">31</span>
           <h2><a class="anchor" href="#e31">fal 发布视频生成工具 Recast Pro，支持保留动作的同时替换角色、产品及环境。</a></h2></header>
         <div class="tags"><span class="cat">发布</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/fal/status/2130397155688931785" target="_blank">@fal</a>
               <span class="tier">A</span>
@@ -852,13 +892,14 @@ https://fortune.com/2026/12/07/microsoft-ai-mustafa-suleyman-claude-chatgpt-suff
             <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130397155688931785/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130397155688931785/video_0.mp4"></video></div>
             <div class="meta">赞 2 · 转 0 · 评 1 · 阅 362</div>
           </div>
-      </article>
-<article class="card" id="e32" data-cat="产品" data-imp="3">
+        <div class="vote" data-key="fal-RecastPro" data-title="fal 发布视频生成工具 Recast Pro，支持保留动作的同时替换角色、产品及环境。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e32" data-cat="产品" data-imp="3">
         <header><span class="rank">32</span>
           <h2><a class="anchor" href="#e32">Databricks发布Agent Bricks新特性，包括Sandbox、Memory和CLI，优化agent部署体验。</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/databricks/status/2130347032434868648" target="_blank">@databricks</a>
               <span class="tier">A</span>
@@ -875,13 +916,14 @@ Agent Bricks 部署 agent 的三个特性：
             <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130347032434868648/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130347032434868648/video_0.mp4"></video></div>
             <div class="meta">赞 1 · 转 0 · 评 0 · 阅 299</div>
           </div>
-      </article>
-<article class="card" id="e33" data-cat="产品" data-imp="3">
+        <div class="vote" data-key="Databricks-AgentBricks特性更新" data-title="Databricks发布Agent Bricks新特性，包括Sandbox、Memory和CLI，优化agent部署体验。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e33" data-cat="产品" data-imp="3">
         <header><span class="rank">33</span>
           <h2><a class="anchor" href="#e33">Salesforce 展示 Nestle 如何利用 Agentforce 服务品牌矩阵。</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/salesforce/status/2130391975161409599" target="_blank">@salesforce</a>
               <span class="tier">A</span>
@@ -891,13 +933,14 @@ Agent Bricks 部署 agent 的三个特性：
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130391975161409599/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130391975161409599/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130391975161409599/image_0.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130391975161409599/image_1.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130391975161409599/image_1.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130391975161409599/image_1.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130391975161409599/image_2.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130391975161409599/image_2.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130391975161409599/image_2.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130391975161409599/image_3.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130391975161409599/image_3.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130391975161409599/image_3.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130391975161409599/image_4.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130391975161409599/image_4.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130391975161409599/image_4.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130391975161409599/image_5.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130391975161409599/image_5.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130391975161409599/image_5.jpg" alt=""></a></div>
             <div class="meta">赞 1 · 转 0 · 评 0 · 阅 263</div>
           </div>
-      </article>
-<article class="card" id="e34" data-cat="产品" data-imp="3">
+        <div class="vote" data-key="Salesforce-Agentforce案例" data-title="Salesforce 展示 Nestle 如何利用 Agentforce 服务品牌矩阵。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e34" data-cat="产品" data-imp="3">
         <header><span class="rank">34</span>
           <h2><a class="anchor" href="#e34">Google Cloud 更新 Gemini for business API，提供与 Nano Banana 2.1 同价且功能更强的能力。</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/googlecloud/status/2130346854701289834" target="_blank">@googlecloud</a>
               <span class="tier">A</span>
@@ -909,13 +952,14 @@ Agent Bricks 部署 agent 的三个特性：
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130346854701289834/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130346854701289834/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130346854701289834/image_0.jpg" alt=""></a></div>
             <div class="meta">赞 1 · 转 0 · 评 0 · 阅 116</div>
           </div>
-      </article>
-<article class="card" id="e35" data-cat="生态" data-imp="3">
+        <div class="vote" data-key="Google-GeminiAPI" data-title="Google Cloud 更新 Gemini for business API，提供与 Nano Banana 2.1 同价且功能更强的能力。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e35" data-cat="生态" data-imp="3">
         <header><span class="rank">35</span>
           <h2><a class="anchor" href="#e35">Tenstorrent 与 AIREV 合作构建基于 Blackhole 芯片的推理集群。</a></h2></header>
         <div class="tags"><span class="cat">生态</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/tenstorrent/status/2130359099820761106" target="_blank">@tenstorrent</a>
               <span class="tier">B</span>
@@ -925,13 +969,14 @@ Agent Bricks 部署 agent 的三个特性：
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130359099820761106/image_0.png" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130359099820761106/image_0.png"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130359099820761106/image_0.png" alt=""></a></div>
             <div class="meta">赞 1 · 转 0 · 评 1 · 阅 100</div>
           </div>
-      </article>
-<article class="card" id="e36" data-cat="产品" data-imp="3">
+        <div class="vote" data-key="Tenstorrent-AIREV合作" data-title="Tenstorrent 与 AIREV 合作构建基于 Blackhole 芯片的推理集群。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e36" data-cat="产品" data-imp="3">
         <header><span class="rank">36</span>
           <h2><a class="anchor" href="#e36">Salesforce推出销售Agent Hunter，目前处于试点阶段，计划2027年Q1发布Beta版。</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/salesforce/status/2130466412128833560" target="_blank">@salesforce</a>
               <span class="tier">A</span>
@@ -945,13 +990,14 @@ Hunter 发现新买家，研究潜在客户并起草外联内容，让你专注�
             <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130466412128833560/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130466412128833560/video_0.mp4"></video></div>
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 315</div>
           </div>
-      </article>
-<article class="card" id="e37" data-cat="产品" data-imp="3">
+        <div class="vote" data-key="Salesforce-HunterAgent试点" data-title="Salesforce推出销售Agent Hunter，目前处于试点阶段，计划2027年Q1发布Beta版。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e37" data-cat="产品" data-imp="3">
         <header><span class="rank">37</span>
           <h2><a class="anchor" href="#e37">Supabase 发布 MCP 限定访问功能，增强 Agent 安全。</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/supabase/status/2130333127989936337" target="_blank">@supabase</a>
               <span class="tier">A</span>
@@ -961,13 +1007,14 @@ Hunter 发现新买家，研究潜在客户并起草外联内容，让你专注�
             <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130333127989936337/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/08/2130333127989936337/video_0.mp4"></video></div>
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 213</div>
           </div>
-      </article>
-<article class="card" id="e38" data-cat="产品" data-imp="3">
+        <div class="vote" data-key="Supabase-MCP安全更新" data-title="Supabase 发布 MCP 限定访问功能，增强 Agent 安全。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e38" data-cat="产品" data-imp="3">
         <header><span class="rank">38</span>
           <h2><a class="anchor" href="#e38">Nebius 展示 NousResearch Hermes Agent 1.0 前端编码功能。</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/nebiusai/status/2130482739123978515" target="_blank">@nebiusai</a>
               <span class="tier">A</span>
@@ -977,13 +1024,14 @@ Hunter 发现新买家，研究潜在客户并起草外联内容，让你专注�
             <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130482739123978515/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/09/2130482739123978515/video_0.mp4"></video></div>
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 208</div>
           </div>
-      </article>
-<article class="card" id="e39" data-cat="产品" data-imp="3">
+        <div class="vote" data-key="Nebius-HermesAgent展示" data-title="Nebius 展示 NousResearch Hermes Agent 1.0 前端编码功能。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e39" data-cat="产品" data-imp="3">
         <header><span class="rank">39</span>
           <h2><a class="anchor" href="#e39">Anthropic 客户可使用部分承诺消费抵扣 fal Agent 费用。</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/fal/status/2130362169493541205" target="_blank">@fal</a>
               <span class="tier">A</span>
@@ -993,13 +1041,14 @@ Hunter 发现新买家，研究潜在客户并起草外联内容，让你专注�
             
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 103</div>
           </div>
-      </article>
-<article class="card" id="e40" data-cat="产品" data-imp="3">
+        <div class="vote" data-key="Anthropic-fal合作" data-title="Anthropic 客户可使用部分承诺消费抵扣 fal Agent 费用。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e40" data-cat="产品" data-imp="3">
         <header><span class="rank">40</span>
           <h2><a class="anchor" href="#e40">Oxylabs Web API 上线 Dify Marketplace，支持 AI 代理跨地区搜索和网页数据获取。</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/dify_ai/status/2130590513086746899" target="_blank">@dify_ai</a>
               <span class="tier">B</span>
@@ -1014,6 +1063,7 @@ Hunter 发现新买家，研究潜在客户并起草外联内容，让你专注�
             
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 49</div>
           </div>
+        <div class="vote" data-key="Dify-Oxylabs集成" data-title="Oxylabs Web API 上线 Dify Marketplace，支持 AI 代理跨地区搜索和网页数据获取。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
       </article>
     <footer>由 ai-daily-xmon 自动生成 · 图片来源 X，已归档至 Cloudflare R2</footer>
   </main>
@@ -1093,6 +1143,21 @@ Hunter 发现新买家，研究潜在客户并起草外联内容，让你专注�
     else if(e.key === 'ArrowLeft') show(cur-1);
     else if(e.key === 'ArrowRight') show(cur+1);
   });
+})();
+</script>
+<script>
+(function(){
+  var WORKER='https://ai-xmon-b-0.aixmon-b352.workers.dev'; var DATE='2026-12-09';
+  function paint(){ document.querySelectorAll('.vote').forEach(function(box){ var k='fb:'+DATE+':'+box.getAttribute('data-key'); var v=localStorage.getItem(k); Array.prototype.forEach.call(box.querySelectorAll('button'),function(b){b.classList.remove('on');}); if(v){var b=box.querySelector(v==='1'?'.vup':'.vdown');if(b)b.classList.add('on');} }); }
+  document.addEventListener('click', function(ev){
+    var btn = ev.target.closest && ev.target.closest('.vote button'); if(!btn) return;
+    var box = btn.closest('.vote'); var key = box.getAttribute('data-key'); var title=box.getAttribute('data-title')||'';
+    var vote = btn.classList.contains('vup')?1:-1; var ls='fb:'+DATE+':'+key; var prev=localStorage.getItem(ls);
+    if(String(vote)===prev){ localStorage.removeItem(ls); } else { localStorage.setItem(ls,String(vote)); }
+    paint();
+    try{ fetch(WORKER+'/feedback',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:key,event_key:key,vote:vote,title:title,date:DATE})}); }catch(e){}
+  });
+  paint();
 })();
 </script>
 </html>

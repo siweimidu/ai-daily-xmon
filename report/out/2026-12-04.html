@@ -12,7 +12,7 @@ a{color:inherit}
 .nav4 .n{padding:11px 14px;font-size:14px;color:#4b5563;text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent}
 .nav4 .n:hover{color:#111827}
 .nav4 .n.on{color:#2563eb;border-bottom-color:#2563eb;font-weight:600}
-.nav4 .arc{margin-left:auto;font-size:12.5px;color:#9ca3af;padding:11px 6px;text-decoration:none;white-space:nowrap}
+.nav4 .arc{margin-left:auto;font-size:12.5px;color:#6b7280;padding:11px 6px;text-decoration:none;white-space:nowrap}
 .topbar{position:sticky;top:44px;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid #e5e7eb}
 .topbar-in{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .brand{font-weight:700;font-size:17px;white-space:nowrap}
@@ -83,6 +83,14 @@ h2{font-size:18px;line-height:1.45;margin:0}
 .vids{margin:10px 0}
 .vids video{width:100%;max-width:520px;max-height:70vh;display:block;border-radius:10px;border:1px solid #e5e7eb;background:#000;margin:8px 0;object-fit:contain}
 .vids video.vgif{max-width:520px}
+.sec{display:flex;align-items:center;gap:10px;margin:26px 0 14px;font-size:15px;font-weight:700;color:#111827}
+.sec em{font-style:normal;font-weight:500;font-size:12px;color:#6b7280}
+.sec.sec-5 span{color:#b91c1c}.sec.sec-4 span{color:#9a3412}.sec.sec-3 span{color:#854d0e}
+.why{margin:2px 0 12px;font-size:13px;color:#4b5563;background:#f8fafc;border-left:3px solid #93c5fd;padding:6px 10px;border-radius:6px}
+.vote{display:flex;gap:8px;margin-top:10px}
+.vote button{border:1px solid #e5e7eb;background:#fff;border-radius:8px;padding:4px 10px;font-size:12px;cursor:pointer;color:#374151;min-height:28px}
+.vote button.on{background:#2563eb;color:#fff;border-color:#2563eb}
+.vote button.vdown.on{background:#ef4444;border-color:#ef4444}
 .meta{color:#6b7280;font-size:12px;margin-top:6px}
 footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
 .backtop{position:fixed;right:24px;bottom:24px;width:42px;height:42px;border-radius:50%;background:#111827;color:#fff;display:grid;place-items:center;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18);font-size:18px;z-index:60}
@@ -105,6 +113,7 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
   <a class="n on" href="./">今天的日报</a>
   <a class="n" href="./live.html">实时快讯</a>
   <a class="n" href="./bili.html">B站快讯</a>
+  <a class="n" href="./bili-timeline.html">B站时间轴</a>
   <a class="n" href="./agent.html">Agent 接入</a>
   <a class="n" href="./feed.xml">RSS</a>
   <a class="arc" href="./archive.html">历史日报 →</a>
@@ -127,12 +136,13 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
     <div class="sub">采集窗口 2026-12-03T16:00:00.000Z → 2026-12-04T16:00:00.000Z（UTC+8）<br>
     入库 1816 条推文 · 初筛保留 100 条 · 剔除噪音 20 个 · 收录 31 个事件<br></div>
     <div class="digest"><div class="digest-h">今日摘要</div>今日 AI 领域呈现模型轻量化与垂直深化并进的态势。<b>腾讯</b>开源 <b>HyProver</b> 智能体群，展示其在开放数学问题求解上的能力，同时 <b>Google</b> 发布医疗开源模型 <b>MedGemma 2</b>，下载量破千万，标志开源生态正向高壁垒垂直领域加速渗透。在模型架构创新方面，<b>MiniCPM5-15B</b> 仅耗 9GB 内存即对标 <b>Qwen3.6-35B</b>，凸显端侧部署的效率竞赛；而 <b>Step 5</b> 模型构建成本低至 <b>Opus 5.5</b> 的二十分之一，进一步加剧低成本推理层的竞争。此外，<b>OpenAI</b> 向非营利组织注资 1 亿美元，试图通过支持社会机构落地来重塑其公共责任形象，为行业合规与普惠应用确立新标杆。</div>
-    <article class="card" id="e1" data-cat="发布" data-imp="5">
+    <div class="sec sec-5" data-imp="5"><span>🔴 必看</span><em>6 条</em></div><article class="card" id="e1" data-cat="发布" data-imp="5">
         <header><span class="rank">1</span>
           <h2><a class="anchor" href="#e1">MiniMax M4 模型上线 OpenCode Go 平台</a></h2></header>
         <div class="tags"><span class="cat">发布</span>
           <span class="imp imp-5">重要度 5/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/MiniMax_AI/status/2128580311869214983" target="_blank">@minimax_ai</a>
               <span class="tier">S</span>
@@ -182,13 +192,14 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
             
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 1</div>
           </div>
-      </article>
-<article class="card" id="e2" data-cat="产品" data-imp="5">
+        <div class="vote" data-key="MiniMax-M4" data-title="MiniMax M4 模型上线 OpenCode Go 平台"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e2" data-cat="产品" data-imp="5">
         <header><span class="rank">2</span>
           <h2><a class="anchor" href="#e2">Qwen4-35B-A3B模型API在云平台正式上线</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-5">重要度 5/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/Alibaba_Qwen/status/2128675557479256090" target="_blank">@alibaba_qwen</a>
               <span class="tier">S</span>
@@ -238,13 +249,14 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128682939198374000/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128682939198374000/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128682939198374000/image_0.jpg" alt=""></a></div>
             <div class="meta">赞 8 · 转 0 · 评 3 · 阅 1421</div>
           </div>
-      </article>
-<article class="card" id="e3" data-cat="研究" data-imp="5">
+        <div class="vote" data-key="Qwen-Qwen4-35B-A3B开源" data-title="Qwen4-35B-A3B模型API在云平台正式上线"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e3" data-cat="研究" data-imp="5">
         <header><span class="rank">3</span>
           <h2><a class="anchor" href="#e3">腾讯开源HyProver智能体群，展示其解决开放数学问题的能力</a></h2></header>
         <div class="tags"><span class="cat">研究</span>
           <span class="imp imp-5">重要度 5/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/TencentHunyuan/status/2128698884457402507" target="_blank">@tencenthunyuan</a>
               <span class="tier">S</span>
@@ -270,13 +282,14 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
             
             <div class="meta">赞 1 · 转 0 · 评 0 · 阅 -</div>
           </div>
-      </article>
-<article class="card" id="e4" data-cat="研究" data-imp="5">
+        <div class="vote" data-key="Tencent-HyProver开源" data-title="腾讯开源HyProver智能体群，展示其解决开放数学问题的能力"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e4" data-cat="研究" data-imp="5">
         <header><span class="rank">4</span>
           <h2><a class="anchor" href="#e4">发布工具PrevisWorld，利用Blender代理生成3D动画引导视频生成模型</a></h2></header>
         <div class="tags"><span class="cat">研究</span>
           <span class="imp imp-5">重要度 5/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/QwenDevs/status/2128814249040568633" target="_blank">@qwendevs</a>
               <span class="tier">S</span>
@@ -296,13 +309,14 @@ GitHub：https://github.com/PrevisWorld/PrevisWorld</p>
             
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 2</div>
           </div>
-      </article>
-<article class="card" id="e5" data-cat="产品" data-imp="5">
+        <div class="vote" data-key="Qwen-PrevisWorld" data-title="发布工具PrevisWorld，利用Blender代理生成3D动画引导视频生成模型"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e5" data-cat="产品" data-imp="5">
         <header><span class="rank">5</span>
           <h2><a class="anchor" href="#e5">Qwen-Audio-3.1-TTS-Plus 在 AA 文本转语音排行榜中保持第一。</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-5">重要度 5/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/alibaba_cloud/status/2128694765386375326" target="_blank">@alibaba_cloud</a>
               <span class="tier">A</span>
@@ -331,13 +345,14 @@ Qwen-Audio-3.1-TTS-Plus：$3 / 10 万字符
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128695233127039394/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128695233127039394/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128695233127039394/image_0.jpg" alt=""></a></div>
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 452</div>
           </div>
-      </article>
-<article class="card" id="e6" data-cat="发布" data-imp="4">
+        <div class="vote" data-key="Qwen-TTS排名" data-title="Qwen-Audio-3.1-TTS-Plus 在 AA 文本转语音排行榜中保持第一。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-4" data-imp="4"><span>🟠 重点</span><em>6 条</em></div><article class="card" id="e6" data-cat="发布" data-imp="4">
         <header><span class="rank">6</span>
           <h2><a class="anchor" href="#e6">MiniCPM5-15B 发布，9GB内存运行，性能对标 Qwen3.6-35B。</a></h2></header>
         <div class="tags"><span class="cat">发布</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/OpenBMB/status/2128696332697378936" target="_blank">@openbmb</a>
               <span class="tier">S</span>
@@ -388,13 +403,14 @@ Qwen-Audio-3.1-TTS-Plus：$3 / 10 万字符
             
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 1</div>
           </div>
-      </article>
-<article class="card" id="e7" data-cat="产品" data-imp="3">
+        <div class="vote" data-key="MiniCPM-MiniCPM5" data-title="MiniCPM5-15B 发布，9GB内存运行，性能对标 Qwen3.6-35B。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-3" data-imp="3"><span>🟡 值得一看</span><em>19 条</em></div><article class="card" id="e7" data-cat="产品" data-imp="3">
         <header><span class="rank">7</span>
           <h2><a class="anchor" href="#e7">Step 5模型构建网站成本仅为Opus 5.5的1/20</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/StepFun_ai/status/2128761175626461200" target="_blank">@stepfun_ai</a>
               <span class="tier">S</span>
@@ -404,13 +420,14 @@ Qwen-Audio-3.1-TTS-Plus：$3 / 10 万字符
             
             <div class="meta">赞 2 · 转 0 · 评 0 · 阅 79</div>
           </div>
-      </article>
-<article class="card" id="e8" data-cat="生态" data-imp="3">
+        <div class="vote" data-key="StepFun-Step5性能" data-title="Step 5模型构建网站成本仅为Opus 5.5的1/20"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e8" data-cat="生态" data-imp="3">
         <header><span class="rank">8</span>
           <h2><a class="anchor" href="#e8">腾讯云宣布与 Maxim&#39;s Group 合作，利用其 AI 工具推进组织数字化转型。</a></h2></header>
         <div class="tags"><span class="cat">生态</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/tencentcloud/status/2128697649041952961" target="_blank">@tencentcloud</a>
               <span class="tier">S</span>
@@ -420,13 +437,14 @@ Qwen-Audio-3.1-TTS-Plus：$3 / 10 万字符
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128697649041952961/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128697649041952961/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128697649041952961/image_0.jpg" alt=""></a></div>
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 15</div>
           </div>
-      </article>
-<article class="card" id="e9" data-cat="发布" data-imp="5">
+        <div class="vote" data-key="Tencent-Maxims" data-title="腾讯云宣布与 Maxim&#39;s Group 合作，利用其 AI 工具推进组织数字化转型。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-5" data-imp="5"><span>🔴 必看</span><em>6 条</em></div><article class="card" id="e9" data-cat="发布" data-imp="5">
         <header><span class="rank">9</span>
           <h2><a class="anchor" href="#e9">Google 发布医疗领域开源模型 MedGemma 2，下载量超千万</a></h2></header>
         <div class="tags"><span class="cat">发布</span>
           <span class="imp imp-5">重要度 5/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/Google/status/2128538250834772238" target="_blank">@google</a>
               <span class="tier">A</span>
@@ -476,13 +494,14 @@ Qwen-Audio-3.1-TTS-Plus：$3 / 10 万字符
             
             <div class="meta">赞 1 · 转 0 · 评 0 · 阅 7</div>
           </div>
-      </article>
-<article class="card" id="e10" data-cat="发布" data-imp="4">
+        <div class="vote" data-key="google-medgemma2" data-title="Google 发布医疗领域开源模型 MedGemma 2，下载量超千万"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-4" data-imp="4"><span>🟠 重点</span><em>6 条</em></div><article class="card" id="e10" data-cat="发布" data-imp="4">
         <header><span class="rank">10</span>
           <h2><a class="anchor" href="#e10">fal 平台上线 FLUX 3.1 Image 模型，支持多分辨率生成和布局控制</a></h2></header>
         <div class="tags"><span class="cat">发布</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/fal/status/2128575363265482952" target="_blank">@fal</a>
               <span class="tier">A</span>
@@ -492,13 +511,14 @@ Qwen-Audio-3.1-TTS-Plus：$3 / 10 万字符
             
             <div class="meta">赞 90 · 转 12 · 评 6 · 阅 3884</div>
           </div>
-      </article>
-<article class="card" id="e11" data-cat="发布" data-imp="4">
+        <div class="vote" data-key="fal-flux3.1" data-title="fal 平台上线 FLUX 3.1 Image 模型，支持多分辨率生成和布局控制"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e11" data-cat="发布" data-imp="4">
         <header><span class="rank">11</span>
           <h2><a class="anchor" href="#e11">magicX 发布 Intent-1 意图模型，根据上下文预判用户输入以提升 Agent 效率</a></h2></header>
         <div class="tags"><span class="cat">发布</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/omarsar0/status/2128547067543101644" target="_blank">@omarsar0</a>
               <span class="tier">A</span>
@@ -508,13 +528,14 @@ Qwen-Audio-3.1-TTS-Plus：$3 / 10 万字符
             
             <div class="meta">赞 19 · 转 1 · 评 9 · 阅 4040</div>
           </div>
-      </article>
-<article class="card" id="e12" data-cat="发布" data-imp="4">
+        <div class="vote" data-key="magicX-intent1" data-title="magicX 发布 Intent-1 意图模型，根据上下文预判用户输入以提升 Agent 效率"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e12" data-cat="发布" data-imp="4">
         <header><span class="rank">12</span>
           <h2><a class="anchor" href="#e12">Salesforce 发布开源语音模型 SOV-Omni-1-Mini，在 𝜏-Voice 2.0 基准中表现优异。</a></h2></header>
         <div class="tags"><span class="cat">发布</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/ArtificialAnlys/status/2128527554554605873" target="_blank">@artificialanlys</a>
               <span class="tier">A</span>
@@ -524,13 +545,14 @@ Qwen-Audio-3.1-TTS-Plus：$3 / 10 万字符
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128527554554605873/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128527554554605873/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128527554554605873/image_0.jpg" alt=""></a></div>
             <div class="meta">赞 5 · 转 1 · 评 1 · 阅 1160</div>
           </div>
-      </article>
-<article class="card" id="e13" data-cat="融资" data-imp="4">
+        <div class="vote" data-key="Salesforce-SOV-Omni-1-Mini发布" data-title="Salesforce 发布开源语音模型 SOV-Omni-1-Mini，在 𝜏-Voice 2.0 基准中表现优异。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e13" data-cat="融资" data-imp="4">
         <header><span class="rank">13</span>
           <h2><a class="anchor" href="#e13">OpenAI 基金会投资1亿美元支持非营利组织AI落地</a></h2></header>
         <div class="tags"><span class="cat">融资</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/OpenAI/status/2128580034936087028" target="_blank">@openai</a>
               <span class="tier">S</span>
@@ -540,13 +562,14 @@ Qwen-Audio-3.1-TTS-Plus：$3 / 10 万字符
             
             <div class="meta">赞 3 · 转 1 · 评 0 · 阅 290</div>
           </div>
-      </article>
-<article class="card" id="e14" data-cat="产品" data-imp="4">
+        <div class="vote" data-key="OpenAI-公益资助" data-title="OpenAI 基金会投资1亿美元支持非营利组织AI落地"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e14" data-cat="产品" data-imp="4">
         <header><span class="rank">14</span>
           <h2><a class="anchor" href="#e14">Hugging Face 发布容器功能，将 OCI 和 Docker 镜像集成到模型和数据集旁边。</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/huggingface/status/2128879369602867696" target="_blank">@huggingface</a>
               <span class="tier">S</span>
@@ -556,13 +579,14 @@ Qwen-Audio-3.1-TTS-Plus：$3 / 10 万字符
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128879369602867696/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128879369602867696/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128879369602867696/image_0.jpg" alt=""></a></div>
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 -</div>
           </div>
-      </article>
-<article class="card" id="e15" data-cat="产品" data-imp="3">
+        <div class="vote" data-key="HuggingFace-容器" data-title="Hugging Face 发布容器功能，将 OCI 和 Docker 镜像集成到模型和数据集旁边。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-3" data-imp="3"><span>🟡 值得一看</span><em>19 条</em></div><article class="card" id="e15" data-cat="产品" data-imp="3">
         <header><span class="rank">15</span>
           <h2><a class="anchor" href="#e15">Anthropic Terraform provider 进入公开测试版，支持以代码管理 Claude 代理等基础设施。</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/ClaudeDevs/status/2128621163396088106" target="_blank">@claudedevs</a>
               <span class="tier">A</span>
@@ -580,13 +604,14 @@ Qwen-Audio-3.1-TTS-Plus：$3 / 10 万字符
             
             <div class="meta">赞 51 · 转 3 · 评 0 · 阅 16106</div>
           </div>
-      </article>
-<article class="card" id="e16" data-cat="产品" data-imp="3">
+        <div class="vote" data-key="Anthropic-Terraform" data-title="Anthropic Terraform provider 进入公开测试版，支持以代码管理 Claude 代理等基础设施。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e16" data-cat="产品" data-imp="3">
         <header><span class="rank">16</span>
           <h2><a class="anchor" href="#e16">NVIDIA OpenShell 沙箱插件支持 Hermes Agent，实现本地 AI 应用的安全隔离运行</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/NousResearch/status/2128613249595699212" target="_blank">@nousresearch</a>
               <span class="tier">A</span>
@@ -604,13 +629,14 @@ Qwen-Audio-3.1-TTS-Plus：$3 / 10 万字符
             
             <div class="meta">赞 96 · 转 9 · 评 4 · 阅 6222</div>
           </div>
-      </article>
-<article class="card" id="e17" data-cat="观点" data-imp="3">
+        <div class="vote" data-key="nvidia-openshell" data-title="NVIDIA OpenShell 沙箱插件支持 Hermes Agent，实现本地 AI 应用的安全隔离运行"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e17" data-cat="观点" data-imp="3">
         <header><span class="rank">17</span>
           <h2><a class="anchor" href="#e17">Gary Marcus 讨论 RSA-2048 加密安全性及 Cloudflare CEO 在知识产权方面的立场。</a></h2></header>
         <div class="tags"><span class="cat">观点</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/GaryMarcus/status/2128595637231108178" target="_blank">@garymarcus</a>
               <span class="tier">A</span>
@@ -620,13 +646,14 @@ Qwen-Audio-3.1-TTS-Plus：$3 / 10 万字符
             
             <div class="meta">赞 168 · 转 19 · 评 25 · 阅 23381</div>
           </div>
-      </article>
-<article class="card" id="e18" data-cat="产品" data-imp="3">
+        <div class="vote" data-key="GaryMarcus-Encryption" data-title="Gary Marcus 讨论 RSA-2048 加密安全性及 Cloudflare CEO 在知识产权方面的立场。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e18" data-cat="产品" data-imp="3">
         <header><span class="rank">18</span>
           <h2><a class="anchor" href="#e18">Perplexity 宣布 Teammates 功能支持 CarPlay，用户可在车内通过语音调用 AI 助手</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/perplexity_ai/status/2128580620104475061" target="_blank">@perplexity_ai</a>
               <span class="tier">S</span>
@@ -636,13 +663,14 @@ Qwen-Audio-3.1-TTS-Plus：$3 / 10 万字符
             <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128580620104475061/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128580620104475061/video_0.mp4"></video></div>
             <div class="meta">赞 154 · 转 12 · 评 24 · 阅 21581</div>
           </div>
-      </article>
-<article class="card" id="e19" data-cat="产品" data-imp="3">
+        <div class="vote" data-key="Perplexity-CarPlay-Integration" data-title="Perplexity 宣布 Teammates 功能支持 CarPlay，用户可在车内通过语音调用 AI 助手"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e19" data-cat="产品" data-imp="3">
         <header><span class="rank">19</span>
           <h2><a class="anchor" href="#e19">Ideogram 推出 CLI，支持通过代码工具生成图像视频并按量付费。</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/ideogram_ai/status/2128561126254555246" target="_blank">@ideogram_ai</a>
               <span class="tier">A</span>
@@ -666,13 +694,14 @@ https://ideogram.ai/features/cli</p>
             
             <div class="meta">赞 116 · 转 28 · 评 15 · 阅 5469</div>
           </div>
-      </article>
-<article class="card" id="e20" data-cat="观点" data-imp="3">
+        <div class="vote" data-key="Ideogram-CLI发布" data-title="Ideogram 推出 CLI，支持通过代码工具生成图像视频并按量付费。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e20" data-cat="观点" data-imp="3">
         <header><span class="rank">20</span>
           <h2><a class="anchor" href="#e20">OpenAI介绍其组合式的模型对齐评估与风险测试方法论</a></h2></header>
         <div class="tags"><span class="cat">观点</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/OpenAI/status/2128551052429635794" target="_blank">@openai</a>
               <span class="tier">S</span>
@@ -682,13 +711,14 @@ https://ideogram.ai/features/cli</p>
             
             <div class="meta">赞 42 · 转 6 · 评 2 · 阅 11540</div>
           </div>
-      </article>
-<article class="card" id="e21" data-cat="研究" data-imp="3">
+        <div class="vote" data-key="OpenAI-对齐评估方法" data-title="OpenAI介绍其组合式的模型对齐评估与风险测试方法论"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e21" data-cat="研究" data-imp="3">
         <header><span class="rank">21</span>
           <h2><a class="anchor" href="#e21">ToRL 研究表明在数学任务中仅奖励最终答案优于惩罚失败的工具调用。</a></h2></header>
         <div class="tags"><span class="cat">研究</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/cwolferesearch/status/2128546566302531897" target="_blank">@cwolferesearch</a>
               <span class="tier">A</span>
@@ -706,13 +736,14 @@ https://ideogram.ai/features/cli</p>
             
             <div class="meta">赞 2 · 转 1 · 评 0 · 阅 400</div>
           </div>
-      </article>
-<article class="card" id="e22" data-cat="产品" data-imp="3">
+        <div class="vote" data-key="ToRL-RL策略分析" data-title="ToRL 研究表明在数学任务中仅奖励最终答案优于惩罚失败的工具调用。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e22" data-cat="产品" data-imp="3">
         <header><span class="rank">22</span>
           <h2><a class="anchor" href="#e22">ShellBench 新增 7 模型，GPT-6 Astra 以 62.5% 领先 Claude Fable 5.2。</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/omarsar0/status/2128545228244005236" target="_blank">@omarsar0</a>
               <span class="tier">A</span>
@@ -732,13 +763,14 @@ https://ideogram.ai/features/cli</p>
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128539116946276458/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128539116946276458/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128539116946276458/image_0.jpg" alt=""></a></div>
             <div class="meta">赞 0 · 转 1 · 评 1 · 阅 2244</div>
           </div>
-      </article>
-<article class="card" id="e23" data-cat="研究" data-imp="3">
+        <div class="vote" data-key="ShellBench-模型基准更新" data-title="ShellBench 新增 7 模型，GPT-6 Astra 以 62.5% 领先 Claude Fable 5.2。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e23" data-cat="研究" data-imp="3">
         <header><span class="rank">23</span>
           <h2><a class="anchor" href="#e23">AA 发布 PersonalityBench 结果，揭示不同厂商模型存在相似性格特征。</a></h2></header>
         <div class="tags"><span class="cat">研究</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/ArtificialAnlys/status/2128637238359511222" target="_blank">@artificialanlys</a>
               <span class="tier">A</span>
@@ -748,13 +780,14 @@ https://ideogram.ai/features/cli</p>
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128637238359511222/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128637238359511222/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128637238359511222/image_0.jpg" alt=""></a></div>
             <div class="meta">赞 23 · 转 3 · 评 5 · 阅 2898</div>
           </div>
-      </article>
-<article class="card" id="e24" data-cat="产品" data-imp="3">
+        <div class="vote" data-key="ArtificialAnalysis-模型性格基准" data-title="AA 发布 PersonalityBench 结果，揭示不同厂商模型存在相似性格特征。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e24" data-cat="产品" data-imp="3">
         <header><span class="rank">24</span>
           <h2><a class="anchor" href="#e24">ElevenLabs 发布语音 Agent 路由架构，按复杂度动态分配模型以优化成本</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/omarsar0/status/2128607206891241945" target="_blank">@omarsar0</a>
               <span class="tier">A</span>
@@ -764,13 +797,14 @@ https://ideogram.ai/features/cli</p>
             
             <div class="meta">赞 17 · 转 1 · 评 10 · 阅 5098</div>
           </div>
-      </article>
-<article class="card" id="e25" data-cat="观点" data-imp="3">
+        <div class="vote" data-key="elevenlabs-routing" data-title="ElevenLabs 发布语音 Agent 路由架构，按复杂度动态分配模型以优化成本"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e25" data-cat="观点" data-imp="3">
         <header><span class="rank">25</span>
           <h2><a class="anchor" href="#e25">DeepMind 发布播客，探讨 AGI 经济扩散对经济增长和劳动力市场的影响。</a></h2></header>
         <div class="tags"><span class="cat">观点</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/GoogleDeepMind/status/2128562410038399436" target="_blank">@googledeepmind</a>
               <span class="tier">S</span>
@@ -780,13 +814,14 @@ https://ideogram.ai/features/cli</p>
             <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128562410038399436/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128562410038399436/video_0.mp4"></video></div>
             <div class="meta">赞 17 · 转 1 · 评 2 · 阅 4455</div>
           </div>
-      </article>
-<article class="card" id="e26" data-cat="产品" data-imp="3">
+        <div class="vote" data-key="DeepMind-AGI经济" data-title="DeepMind 发布播客，探讨 AGI 经济扩散对经济增长和劳动力市场的影响。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e26" data-cat="产品" data-imp="3">
         <header><span class="rank">26</span>
           <h2><a class="anchor" href="#e26">Octen Search 在 AA 搜索基准测试中以 86 分位居榜首。</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/ArtificialAnlys/status/2128667649391611940" target="_blank">@artificialanlys</a>
               <span class="tier">A</span>
@@ -802,13 +837,14 @@ Octen Search (premier, dynamic) 的关键基准测试结</p>
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128667649391611940/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128667649391611940/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128667649391611940/image_0.jpg" alt=""></a></div>
             <div class="meta">赞 6 · 转 0 · 评 2 · 阅 1708</div>
           </div>
-      </article>
-<article class="card" id="e27" data-cat="研究" data-imp="3">
+        <div class="vote" data-key="Octen-搜索基准" data-title="Octen Search 在 AA 搜索基准测试中以 86 分位居榜首。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e27" data-cat="研究" data-imp="3">
         <header><span class="rank">27</span>
           <h2><a class="anchor" href="#e27">AA-Video-Editing 基准更新至v1.2，Wan 3.0 以40 Elo 领先。</a></h2></header>
         <div class="tags"><span class="cat">研究</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/ArtificialAnlys/status/2128653360329093465" target="_blank">@artificialanlys</a>
               <span class="tier">A</span>
@@ -822,13 +858,14 @@ Wan 3.0 领先 40 Elo，并且是唯一在所有能力组前三中的模型</p>
             
             <div class="meta">赞 3 · 转 0 · 评 2 · 阅 1235</div>
           </div>
-      </article>
-<article class="card" id="e28" data-cat="产品" data-imp="3">
+        <div class="vote" data-key="AA-视频编辑基准更新" data-title="AA-Video-Editing 基准更新至v1.2，Wan 3.0 以40 Elo 领先。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e28" data-cat="产品" data-imp="3">
         <header><span class="rank">28</span>
           <h2><a class="anchor" href="#e28">Mistral 展示 Vibe 模型在 Crashtral 碰撞测试工作流中的 3D 分析与优化应用</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/MistralAI/status/2128797376907206781" target="_blank">@mistralai</a>
               <span class="tier">S</span>
@@ -838,13 +875,14 @@ Wan 3.0 领先 40 Elo，并且是唯一在所有能力组前三中的模型</p>
             <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128797376907206781/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128797376907206781/video_0.mp4"></video></div>
             <div class="meta">赞 2 · 转 0 · 评 0 · 阅 551</div>
           </div>
-      </article>
-<article class="card" id="e29" data-cat="产品" data-imp="3">
+        <div class="vote" data-key="Mistral-Vibe" data-title="Mistral 展示 Vibe 模型在 Crashtral 碰撞测试工作流中的 3D 分析与优化应用"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e29" data-cat="产品" data-imp="3">
         <header><span class="rank">29</span>
           <h2><a class="anchor" href="#e29">Claude 个人理财功能向全美 Pro/Max/Ultra 订阅用户全面推出 Beta 版</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/claudeai/status/2128554320027066723" target="_blank">@claudeai</a>
               <span class="tier">S</span>
@@ -854,13 +892,14 @@ Wan 3.0 领先 40 Elo，并且是唯一在所有能力组前三中的模型</p>
             
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 16</div>
           </div>
-      </article>
-<article class="card" id="e30" data-cat="产品" data-imp="3">
+        <div class="vote" data-key="Anthropic-Claude-Personal-Finance-Beta" data-title="Claude 个人理财功能向全美 Pro/Max/Ultra 订阅用户全面推出 Beta 版"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e30" data-cat="产品" data-imp="3">
         <header><span class="rank">30</span>
           <h2><a class="anchor" href="#e30">OpenAI 宣布 12 月 10 日在旧金山举办 ChatGPT 插件黑客马拉松，提供 10 万美元 API 额度奖励</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/OpenAIDevs/status/2128613836022526291" target="_blank">@openaidevs</a>
               <span class="tier">S</span>
@@ -878,13 +917,14 @@ Wan 3.0 领先 40 Elo，并且是唯一在所有能力组前三中的模型</p>
             
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 -</div>
           </div>
-      </article>
-<article class="card" id="e31" data-cat="发布" data-imp="3">
+        <div class="vote" data-key="OpenAI-ChatGPT-Hackathon-SF" data-title="OpenAI 宣布 12 月 10 日在旧金山举办 ChatGPT 插件黑客马拉松，提供 10 万美元 API 额度奖励"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e31" data-cat="发布" data-imp="3">
         <header><span class="rank">31</span>
           <h2><a class="anchor" href="#e31">Artificial Analysis 开源 Tokedex 路由网关，支持多模型统一接口调用。</a></h2></header>
         <div class="tags"><span class="cat">发布</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/ArtificialAnlys/status/2128526332221075716" target="_blank">@artificialanlys</a>
               <span class="tier">A</span>
@@ -894,6 +934,7 @@ Wan 3.0 领先 40 Elo，并且是唯一在所有能力组前三中的模型</p>
             
             <div class="meta">赞 0 · 转 0 · 评 1 · 阅 -</div>
           </div>
+        <div class="vote" data-key="ArtificialAnalysis-Tokedex开源" data-title="Artificial Analysis 开源 Tokedex 路由网关，支持多模型统一接口调用。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
       </article>
     <footer>由 ai-daily-xmon 自动生成 · 图片来源 X，已归档至 Cloudflare R2</footer>
   </main>
@@ -973,6 +1014,21 @@ Wan 3.0 领先 40 Elo，并且是唯一在所有能力组前三中的模型</p>
     else if(e.key === 'ArrowLeft') show(cur-1);
     else if(e.key === 'ArrowRight') show(cur+1);
   });
+})();
+</script>
+<script>
+(function(){
+  var WORKER='https://ai-xmon-b-0.aixmon-b352.workers.dev'; var DATE='2026-12-04';
+  function paint(){ document.querySelectorAll('.vote').forEach(function(box){ var k='fb:'+DATE+':'+box.getAttribute('data-key'); var v=localStorage.getItem(k); Array.prototype.forEach.call(box.querySelectorAll('button'),function(b){b.classList.remove('on');}); if(v){var b=box.querySelector(v==='1'?'.vup':'.vdown');if(b)b.classList.add('on');} }); }
+  document.addEventListener('click', function(ev){
+    var btn = ev.target.closest && ev.target.closest('.vote button'); if(!btn) return;
+    var box = btn.closest('.vote'); var key = box.getAttribute('data-key'); var title=box.getAttribute('data-title')||'';
+    var vote = btn.classList.contains('vup')?1:-1; var ls='fb:'+DATE+':'+key; var prev=localStorage.getItem(ls);
+    if(String(vote)===prev){ localStorage.removeItem(ls); } else { localStorage.setItem(ls,String(vote)); }
+    paint();
+    try{ fetch(WORKER+'/feedback',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:key,event_key:key,vote:vote,title:title,date:DATE})}); }catch(e){}
+  });
+  paint();
 })();
 </script>
 </html>

@@ -712,9 +712,12 @@ ${list}`;
 /** B 站置顶评论单独成页（不混进主日报） */
 /** B 站快讯页：直接复用日报的卡片渲染（同一套贴文样式），只是换个标题/导航 */
 function renderBiliHtml(report, items) {
+  // 不再显示匹配到的 X 贴文（多为误配、与标题不符）；只展示 B站清单本身的新闻条目。
+  // 需要“对应原贴/时间轴”请看「B站时间轴」页（bili-timeline，来自云端 Apify 三处提取）。
+  const cleaned = (items || []).map((it) => ({ ...it, sources: [] }));
   const biliReport = {
     ...report,
-    events: items,
+    events: cleaned,
     digest: "",
     stats: { ...report.stats, events: items.length },
   };
@@ -722,10 +725,10 @@ function renderBiliHtml(report, items) {
     nav: "bili",
     brand: "B站快讯",
     title: `B站快讯 · ${report.date}`,
-    sub: `来源：${items.length} 条 B 站 AI 日报类 UP 主当天视频的置顶评论 · 已与 X 原文交叉核对 · 与日报同样的贴文卡片`,
+    sub: `来源：${items.length} 条 B 站 AI 日报类 UP 主当天视频的置顶评论（新闻条目）。对应原贴/时间轴见「B站时间轴」页`,
     noDigest: true,
     noStats: true,
-    statsText: `${items.length} 条 B 站快讯 · ${items.filter((x) => x.sources?.[0]?.tier === "X").length} 条带贴文 · <span class="tk">本次 ${(report.stats.bili_tokens ?? 0).toLocaleString()} tokens</span>`,
+    statsText: `${items.length} 条 B 站快讯（新闻条目）· <span class="tk">对应原贴见「B站时间轴」页</span>`,
   });
 }
 

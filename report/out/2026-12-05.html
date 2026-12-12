@@ -12,7 +12,7 @@ a{color:inherit}
 .nav4 .n{padding:11px 14px;font-size:14px;color:#4b5563;text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent}
 .nav4 .n:hover{color:#111827}
 .nav4 .n.on{color:#2563eb;border-bottom-color:#2563eb;font-weight:600}
-.nav4 .arc{margin-left:auto;font-size:12.5px;color:#9ca3af;padding:11px 6px;text-decoration:none;white-space:nowrap}
+.nav4 .arc{margin-left:auto;font-size:12.5px;color:#6b7280;padding:11px 6px;text-decoration:none;white-space:nowrap}
 .topbar{position:sticky;top:44px;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid #e5e7eb}
 .topbar-in{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .brand{font-weight:700;font-size:17px;white-space:nowrap}
@@ -83,6 +83,14 @@ h2{font-size:18px;line-height:1.45;margin:0}
 .vids{margin:10px 0}
 .vids video{width:100%;max-width:520px;max-height:70vh;display:block;border-radius:10px;border:1px solid #e5e7eb;background:#000;margin:8px 0;object-fit:contain}
 .vids video.vgif{max-width:520px}
+.sec{display:flex;align-items:center;gap:10px;margin:26px 0 14px;font-size:15px;font-weight:700;color:#111827}
+.sec em{font-style:normal;font-weight:500;font-size:12px;color:#6b7280}
+.sec.sec-5 span{color:#b91c1c}.sec.sec-4 span{color:#9a3412}.sec.sec-3 span{color:#854d0e}
+.why{margin:2px 0 12px;font-size:13px;color:#4b5563;background:#f8fafc;border-left:3px solid #93c5fd;padding:6px 10px;border-radius:6px}
+.vote{display:flex;gap:8px;margin-top:10px}
+.vote button{border:1px solid #e5e7eb;background:#fff;border-radius:8px;padding:4px 10px;font-size:12px;cursor:pointer;color:#374151;min-height:28px}
+.vote button.on{background:#2563eb;color:#fff;border-color:#2563eb}
+.vote button.vdown.on{background:#ef4444;border-color:#ef4444}
 .meta{color:#6b7280;font-size:12px;margin-top:6px}
 footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
 .backtop{position:fixed;right:24px;bottom:24px;width:42px;height:42px;border-radius:50%;background:#111827;color:#fff;display:grid;place-items:center;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18);font-size:18px;z-index:60}
@@ -105,6 +113,7 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
   <a class="n on" href="./">今天的日报</a>
   <a class="n" href="./live.html">实时快讯</a>
   <a class="n" href="./bili.html">B站快讯</a>
+  <a class="n" href="./bili-timeline.html">B站时间轴</a>
   <a class="n" href="./agent.html">Agent 接入</a>
   <a class="n" href="./feed.xml">RSS</a>
   <a class="arc" href="./archive.html">历史日报 →</a>
@@ -127,12 +136,13 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
     <div class="sub">采集窗口 2026-12-04T16:00:00.000Z → 2026-12-05T16:00:00.000Z（UTC+8）<br>
     入库 1359 条推文 · 初筛保留 100 条 · 剔除噪音 45 个 · 收录 35 个事件<br></div>
     <div class="digest"><div class="digest-h">今日摘要</div>今日AI行业焦点集中在顶级模型突破与开源生态竞争。<b>OpenAI</b>宣称其模型推翻4D光滑庞加莱猜想，标志着AI在复杂数学推理与形式化证明领域取得实质性突破。竞争格局方面，多项研究指出<b>Anthropic</b>内部模型性能领先<b>OpenAI</b>约两个月，且单位算力效率更高，显示其在模型优化上的优势。在开源赛道，<b>阿里</b>的<b>Qwen4</b>在Agent场景中表现优异且成本大幅降低，同时<b>亚马逊</b>开源的<b>Ergo</b>模型在编码性能上领先，加剧了闭源与开源模型的界限模糊。此外，<b>谷歌</b>发布的<b>Gemini 4</b>使用数据表明，大模型正通过高频订阅和Token消耗加速商业化落地，行业竞争已从单纯参数规模转向效率、Agent能力及成本控制的综合比拼。</div>
-    <article class="card" id="e1" data-cat="产品" data-imp="3">
+    <div class="sec sec-3" data-imp="3"><span>🟡 值得一看</span><em>24 条</em></div><article class="card" id="e1" data-cat="产品" data-imp="3">
         <header><span class="rank">1</span>
           <h2><a class="anchor" href="#e1">阶跃 StepThesis 科研计划上线首日通过用户破千，覆盖计算机、物理、生命科学等多学科。</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/sheriyuo/status/2129157896059638214" target="_blank">@sheriyuo</a>
               <span class="tier">C</span>
@@ -146,13 +156,14 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
             
             <div class="meta">赞 105 · 转 3 · 评 32 · 阅 9248</div>
           </div>
-      </article>
-<article class="card" id="e2" data-cat="研究" data-imp="5">
+        <div class="vote" data-key="StepFun-StepThesis上线" data-title="阶跃 StepThesis 科研计划上线首日通过用户破千，覆盖计算机、物理、生命科学等多学科。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-5" data-imp="5"><span>🔴 必看</span><em>1 条</em></div><article class="card" id="e2" data-cat="研究" data-imp="5">
         <header><span class="rank">2</span>
           <h2><a class="anchor" href="#e2">OpenAI称其模型推翻4D光滑庞加莱猜想并附形式化证明。</a></h2></header>
         <div class="tags"><span class="cat">研究</span>
           <span class="imp imp-5">重要度 5/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/kimmonismus/status/2129156257462333833" target="_blank">@kimmonismus</a>
               <span class="tier">C</span>
@@ -162,13 +173,14 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129156257462333833/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129156257462333833/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129156257462333833/image_0.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129156257462333833/image_1.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129156257462333833/image_1.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129156257462333833/image_1.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129156257462333833/image_2.png" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129156257462333833/image_2.png"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129156257462333833/image_2.png" alt=""></a></div>
             <div class="meta">赞 1016 · 转 75 · 评 67 · 阅 45210</div>
           </div>
-      </article>
-<article class="card" id="e3" data-cat="产品" data-imp="4">
+        <div class="vote" data-key="OpenAI-4D庞加莱猜想突破" data-title="OpenAI称其模型推翻4D光滑庞加莱猜想并附形式化证明。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-4" data-imp="4"><span>🟠 重点</span><em>10 条</em></div><article class="card" id="e3" data-cat="产品" data-imp="4">
         <header><span class="rank">3</span>
           <h2><a class="anchor" href="#e3">谷歌 CEO 发布 Gemini 4 Neon 两周使用数据：Token 量破 100T，订阅翻倍。</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/sundarpichai/status/2129009868380279120" target="_blank">@sundarpichai</a>
               <span class="tier">B</span>
@@ -220,13 +232,14 @@ Google 相关 VS Code 扩展代码显示：
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129239938671710418/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129239938671710418/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129239938671710418/image_0.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129239938671710418/image_1.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129239938671710418/image_1.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129239938671710418/image_1.jpg" alt=""></a></div>
             <div class="meta">赞 36 · 转 2 · 评 4 · 阅 3327</div>
           </div>
-      </article>
-<article class="card" id="e4" data-cat="观点" data-imp="4">
+        <div class="vote" data-key="Google-Gemini 4 Neon" data-title="谷歌 CEO 发布 Gemini 4 Neon 两周使用数据：Token 量破 100T，订阅翻倍。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e4" data-cat="观点" data-imp="4">
         <header><span class="rank">4</span>
           <h2><a class="anchor" href="#e4">研究者估算Anthropic内部模型性能领先OpenAI两个月。</a></h2></header>
         <div class="tags"><span class="cat">观点</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/kimmonismus/status/2129124465187405895" target="_blank">@kimmonismus</a>
               <span class="tier">C</span>
@@ -270,13 +283,14 @@ Google 相关 VS Code 扩展代码显示：
             
             <div class="meta">赞 395 · 转 5 · 评 9 · 阅 16890</div>
           </div>
-      </article>
-<article class="card" id="e5" data-cat="研究" data-imp="4">
+        <div class="vote" data-key="Anthropic-性能对比OpenAI" data-title="研究者估算Anthropic内部模型性能领先OpenAI两个月。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e5" data-cat="研究" data-imp="4">
         <header><span class="rank">5</span>
           <h2><a class="anchor" href="#e5">Qwen4-35B-A3B 在 Agent Arena 表现优异，成本大幅低于对标模型。</a></h2></header>
         <div class="tags"><span class="cat">研究</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/arena/status/2128919818762121567" target="_blank">@arena</a>
               <span class="tier">C</span>
@@ -318,13 +332,14 @@ Google 相关 VS Code 扩展代码显示：
             
             <div class="meta">赞 7 · 转 1 · 评 0 · 阅 312</div>
           </div>
-      </article>
-<article class="card" id="e6" data-cat="爆料" data-imp="4">
+        <div class="vote" data-key="Qwen-Arena性能测试" data-title="Qwen4-35B-A3B 在 Agent Arena 表现优异，成本大幅低于对标模型。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e6" data-cat="爆料" data-imp="4">
         <header><span class="rank">6</span>
           <h2><a class="anchor" href="#e6">爆料称阿里 Wan 4.0 以 Black Falcon 代号在 Higgsfield 平台秘密测试，性能超 Seedance 2.5。</a></h2></header>
         <div class="tags"><span class="cat">爆料</span>
           <span class="imp imp-4">重要度 4/5</span>
           <span class="rumor">未经证实</span></div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/testingcatalog/status/2129001323773178073" target="_blank">@testingcatalog</a>
               <span class="tier">C</span>
@@ -346,13 +361,14 @@ Google 相关 VS Code 扩展代码显示：
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128978560492650812/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128978560492650812/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128978560492650812/image_0.jpg" alt=""></a></div>
             <div class="meta">赞 163 · 转 9 · 评 16 · 阅 7068</div>
           </div>
-      </article>
-<article class="card" id="e7" data-cat="发布" data-imp="4">
+        <div class="vote" data-key="Alibaba-Wan4.0测试" data-title="爆料称阿里 Wan 4.0 以 Black Falcon 代号在 Higgsfield 平台秘密测试，性能超 Seedance 2.5。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e7" data-cat="发布" data-imp="4">
         <header><span class="rank">7</span>
           <h2><a class="anchor" href="#e7">Copilot Fusion 在 Agent Index 排名居首</a></h2></header>
         <div class="tags"><span class="cat">发布</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/satyanadella/status/2128913324612219128" target="_blank">@satyanadella</a>
               <span class="tier">B</span>
@@ -362,13 +378,14 @@ Google 相关 VS Code 扩展代码显示：
             
             <div class="meta">赞 62 · 转 7 · 评 6 · 阅 6537</div>
           </div>
-      </article>
-<article class="card" id="e8" data-cat="发布" data-imp="4">
+        <div class="vote" data-key="GitHub-CopilotFusion排名" data-title="Copilot Fusion 在 Agent Index 排名居首"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e8" data-cat="发布" data-imp="4">
         <header><span class="rank">8</span>
           <h2><a class="anchor" href="#e8">BFL 发布 8B 语言流模型 FLUNG，性能对标同规模模型。</a></h2></header>
         <div class="tags"><span class="cat">发布</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/bfl_ai/status/2128910226787344455" target="_blank">@bfl_ai</a>
               <span class="tier">A</span>
@@ -388,13 +405,14 @@ Google 相关 VS Code 扩展代码显示：
             
             <div class="meta">赞 1 · 转 0 · 评 0 · 阅 56</div>
           </div>
-      </article>
-<article class="card" id="e9" data-cat="研究" data-imp="4">
+        <div class="vote" data-key="BFL-FLUNG模型发布" data-title="BFL 发布 8B 语言流模型 FLUNG，性能对标同规模模型。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e9" data-cat="研究" data-imp="4">
         <header><span class="rank">9</span>
           <h2><a class="anchor" href="#e9">多所高校研究 SkillMaster，让 Agent 自提升技能，被 NeurIPS 2026 接收。</a></h2></header>
         <div class="tags"><span class="cat">研究</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/jiqizhixin/status/2129029992747274488" target="_blank">@jiqizhixin</a>
               <span class="tier">B</span>
@@ -404,13 +422,14 @@ Google 相关 VS Code 扩展代码显示：
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129029992747274488/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129029992747274488/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129029992747274488/image_0.jpg" alt=""></a></div>
             <div class="meta">赞 7 · 转 0 · 评 2 · 阅 448</div>
           </div>
-      </article>
-<article class="card" id="e10" data-cat="发布" data-imp="4">
+        <div class="vote" data-key="SkillMaster-NeurIPS" data-title="多所高校研究 SkillMaster，让 Agent 自提升技能，被 NeurIPS 2026 接收。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e10" data-cat="发布" data-imp="4">
         <header><span class="rank">10</span>
           <h2><a class="anchor" href="#e10">亚马逊开源模型 Ergo 上线 Databricks，编码性能领先</a></h2></header>
         <div class="tags"><span class="cat">发布</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/databricks/status/2129011885563387909" target="_blank">@databricks</a>
               <span class="tier">A</span>
@@ -420,13 +439,14 @@ Google 相关 VS Code 扩展代码显示：
             
             <div class="meta">赞 1 · 转 1 · 评 0 · 阅 148</div>
           </div>
-      </article>
-<article class="card" id="e11" data-cat="发布" data-imp="4">
+        <div class="vote" data-key="Amazon-Ergo模型" data-title="亚马逊开源模型 Ergo 上线 Databricks，编码性能领先"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e11" data-cat="发布" data-imp="4">
         <header><span class="rank">11</span>
           <h2><a class="anchor" href="#e11">Salesforce 发布开源语音理解模型 SOV-Omni-1-Mini</a></h2></header>
         <div class="tags"><span class="cat">发布</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/salesforce/status/2128945306309988731" target="_blank">@salesforce</a>
               <span class="tier">A</span>
@@ -436,13 +456,14 @@ Google 相关 VS Code 扩展代码显示：
             
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 332</div>
           </div>
-      </article>
-<article class="card" id="e12" data-cat="研究" data-imp="4">
+        <div class="vote" data-key="Salesforce-SOV-Omni发布" data-title="Salesforce 发布开源语音理解模型 SOV-Omni-1-Mini"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e12" data-cat="研究" data-imp="4">
         <header><span class="rank">12</span>
           <h2><a class="anchor" href="#e12">ARC Prize 2026 公布 ARC-AGI-2 大奖得主 Yi-Chia Chen。</a></h2></header>
         <div class="tags"><span class="cat">研究</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/arcprize/status/2128934871607214359" target="_blank">@arcprize</a>
               <span class="tier">A</span>
@@ -460,13 +481,14 @@ Google 相关 VS Code 扩展代码显示：
             
             <div class="meta">赞 0 · 转 0 · 评 1 · 阅 17</div>
           </div>
-      </article>
-<article class="card" id="e13" data-cat="爆料" data-imp="3">
+        <div class="vote" data-key="ARC Prize-ARC-AGI-2大奖" data-title="ARC Prize 2026 公布 ARC-AGI-2 大奖得主 Yi-Chia Chen。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-3" data-imp="3"><span>🟡 值得一看</span><em>24 条</em></div><article class="card" id="e13" data-cat="爆料" data-imp="3">
         <header><span class="rank">13</span>
           <h2><a class="anchor" href="#e13">传闻 Anthropic 新一代模型 Sonnet Next 和 Opus Next 表现优异，或于 12 月发布。</a></h2></header>
         <div class="tags"><span class="cat">爆料</span>
           <span class="imp imp-3">重要度 3/5</span>
           <span class="rumor">未经证实</span></div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/testingcatalog/status/2129223221987647889" target="_blank">@testingcatalog</a>
               <span class="tier">C</span>
@@ -476,13 +498,14 @@ Google 相关 VS Code 扩展代码显示：
             <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129223221987647889/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129223221987647889/video_0.mp4"></video></div>
             <div class="meta">赞 657 · 转 25 · 评 45 · 阅 27978</div>
           </div>
-      </article>
-<article class="card" id="e14" data-cat="观点" data-imp="3">
+        <div class="vote" data-key="Anthropic-SonnetOpusNext泄露" data-title="传闻 Anthropic 新一代模型 Sonnet Next 和 Opus Next 表现优异，或于 12 月发布。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e14" data-cat="观点" data-imp="3">
         <header><span class="rank">14</span>
           <h2><a class="anchor" href="#e14">分析 Anthropic 与 OpenAI 模型效率差异，指出 Anthropic 单位损失改进带来的能力提升更高。</a></h2></header>
         <div class="tags"><span class="cat">观点</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/kimmonismus/status/2128938380654256215" target="_blank">@kimmonismus</a>
               <span class="tier">C</span>
@@ -492,13 +515,14 @@ Google 相关 VS Code 扩展代码显示：
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128938380654256215/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128938380654256215/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128938380654256215/image_0.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128938380654256215/image_1.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128938380654256215/image_1.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128938380654256215/image_1.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128938380654256215/image_2.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128938380654256215/image_2.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128938380654256215/image_2.jpg" alt=""></a></div>
             <div class="meta">赞 352 · 转 22 · 评 23 · 阅 27318</div>
           </div>
-      </article>
-<article class="card" id="e15" data-cat="产品" data-imp="3">
+        <div class="vote" data-key="Anthropic-模型效率分析" data-title="分析 Anthropic 与 OpenAI 模型效率差异，指出 Anthropic 单位损失改进带来的能力提升更高。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e15" data-cat="产品" data-imp="3">
         <header><span class="rank">15</span>
           <h2><a class="anchor" href="#e15">Grok Build 提供低成本安全评估</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/elonmusk/status/2129028018085810201" target="_blank">@elonmusk</a>
               <span class="tier">B</span>
@@ -508,13 +532,14 @@ Google 相关 VS Code 扩展代码显示：
             
             <div class="meta">赞 140 · 转 27 · 评 13 · 阅 199875</div>
           </div>
-      </article>
-<article class="card" id="e16" data-cat="产品" data-imp="3">
+        <div class="vote" data-key="Grok-安全功能" data-title="Grok Build 提供低成本安全评估"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e16" data-cat="产品" data-imp="3">
         <header><span class="rank">16</span>
           <h2><a class="anchor" href="#e16">Google Flow正在测试新的Agent及UI更新。</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/testingcatalog/status/2129235044203962757" target="_blank">@testingcatalog</a>
               <span class="tier">C</span>
@@ -524,13 +549,14 @@ Google 相关 VS Code 扩展代码显示：
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129235044203962757/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129235044203962757/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129235044203962757/image_0.jpg" alt=""></a></div>
             <div class="meta">赞 255 · 转 18 · 评 35 · 阅 15129</div>
           </div>
-      </article>
-<article class="card" id="e17" data-cat="产品" data-imp="3">
+        <div class="vote" data-key="Google-Flow Agent更新" data-title="Google Flow正在测试新的Agent及UI更新。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e17" data-cat="产品" data-imp="3">
         <header><span class="rank">17</span>
           <h2><a class="anchor" href="#e17">Meta Glasses在欧洲地区开始支持Muse Spark。</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/testingcatalog/status/2129181186702328254" target="_blank">@testingcatalog</a>
               <span class="tier">C</span>
@@ -540,13 +566,14 @@ Google 相关 VS Code 扩展代码显示：
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129181186702328254/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129181186702328254/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129181186702328254/image_0.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129181186702328254/image_1.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129181186702328254/image_1.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129181186702328254/image_1.jpg" alt=""></a></div>
             <div class="meta">赞 180 · 转 7 · 评 27 · 阅 11706</div>
           </div>
-      </article>
-<article class="card" id="e18" data-cat="产品" data-imp="3">
+        <div class="vote" data-key="Meta-Muse Spark推送" data-title="Meta Glasses在欧洲地区开始支持Muse Spark。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e18" data-cat="产品" data-imp="3">
         <header><span class="rank">18</span>
           <h2><a class="anchor" href="#e18">Grok Bot iOS版接入Apple Health，支持健康数据查询。</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/bot/status/2128962106926243931" target="_blank">@bot</a>
               <span class="tier">A</span>
@@ -558,13 +585,14 @@ Google 相关 VS Code 扩展代码显示：
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128962106926243931/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128962106926243931/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128962106926243931/image_0.jpg" alt=""></a></div>
             <div class="meta">赞 94 · 转 6 · 评 22 · 阅 4648</div>
           </div>
-      </article>
-<article class="card" id="e19" data-cat="生态" data-imp="3">
+        <div class="vote" data-key="Grok-iOS更新" data-title="Grok Bot iOS版接入Apple Health，支持健康数据查询。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e19" data-cat="生态" data-imp="3">
         <header><span class="rank">19</span>
           <h2><a class="anchor" href="#e19">xAI发布Grok for Builders计划，提供早期访问、Ultra订阅及直接沟通渠道</a></h2></header>
         <div class="tags"><span class="cat">生态</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/BrianRoemmele/status/2128915080981221781" target="_blank">@brianroemmele</a>
               <span class="tier"></span>
@@ -574,13 +602,14 @@ Google 相关 VS Code 扩展代码显示：
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128915080981221781/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128915080981221781/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128915080981221781/image_0.jpg" alt=""></a></div>
             <div class="meta">赞 74 · 转 9 · 评 14 · 阅 6730</div>
           </div>
-      </article>
-<article class="card" id="e20" data-cat="产品" data-imp="3">
+        <div class="vote" data-key="xAI-Grok for Builders" data-title="xAI发布Grok for Builders计划，提供早期访问、Ultra订阅及直接沟通渠道"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e20" data-cat="产品" data-imp="3">
         <header><span class="rank">20</span>
           <h2><a class="anchor" href="#e20">Cognition推出Security Bot，自动聚类漏洞并跟进代码修复。</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/cognition/status/2128964649962156146" target="_blank">@cognition</a>
               <span class="tier">A</span>
@@ -597,13 +626,14 @@ Google 相关 VS Code 扩展代码显示：
             
             <div class="meta">赞 19 · 转 3 · 评 2 · 阅 1134</div>
           </div>
-      </article>
-<article class="card" id="e21" data-cat="爆料" data-imp="3">
+        <div class="vote" data-key="Cognition-SecurityBot" data-title="Cognition推出Security Bot，自动聚类漏洞并跟进代码修复。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e21" data-cat="爆料" data-imp="3">
         <header><span class="rank">21</span>
           <h2><a class="anchor" href="#e21">Sam Altman透露Claude模型训练算力低于1e26 FLOPs，外界高估其算力投入。</a></h2></header>
         <div class="tags"><span class="cat">爆料</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/NFT_Chen/status/2128896450939724082" target="_blank">@nft_chen</a>
               <span class="tier"></span>
@@ -628,13 +658,14 @@ Claude今年很多模型都卡在这个线以下，能力却照样推前沿，�
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128896450939724082/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128896450939724082/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128896450939724082/image_0.jpg" alt=""></a></div>
             <div class="meta">赞 14 · 转 0 · 评 1 · 阅 455</div>
           </div>
-      </article>
-<article class="card" id="e22" data-cat="产品" data-imp="3">
+        <div class="vote" data-key="Anthropic-Claude算力" data-title="Sam Altman透露Claude模型训练算力低于1e26 FLOPs，外界高估其算力投入。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e22" data-cat="产品" data-imp="3">
         <header><span class="rank">22</span>
           <h2><a class="anchor" href="#e22">Nebius 发布单行 Prompt 工具，支持 Agent 自动连接其云平台启动 VM</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/nebiusai/status/2128987965691252900" target="_blank">@nebiusai</a>
               <span class="tier">A</span>
@@ -650,13 +681,14 @@ Claude今年很多模型都卡在这个线以下，能力却照样推前沿，�
             
             <div class="meta">赞 7 · 转 2 · 评 1 · 阅 702</div>
           </div>
-      </article>
-<article class="card" id="e23" data-cat="研究" data-imp="3">
+        <div class="vote" data-key="Nebius-Agent集成工具" data-title="Nebius 发布单行 Prompt 工具，支持 Agent 自动连接其云平台启动 VM"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e23" data-cat="研究" data-imp="3">
         <header><span class="rank">23</span>
           <h2><a class="anchor" href="#e23">多机构发布 Axion 1.0，研究 Agent 在解决科学问题时的训练机制。</a></h2></header>
         <div class="tags"><span class="cat">研究</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/jiqizhixin/status/2129193067232256203" target="_blank">@jiqizhixin</a>
               <span class="tier">B</span>
@@ -666,13 +698,14 @@ Claude今年很多模型都卡在这个线以下，能力却照样推前沿，�
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129193067232256203/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129193067232256203/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129193067232256203/image_0.jpg" alt=""></a></div>
             <div class="meta">赞 12 · 转 0 · 评 1 · 阅 638</div>
           </div>
-      </article>
-<article class="card" id="e24" data-cat="产品" data-imp="3">
+        <div class="vote" data-key="Duke-Axion 1.0" data-title="多机构发布 Axion 1.0，研究 Agent 在解决科学问题时的训练机制。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e24" data-cat="产品" data-imp="3">
         <header><span class="rank">24</span>
           <h2><a class="anchor" href="#e24">AWS 宣布 Bedrock 预算功能，用于控制智能体成本。</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/awscloud/status/2128955775145963570" target="_blank">@awscloud</a>
               <span class="tier">A</span>
@@ -682,13 +715,14 @@ Claude今年很多模型都卡在这个线以下，能力却照样推前沿，�
             
             <div class="meta">赞 3 · 转 2 · 评 2 · 阅 1330</div>
           </div>
-      </article>
-<article class="card" id="e25" data-cat="研究" data-imp="3">
+        <div class="vote" data-key="AWS-Bedrock预算功能" data-title="AWS 宣布 Bedrock 预算功能，用于控制智能体成本。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e25" data-cat="研究" data-imp="3">
         <header><span class="rank">25</span>
           <h2><a class="anchor" href="#e25">介绍UC Berkeley研究，对比Claude Code、Codex、Pi等Harness的性能与成本</a></h2></header>
         <div class="tags"><span class="cat">研究</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/Xudong07452910/status/2129065293485928480" target="_blank">@xudong07452910</a>
               <span class="tier"></span>
@@ -698,13 +732,14 @@ Claude今年很多模型都卡在这个线以下，能力却照样推前沿，�
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129065293485928480/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129065293485928480/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129065293485928480/image_0.jpg" alt=""></a></div>
             <div class="meta">赞 3 · 转 2 · 评 0 · 阅 92</div>
           </div>
-      </article>
-<article class="card" id="e26" data-cat="产品" data-imp="3">
+        <div class="vote" data-key="UCBerkeley-HarnessTax研究" data-title="介绍UC Berkeley研究，对比Claude Code、Codex、Pi等Harness的性能与成本"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e26" data-cat="产品" data-imp="3">
         <header><span class="rank">26</span>
           <h2><a class="anchor" href="#e26">GitHub Copilot 11月更新：Terminal-Bench第一，集成Azure DevOps，新增模型</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/github/status/2128918241187934511" target="_blank">@github</a>
               <span class="tier">A</span>
@@ -714,13 +749,14 @@ Claude今年很多模型都卡在这个线以下，能力却照样推前沿，�
             
             <div class="meta">赞 6 · 转 0 · 评 2 · 阅 3065</div>
           </div>
-      </article>
-<article class="card" id="e27" data-cat="研究" data-imp="3">
+        <div class="vote" data-key="GitHub-Copilot更新" data-title="GitHub Copilot 11月更新：Terminal-Bench第一，集成Azure DevOps，新增模型"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e27" data-cat="研究" data-imp="3">
         <header><span class="rank">27</span>
           <h2><a class="anchor" href="#e27">fchollet 分享 Keras 3 迁移案例的性能提升数据。</a></h2></header>
         <div class="tags"><span class="cat">研究</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/fchollet/status/2128915936073957815" target="_blank">@fchollet</a>
               <span class="tier">B</span>
@@ -738,13 +774,14 @@ Claude今年很多模型都卡在这个线以下，能力却照样推前沿，�
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128914467874566364/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128914467874566364/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128914467874566364/image_0.jpg" alt=""></a></div>
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 127</div>
           </div>
-      </article>
-<article class="card" id="e28" data-cat="生态" data-imp="3">
+        <div class="vote" data-key="keras-迁移案例" data-title="fchollet 分享 Keras 3 迁移案例的性能提升数据。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e28" data-cat="生态" data-imp="3">
         <header><span class="rank">28</span>
           <h2><a class="anchor" href="#e28">swyx 发布播客讨论 FDE 领域及 OdeDevs 融资故事。</a></h2></header>
         <div class="tags"><span class="cat">生态</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/swyx/status/2128964891298144590" target="_blank">@swyx</a>
               <span class="tier">B</span>
@@ -754,13 +791,14 @@ Claude今年很多模型都卡在这个线以下，能力却照样推前沿，�
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128964891298144590/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128964891298144590/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/04/2128964891298144590/image_0.jpg" alt=""></a></div>
             <div class="meta">赞 3 · 转 0 · 评 3 · 阅 664</div>
           </div>
-      </article>
-<article class="card" id="e29" data-cat="研究" data-imp="3">
+        <div class="vote" data-key="swyx-播客" data-title="swyx 发布播客讨论 FDE 领域及 OdeDevs 融资故事。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e29" data-cat="研究" data-imp="3">
         <header><span class="rank">29</span>
           <h2><a class="anchor" href="#e29">清华港大提出 AKV 缓存引擎，降低 Agent 成本并提升基准测试得分。</a></h2></header>
         <div class="tags"><span class="cat">研究</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/jiqizhixin/status/2129111529945743591" target="_blank">@jiqizhixin</a>
               <span class="tier">B</span>
@@ -770,13 +808,14 @@ Claude今年很多模型都卡在这个线以下，能力却照样推前沿，�
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129111529945743591/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129111529945743591/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129111529945743591/image_0.jpg" alt=""></a></div>
             <div class="meta">赞 3 · 转 0 · 评 0 · 阅 379</div>
           </div>
-      </article>
-<article class="card" id="e30" data-cat="研究" data-imp="3">
+        <div class="vote" data-key="Tsinghua-AKV" data-title="清华港大提出 AKV 缓存引擎，降低 Agent 成本并提升基准测试得分。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e30" data-cat="研究" data-imp="3">
         <header><span class="rank">30</span>
           <h2><a class="anchor" href="#e30">PaddleOCR-VL-1.8技术报告发布，VLLM提供推理支持。</a></h2></header>
         <div class="tags"><span class="cat">研究</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/vllm_project/status/2128920538513125605" target="_blank">@vllm_project</a>
               <span class="tier">A</span>
@@ -790,13 +829,14 @@ PaddleOCR-VL-1.8技术报告非常值得一读。它包含来自@Baidu_Inc团队
             
             <div class="meta">赞 2 · 转 0 · 评 0 · 阅 172</div>
           </div>
-      </article>
-<article class="card" id="e31" data-cat="观点" data-imp="3">
+        <div class="vote" data-key="Baidu-PaddleOCR" data-title="PaddleOCR-VL-1.8技术报告发布，VLLM提供推理支持。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e31" data-cat="观点" data-imp="3">
         <header><span class="rank">31</span>
           <h2><a class="anchor" href="#e31">adaption 联创谈开放权重对企业自主掌控 AI 的重要性</a></h2></header>
         <div class="tags"><span class="cat">观点</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/togethercompute/status/2128958441612058725" target="_blank">@togethercompute</a>
               <span class="tier">A</span>
@@ -806,13 +846,14 @@ PaddleOCR-VL-1.8技术报告非常值得一读。它包含来自@Baidu_Inc团队
             
             <div class="meta">赞 1 · 转 0 · 评 1 · 阅 204</div>
           </div>
-      </article>
-<article class="card" id="e32" data-cat="发布" data-imp="3">
+        <div class="vote" data-key="adaption-开放权重观点" data-title="adaption 联创谈开放权重对企业自主掌控 AI 的重要性"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e32" data-cat="发布" data-imp="3">
         <header><span class="rank">32</span>
           <h2><a class="anchor" href="#e32">fal 发布 Image SR 2.0 模型，支持 4 倍放大至 8192 像素</a></h2></header>
         <div class="tags"><span class="cat">发布</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/fal/status/2128975442791035259" target="_blank">@fal</a>
               <span class="tier">A</span>
@@ -822,13 +863,14 @@ PaddleOCR-VL-1.8技术报告非常值得一读。它包含来自@Baidu_Inc团队
             
             <div class="meta">赞 1 · 转 0 · 评 1 · 阅 74</div>
           </div>
-      </article>
-<article class="card" id="e33" data-cat="研究" data-imp="3">
+        <div class="vote" data-key="fal-ImageSR2.0发布" data-title="fal 发布 Image SR 2.0 模型，支持 4 倍放大至 8192 像素"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e33" data-cat="研究" data-imp="3">
         <header><span class="rank">33</span>
           <h2><a class="anchor" href="#e33">发布 USDCraft v2 模拟建模论文</a></h2></header>
         <div class="tags"><span class="cat">研究</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/_akhaliq/status/2128906109482082545" target="_blank">@_akhaliq</a>
               <span class="tier">B</span>
@@ -838,13 +880,14 @@ PaddleOCR-VL-1.8技术报告非常值得一读。它包含来自@Baidu_Inc团队
             
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 601</div>
           </div>
-      </article>
-<article class="card" id="e34" data-cat="产品" data-imp="3">
+        <div class="vote" data-key="USDCraft-模拟建模" data-title="发布 USDCraft v2 模拟建模论文"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e34" data-cat="产品" data-imp="3">
         <header><span class="rank">34</span>
           <h2><a class="anchor" href="#e34">展示 Harvey 法律 AI 智能体处理 M&amp;A 尽调任务的工作流。</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/harvey/status/2128957515866296590" target="_blank">@harvey</a>
               <span class="tier">B</span>
@@ -854,13 +897,14 @@ PaddleOCR-VL-1.8技术报告非常值得一读。它包含来自@Baidu_Inc团队
             
             <div class="meta">赞 0 · 转 0 · 评 1 · 阅 84</div>
           </div>
-      </article>
-<article class="card" id="e35" data-cat="研究" data-imp="3">
+        <div class="vote" data-key="Harvey-法律AI工作流演示" data-title="展示 Harvey 法律 AI 智能体处理 M&amp;A 尽调任务的工作流。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e35" data-cat="研究" data-imp="3">
         <header><span class="rank">35</span>
           <h2><a class="anchor" href="#e35">Sakana AI论文CoffeeBench入选NeurIPS2026，测试多智能体经济</a></h2></header>
         <div class="tags"><span class="cat">研究</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/SakanaAILabs/status/2129184929766621459" target="_blank">@sakanaailabs</a>
               <span class="tier"></span>
@@ -870,6 +914,7 @@ PaddleOCR-VL-1.8技术报告非常值得一读。它包含来自@Baidu_Inc团队
             <div class="vids"><video class="v vgif" autoplay loop muted playsinline preload="metadata" poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129184929766621459/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/05/2129184929766621459/video_0.mp4"></video></div>
             <div class="meta">赞 0 · 转 0 · 评 1 · 阅 43</div>
           </div>
+        <div class="vote" data-key="SakanaAI-CoffeeBench论文" data-title="Sakana AI论文CoffeeBench入选NeurIPS2026，测试多智能体经济"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
       </article>
     <footer>由 ai-daily-xmon 自动生成 · 图片来源 X，已归档至 Cloudflare R2</footer>
   </main>
@@ -949,6 +994,21 @@ PaddleOCR-VL-1.8技术报告非常值得一读。它包含来自@Baidu_Inc团队
     else if(e.key === 'ArrowLeft') show(cur-1);
     else if(e.key === 'ArrowRight') show(cur+1);
   });
+})();
+</script>
+<script>
+(function(){
+  var WORKER='https://ai-xmon-b-0.aixmon-b352.workers.dev'; var DATE='2026-12-05';
+  function paint(){ document.querySelectorAll('.vote').forEach(function(box){ var k='fb:'+DATE+':'+box.getAttribute('data-key'); var v=localStorage.getItem(k); Array.prototype.forEach.call(box.querySelectorAll('button'),function(b){b.classList.remove('on');}); if(v){var b=box.querySelector(v==='1'?'.vup':'.vdown');if(b)b.classList.add('on');} }); }
+  document.addEventListener('click', function(ev){
+    var btn = ev.target.closest && ev.target.closest('.vote button'); if(!btn) return;
+    var box = btn.closest('.vote'); var key = box.getAttribute('data-key'); var title=box.getAttribute('data-title')||'';
+    var vote = btn.classList.contains('vup')?1:-1; var ls='fb:'+DATE+':'+key; var prev=localStorage.getItem(ls);
+    if(String(vote)===prev){ localStorage.removeItem(ls); } else { localStorage.setItem(ls,String(vote)); }
+    paint();
+    try{ fetch(WORKER+'/feedback',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:key,event_key:key,vote:vote,title:title,date:DATE})}); }catch(e){}
+  });
+  paint();
 })();
 </script>
 </html>

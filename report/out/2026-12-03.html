@@ -12,7 +12,7 @@ a{color:inherit}
 .nav4 .n{padding:11px 14px;font-size:14px;color:#4b5563;text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent}
 .nav4 .n:hover{color:#111827}
 .nav4 .n.on{color:#2563eb;border-bottom-color:#2563eb;font-weight:600}
-.nav4 .arc{margin-left:auto;font-size:12.5px;color:#9ca3af;padding:11px 6px;text-decoration:none;white-space:nowrap}
+.nav4 .arc{margin-left:auto;font-size:12.5px;color:#6b7280;padding:11px 6px;text-decoration:none;white-space:nowrap}
 .topbar{position:sticky;top:44px;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid #e5e7eb}
 .topbar-in{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .brand{font-weight:700;font-size:17px;white-space:nowrap}
@@ -83,6 +83,14 @@ h2{font-size:18px;line-height:1.45;margin:0}
 .vids{margin:10px 0}
 .vids video{width:100%;max-width:520px;max-height:70vh;display:block;border-radius:10px;border:1px solid #e5e7eb;background:#000;margin:8px 0;object-fit:contain}
 .vids video.vgif{max-width:520px}
+.sec{display:flex;align-items:center;gap:10px;margin:26px 0 14px;font-size:15px;font-weight:700;color:#111827}
+.sec em{font-style:normal;font-weight:500;font-size:12px;color:#6b7280}
+.sec.sec-5 span{color:#b91c1c}.sec.sec-4 span{color:#9a3412}.sec.sec-3 span{color:#854d0e}
+.why{margin:2px 0 12px;font-size:13px;color:#4b5563;background:#f8fafc;border-left:3px solid #93c5fd;padding:6px 10px;border-radius:6px}
+.vote{display:flex;gap:8px;margin-top:10px}
+.vote button{border:1px solid #e5e7eb;background:#fff;border-radius:8px;padding:4px 10px;font-size:12px;cursor:pointer;color:#374151;min-height:28px}
+.vote button.on{background:#2563eb;color:#fff;border-color:#2563eb}
+.vote button.vdown.on{background:#ef4444;border-color:#ef4444}
 .meta{color:#6b7280;font-size:12px;margin-top:6px}
 footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
 .backtop{position:fixed;right:24px;bottom:24px;width:42px;height:42px;border-radius:50%;background:#111827;color:#fff;display:grid;place-items:center;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18);font-size:18px;z-index:60}
@@ -105,6 +113,7 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
   <a class="n on" href="./">今天的日报</a>
   <a class="n" href="./live.html">实时快讯</a>
   <a class="n" href="./bili.html">B站快讯</a>
+  <a class="n" href="./bili-timeline.html">B站时间轴</a>
   <a class="n" href="./agent.html">Agent 接入</a>
   <a class="n" href="./feed.xml">RSS</a>
   <a class="arc" href="./archive.html">历史日报 →</a>
@@ -127,12 +136,13 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
     <div class="sub">采集窗口 2026-12-02T16:00:00.000Z → 2026-12-03T16:00:00.000Z（UTC+8）<br>
     入库 789 条推文 · 初筛保留 60 条 · 剔除噪音 12 个 · 收录 24 个事件<br></div>
     <div class="digest"><div class="digest-h">今日摘要</div>谷歌发布 <b>Gemini 4 Live</b> 及原生音频翻译模型，确立多模态交互新标准；<b>OpenAI</b> 密集推进生态整合，不仅将模型接入 <b>Salesforce</b> 和代码编辑工具，还升级开发者插件以适配 Responses API，强化在企业级工作流中的渗透力。<b>Claude</b> 则通过支持 <b>AWS</b> 本地部署及登陆 Apple Watch，巩固其私有化安全优势与终端入口。国内方面，<b>MiniMax</b> 开源 M4 模型以降低对高端 HBM 依赖，<b>StepFun</b> 联合 Together AI 上线 600B 旗舰模型，显示头部厂商正通过轻量化与算力协作破局。此外，<b>Mistral</b> 推出物理基础模型 Crashtral，拓展了 AI 在实时安全预测的应用边界，行业竞争焦点已从单纯模型能力转向跨硬件生态兼容性与垂直场景落地效率。</div>
-    <article class="card" id="e1" data-cat="发布" data-imp="5">
+    <div class="sec sec-5" data-imp="5"><span>🔴 必看</span><em>5 条</em></div><article class="card" id="e1" data-cat="发布" data-imp="5">
         <header><span class="rank">1</span>
           <h2><a class="anchor" href="#e1">MiniMax 发布开源 M4 模型，强调跨硬件生态与降低 HBM 依赖。</a></h2></header>
         <div class="tags"><span class="cat">发布</span>
           <span class="imp imp-5">重要度 5/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/MiniMax_AI/status/2128508504067436763" target="_blank">@minimax_ai</a>
               <span class="tier">S</span>
@@ -158,13 +168,14 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
             <div class="vids"><video class="v vgif" autoplay loop muted playsinline preload="metadata" poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128480966150885869/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128480966150885869/video_0.mp4"></video></div>
             <div class="meta">赞 199 · 转 19 · 评 14 · 阅 4508</div>
           </div>
-      </article>
-<article class="card" id="e2" data-cat="发布" data-imp="5">
+        <div class="vote" data-key="MiniMax-M4发布" data-title="MiniMax 发布开源 M4 模型，强调跨硬件生态与降低 HBM 依赖。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e2" data-cat="发布" data-imp="5">
         <header><span class="rank">2</span>
           <h2><a class="anchor" href="#e2">OpenBMB 发布端侧智能体模型 MiniCPM5-15B-A2.5B，多项基准测试排名靠前</a></h2></header>
         <div class="tags"><span class="cat">发布</span>
           <span class="imp imp-5">重要度 5/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/OpenBMB/status/2128481966773452987" target="_blank">@openbmb</a>
               <span class="tier">S</span>
@@ -214,13 +225,14 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
             
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 6</div>
           </div>
-      </article>
-<article class="card" id="e3" data-cat="研究" data-imp="5">
+        <div class="vote" data-key="OpenBMB-MiniCPM5发布" data-title="OpenBMB 发布端侧智能体模型 MiniCPM5-15B-A2.5B，多项基准测试排名靠前"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e3" data-cat="研究" data-imp="5">
         <header><span class="rank">3</span>
           <h2><a class="anchor" href="#e3">BAAI 开源 HumanCOIN 数据集，首次捕捉物理动作的意图链。</a></h2></header>
         <div class="tags"><span class="cat">研究</span>
           <span class="imp imp-5">重要度 5/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/BAAIBeijing/status/2128496985116127383" target="_blank">@baaibeijing</a>
               <span class="tier">S</span>
@@ -246,13 +258,14 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
             
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 -</div>
           </div>
-      </article>
-<article class="card" id="e4" data-cat="发布" data-imp="5">
+        <div class="vote" data-key="BAAI-HumanCOIN" data-title="BAAI 开源 HumanCOIN 数据集，首次捕捉物理动作的意图链。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e4" data-cat="发布" data-imp="5">
         <header><span class="rank">4</span>
           <h2><a class="anchor" href="#e4">百度发布 PaddleOCR-VL-1.8 轻量级开源 OCR 模型</a></h2></header>
         <div class="tags"><span class="cat">发布</span>
           <span class="imp imp-5">重要度 5/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/Baidu_Inc/status/2128481305776250893" target="_blank">@baidu_inc</a>
               <span class="tier">S</span>
@@ -262,13 +275,14 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
             
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 -</div>
           </div>
-      </article>
-<article class="card" id="e5" data-cat="产品" data-imp="4">
+        <div class="vote" data-key="Baidu-PaddleOCR-VL-1.8发布" data-title="百度发布 PaddleOCR-VL-1.8 轻量级开源 OCR 模型"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-4" data-imp="4"><span>🟠 重点</span><em>7 条</em></div><article class="card" id="e5" data-cat="产品" data-imp="4">
         <header><span class="rank">5</span>
           <h2><a class="anchor" href="#e5">StepFun 与 Together AI 合作，上线其 600B MoE 旗舰模型 Step 5。</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/StepFun_ai/status/2128304461718417697" target="_blank">@stepfun_ai</a>
               <span class="tier">S</span>
@@ -294,13 +308,14 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128494887813472256/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128494887813472256/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128494887813472256/image_0.jpg" alt=""></a></div>
             <div class="meta">赞 1 · 转 0 · 评 0 · 阅 44</div>
           </div>
-      </article>
-<article class="card" id="e6" data-cat="发布" data-imp="3">
+        <div class="vote" data-key="StepFun-Step5上线" data-title="StepFun 与 Together AI 合作，上线其 600B MoE 旗舰模型 Step 5。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-3" data-imp="3"><span>🟡 值得一看</span><em>12 条</em></div><article class="card" id="e6" data-cat="发布" data-imp="3">
         <header><span class="rank">6</span>
           <h2><a class="anchor" href="#e6">Antling 等开源 SpreadsheetBench 2 Verified 基准</a></h2></header>
         <div class="tags"><span class="cat">发布</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/AntLingAGI/status/2128489439378981299" target="_blank">@antlingagi</a>
               <span class="tier">S</span>
@@ -318,13 +333,14 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
             
             <div class="meta">赞 0 · 转 0 · 评 1 · 阅 4</div>
           </div>
-      </article>
-<article class="card" id="e7" data-cat="产品" data-imp="3">
+        <div class="vote" data-key="Antling-SpreadsheetBench开源" data-title="Antling 等开源 SpreadsheetBench 2 Verified 基准"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e7" data-cat="产品" data-imp="3">
         <header><span class="rank">7</span>
           <h2><a class="anchor" href="#e7">Kling 宣传 Image 4.0 的多场景一致性生成能力。</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/Kling_ai/status/2128325305622499674" target="_blank">@kling_ai</a>
               <span class="tier">S</span>
@@ -334,13 +350,14 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_0.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_1.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_1.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_1.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_2.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_2.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_2.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_3.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_3.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_3.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_4.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_4.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_4.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_5.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_5.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_5.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_6.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_6.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_6.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_7.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_7.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128325305622499674/image_7.jpg" alt=""></a></div>
             <div class="meta">赞 304 · 转 15 · 评 22 · 阅 82564</div>
           </div>
-      </article>
-<article class="card" id="e8" data-cat="生态" data-imp="3">
+        <div class="vote" data-key="Kling-Image4.0" data-title="Kling 宣传 Image 4.0 的多场景一致性生成能力。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e8" data-cat="生态" data-imp="3">
         <header><span class="rank">8</span>
           <h2><a class="anchor" href="#e8">Qwen 团队将出席上海 ModelScope DevCon 并演讲。</a></h2></header>
         <div class="tags"><span class="cat">生态</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/QwenDevs/status/2128471286745895152" target="_blank">@qwendevs</a>
               <span class="tier">S</span>
@@ -358,13 +375,14 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
             
             <div class="meta">赞 2 · 转 0 · 评 0 · 阅 671</div>
           </div>
-      </article>
-<article class="card" id="e9" data-cat="发布" data-imp="5">
+        <div class="vote" data-key="ModelScope-DevCon" data-title="Qwen 团队将出席上海 ModelScope DevCon 并演讲。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-5" data-imp="5"><span>🔴 必看</span><em>5 条</em></div><article class="card" id="e9" data-cat="发布" data-imp="5">
         <header><span class="rank">9</span>
           <h2><a class="anchor" href="#e9">谷歌发布Gemini 4 Live及Translate原生音频模型</a></h2></header>
         <div class="tags"><span class="cat">发布</span>
           <span class="imp imp-5">重要度 5/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/GoogleAI/status/2128176360392663172" target="_blank">@googleai</a>
               <span class="tier">S</span>
@@ -398,13 +416,14 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
             <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/02/2128176364498854233/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/02/2128176364498854233/video_0.mp4"></video></div>
             <div class="meta">赞 198 · 转 10 · 评 3 · 阅 29771</div>
           </div>
-      </article>
-<article class="card" id="e10" data-cat="产品" data-imp="4">
+        <div class="vote" data-key="google-gemini4live" data-title="谷歌发布Gemini 4 Live及Translate原生音频模型"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-4" data-imp="4"><span>🟠 重点</span><em>7 条</em></div><article class="card" id="e10" data-cat="产品" data-imp="4">
         <header><span class="rank">10</span>
           <h2><a class="anchor" href="#e10">OpenAI 达成新协议，将模型引入 Build（原 Cursor），文中提及 SpaceX 存在疑误。</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/OpenAI/status/2128275305320399293" target="_blank">@openai</a>
               <span class="tier">S</span>
@@ -414,13 +433,14 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
             
             <div class="meta">赞 20693 · 转 1324 · 评 1084 · 阅 2309225</div>
           </div>
-      </article>
-<article class="card" id="e11" data-cat="产品" data-imp="4">
+        <div class="vote" data-key="OpenAI-Build合作" data-title="OpenAI 达成新协议，将模型引入 Build（原 Cursor），文中提及 SpaceX 存在疑误。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e11" data-cat="产品" data-imp="4">
         <header><span class="rank">11</span>
           <h2><a class="anchor" href="#e11">Claude 支持通过 AWS AI Factories 在批准地区进行本地部署，数据不离开企业数据中心。</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/claudeai/status/2128280613883162826" target="_blank">@claudeai</a>
               <span class="tier">S</span>
@@ -446,13 +466,14 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
             
             <div class="meta">赞 3748 · 转 252 · 评 262 · 阅 683389</div>
           </div>
-      </article>
-<article class="card" id="e12" data-cat="生态" data-imp="4">
+        <div class="vote" data-key="Claude-AWS部署" data-title="Claude 支持通过 AWS AI Factories 在批准地区进行本地部署，数据不离开企业数据中心。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e12" data-cat="生态" data-imp="4">
         <header><span class="rank">12</span>
           <h2><a class="anchor" href="#e12">OpenAI 与 Salesforce 扩大合作，Salesforce 插件接入 ChatGPT 及 dots 代理。</a></h2></header>
         <div class="tags"><span class="cat">生态</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/OpenAI/status/2128235894683648028" target="_blank">@openai</a>
               <span class="tier">S</span>
@@ -462,13 +483,14 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
             <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/02/2128235894683648028/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/02/2128235894683648028/video_0.mp4"></video></div>
             <div class="meta">赞 1965 · 转 170 · 评 195 · 阅 288765</div>
           </div>
-      </article>
-<article class="card" id="e13" data-cat="产品" data-imp="4">
+        <div class="vote" data-key="OpenAI-Salesforce合作" data-title="OpenAI 与 Salesforce 扩大合作，Salesforce 插件接入 ChatGPT 及 dots 代理。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e13" data-cat="产品" data-imp="4">
         <header><span class="rank">13</span>
           <h2><a class="anchor" href="#e13">Mistral 发布 AI 内容标记与检测功能。</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/MistralAI/status/2128416994567348586" target="_blank">@mistralai</a>
               <span class="tier">S</span>
@@ -486,13 +508,14 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
             
             <div class="meta">赞 27 · 转 1 · 评 4 · 阅 4322</div>
           </div>
-      </article>
-<article class="card" id="e14" data-cat="安全" data-imp="4">
+        <div class="vote" data-key="Mistral-AI检测" data-title="Mistral 发布 AI 内容标记与检测功能。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e14" data-cat="安全" data-imp="4">
         <header><span class="rank">14</span>
           <h2><a class="anchor" href="#e14">Perplexity 公布其防御自主 AI 攻击者窃取云凭据的安全报告。</a></h2></header>
         <div class="tags"><span class="cat">安全</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/perplexity_ai/status/2128207233553186972" target="_blank">@perplexity_ai</a>
               <span class="tier">S</span>
@@ -510,13 +533,14 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
             
             <div class="meta">赞 12 · 转 0 · 评 1 · 阅 4351</div>
           </div>
-      </article>
-<article class="card" id="e15" data-cat="发布" data-imp="4">
+        <div class="vote" data-key="Perplexity-安全事件" data-title="Perplexity 公布其防御自主 AI 攻击者窃取云凭据的安全报告。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e15" data-cat="发布" data-imp="4">
         <header><span class="rank">15</span>
           <h2><a class="anchor" href="#e15">Mistral 发布物理基础模型 Crashtral，可秒级预测车辆碰撞轨迹。</a></h2></header>
         <div class="tags"><span class="cat">发布</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/MistralAI/status/2128490064321679480" target="_blank">@mistralai</a>
               <span class="tier">S</span>
@@ -534,13 +558,14 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
             
             <div class="meta">赞 0 · 转 0 · 评 0 · 阅 -</div>
           </div>
-      </article>
-<article class="card" id="e16" data-cat="研究" data-imp="3">
+        <div class="vote" data-key="Mistral-CrashDynamics" data-title="Mistral 发布物理基础模型 Crashtral，可秒级预测车辆碰撞轨迹。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-3" data-imp="3"><span>🟡 值得一看</span><em>12 条</em></div><article class="card" id="e16" data-cat="研究" data-imp="3">
         <header><span class="rank">16</span>
           <h2><a class="anchor" href="#e16">Anthropic 研究：AI 使用方式比频率更影响用户幸福感</a></h2></header>
         <div class="tags"><span class="cat">研究</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/AnthropicAI/status/2128191064435802542" target="_blank">@anthropicai</a>
               <span class="tier">S</span>
@@ -550,13 +575,14 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
             
             <div class="meta">赞 1878 · 转 170 · 评 411 · 阅 296618</div>
           </div>
-      </article>
-<article class="card" id="e17" data-cat="生态" data-imp="3">
+        <div class="vote" data-key="Anthropic-用户幸福感研究" data-title="Anthropic 研究：AI 使用方式比频率更影响用户幸福感"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e17" data-cat="生态" data-imp="3">
         <header><span class="rank">17</span>
           <h2><a class="anchor" href="#e17">Mistral上线Z.ai发布的GLM-5.4模型</a></h2></header>
         <div class="tags"><span class="cat">生态</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/MistralAI/status/2128172448981885077" target="_blank">@mistralai</a>
               <span class="tier">S</span>
@@ -566,13 +592,14 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
             <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/02/2128172448981885077/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/02/2128172448981885077/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/02/2128172448981885077/image_0.jpg" alt=""></a></div>
             <div class="meta">赞 1301 · 转 93 · 评 88 · 阅 89354</div>
           </div>
-      </article>
-<article class="card" id="e18" data-cat="产品" data-imp="3">
+        <div class="vote" data-key="mistral-glm5.4" data-title="Mistral上线Z.ai发布的GLM-5.4模型"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e18" data-cat="产品" data-imp="3">
         <header><span class="rank">18</span>
           <h2><a class="anchor" href="#e18">OpenAI 发布开发者插件技能，助迁移 LLM 应用至 Responses API</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/OpenAIDevs/status/2128203645791641664" target="_blank">@openaidevs</a>
               <span class="tier">S</span>
@@ -582,13 +609,14 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
             
             <div class="meta">赞 897 · 转 47 · 评 94 · 阅 100053</div>
           </div>
-      </article>
-<article class="card" id="e19" data-cat="产品" data-imp="3">
+        <div class="vote" data-key="OpenAI-Responses API迁移工具" data-title="OpenAI 发布开发者插件技能，助迁移 LLM 应用至 Responses API"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e19" data-cat="产品" data-imp="3">
         <header><span class="rank">19</span>
           <h2><a class="anchor" href="#e19">Claude 上线 Apple Watch，支持语音交互，全计划可用。</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/claudeai/status/2128507514912407674" target="_blank">@claudeai</a>
               <span class="tier">S</span>
@@ -598,13 +626,14 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
             <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128507514912407674/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128507514912407674/video_0.mp4"></video></div>
             <div class="meta">赞 204 · 转 30 · 评 18 · 阅 15558</div>
           </div>
-      </article>
-<article class="card" id="e20" data-cat="产品" data-imp="3">
+        <div class="vote" data-key="Claude-AppleWatch" data-title="Claude 上线 Apple Watch，支持语音交互，全计划可用。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e20" data-cat="产品" data-imp="3">
         <header><span class="rank">20</span>
           <h2><a class="anchor" href="#e20">Google 发布 HardwareDx 工具，提升 ML 集群故障诊断效率</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/GoogleResearch/status/2128188069178437849" target="_blank">@googleresearch</a>
               <span class="tier">S</span>
@@ -630,13 +659,14 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
             
             <div class="meta">赞 14 · 转 1 · 评 0 · 阅 1653</div>
           </div>
-      </article>
-<article class="card" id="e21" data-cat="产品" data-imp="3">
+        <div class="vote" data-key="Google-HardwareDx发布" data-title="Google 发布 HardwareDx 工具，提升 ML 集群故障诊断效率"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e21" data-cat="产品" data-imp="3">
         <header><span class="rank">21</span>
           <h2><a class="anchor" href="#e21">NVIDIA 推广 OpenShell 技术，旨在提升 AI 智能体的安全性。</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/NVIDIAAI/status/2128260564975513752" target="_blank">@nvidiaai</a>
               <span class="tier">S</span>
@@ -646,13 +676,14 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
             <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/02/2128260564975513752/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/02/2128260564975513752/video_0.mp4"></video></div>
             <div class="meta">赞 139 · 转 18 · 评 16 · 阅 10240</div>
           </div>
-      </article>
-<article class="card" id="e22" data-cat="产品" data-imp="3">
+        <div class="vote" data-key="NVIDIA-OpenShell" data-title="NVIDIA 推广 OpenShell 技术，旨在提升 AI 智能体的安全性。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e22" data-cat="产品" data-imp="3">
         <header><span class="rank">22</span>
           <h2><a class="anchor" href="#e22">OpenAI 发布 Codex 插件教程，展示如何升级代理至最新模型。</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/OpenAIDevs/status/2128203669837595117" target="_blank">@openaidevs</a>
               <span class="tier">S</span>
@@ -662,13 +693,14 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
             
             <div class="meta">赞 46 · 转 4 · 评 1 · 阅 14130</div>
           </div>
-      </article>
-<article class="card" id="e23" data-cat="产品" data-imp="3">
+        <div class="vote" data-key="OpenAI-Codex插件" data-title="OpenAI 发布 Codex 插件教程，展示如何升级代理至最新模型。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e23" data-cat="产品" data-imp="3">
         <header><span class="rank">23</span>
           <h2><a class="anchor" href="#e23">Perplexity 展示代理在受控任务中自动创建并运行大量并行任务。</a></h2></header>
         <div class="tags"><span class="cat">产品</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/perplexity_ai/status/2128207263114703053" target="_blank">@perplexity_ai</a>
               <span class="tier">S</span>
@@ -678,13 +710,14 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
             
             <div class="meta">赞 12 · 转 0 · 评 1 · 阅 4716</div>
           </div>
-      </article>
-<article class="card" id="e24" data-cat="观点" data-imp="3">
+        <div class="vote" data-key="Perplexity-代理能力" data-title="Perplexity 展示代理在受控任务中自动创建并运行大量并行任务。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e24" data-cat="观点" data-imp="3">
         <header><span class="rank">24</span>
           <h2><a class="anchor" href="#e24">Jensen Huang 在 GTC DC 演讲强调 AI 能力与安全协同发展。</a></h2></header>
         <div class="tags"><span class="cat">观点</span>
           <span class="imp imp-3">重要度 3/5</span>
           </div>
+        
         <div class="src">
             <div class="src-head"><a href="https://x.com/NVIDIAAI/status/2128513865759838520" target="_blank">@nvidiaai</a>
               <span class="tier">S</span>
@@ -694,6 +727,7 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
             <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128513865759838520/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/03/2128513865759838520/video_0.mp4"></video></div>
             <div class="meta">赞 3 · 转 0 · 评 0 · 阅 816</div>
           </div>
+        <div class="vote" data-key="NVIDIA-GTC2024" data-title="Jensen Huang 在 GTC DC 演讲强调 AI 能力与安全协同发展。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
       </article>
     <footer>由 ai-daily-xmon 自动生成 · 图片来源 X，已归档至 Cloudflare R2</footer>
   </main>
@@ -773,6 +807,21 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
     else if(e.key === 'ArrowLeft') show(cur-1);
     else if(e.key === 'ArrowRight') show(cur+1);
   });
+})();
+</script>
+<script>
+(function(){
+  var WORKER='https://ai-xmon-b-0.aixmon-b352.workers.dev'; var DATE='2026-12-03';
+  function paint(){ document.querySelectorAll('.vote').forEach(function(box){ var k='fb:'+DATE+':'+box.getAttribute('data-key'); var v=localStorage.getItem(k); Array.prototype.forEach.call(box.querySelectorAll('button'),function(b){b.classList.remove('on');}); if(v){var b=box.querySelector(v==='1'?'.vup':'.vdown');if(b)b.classList.add('on');} }); }
+  document.addEventListener('click', function(ev){
+    var btn = ev.target.closest && ev.target.closest('.vote button'); if(!btn) return;
+    var box = btn.closest('.vote'); var key = box.getAttribute('data-key'); var title=box.getAttribute('data-title')||'';
+    var vote = btn.classList.contains('vup')?1:-1; var ls='fb:'+DATE+':'+key; var prev=localStorage.getItem(ls);
+    if(String(vote)===prev){ localStorage.removeItem(ls); } else { localStorage.setItem(ls,String(vote)); }
+    paint();
+    try{ fetch(WORKER+'/feedback',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:key,event_key:key,vote:vote,title:title,date:DATE})}); }catch(e){}
+  });
+  paint();
 })();
 </script>
 </html>
