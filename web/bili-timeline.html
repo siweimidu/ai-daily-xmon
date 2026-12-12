@@ -1,0 +1,71 @@
+<!doctype html><html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B站 AI 时间轴 · AI 日报</title>
+<link rel="alternate" type="application/rss+xml" title="AI 日报 RSS" href="./feed.xml">
+<style>
+<!--DAILY_CSS-->
+.bt{max-width:900px;margin:0 auto;padding:16px 16px 90px}
+.bt .tool{position:sticky;top:44px;z-index:30;background:rgba(246,247,249,.96);padding:10px 0;border-bottom:1px solid #e5e7eb}
+.bt input{width:100%;padding:8px 12px;border:1px solid #d1d5db;border-radius:10px;font-size:14px}
+.bt .upcard{background:#fff;border:1px solid #eef0f3;border-radius:12px;padding:14px 16px;margin:12px 0}
+.bt .uphead{font-weight:700;font-size:14px;color:#111827;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.bt .uphead a{font-weight:400;font-size:12px;color:#2563eb;text-decoration:none}
+.bt .uphead .src{font-size:11px;padding:1px 7px;border-radius:6px;background:#eef2ff;color:#4f46e5;font-weight:600}
+.bt ol{margin:8px 0 0;padding-left:0;list-style:none}
+.bt li{display:flex;gap:10px;padding:3px 0;font-size:14px;color:#1f2937;border-bottom:1px dashed #f1f2f4}
+.bt li .t{color:#2563eb;font-variant-numeric:tabular-nums;flex:0 0 48px}
+.bt .muted{color:#9ca3af}
+.bt h3{font-size:15px;margin:22px 0 8px;color:#111827}
+.urow{display:flex;gap:10px;padding:6px 0;border-bottom:1px dashed #f1f2f4;font-size:14px}
+.urow .t{color:#2563eb;flex:0 0 48px;font-variant-numeric:tabular-nums}
+.urow .ti{flex:1;color:#1f2937}
+.urow .up{flex:0 0 auto;font-size:12px;color:#9ca3af}
+</style>
+<nav class="nav4"><div class="nav4-in">
+  <a class="n" href="./">今天的日报</a>
+  <a class="n" href="./live.html">实时快讯</a>
+  <a class="n" href="./bili.html">B站快讯</a>
+  <a class="n on" href="./bili-timeline.html">B站时间轴</a>
+  <a class="n" href="./agent.html">Agent 接入</a>
+  <a class="n" href="./feed.xml">RSS</a>
+  <a class="arc" href="./archive.html">历史日报 →</a>
+</div></nav>
+<div class="topbar"><div class="topbar-in">
+  <div class="brand">🗂 B站 AI 时间轴 <span id="bdate"></span></div>
+  <div class="stats" id="bstat">加载中…</div>
+</div></div>
+<div class="bt">
+  <div class="tool"><input id="bq" placeholder="搜索：关键词 / UP / 模型…"></div>
+  <h3>跨 UP 去重汇总清单</h3>
+  <div id="buniq"><div class="muted">正在载入…</div></div>
+  <h3>各 UP 原始时间轴</h3>
+  <div id="bups"></div>
+</div>
+<script>
+(function(){
+  var data={}, q="";
+  var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
+  function match(s){ return !q || String(s||'').toLowerCase().indexOf(q)>=0; }
+  function render(){
+    document.getElementById('bdate').textContent=data.date||'';
+    var ups=data.ups||[], items=data.items||[];
+    var okUps=ups.filter(function(u){return u.entries>0;}).length;
+    document.getElementById('bstat').textContent=ups.length+' 个 UP · '+items.length+' 条去重 · '+okUps+' 个有清单';
+    // 去重汇总
+    var u=items.filter(function(it){return match(it.title)||match(it.up);});
+    document.getElementById('buniq').innerHTML = u.length ? u.map(function(it){
+      return '<div class="urow"><span class="t">'+esc(it.time)+'</span><span class="ti">'+esc(it.title)+'</span><span class="up">@'+esc(it.up)+'</span></div>';
+    }).join('') : '<div class="muted">无匹配</div>';
+    // 各UP
+    var withT=ups.filter(function(x){return x.entries>0 && (match(x.name)||match(x.title)||x.timeline.some(function(t){return match(t.title);}));});
+    document.getElementById('bups').innerHTML = withT.map(function(x){
+      var lis=(x.timeline||[]).filter(function(t){return match(t.title)||!q;}).map(function(t){return '<li><span class="t">'+esc(t.time)+'</span><span>'+esc(t.title)+'</span></li>';}).join('');
+      return '<div class="upcard"><div class="uphead">@'+esc(x.name)+' <span class="src">'+esc(x.source)+'</span><a href="'+esc(x.url)+'" target="_blank">'+esc(x.bvid)+'</a><span class="muted" style="font-weight:400;font-size:12px">'+esc((x.title||'').slice(0,40))+'</span></div><ol>'+lis+'</ol></div>';
+    }).join('') || '<div class="muted">无匹配</div>';
+  }
+  document.getElementById('bq').addEventListener('input',function(){q=(this.value||'').trim().toLowerCase();render();});
+  fetch('./bili-apify.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){data=j||{};render();}).catch(function(){document.getElementById('buniq').innerHTML='<div class="muted">暂无 B站时间轴数据（云端 Action 跑完即生成）。</div>';document.getElementById('bstat').textContent='无数据';});
+})();
+</script>
+</html>

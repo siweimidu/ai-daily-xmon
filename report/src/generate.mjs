@@ -1031,6 +1031,7 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
   <a class="n${opts.nav === "bili" ? "" : " on"}" href="./">今天的日报</a>
   <a class="n" href="./live.html">实时快讯</a>
   <a class="n${opts.nav === "bili" ? " on" : ""}" href="./bili.html">B站快讯</a>
+  <a class="n" href="./bili-timeline.html">B站时间轴</a>
   <a class="n" href="./agent.html">Agent 接入</a>
   <a class="n" href="./feed.xml">RSS</a>
   <a class="arc" href="./archive.html">历史日报 →</a>

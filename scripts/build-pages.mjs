@@ -36,6 +36,7 @@ const navHtml = (active) => `<nav class="nav4"><div class="nav4-in">
   <a class="n${active === "" ? " on" : ""}" href="./">今天的日报</a>
   <a class="n${active === "live.html" ? " on" : ""}" href="./live.html">实时快讯</a>
   <a class="n${active === "bili.html" ? " on" : ""}" href="./bili.html">B站快讯</a>
+  <a class="n${active === "bili-timeline.html" ? " on" : ""}" href="./bili-timeline.html">B站时间轴</a>
   <a class="n${active === "agent.html" ? " on" : ""}" href="./agent.html">Agent 接入</a>
   <a class="n" href="./feed.xml">RSS</a>
   <a class="arc" href="./archive.html">历史日报 →</a>
@@ -106,6 +107,19 @@ if (latest) {
   const tpl = fs.readFileSync("web/debug.html", "utf8");
   fs.writeFileSync(`${OUT}/debug.html`, tpl.replace("<!--DAILY_CSS-->", dailyCss));
   console.log(`已生成 debug.html（${ok ? "debug-" + base + ".json" : "暂无 debug 数据"}）`);
+})();
+
+// 2.7) B站 AI 时间轴页：读云端 Apify 产出的 bili-apify-<date>.json
+(function buildBiliTimeline() {
+  let af = [];
+  try { af = fs.readdirSync("report/out").filter((f) => /^bili-apify-\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort().reverse(); } catch {}
+  let dailyCss = "";
+  try { const idx = fs.readFileSync(`${OUT}/index.html`, "utf8"); const m = idx.match(/<style>([\s\S]*?)<\/style>/); if (m) dailyCss = m[1]; } catch {}
+  let ok = false;
+  if (af.length) { try { fs.copyFileSync("report/out/" + af[0], `${OUT}/bili-apify.json`); ok = true; } catch {} }
+  const tpl = fs.readFileSync("web/bili-timeline.html", "utf8");
+  fs.writeFileSync(`${OUT}/bili-timeline.html`, tpl.replace("<!--DAILY_CSS-->", dailyCss));
+  console.log(`已生成 bili-timeline.html（${ok ? af[0] : "暂无 bili-apify 数据"}）`);
 })();
 
 // 最新的 B 站快讯页 → bili.html
