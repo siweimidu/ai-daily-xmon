@@ -8,16 +8,18 @@
 .bt{max-width:880px;margin:0 auto;padding:16px 16px 90px}
 .bt .tool{position:sticky;top:44px;z-index:30;background:rgba(246,247,249,.96);padding:10px 0;border-bottom:1px solid #e5e7eb}
 .bt input{width:100%;padding:8px 12px;border:1px solid #d1d5db;border-radius:10px;font-size:14px}
-.bt .upcard{position:relative;background:#fff;border:1px solid #eef0f3;border-radius:12px;padding:14px 16px;margin:12px 0}
-.bt .uphead{font-weight:700;font-size:14px;color:#111827;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-right:64px}
-.bt .uphead a{font-weight:400;font-size:12px;color:#2563eb;text-decoration:none}
+.bt .upcard{background:#fff;border:1px solid #eef0f3;border-radius:12px;padding:14px 16px;margin:12px 0}
+.bt .upname{font-weight:800;font-size:15px;color:#111827;margin-bottom:6px}
+.bt .vidcard{position:relative;border-top:1px dashed #eef0f3;padding:10px 0 6px}
+.bt .vidcard:first-of-type{border-top:0}
+.bt .uphead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-right:64px;font-size:12px}
+.bt .uphead a{color:#2563eb;text-decoration:none}
 .bt .uphead .src{font-size:11px;padding:1px 7px;border-radius:6px;background:#eef2ff;color:#4f46e5;font-weight:600}
-.bt .copybtn{position:absolute;top:11px;right:12px;border:1px solid #dbeafe;background:#f0f7ff;color:#2563eb;border-radius:8px;padding:4px 10px;font-size:12px;cursor:pointer;min-height:28px}
+.bt .uphead .muted{color:#9ca3af}
+.bt .copybtn{position:absolute;top:10px;right:0;border:1px solid #dbeafe;background:#f0f7ff;color:#2563eb;border-radius:8px;padding:3px 9px;font-size:12px;cursor:pointer;min-height:26px}
 .bt .copybtn:hover{background:#e0efff}
-.bt .upbody{margin-top:8px}
-.bt .tl{font-size:14px;line-height:1.75;color:#1f2937;padding:2px 0}
-.bt .muted{color:#9ca3af;font-weight:400;font-size:12px}
-.bt .empty{color:#9ca3af;font-size:13px;padding:4px 0}
+.bt .tl{font-size:14px;line-height:1.72;color:#1f2937;padding:1px 0}
+.bt .empty{color:#9ca3af;font-size:13px;padding:2px 0}
 </style>
 <nav class="nav4"><div class="nav4-in">
   <a class="n" href="./">今天的日报</a>
@@ -40,29 +42,32 @@
 (function(){
   var data={}, q="";
   var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
-  function match(s){ return !q || String(s||'').toLowerCase().indexOf(q)>=0; }
+  function match(s){return !q||String(s||'').toLowerCase().indexOf(q)>=0;}
   function render(){
     document.getElementById('bdate').textContent=data.date||'';
     var ups=data.ups||[];
+    var vtotal=ups.reduce(function(a,u){return a+(u.videos?u.videos.length:0);},0);
     var okUps=ups.filter(function(u){return (u.entries||0)>0;}).length;
-    document.getElementById('bstat').textContent=ups.length+' 个 UP · '+okUps+' 个有清单';
-    var list=ups.filter(function(x){ return !q || match(x.name)||match(x.title)||(x.timeline||[]).some(function(t){return match(t.title);}); });
-    document.getElementById('bups').innerHTML = list.map(function(x){
-      var titles=(x.timeline||[]).map(function(t){return t.title;}).filter(function(t){return match(t)||!q;});
-      var copyText=(x.timeline||[]).map(function(t){return t.title;}).join('\n');
-      var rows=titles.length?titles.map(function(t){return '<div class="tl">'+esc(t)+'</div>';}).join(''):'<div class="empty">（本次未提取到时间轴清单）</div>';
-      return '<div class="upcard"><button class="copybtn" data-copy="'+esc(copyText)+'">复制</button>'+
-        '<div class="uphead">@'+esc(x.name)+' <span class="src">'+esc(x.source)+'</span><a href="'+esc(x.url)+'" target="_blank">'+esc(x.bvid)+'</a><span class="muted">'+esc((x.title||'').slice(0,42))+'</span></div>'+
-        '<div class="upbody">'+rows+'</div></div>';
-    }).join('') || '<div class="muted">无匹配</div>';
+    document.getElementById('bstat').textContent=ups.length+' 个 UP · 当天 '+vtotal+' 支视频 · '+okUps+' 个有清单';
+    var list=ups.filter(function(u){ return !q||match(u.name)||(u.videos||[]).some(function(v){return match(v.title)||(v.timeline||[]).some(function(t){return match(t.title);});}); });
+    document.getElementById('bups').innerHTML=list.map(function(u){
+      var vids=(u.videos||[]).filter(function(v){return !q||match(u.name)||match(v.title)||(v.timeline||[]).some(function(t){return match(t.title);});});
+      if(!vids.length) return '';
+      var inner=vids.map(function(v){
+        var titles=(v.timeline||[]).map(function(t){return t.title;}).filter(function(t){return match(t)||!q;});
+        var copyText=(v.timeline||[]).map(function(t){return t.title;}).join('\n');
+        var rows=titles.length?titles.map(function(t){return '<div class="tl">'+esc(t)+'</div>';}).join(''):'<div class="empty">（未提取到时间轴）</div>';
+        return '<div class="vidcard"><button class="copybtn" data-copy="'+esc(copyText)+'">复制</button><div class="uphead"><span class="src">'+esc(v.source)+'</span><a href="'+esc(v.url)+'" target="_blank">'+esc(v.bvid)+'</a><span class="muted">'+esc((v.title||'').slice(0,40))+'</span></div><div>'+rows+'</div></div>';
+      }).join('');
+      return '<div class="upcard"><div class="upname">@'+esc(u.name)+' <span class="muted" style="font-weight:400;font-size:12px">'+vids.length+' 支</span></div>'+inner+'</div>';
+    }).join('')||'<div class="muted">无匹配</div>';
   }
   document.getElementById('bq').addEventListener('input',function(){q=(this.value||'').trim().toLowerCase();render();});
-  document.addEventListener('click', function(e){
-    var b=e.target.closest && e.target.closest('.copybtn'); if(!b) return;
-    var txt=b.getAttribute('data-copy')||'';
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.copybtn'); if(!b) return; var txt=b.getAttribute('data-copy')||'';
     var done=function(){var o=b.textContent;b.textContent='已复制 ✓';setTimeout(function(){b.textContent='复制';},1200);};
-    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done, function(){ b.textContent='复制失败'; }); }
-    else { var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); done(); }catch(_){} ta.remove(); }
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){b.textContent='复制失败';});}
+    else{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(_){ }ta.remove();}
   });
   fetch('./bili-apify.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){data=j||{};render();}).catch(function(){document.getElementById('bups').innerHTML='<div class="muted">暂无 B站时间轴数据（云端 Action 跑完即生成）。</div>';document.getElementById('bstat').textContent='无数据';});
 })();

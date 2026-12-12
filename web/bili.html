@@ -1,0 +1,67 @@
+<!doctype html><html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B站快讯 · AI 日报</title>
+<link rel="alternate" type="application/rss+xml" title="AI 日报 RSS" href="./feed.xml">
+<style>
+<!--DAILY_CSS-->
+.bq{max-width:900px;margin:0 auto;padding:16px 16px 90px}
+.bq .tool{position:sticky;top:44px;z-index:30;background:rgba(246,247,249,.96);padding:10px 0;border-bottom:1px solid #e5e7eb}
+.bq input{width:100%;padding:8px 12px;border:1px solid #d1d5db;border-radius:10px;font-size:14px}
+.bq .item{background:#fff;border:1px solid #eef0f3;border-radius:12px;padding:12px 14px;margin:10px 0;display:flex;gap:12px}
+.bq .rank{flex:0 0 34px;font-weight:800;font-size:18px;color:#2563eb;text-align:center;line-height:1.4}
+.bq .main{flex:1;min-width:0}
+.bq .h{font-weight:700;font-size:15px;color:#111827;line-height:1.4}
+.bq .sum{color:#4b5563;font-size:13px;margin-top:3px}
+.bq .meta{margin-top:6px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12px;color:#6b7280}
+.bq .pill{padding:1px 7px;border-radius:6px;background:#eef2ff;color:#4f46e5;font-weight:600}
+.bq .pill.hi{background:#fee2e2;color:#b91c1c}
+.bq .tw{margin-top:8px;display:flex;gap:10px;align-items:flex-start;background:#fafafa;border:1px solid #f0f0f0;border-radius:10px;padding:8px}
+.bq .tw img{height:56px;width:56px;object-fit:cover;border-radius:8px;border:1px solid #eee;flex:0 0 auto}
+.bq .tw .txt{font-size:12.5px;color:#374151;line-height:1.5;flex:1;min-width:0}
+.bq .tw a.src{font-size:12px;color:#2563eb;text-decoration:none;white-space:nowrap}
+.bq .muted{color:#9ca3af}
+</style>
+<nav class="nav4"><div class="nav4-in">
+  <a class="n" href="./">今天的日报</a>
+  <a class="n" href="./live.html">实时快讯</a>
+  <a class="n on" href="./bili.html">B站快讯</a>
+  <a class="n" href="./bili-timeline.html">B站时间轴</a>
+  <a class="n" href="./agent.html">Agent 接入</a>
+  <a class="n" href="./feed.xml">RSS</a>
+  <a class="arc" href="./archive.html">历史日报 →</a>
+</div></nav>
+<div class="topbar"><div class="topbar-in">
+  <div class="brand">📣 B站快讯 <span id="qdate"></span></div>
+  <div class="stats" id="qstat">加载中…</div>
+</div></div>
+<div class="bq">
+  <div class="tool"><input id="qq" placeholder="搜索：关键词 / 模型 / UP…"></div>
+  <div id="qlist"><div class="muted">正在载入…</div></div>
+</div>
+<script>
+(function(){
+  var data={}, q="";
+  var IMG="https://ai-xmon-b-0.aixmon-b352.workers.dev/img?u=";
+  var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
+  function match(s){return !q||String(s||'').toLowerCase().indexOf(q)>=0;}
+  function render(){
+    document.getElementById('qdate').textContent=data.date||'';
+    var cur=data.curated||[];
+    var withTw=cur.filter(function(x){return x.tweet;}).length;
+    document.getElementById('qstat').textContent=cur.length+' 条资讯 · '+withTw+' 条有贴文';
+    var list=cur.filter(function(x){return !q||match(x.title)||match(x.summary)||(x.ups||[]).some(match);});
+    document.getElementById('qlist').innerHTML=list.map(function(x){
+      var pr=Number(x.priority)||3, cf=(x.confidence!=null?Number(x.confidence):0.5);
+      var prCls=pr>=5?'pill hi':'pill';
+      var tw=x.tweet?('<div class="tw">'+(x.tweet.images&&x.tweet.images[0]?'<img loading="lazy" src="'+IMG+encodeURIComponent(x.tweet.images[0])+'">':'')+'<div class="txt">'+esc((x.tweet.text||'').slice(0,140))+(x.tweet.author?' <span class="muted">@'+esc(x.tweet.author)+'</span>':'')+'</div><a class="src" href="'+esc(x.tweet.url)+'" target="_blank" rel="noopener">来源↗</a></div>'):'';
+      return '<div class="item"><div class="rank">'+(x.no||'')+'</div><div class="main"><div class="h">'+esc(x.title)+'</div>'+
+        (x.summary?'<div class="sum">'+esc(x.summary)+'</div>':'')+
+        '<div class="meta"><span class="'+prCls+'">P'+pr+'</span><span class="muted">置信度 '+(cf*100).toFixed(0)+'%</span>'+(x.ups&&x.ups.length?'<span>@'+esc(x.ups.slice(0,4).join(' @'))+'</span>':'')+'</div>'+tw+'</div></div>';
+    }).join('')||'<div class="muted">无匹配</div>';
+  }
+  document.getElementById('qq').addEventListener('input',function(){q=(this.value||'').trim().toLowerCase();render();});
+  fetch('./bili-quick.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){data=j||{};render();}).catch(function(){document.getElementById('qlist').innerHTML='<div class="muted">暂无 B站快讯数据（云端跑完即生成）。</div>';document.getElementById('qstat').textContent='无数据';});
+})();
+</script>
+</html>

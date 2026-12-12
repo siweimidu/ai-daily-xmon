@@ -109,21 +109,23 @@ if (latest) {
   console.log(`已生成 debug.html（${ok ? "debug-" + base + ".json" : "暂无 debug 数据"}）`);
 })();
 
-// 2.7) B站 AI 时间轴页：读云端 Apify 产出的 bili-apify-<date>.json
-(function buildBiliTimeline() {
+// 2.7) B站两页：时间轴页(原样清单) + 快讯页(LLM编号清单+Apify贴文)，都读 bili-apify-<date>.json
+(function buildBili() {
   let af = [];
   try { af = fs.readdirSync("report/out").filter((f) => /^bili-apify-\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort().reverse(); } catch {}
   let dailyCss = "";
   try { const idx = fs.readFileSync(`${OUT}/index.html`, "utf8"); const m = idx.match(/<style>([\s\S]*?)<\/style>/); if (m) dailyCss = m[1]; } catch {}
   let ok = false;
-  if (af.length) { try { fs.copyFileSync("report/out/" + af[0], `${OUT}/bili-apify.json`); ok = true; } catch {} }
-  const tpl = fs.readFileSync("web/bili-timeline.html", "utf8");
-  fs.writeFileSync(`${OUT}/bili-timeline.html`, tpl.replace("<!--DAILY_CSS-->", dailyCss));
-  console.log(`已生成 bili-timeline.html（${ok ? af[0] : "暂无 bili-apify 数据"}）`);
+  if (af.length) { try { fs.copyFileSync("report/out/" + af[0], `${OUT}/bili-apify.json`); fs.copyFileSync("report/out/" + af[0], `${OUT}/bili-quick.json`); ok = true; } catch {} }
+  const tlTpl = fs.readFileSync("web/bili-timeline.html", "utf8");
+  fs.writeFileSync(`${OUT}/bili-timeline.html`, tlTpl.replace("<!--DAILY_CSS-->", dailyCss));
+  const qTpl = fs.readFileSync("web/bili.html", "utf8");
+  fs.writeFileSync(`${OUT}/bili.html`, qTpl.replace("<!--DAILY_CSS-->", dailyCss));
+  console.log(`已生成 bili-timeline.html + bili.html（${ok ? af[0] : "暂无 bili-apify 数据"}）`);
 })();
 
-// 最新的 B 站快讯页 → bili.html
-const biliFiles = fs.readdirSync("report/out").filter((f) => /^bili-\d{4}-\d{2}-\d{2}\.html$/.test(f)).sort().reverse();
+// 最新的 B 站快讯页 → bili.html（若上面未生成则由技能产物兜底；通常上面已用 web/bili.html 覆盖）
+const biliFiles = fs.existsSync(`${OUT}/bili.html`) ? [] : fs.readdirSync("report/out").filter((f) => /^bili-\d{4}-\d{2}-\d{2}\.html$/.test(f)).sort().reverse();
 if (biliFiles.length) {
   fs.writeFileSync(`${OUT}/bili.html`, stripOldNav(fs.readFileSync(`report/out/${biliFiles[0]}`, "utf8")));
   console.log(`bili.html = ${biliFiles[0]}`);

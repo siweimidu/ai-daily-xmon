@@ -45,7 +45,8 @@ function parseJsonArray(s) {
 }
 
 (async () => {
-  const feed = (rep.ups || []).filter((u) => u.rawText && u.entries > 0).map((u) => ({ up: u.name, bvid: u.bvid, source: u.source, text: u.rawText }));
+  const feed = [];
+  for (const u of rep.ups || []) for (const v of u.videos || []) if (v.rawText && v.entries > 0) feed.push({ up: u.name, bvid: v.bvid, source: v.source, text: v.rawText });
   console.log("有时间轴原文的 UP：", feed.length);
   if (!feed.length) { console.log("无时间轴原文，跳过 LLM 整理"); process.exit(0); }
   const content = await chat([{ role: "system", content: SYS }, { role: "user", content: JSON.stringify(feed) }]);
