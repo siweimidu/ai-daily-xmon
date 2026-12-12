@@ -58,25 +58,37 @@ async function apifyTop(token, query) {
 }
 function queryFor(it) {
   const s = (it.title || "") + " " + (it.summary || "");
-  const spec = [...specOf(s)];
-  if (spec.length) return spec.slice(0, 3).join(" ");
+  const runs = (s.match(/[A-Za-z][A-Za-z0-9.+\-/]*(?:\s+[A-Za-z0-9][A-Za-z0-9.+\-/]*)*/g) || []).map((x) => x.trim()).filter((x) => x.length >= 2);
+  const spec = [...new Set(runs.filter((r) => !GENERIC.has(r.toLowerCase())))];
+  if (spec.length) return spec.slice(0, 4).join(" ").slice(0, 60);
   return String(it.title || "").replace(/[（）()【】\[\]“”"·:：,，、!！?？]/g, " ").replace(/\s+/g, " ").trim().slice(0, 30);
 }
 
 // —— LLM 池（复用 bili-curate 同款：LLM_POOL_JSON 或 LLM_API_KEY/BASE/MODEL）——
 function pickPool() { const env = process.env; if (env.LLM_POOL_JSON) { try { const a = JSON.parse(env.LLM_POOL_JSON); if (Array.isArray(a) && a.length) return a; } catch {} } if (env.LLM_API_KEY && env.LLM_BASE_URL && env.LLM_MODEL) return [{ name: "llm", base: env.LLM_BASE_URL, key: env.LLM_API_KEY, model: env.LLM_MODEL }]; return []; }
-async function chat(messages, { maxTokens = 800 } = {}) { const pool = pickPool(); if (!pool.length) throw new Error("no LLM"); let last; for (const p of pool) { try { const base = String(p.base || "").replace(/\/$/, ""); const url = base.endsWith("/chat/completions") ? base : base + "/chat/completions"; const res = await fetch(url, { method: "POST", headers: { "content-type": "application/json", Authorization: "Bearer " + p.key }, body: JSON.stringify({ model: p.model, messages, temperature: 0.1, max_tokens: maxTokens }) }); const j = await res.json(); const c = j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content; if (c) return c; last = new Error("no content"); } catch (e) { last = e; } } throw last || new Error("LLM fail"); }
+async function chatRaw(messages, { maxTokens = 800 } = {}) { const pool = pickPool(); if (!pool.length) throw new Error("no LLM"); let last; for (const p of pool) { try { const base = String(p.base || "").replace(/\/$/, ""); const url = base.endsWith("/chat/completions") ? base : base + "/chat/completions"; const res = await fetch(url, { method: "POST", headers: { "content-type": "application/json", Authorization: "Bearer " + p.key }, body: JSON.stringify({ model: p.model, messages, temperature: 0.1, max_tokens: maxTokens }) }); const j = await res.json(); if (j && j.error) { last = new Error("api:" + (j.error.message || JSON.stringify(j.error)).slice(0, 120)); continue; } const msg = j && j.choices && j.choices[0] && j.choices[0].message; const c = msg && (msg.content || msg.reasoning_content); if (c) return c; last = new Error("no content"); } catch (e) { last = e; } } throw last || new Error("LLM fail"); }
+let __llm = 0; const __lq = []; const __acquire = async () => { if (__llm < 3) { __llm++; return; } await new Promise((r) => __lq.push(r)); __llm++; }; const __release = () => { __llm--; const n = __lq.shift(); if (n) n(); };
+async function chat(messages, opts) { await __acquire(); try { return await chatRaw(messages, opts); } finally { __release(); } }
 function parseObj(s) { let t = String(s || "").trim().replace(/^```(?:json)?/i, "").replace(/```$/i, "").trim(); try { return JSON.parse(t); } catch {} const a = t.indexOf("{"), b = t.lastIndexOf("}"); if (a >= 0 && b > a) { try { return JSON.parse(t.slice(a, b + 1)); } catch {} } return null; }
 async function llmPick(it, cands) {
   const lines = cands.map((c, i) => `#${i} @${c.handle}${isOfficial(c.handle) ? "(官方)" : ""} 粉丝${c.followers || 0} 浏览${c.views || 0} 赞${c.likes || 0} ${String(c.text || "").replace(/\s+/g, " ").slice(0, 160)}`);
   const sys = `你在把一条中文 AI 资讯，匹配到 X 上报道同一件事的推文。优先官方账号(标注"官方")，其次互动量高的；必须确实是同一件事，否则 pick=-1。只输出 JSON：{"pick": 序号或-1, "zh": "不超过40字的中文事实摘要"}`;
   const usr = `资讯标题：${it.title}\n摘要：${it.summary || ""}\n\n候选推文：\n${lines.join("\n")}\n\n选择最匹配的一条。`;
-  try {
-    const content = await chat([{ role: "system", content: sys }, { role: "user", content: usr }], { maxTokens: 300 });
-    const o = parseObj(content); if (!o) return null;
-    const pk = Number(o.pick); if (!Number.isInteger(pk) || pk < 0 || pk >= cands.length) return { pick: -1, zh: "" };
-    return { pick: pk, zh: String(o.zh || "").slice(0, 60) };
-  } catch (e) { return null; }
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const content = await chat([{ role: "system", content: sys }, { role: "user", content: usr }], { maxTokens: 700 });
+      const o = parseObj(content); if (!o) { if (process.env.BT_DEBUG) console.log("  LLM parse fail(a" + attempt + "):", String(content).slice(0, 80)); await sleep(400); continue; }
+      const pk = Number(o.pick); if (!Number.isInteger(pk) || pk < 0 || pk >= cands.length) return { pick: -1, zh: "" };
+      return { pick: pk, zh: String(o.zh || "").slice(0, 60) };
+    } catch (e) { if (process.env.BT_DEBUG) console.log("  LLM ERR(a" + attempt + "):", e.message); await sleep(500); }
+  }
+  return null;
+}
+async function llmQuery(it) {
+  const sys = "把这条中文 AI 资讯转成一句用于在 X(Twitter) 搜索的英文关键词：保留产品/型号/公司/人名等专名（如 GPT-6.3、Kimi K3.1、Unsloth、MAI Code 2.1、MIM），去掉“发布/推出/上线/更新/登顶”等泛词。只输出关键词本身，不要引号、不要解释。";
+  const usr = `${it.title || ""}\n${it.summary || ""}`;
+  for (let a = 0; a < 3; a++) { try { const c = await chat([{ role: "system", content: sys }, { role: "user", content: usr }], { maxTokens: 60 }); const q = String(c || "").replace(/["'`\n\r]/g, " ").replace(/\s+/g, " ").trim(); if (q && q.length >= 2) return q.slice(0, 80); } catch (e) { await sleep(400); } }
+  return queryFor(it);
 }
 
 (async () => {
@@ -106,6 +118,7 @@ async function llmPick(it, cands) {
   const ovQs = new Map(); for (const o of OV) if (o.title && Array.isArray(o.qs) && o.qs.length) ovQs.set(norm(o.title), o.qs);
   let fromOv = 0;
   for (const it of cur) {
+    if (process.env.BT_NOOV) break;
     let o = ovMap.get(norm(it.title));
     if (!o) { let bj = 0; for (const [k, v] of ovMap) { const j = jac(bg(it.title), bg(v.title)); if (j > bj && j >= 0.85) { bj = j; o = v; } } }
     if (o) { const h = (o.url.match(/x\.com\/([^/]+)\//) || [])[1] || ""; it.tweet = { url: o.url, author: h.toLowerCase(), text: o.zh || "", images: (o.images || []).slice(0, 3), video: o.video || "", via: "override", sim: o.sim ?? 0.8 }; fromOv++; }
@@ -170,16 +183,32 @@ async function llmPick(it, cands) {
       if (!pool.length) pool = cands.slice();
       pool.sort((a, b) => (isOfficial(b.handle) - isOfficial(a.handle)) || (b.views - a.views) || (b.likes - a.likes));
       const top = pool.slice(0, 12);
+      if (process.env.BT_DEBUG) console.log("DBG #" + it.no + " [" + (it.title || "").slice(0, 18) + "] cands=" + cands.length + " pool=" + pool.length + " q=" + queryFor(it));
       const pick = await llmPick(it, top);
-      if (pick && pick.pick >= 0) {
-        const c = top[pick.pick];
-        it.tweet = { url: c.url, author: c.handle, text: pick.zh || c.text.slice(0, 160), images: c.images, video: c.video, via: "apify", sim: 0.7 };
+      let chosen = null, zh = "";
+      if (pick && pick.pick >= 0) { chosen = top[pick.pick]; zh = pick.zh || ""; }
+      if (!chosen) {
+        // 启发式兜底：官方优先 + 实体命中 + 词面重合 + 热度（LLM 限流/失败时也保证有合适贴文）
+        const ib = bg((it.title || "") + " " + (it.summary || ""));
+        const scored = cands.map((c) => { const nt = normk(c.text); const so = ispec.filter((k) => nt.includes(k)).length; const j = jac(ib, bg(c.text)); const sc = (isOfficial(c.handle) ? 3 : 0) + so * 2.5 + j * 4 + Math.log10(1 + (c.views || 0)) * 0.4 + (c.images && c.images.length ? 0.3 : 0); return { c, sc, so, j }; }).filter((x) => x.so > 0 || x.j >= 0.10).sort((a, b) => b.sc - a.sc);
+        if (scored.length) chosen = scored[0].c;
+      }
+      if (chosen) {
+        it.tweet = { url: chosen.url, author: chosen.handle, text: zh || String(chosen.text || "").slice(0, 180), images: chosen.images, video: chosen.video, via: "apify", sim: 0.6 };
         fromApify++; return true;
       }
       return false;
     };
-    const queriesFor = (it) => (it.tweet && it.tweet.via === "override") ? ((ovQs.get(norm(it.title)) || [queryFor(it)]).slice(0, 3)) : [queryFor(it)];
-    const lane = async (token) => { while (idx < need.length) { const it = need[idx++]; if (it.tweet && it.tweet.images && it.tweet.images.length) continue; const qs = queriesFor(it); for (const q of qs) { const list = await apifyTop(token, q); const ok = await applyItem(it, list); if (ok) break; } } };
+    const lane = async (token) => {
+      while (idx < need.length) {
+        const it = need[idx++];
+        if (it.tweet && it.tweet.images && it.tweet.images.length) continue;
+        let qs;
+        if (it.tweet && it.tweet.via === "override") qs = (ovQs.get(norm(it.title)) || [queryFor(it)]).slice(0, 3);
+        else qs = [queryFor(it)];
+        for (const q of qs) { const list = await apifyTop(token, q); const ok = await applyItem(it, list); if (ok) break; }
+      }
+    };
     await Promise.all(TOKENS.slice(0, 6).map(lane));
   }
   console.log("Apify 补图:", imgAttached, "| Apify+LLM 新配:", fromApify);
