@@ -5,7 +5,7 @@
   "type": "module",
   "description": "AI 日报 · X 账号实时监控采集（Cloudflare Worker 1 分钟发现 + GitHub Actions 日报）",
   "scripts": {
-    "test": "node scripts/test-poll.mjs",
+    "test": "node scripts/test-poll.mjs && node scripts/test-relevance.mjs",
     "validate": "node --use-env-proxy scripts/validate-accounts.mjs",
     "dryrun": "node --use-env-proxy scripts/dryrun.mjs",
     "seed-sql": "node scripts/gen-seed-sql.mjs",

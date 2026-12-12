@@ -8,7 +8,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { keyFor } from "../../worker/src/archive.js";
-import { isNoise, selectCandidates, composeImportance, watchHit, detectRumor, assignTiers, isRelevant } from "./score.mjs";
+import { isNoise, selectCandidates, composeImportance, watchHit, detectRumor, assignTiers, isRelevant, relevanceOf, RELEVANCE_MIN } from "./score.mjs";
 
 const argv = process.argv.slice(2);
 const arg = (n, d) => {
@@ -299,8 +299,8 @@ async function enrich(rows) {
         modelImportance: g?.importance,
       });
       let importance = ci.importance;
-      // 规则给了强信号（≥4）即使模型判无关也保留
-      if (!ai_related && importance >= 4) ai_related = true;
+      // 不再用「重要度≥4」把 ai_related 反推成 true：那会让政治/社会新闻借着爆料号的关注加成混进日报。
+      // 是否收录统一由后面的 relevanceOf() 硬门槛决定。
       const rumor = (g?.rumor ?? false) || detectRumor(text);
 
       out.push({
@@ -1237,8 +1237,18 @@ const MIN_IMPORTANCE = Number(process.env.MIN_IMPORTANCE || 3);
 const MAX_EVENTS = Number(process.env.MAX_EVENTS || 200);
 
 const allEvents = cluster(enriched);
-const relevant = allEvents.filter((e) => e.ai_related !== false && e.importance >= MIN_IMPORTANCE);
+// AI 相关性硬门槛：不论来源档位 / 关注清单 / 爆料类目，文本里没有 AI 锚点就出局。
+// 这是「政治社会新闻被当成今日 AI 日报」的最终兜底（LLM 的 ai_related 在拿不准时偏 true）。
+const eventCorpus = (e) =>
+  [e.title_zh, e.summary, ...(e.sources || []).map((x) => [x.zh, x.tweet_zh, x.tweet_text, x.text].filter((v) => v && !/^undefined$/i.test(String(v))).join(" "))]
+    .filter(Boolean).join(" ");
+for (const e of allEvents) e.relevance = relevanceOf(eventCorpus(e));
+const irrelevant = allEvents
+  .filter((e) => e.relevance < RELEVANCE_MIN)
+  .map((e) => ({ event_key: e.event_key, title_zh: e.title_zh, category: e.category, relevance: Number(e.relevance.toFixed(2)) }));
+const relevant = allEvents.filter((e) => e.relevance >= RELEVANCE_MIN && e.ai_related !== false && e.importance >= MIN_IMPORTANCE);
 const noiseDropped = allEvents.length - relevant.length;
+if (irrelevant.length) console.log(`相关性门槛拦下 ${irrelevant.length} 条非 AI 内容：${irrelevant.slice(0, 5).map((x) => String(x.title_zh).slice(0, 16)).join(" / ")}`);
 const mergedEvents = mergeByModel(relevant);
 const mergeSaved = relevant.length - mergedEvents.length;
 console.log(`聚类 ${allEvents.length} → 剔除噪音 ${noiseDropped} → 同型号合并省 ${mergeSaved}`);
@@ -1344,12 +1354,14 @@ const report = {
     merge_saved: mergeSaved + llmMergeSaved,
     events: finalEvents.length,
     deduped: dropped.length,
+    irrelevant_dropped: irrelevant.length,
     llm_enriched: enriched.filter((x) => x.enriched).length,
     tokens: { ...TOKEN_USAGE },
   },
   events: finalEvents,
   bili_items: biliEvents,
   dropped,
+  irrelevant,
 };
 
 fs.mkdirSync(OUT_DIR, { recursive: true });

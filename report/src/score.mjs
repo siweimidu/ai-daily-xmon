@@ -325,3 +325,37 @@ export function isRelevant(text) {
   if (co && isFirstLine(co)) return true;
   return false;
 }
+
+// ---------- AI 相关性硬门槛（出报前最后一道，人和类目都不能绕过）----------
+// 背景：LLM 的 ai_related 在「拿不准」时偏 true，爆料号（nft_chen）与关注清单还会整条免筛，
+// 结果政治、犯罪、天气、招聘这类纯社会新闻混进日报。这里用确定性规则兜底。
+//
+// 判定顺序：
+//   1) 招聘/推广/活动预告 → 无条件 0（这类永远不是情报，不因提到公司名而放行）
+//   2) 命中明确非 AI 事件（政治/犯罪/灾害/生活）且没有 AI 强锚点 → 0
+//   3) 有 AI 强锚点（型号 / AI 公司 / 论文 / AI 技术词）→ 1
+//   4) 只提了 AI 字面 → 0.55（政策监管语境 0.8）；其余 → 0
+// 招聘/活动类：无条件出局（提到公司名也不算情报）
+const JOBS_EVENT_RE = /招聘|(?<![围国域])内推|求职|简历|面试|hiring|we are hiring|join (our|the) team|careers|活动详情|活动预告|展台|展位|报名|扫码|快来体验|报名开启/i;
+// 促销类：只有缺少 AI 强锚点时才出局（真发布贴常带 5 折/试用尾巴，不能因此误杀）
+const PROMO_SOFT_RE = /免费体验|抽奖|giveaway|优惠码|discount code|\d折|折扣|名额|link in bio|dm me|subscribe/i;
+const NON_AI_RE = /市长|议员|议会|选举|枪击|袭击|凶杀|谋杀|犯罪|治安|无家可归|移民|难民|战争|停火|地震|台风|洪水|海啸|潮汐|降雪|下雪|暴雨|天气|球赛|联赛|赛季|夺冠|歌手|明星|婚礼|离婚|去世|病逝|葬礼|彩票|签证|断水|断电|停电|旅游|美食|餐厅|房价|租房|龙卷风/i;
+const AI_TECH_RE = /大模型|语言模型|多模态|预训练|模型训练|微调|推理|算力|芯片|\bgpu\b|\btpu\b|\bnpu\b|\bllm\b|\bagent\b|智能体|代理|benchmark|基准|评测|榜单|开源权重|权重量化|token|提示词|\bprompt\b|embedding|向量|蒸馏|强化学习|扩散模型|具身|机器人|自动驾驶|智能驾驶|\bfsd\b|robotaxi|语音识别|文生图|文生视频|图生视频|视频生成|数据中心|\bflux\b|黑森林|\bgenie\b|数字人|幻觉|机器学习|深度学习|神经网络|论文|arxiv|预印本|零样本|数据集|world model/i;
+const AI_COMPANY_RE = /openai|anthropic|deepmind|deepseek|qwen|千问|通义|alibaba\s*cloud|阿里云|kimi|moonshot|月之暗面|minimax|海螺|zhipu|\bglm\b|智谱|stepfun|阶跃|doubao|豆包|bytedance|字节|seedance|baidu|百度|ernie|文心|tencent|腾讯|hunyuan|混元|nvidia|英伟达|mistral|cohere|perplexity|cognition|devin|replit|databricks|hugging ?face|vllm|together ?ai|groq|cerebras|scale ?ai|anysphere|cursor|midjourney|runway|pika|suno|elevenlabs|baai|智源|sensetime|商汤|iflytek|讯飞|moonshot|arc-agi|arc prize/i;
+const AI_WEAK_RE = /\bai\b|人工智能/i;
+const AI_POLICY_RE = /政策|法案|监管|禁令|合规|regulation|policy|ban|antitrust|税/i;
+
+/** 0-1 相关性：1=明确 AI；0.8=AI 政策/监管；0.55=只提了 AI 字面；0=与 AI 无关 */
+export function relevanceOf(text) {
+  const T = String(text || "").replace(/\s+/g, " ").trim();
+  if (/^undefined$/i.test(T)) return 0;
+  if (T.replace(/\s+/g, "").length < 4) return 0; // 只挡「活动详情↓」这种纯占位
+  if (JOBS_EVENT_RE.test(T)) return 0;
+  const strong = hasModel(T) || AI_TECH_RE.test(T) || AI_COMPANY_RE.test(T);
+  if (PROMO_SOFT_RE.test(T) && !strong) return 0;
+  if (NON_AI_RE.test(T) && !strong) return 0;
+  if (strong) return 1;
+  if (AI_WEAK_RE.test(T)) return AI_POLICY_RE.test(T) ? 0.8 : 0.55;
+  return 0;
+}
+export const RELEVANCE_MIN = 0.7;
