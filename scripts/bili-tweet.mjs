@@ -1,16 +1,17 @@
-// B站快讯贴文匹配 v5：①日报事件(可信)强相似匹配；②对剩余条目用 Apify 按【具体型号/实体】精准搜，
-// 且要求命中推文必须含该具体实体(防张冠李戴)，优先带图。bigram 相似度阈值防错配。多账号轮换。
+// B站快讯贴文匹配 v6：①日报事件(可信)强相似；②按标题覆盖表(config/bili-tweet-overrides.json)直配人工核定的最佳贴文；
+// ③站点 live 池补充；④Apify Top 逐条搜索（拿官方/高热贴 + extendedEntities 图），未覆盖条目用 LLM 跨语言选贴。多账号轮换。
 import fs from "node:fs";
 const ACTOR = "CJdippxWmn9uRfooo";
 const DAY = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
-const FILE = `report/out/bili-apify-${DAY}.json`, REP = `report/out/${DAY}.json`, CACHE = "report/out/bili-tweet-cache.json";
-const MAX_TWEETS = Number(process.env.APIFY_MAX_TWEETS || 400), MAX_TERMS = Number(process.env.APIFY_MAX_TERMS || 60);
+const FILE = process.env.BT_FILE || `report/out/bili-apify-${DAY}.json`, REP = process.env.BT_REP || `report/out/${DAY}.json`, CACHE = process.env.BT_CACHE || "report/out/bili-tweet-cache.json", OVFILE = "config/bili-tweet-overrides.json";
+const ITEM_MAX = Number(process.env.APIFY_ITEM_MAX || 20);
 const T_EVENT = Number(process.env.MATCH_EVENT_TH ?? 0.30);
+const TEST_NOS = (process.env.BT_LIMIT_NOS || "").split(/[,\s]+/).filter(Boolean).map(Number);
 const TOKENS = (() => { let l = []; if (process.env.APIFY_TOKENS) l = process.env.APIFY_TOKENS.split(/[\s,]+/); if (!l.length && process.env.APIFY_TOKEN) l = [process.env.APIFY_TOKEN]; return l.map((s) => s.trim()).filter(Boolean); })();
 if (!fs.existsSync(FILE)) { console.error("缺 " + FILE); process.exit(0); }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const apiT = async (t, p, o = {}) => (await fetch("https://api.apify.com/v2" + p + (p.includes("?") ? "&" : "?") + "token=" + t, o)).json();
-const ENT = /(GPT-?[0-9.]+|Claude|Gemini|Qwen|DeepSeek|Grok|Kimi|MiniMax|GLM-?[0-9.]*|Llama|Mistral|Opus|Sora|Veo|Midjourney|Nano Banana|FLUX|MCP|MAI-Code[-.0-9]*|ACE-Music[-A-Za-z0-9]*|SenseNova[-A-Za-z0-9]*|CANOS|Inkling[-A-Za-z0-9 ]*|RobotSkills|B300|PSIVal|KYC|Hermes|OpenAI|Anthropic|Google|Meta|NVIDIA|英伟达|微软|字节|阿里|腾讯|月之暗面|智谱|百度|小米|华为|宇树|商汤|闲鱼)/gi;
+const ENT = /(GPT-?[0-9.]+|Claude|Gemini|Qwen|DeepSeek|Grok|Kimi|MiniMax|GLM-?[0-9.]*|Llama|Mistral|Opus|Sora|Veo|Midjourney|Nano Banana|FLUX|MCP|MAI-Code[-.0-9]*|ACE-Music[-A-Za-z0-9]*|SenseNova[-A-Za-z0-9]*|CANOS|Inkling[-A-Za-z0-9 ]*|RobotSkills|B300|PSIVal|KYC|Hermes|OpenAI|Anthropic|Google|Meta|NVIDIA|英伟达|微软|字节|阿里|腾讯|月之暗面|智谱|百度|小米|华为|宇树|商汤|闲鱼|Seedance|Kairos|SURROUND|MoGe|clef|WeMM|TRACE|Antigravity|SamTok|PyRUA)/gi;
 const GENERIC = new Set(["openai", "anthropic", "google", "meta", "nvidia", "微软", "英伟达", "字节", "阿里", "腾讯", "百度", "小米", "华为", "agent", "mcp", "hermes"]);
 const normk = (x) => String(x || "").toLowerCase().replace(/[^a-z0-9\u4e00-\u9fa5]/g, "");
 const entsOf = (s) => new Set((String(s || "").match(ENT) || []).map(normk));
@@ -19,22 +20,73 @@ const bg = (s) => { const t = String(s || "").toLowerCase().replace(/[^\u4e00-\u
 const jac = (a, b) => { if (!a.size || !b.size) return 0; let n = 0; for (const x of a) if (b.has(x)) n++; return n / (a.size + b.size - n); };
 const R2 = "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev";
 const r2u = (s, m) => { const d = new Date(s.created_at * 1000); const y = d.getUTCFullYear(), mo = String(d.getUTCMonth() + 1).padStart(2, "0"), da = String(d.getUTCDate()).padStart(2, "0"); return `${R2}/media/${y}/${mo}/${da}/${s.id}/${m.kind}_${m.idx ?? 0}.${m.ext || "jpg"}`; };
-async function runSearch(token, terms, maxItems) { try { const r = await apiT(token, `/acts/${ACTOR}/runs`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ searchTerms: terms, queryType: "Latest", maxItems }) }); const rid = r && r.data && r.data.id; if (!rid) return null; for (let i = 0; i < 60; i++) { const s = await apiT(token, `/actor-runs/${rid}`); const st = s && s.data && s.data.status; if (st === "SUCCEEDED") return (await apiT(token, `/datasets/${s.data.defaultDatasetId}/items?clean=true&limit=1000`)) || []; if (/FAILED|ABORT|TIMED/.test(st || "")) return null; await sleep(5000); } return null; } catch (e) { return null; } }
-const OFFICIAL = /^(openai|openaidevs|openai_devs|openaidev|chatgpt|anthropicai|anthropic|claudeai|claude|google|googleai|googledeepmind|deepmind|meta|metaai|nvidia|nvidiaai|microsoft|msft|alibaba|alibabagroup|tencent|baidu|bytedance|bytedanceintl|xai|xai_corp|grok|mistralai|cohere|huggingface|deepseek|moonshot|zhipu|minimax|runwayml|eleutherai)$/i;
-function bestSource(e, itemText) { const ib = bg(itemText || ""); const cand = (e && e.sources || []).map((s) => { const imgs = (s.media || []).filter((m) => m.kind === "image" || m.kind === "thumb").map((m) => r2u(s, m)); const off = OFFICIAL.test(String(s.handle || "").replace(/^@/, "")); const tj = jac(ib, bg((s.summary || "") + " " + (s.zh || "") + " " + (s.text || ""))); return { s, imgs, score: (off ? 2.5 : 0) + tj * 3 + (imgs.length ? 1 : 0) }; }).filter((x) => x.s.id && x.s.url); if (!cand.length) return null; cand.sort((a, b) => b.score - a.score); const { s, imgs } = cand[0]; return { url: s.url, author: s.handle || "", text: (s.summary || s.zh || "").slice(0, 400), images: imgs.slice(0, 3), video: "" }; }
+const OFFICIAL = /^(openai|openaidevs|openai_devs|openaidev|chatgpt|anthropicai|anthropic|claudeai|claude|claudedevs|claudecode|googledeepmind|deepmind|googleai|googlelabs|google|googleresearch|gemini|geminiapp|aiatmeta|meta|metaai|nvidia|nvidiaai|microsoft|microsoftai|msftresearch|alibabagroup|alibaba_qwen|qwen|tencenthunyuan|baidu_inc|bytedance|bytedanceseed_|xai|grok|bot|mistralai|huggingface|deepseek_ai|deepseek|moonshot|kimi_moonshot|zhipu|zai_org|minimax_ai|runwayml|nousresearch|opencode|unitree_robotics|unitree|ace_robotics|arena|sensetime|sensetime_ai|weixin_wechat|cloudflare|cloudflareai|kling_ai|klingai|fal)$/i;
+const isOfficial = (h) => OFFICIAL.test(String(h || "").replace(/^@/, "").toLowerCase());
+function bestSource(e, itemText) { const ib = bg(itemText || ""); const cand = (e && e.sources || []).map((s) => { const imgs = (s.media || []).filter((m) => m.kind === "image" || m.kind === "thumb").map((m) => r2u(s, m)); const off = isOfficial(s.handle); const tj = jac(ib, bg((s.summary || "") + " " + (s.zh || "") + " " + (s.text || ""))); return { s, imgs, score: (off ? 2.5 : 0) + tj * 3 + (imgs.length ? 1 : 0) }; }).filter((x) => x.s.id && x.s.url); if (!cand.length) return null; cand.sort((a, b) => b.score - a.score); const { s, imgs } = cand[0]; return { url: s.url, author: (s.handle || "").replace(/^@/, ""), text: (s.summary || s.zh || "").slice(0, 400), images: imgs.slice(0, 3), video: "" }; }
+
+// —— 图片：Apify 的图在 extendedEntities.media（原脚本误读 tw.media）——
+function mediaOf(tw) {
+  const imgs = []; let video = "";
+  const arr = (tw && tw.extendedEntities && tw.extendedEntities.media) || (Array.isArray(tw.media) ? tw.media : []) || [];
+  for (const m of arr) {
+    const u = m.media_url_https || m.media_url || m.url;
+    const typ = String(m.type || "");
+    if (/video|animated/i.test(typ)) {
+      const vs = (m.video_info && m.video_info.variants || []).filter((v) => /mp4/.test(v.content_type || v.type || "")).sort((a, b) => (b.bitrate || 0) - (a.bitrate || 0));
+      if (vs[0] && vs[0].url) video = vs[0].url;
+      if (u) imgs.push(u);
+    } else if (u) imgs.push(u);
+  }
+  return { images: [...new Set(imgs)].slice(0, 3), video };
+}
+function twUrl(tw) { return tw.url || tw.twitterUrl || (tw.author && tw.author.userName && tw.id ? `https://x.com/${tw.author.userName}/status/${tw.id}` : ""); }
+function twHandle(tw) { if (tw.author && tw.author.userName) return String(tw.author.userName).toLowerCase(); const u = twUrl(tw); const m = u.match(/x\.com\/([^/]+)\//); return m ? m[1].toLowerCase() : ""; }
+
+// —— 单条 Top 搜索（带媒体）——
+async function apifyTop(token, query) {
+  try {
+    const r = await apiT(token, `/acts/${ACTOR}/runs`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ searchTerms: [query], queryType: "Top", maxItems: ITEM_MAX }) });
+    const rid = r && r.data && r.data.id; if (!rid) return [];
+    for (let i = 0; i < 40; i++) {
+      const s = await apiT(token, `/actor-runs/${rid}`); const st = s && s.data && s.data.status;
+      if (st === "SUCCEEDED") return (await apiT(token, `/datasets/${s.data.defaultDatasetId}/items?clean=true&limit=100`)) || [];
+      if (/FAILED|ABORT|TIMED/.test(st || "")) return [];
+      await sleep(4000);
+    }
+    return [];
+  } catch (e) { return []; }
+}
+function queryFor(it) {
+  const s = (it.title || "") + " " + (it.summary || "");
+  const spec = [...specOf(s)];
+  if (spec.length) return spec.slice(0, 3).join(" ");
+  return String(it.title || "").replace(/[（）()【】\[\]“”"·:：,，、!！?？]/g, " ").replace(/\s+/g, " ").trim().slice(0, 30);
+}
+
+// —— LLM 池（复用 bili-curate 同款：LLM_POOL_JSON 或 LLM_API_KEY/BASE/MODEL）——
+function pickPool() { const env = process.env; if (env.LLM_POOL_JSON) { try { const a = JSON.parse(env.LLM_POOL_JSON); if (Array.isArray(a) && a.length) return a; } catch {} } if (env.LLM_API_KEY && env.LLM_BASE_URL && env.LLM_MODEL) return [{ name: "llm", base: env.LLM_BASE_URL, key: env.LLM_API_KEY, model: env.LLM_MODEL }]; return []; }
+async function chat(messages, { maxTokens = 800 } = {}) { const pool = pickPool(); if (!pool.length) throw new Error("no LLM"); let last; for (const p of pool) { try { const base = String(p.base || "").replace(/\/$/, ""); const url = base.endsWith("/chat/completions") ? base : base + "/chat/completions"; const res = await fetch(url, { method: "POST", headers: { "content-type": "application/json", Authorization: "Bearer " + p.key }, body: JSON.stringify({ model: p.model, messages, temperature: 0.1, max_tokens: maxTokens }) }); const j = await res.json(); const c = j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content; if (c) return c; last = new Error("no content"); } catch (e) { last = e; } } throw last || new Error("LLM fail"); }
+function parseObj(s) { let t = String(s || "").trim().replace(/^```(?:json)?/i, "").replace(/```$/i, "").trim(); try { return JSON.parse(t); } catch {} const a = t.indexOf("{"), b = t.lastIndexOf("}"); if (a >= 0 && b > a) { try { return JSON.parse(t.slice(a, b + 1)); } catch {} } return null; }
+async function llmPick(it, cands) {
+  const lines = cands.map((c, i) => `#${i} @${c.handle}${isOfficial(c.handle) ? "(官方)" : ""} 粉丝${c.followers || 0} 浏览${c.views || 0} 赞${c.likes || 0} ${String(c.text || "").replace(/\s+/g, " ").slice(0, 160)}`);
+  const sys = `你在把一条中文 AI 资讯，匹配到 X 上报道同一件事的推文。优先官方账号(标注"官方")，其次互动量高的；必须确实是同一件事，否则 pick=-1。只输出 JSON：{"pick": 序号或-1, "zh": "不超过40字的中文事实摘要"}`;
+  const usr = `资讯标题：${it.title}\n摘要：${it.summary || ""}\n\n候选推文：\n${lines.join("\n")}\n\n选择最匹配的一条。`;
+  try {
+    const content = await chat([{ role: "system", content: sys }, { role: "user", content: usr }], { maxTokens: 300 });
+    const o = parseObj(content); if (!o) return null;
+    const pk = Number(o.pick); if (!Number.isInteger(pk) || pk < 0 || pk >= cands.length) return { pick: -1, zh: "" };
+    return { pick: pk, zh: String(o.zh || "").slice(0, 60) };
+  } catch (e) { return null; }
+}
 
 (async () => {
   const rep = JSON.parse(fs.readFileSync(FILE, "utf8"));
   const cur = rep.curated || [];
   if (!cur.length) { console.error("无 curated"); process.exit(0); }
-  // 去掉标题里混入的 UP 主名字（rep.ups[].name）
   const upNames = (rep.ups || []).map((u) => String(u.name || "").trim()).filter((n) => n.length >= 2).sort((a, b) => b.length - a.length);
-  for (const it of cur) {
-    let t = String(it.title || "");
-    for (const nm of upNames) if (nm && t.indexOf(nm) >= 0) t = t.split(nm).join("");
-    t = t.replace(/^[\s·\-|:：,，、]+/, "").replace(/\s{2,}/g, " ").trim();
-    if (t.length >= 2) it.title = t;
-  }
+  for (const it of cur) { let t = String(it.title || ""); for (const nm of upNames) if (nm && t.indexOf(nm) >= 0) t = t.split(nm).join(""); t = t.replace(/^[\s·\-|:：,，、]+/, "").replace(/\s{2,}/g, " ").trim(); if (t.length >= 2) it.title = t; }
+
+  // 1) 日报事件
   let events = []; try { events = (JSON.parse(fs.readFileSync(REP, "utf8")).events) || []; } catch {}
   const evs = events.map((e) => ({ e, bg: bg((e.title_zh || "") + " " + (e.summary || "") + " " + (e.digest || "")), spec: specOf((e.title_zh || "") + (e.summary || "")) }));
   let fromEvent = 0;
@@ -46,52 +98,101 @@ function bestSource(e, itemText) { const ib = bg(itemText || ""); const cand = (
     if (best) { const shareSpec = [...ispec].some((k) => best.spec.has(k)); if (bj >= T_EVENT || (bj >= 0.22 && shareSpec)) { const src = bestSource(best.e, (it.title || "") + " " + (it.summary || "")); if (src) { it.tweet = { ...src, via: "event", sim: Math.round(bj * 100) / 100 }; fromEvent++; } } }
   }
   console.log("日报事件匹配(≥" + T_EVENT + "):", fromEvent, "/", cur.length);
+
+  // 2) 覆盖表（人工核定的最佳官方/热帖，按标题）
+  const norm = (s) => String(s || "").toLowerCase().replace(/\s+/g, "");
+  let OV = []; try { OV = JSON.parse(fs.readFileSync(OVFILE, "utf8")); } catch {}
+  const ovMap = new Map(); for (const o of OV) if (o.title && o.url) ovMap.set(norm(o.title), o);
+  const ovQs = new Map(); for (const o of OV) if (o.title && Array.isArray(o.qs) && o.qs.length) ovQs.set(norm(o.title), o.qs);
+  let fromOv = 0;
+  for (const it of cur) {
+    let o = ovMap.get(norm(it.title));
+    if (!o) { let bj = 0; for (const [k, v] of ovMap) { const j = jac(bg(it.title), bg(v.title)); if (j > bj && j >= 0.85) { bj = j; o = v; } } }
+    if (o) { const h = (o.url.match(/x\.com\/([^/]+)\//) || [])[1] || ""; it.tweet = { url: o.url, author: h.toLowerCase(), text: o.zh || "", images: (o.images || []).slice(0, 3), video: o.video || "", via: "override", sim: o.sim ?? 0.8 }; fromOv++; }
+  }
+  console.log("覆盖表直配:", fromOv);
+
+  // 3) 缓存 + live 池
   let cache = {}; try { cache = JSON.parse(fs.readFileSync(CACHE, "utf8")); } catch {}
-  for (const it of cur) if (!it.tweet) { const c = cache[it.title]; if (c && ((c.images && c.images.length) || c.video)) it.tweet = c; }
-  // 站点已采集近期推文池补充（含 pbs 图），只用高相似(≥0.30 或 ≥0.22且含具体实体)才挂，确保对齐
-  let fromLive = 0;
+  const cidOf = (u) => (String(u || "").match(/status\/(\d+)/) || [])[1];
+  for (const it of cur) {
+    if (it.tweet && it.tweet.images && it.tweet.images.length) continue;
+    const c = cache[norm(it.title)] || cache[it.title];
+    if (!c) continue;
+    if (it.tweet && it.tweet.url) {
+      // 只有缓存里是同一条推文，才补图（防张冠李戴）
+      if (cidOf(c.url) && cidOf(c.url) === cidOf(it.tweet.url) && ((c.images && c.images.length) || c.video)) { it.tweet.images = (c.images || []).slice(0, 3); if (c.video && !it.tweet.video) it.tweet.video = c.video; }
+    } else if ((c.images && c.images.length) || c.video) { it.tweet = { ...c }; }
+  }
+  let liveById = new Map();
   try {
-    const live = await (await fetch("https://ai-xmon-b-0.aixmon-b352.workers.dev/api/live?limit=200&f=all")).json();
-    const pool = (live.items || []).map((it) => ({ url: it.url, author: it.handle || "", text: (it.zh || it.text || ""), images: (it.images || []).slice(0, 3), bg: bg(it.zh || it.text || ""), norm: normk(it.zh || it.text || "") })).filter((p) => p.url && p.text);
+    const live = await (await fetch("https://ai-xmon-b-0.aixmon-b352.workers.dev/api/live?limit=300&f=all")).json();
+    const pool = (live.items || []).map((x) => ({ url: x.url, id: (String(x.url || "").match(/status\/(\d+)/) || [])[1], author: (x.handle || "").replace(/^@/, ""), text: x.zh || x.text || "", images: (x.images || []).slice(0, 3), bg: bg(x.zh || x.text || ""), norm: normk(x.zh || x.text || "") })).filter((p) => p.url && p.text);
+    for (const p of pool) if (p.id) liveById.set(p.id, p);
+    let fromLive = 0;
     for (const it of cur) {
       if (it.tweet) continue;
-      const ib = bg((it.title || "") + " " + (it.summary || "")); const ispec = [...specOf((it.title || "") + (it.summary || ""))];
+      const ib = bg((it.title || "") + " " + (it.summary || "")); const ispec = [...specOf((it.title || "") + " " + (it.summary || ""))];
       let best = null, bj = 0;
       for (const p of pool) { const j = jac(ib, p.bg); const shareSpec = ispec.some((k) => p.norm.includes(k)); if (!(j >= 0.30 || (j >= 0.22 && shareSpec))) continue; if (j > bj) { bj = j; best = p; } }
       if (best) { it.tweet = { url: best.url, author: best.author, text: best.text.slice(0, 400), images: best.images, video: "", via: "live", sim: Math.round(bj * 100) / 100 }; fromLive++; }
     }
-  } catch (e) {}
-  console.log("站点live池补充(≥0.30):", fromLive);
-  // Apify：默认关闭(免费actor搜索质量差,易张冠李戴)；如需启用设 env APIFY_MATCH=1
-  const need = cur.filter((x) => !x.tweet);
-  let fromApify = 0, pulled = 0;
+    console.log("站点live池补充(≥0.30):", fromLive);
+  } catch (e) { console.log("live 池跳过:", e.message); }
+
+  // 4) Apify Top 逐条：覆盖/live 条目补图（按 id 命中），未配条目用 LLM 选贴
+  let need = cur.filter((x) => !x.tweet || !((x.tweet.images && x.tweet.images.length) || x.tweet.video));
+  if (TEST_NOS.length) need = need.filter((x) => TEST_NOS.includes(x.no));
+  let fromApify = 0, imgAttached = 0;
   if (need.length && TOKENS.length) {
-    const termList = need.map((x) => String(x.title || "").trim()).filter((s) => s.length >= 4).slice(0, MAX_TERMS); let tweets = [];
-    if (termList.length) for (const token of TOKENS) { console.log("  apify …" + token.slice(-4)); const got = await runSearch(token, termList, MAX_TWEETS); if (got !== null) { tweets = got; break; } }
-    pulled = tweets.length; console.log("  apify 拉取", pulled, "词", termList.length);
-    const pool = tweets.map((tw) => { const url = tw.url || tw.twitterUrl || ""; const m = url.match(/x\.com\/([^/]+)\/status/); const media = Array.isArray(tw.media) ? tw.media : []; const imgs = media.filter((x) => !/video/i.test(x.type || "") && !/\.mp4/.test(x.url || "")).map((x) => x.url || x.media_url_https).filter(Boolean); if (!imgs.length && Array.isArray(tw.photos)) for (const x of tw.photos) imgs.push(x.url || x); const vid = media.find((x) => /video/i.test(x.type || "") || /\.mp4/.test(x.url || "")); return { url, handle: m ? m[1] : "", text: tw.text || tw.full_text || "", images: imgs.slice(0, 3), video: vid ? (vid.url || "") : "", norm: normk(tw.text || tw.full_text || ""), bg: bg(tw.text || tw.full_text || "") }; }).filter((t) => t.url && t.text);
-    for (const it of need) {
-      const ib = bg((it.title || "") + " " + (it.summary || ""));
-      let best = null, bj = 0;
-      for (const p of pool) { const j = jac(ib, p.bg); if (j > bj) { bj = j; best = p; } }
-      if (best && bj >= 0.22) { it.tweet = { url: best.url, author: best.handle, text: best.text.slice(0, 400), images: best.images, video: best.video, via: "apify", sim: Math.round(bj * 100) / 100 }; fromApify++; }
-    }
+    console.log("Apify 待处理条目:", need.length, "| tokens:", TOKENS.length);
+    let idx = 0;
+    const applyItem = async (it, list) => {
+      const cands = (list || []).map((tw) => { const mt = mediaOf(tw); return { url: twUrl(tw), id: (String(twUrl(tw)).match(/status\/(\d+)/) || [])[1], handle: twHandle(tw), followers: tw.author && tw.author.followers || 0, views: tw.viewCount || 0, likes: tw.likeCount || 0, rt: tw.retweetCount || 0, text: tw.text || "", images: mt.images, video: mt.video, reply: tw.isReply }; }).filter((c) => c.url && c.text && !c.reply);
+      if (!cands.length) return false;
+      // 已有贴文（override/live/event）：按 id 补图
+      if (it.tweet && it.tweet.url) {
+        const id = (it.tweet.url.match(/status\/(\d+)/) || [])[1];
+        const hit = cands.find((c) => c.id === id);
+        if (hit && (!it.tweet.images || !it.tweet.images.length)) { if (hit.images.length) it.tweet.images = hit.images; if (hit.video && !it.tweet.video) it.tweet.video = hit.video; imgAttached++; }
+        return !!(it.tweet.images && it.tweet.images.length);
+      }
+      // 未配贴文：先按实体/相似度筛，再 LLM 选
+      const ispec = [...specOf((it.title || "") + " " + (it.summary || ""))];
+      let pool = cands.filter((c) => ispec.some((k) => normk(c.text).includes(k)) || jac(bg(it.title + " " + (it.summary || "")), bg(c.text)) >= 0.06);
+      if (!pool.length) pool = cands.slice();
+      pool.sort((a, b) => (isOfficial(b.handle) - isOfficial(a.handle)) || (b.views - a.views) || (b.likes - a.likes));
+      const top = pool.slice(0, 12);
+      const pick = await llmPick(it, top);
+      if (pick && pick.pick >= 0) {
+        const c = top[pick.pick];
+        it.tweet = { url: c.url, author: c.handle, text: pick.zh || c.text.slice(0, 160), images: c.images, video: c.video, via: "apify", sim: 0.7 };
+        fromApify++; return true;
+      }
+      return false;
+    };
+    const queriesFor = (it) => (it.tweet && it.tweet.via === "override") ? ((ovQs.get(norm(it.title)) || [queryFor(it)]).slice(0, 3)) : [queryFor(it)];
+    const lane = async (token) => { while (idx < need.length) { const it = need[idx++]; if (it.tweet && it.tweet.images && it.tweet.images.length) continue; const qs = queriesFor(it); for (const q of qs) { const list = await apifyTop(token, q); const ok = await applyItem(it, list); if (ok) break; } } };
+    await Promise.all(TOKENS.slice(0, 6).map(lane));
   }
-  console.log("apify 补充(含实体校验):", fromApify);
-  // 每条清单匹配其来源 B站 视频（封面/时长/链接）→ 无贴文的条目也能看到相关图 + 视频
+  console.log("Apify 补图:", imgAttached, "| Apify+LLM 新配:", fromApify);
+
+  // 5) 来源 B 站视频封面（仅无贴文图的兜底）
   const vids = [];
   for (const u of rep.ups || []) for (const v of u.videos || []) vids.push({ bvid: v.bvid, url: v.url, pic: v.pic || "", dur: v.dur || "", bg: bg((v.title || "") + " " + ((v.timeline || []).map((t) => t.title).join(" "))) });
   let fromVideo = 0;
   for (const it of cur) {
-    if (it.tweet && it.tweet.images && it.tweet.images.length) continue; // 已有贴文图就不再用视频封面
+    if (it.tweet && it.tweet.images && it.tweet.images.length) continue;
     const ib = bg((it.title || "") + " " + (it.summary || ""));
     let best = null, bj = 0;
     for (const v of vids) { const j = jac(ib, v.bg); if (j > bj) { bj = j; best = v; } }
     if (best && bj >= 0.05 && best.pic) { it.video = { bvid: best.bvid, cover: best.pic, dur: best.dur, url: best.url }; fromVideo++; }
   }
   console.log("来源视频封面补充(无贴文图者):", fromVideo);
-  const keep = {}; for (const it of cur) if (it.tweet && ((it.tweet.images && it.tweet.images.length) || it.tweet.video)) keep[it.title] = it.tweet;
+
+  const keep = {}; for (const it of cur) if (it.tweet) keep[norm(it.title)] = it.tweet;
   fs.writeFileSync(FILE, JSON.stringify(rep, null, 2)); fs.writeFileSync(CACHE, JSON.stringify(keep, null, 2));
-  const withImg = cur.filter((x) => x.tweet && ((x.tweet.images && x.tweet.images.length) || x.tweet.video)).length;
-  console.log(`完成：带图贴文 ${withImg}/${cur.length}`);
+  const twN = cur.filter((x) => x.tweet).length, withImg = cur.filter((x) => x.tweet && ((x.tweet.images && x.tweet.images.length) || x.tweet.video)).length;
+  const offN = cur.filter((x) => x.tweet && isOfficial(x.tweet.author)).length;
+  console.log(`完成：有贴文 ${twN}/${cur.length}（官方 ${offN}）| 带图 ${withImg}/${cur.length}`);
 })().catch((e) => console.error("ERR", e.message));

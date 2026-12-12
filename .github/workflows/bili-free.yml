@@ -35,6 +35,10 @@ jobs:
         env:
           APIFY_TOKENS: ${{ secrets.APIFY_TOKEN }},${{ secrets.APIFY_TOKEN2 }},${{ secrets.APIFY_TOKEN3 }},${{ secrets.APIFY_TOKEN4 }},${{ secrets.APIFY_TOKEN5 }}
           APIFY_MAX_TWEETS: "400"
+          LLM_POOL_JSON: ${{ secrets.LLM_POOL_JSON }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
         run: node scripts/bili-tweet.mjs
       - name: 提交结果
         run: |
