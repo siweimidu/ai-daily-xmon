@@ -113,6 +113,8 @@ if (latest) {
 (function buildBili() {
   let af = [];
   try { af = fs.readdirSync("report/out").filter((f) => /^bili-apify-\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort().reverse(); } catch {}
+  // 只选「有内容」的最新文件：避免凌晨 curated 为空的占位文件把快讯页清空
+  af = af.filter((f) => { try { const j = JSON.parse(fs.readFileSync("report/out/" + f, "utf8")); return (j.curated || []).length > 0; } catch { return false; } });
   let dailyCss = "";
   try { const idx = fs.readFileSync(`${OUT}/index.html`, "utf8"); const m = idx.match(/<style>([\s\S]*?)<\/style>/); if (m) dailyCss = m[1]; } catch {}
   let ok = false;
