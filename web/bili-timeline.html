@@ -21,6 +21,8 @@
 .urow .t{color:#2563eb;flex:0 0 48px;font-variant-numeric:tabular-nums}
 .urow .ti{flex:1;color:#1f2937}
 .urow .up{flex:0 0 auto;font-size:12px;color:#9ca3af}
+.urow .tw{flex:0 0 auto;font-size:12px;color:#2563eb;display:inline-flex;align-items:center;gap:4px;text-decoration:none}
+.urow .tw img.thumb{height:38px;width:38px;object-fit:cover;border-radius:6px;border:1px solid #eee}
 </style>
 <nav class="nav4"><div class="nav4-in">
   <a class="n" href="./">今天的日报</a>
@@ -55,7 +57,8 @@
     // 去重汇总
     var u=items.filter(function(it){return match(it.title)||match(it.up);});
     document.getElementById('buniq').innerHTML = u.length ? u.map(function(it){
-      return '<div class="urow"><span class="t">'+esc(it.time)+'</span><span class="ti">'+esc(it.title)+'</span><span class="up">@'+esc(it.up)+'</span></div>';
+      var tw = it.tweet ? ('<a class="tw" href="'+esc(it.tweet.url)+'" target="_blank" rel="noopener">'+(it.tweet.images&&it.tweet.images[0]?'<img class="thumb" loading="lazy" src="https://ai-xmon-b-0.aixmon-b352.workers.dev/img?u='+encodeURIComponent(it.tweet.images[0])+'">':'')+'图文↗</a>') : '<span class="tw" style="color:#cbd5e1">—</span>';
+      return '<div class="urow"><span class="t">'+esc(it.time)+'</span><span class="ti">'+esc(it.title)+'</span><span class="up">@'+esc(it.up)+'</span>'+tw+'</div>';
     }).join('') : '<div class="muted">无匹配</div>';
     // 各UP
     var withT=ups.filter(function(x){return x.entries>0 && (match(x.name)||match(x.title)||x.timeline.some(function(t){return match(t.title);}));});

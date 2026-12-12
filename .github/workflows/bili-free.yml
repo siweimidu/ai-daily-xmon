@@ -24,6 +24,11 @@ jobs:
           node-version: "20"
       - name: 免 Cookie 抓 B站时间轴（简介/置顶评论/UP回复）
         run: node scripts/bili-free.mjs
+      - name: 用 Apify 搜清单对应的具体贴文（预算阈值内，$0.0004/条）
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          APIFY_MAX_TWEETS: "350"
+        run: node scripts/apify-tweets.mjs
       - name: 提交结果
         run: |
           git config user.name "bili-free-bot"
