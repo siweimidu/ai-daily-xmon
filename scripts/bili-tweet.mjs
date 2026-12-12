@@ -45,11 +45,12 @@ async function runSearch(token, terms, maxItems) {
   let cache = {};
   try { cache = JSON.parse(fs.readFileSync(CACHE, "utf8")); } catch {}
   const norm = (s) => String(s || "").toLowerCase().replace(/[^\u4e00-\u9fa5a-z0-9]/g, "").slice(0, 40);
-  // 1) 命中缓存
+  // 1) 命中缓存（只认有图/有视频的缓存；无图的每小时重试，避免锁死无图结果）
   const need = [];
   for (const it of cur) {
     const k = norm(it.title);
-    if (cache[k]) it.tweet = cache[k];
+    const c = cache[k];
+    if (c && ((c.images && c.images.length) || c.video)) it.tweet = c;
     else need.push(it);
   }
   console.log("curated", cur.length, "缓存命中", cur.length - need.length, "待搜", need.length);
@@ -98,11 +99,11 @@ async function runSearch(token, terms, maxItems) {
   for (const it of need) {
     const itk = tok((it.title || "") + " " + (it.summary || "")); const ents = (String((it.title || "") + (it.summary || "")).match(ENT) || []).map(keyOf);
     let best = null, bs = 0;
-    for (const p of pool) { let sh = 0; for (const x of itk) if (p.tok.has(x)) sh++; const entHit = ents.some((e) => e && keyOf(p.text).includes(e)); if (!entHit && sh < 3) continue; const sc = sh + (entHit ? 4 : 0) + (p.images && p.images.length ? 2 : 0) + (p.video ? 1 : 0); if (sc > bs) { bs = sc; best = p; } }
+    for (const p of pool) { let sh = 0; for (const x of itk) if (p.tok.has(x)) sh++; const entHit = ents.some((e) => e && keyOf(p.text).includes(e)); if (!entHit && sh < 3) continue; const sc = sh + (entHit ? 4 : 0) + (p.images && p.images.length ? 5 : 0) + (p.video ? 2 : 0); if (sc > bs) { bs = sc; best = p; } }
     if (best && bs >= 3) { const tw = { url: best.url, author: best.handle, text: best.text.slice(0, 200), images: best.images, video: best.video || "", dur: best.dur || "" }; it.tweet = tw; cache[norm(it.title)] = tw; matched++; }
   }
-  // 清缓存：只保留今天 curated 的（防无限膨胀）
-  const keep = {}; for (const it of cur) { const k = norm(it.title); if (it.tweet) keep[k] = it.tweet; }
+  // 清缓存：只保留今天 curated 且有图/视频的命中（无图的不缓存，下一轮重试）
+  const keep = {}; for (const it of cur) { const k = norm(it.title); if (it.tweet && ((it.tweet.images && it.tweet.images.length) || it.tweet.video)) keep[k] = it.tweet; }
   fs.writeFileSync(FILE, JSON.stringify(rep, null, 2));
   fs.writeFileSync(CACHE, JSON.stringify(keep, null, 2));
   console.log(`本轮新匹配 ${matched}/${need.length}；累计带贴文 ${cur.filter((x) => x.tweet).length}/${cur.length}；拉取 ${tweets.length} 条（约 $${(tweets.length * 0.00014).toFixed(4)}）`);
