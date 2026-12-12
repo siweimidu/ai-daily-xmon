@@ -113,17 +113,19 @@ if (latest) {
 (function buildBili() {
   let af = [];
   try { af = fs.readdirSync("report/out").filter((f) => /^bili-apify-\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort().reverse(); } catch {}
-  // 只选「有内容」的最新文件：避免凌晨 curated 为空的占位文件把快讯页清空
-  af = af.filter((f) => { try { const j = JSON.parse(fs.readFileSync("report/out/" + f, "utf8")); return (j.curated || []).length > 0; } catch { return false; } });
+  // 只选有内容的文件；且优先选「贴文覆盖率≥60%」的最新文件，避免某小时只配上少数贴文就覆盖掉更好的近几日数据
+  const info = [];
+  for (const f of af) { try { const j = JSON.parse(fs.readFileSync("report/out/" + f, "utf8")); const c = j.curated || []; if (c.length) info.push({ f, ratio: c.filter((x) => x.tweet).length / c.length }); } catch {} }
+  const pickF = info.length ? (info.find((x) => x.ratio >= 0.6) || info.slice().sort((a, b) => b.ratio - a.ratio)[0]).f : null;
   let dailyCss = "";
   try { const idx = fs.readFileSync(`${OUT}/index.html`, "utf8"); const m = idx.match(/<style>([\s\S]*?)<\/style>/); if (m) dailyCss = m[1]; } catch {}
   let ok = false;
-  if (af.length) { try { fs.copyFileSync("report/out/" + af[0], `${OUT}/bili-apify.json`); fs.copyFileSync("report/out/" + af[0], `${OUT}/bili-quick.json`); ok = true; } catch {} }
+  if (pickF) { try { fs.copyFileSync("report/out/" + pickF, `${OUT}/bili-apify.json`); fs.copyFileSync("report/out/" + pickF, `${OUT}/bili-quick.json`); ok = true; } catch {} }
   const tlTpl = fs.readFileSync("web/bili-timeline.html", "utf8");
   fs.writeFileSync(`${OUT}/bili-timeline.html`, tlTpl.replace("<!--DAILY_CSS-->", dailyCss));
   const qTpl = fs.readFileSync("web/bili.html", "utf8");
   fs.writeFileSync(`${OUT}/bili.html`, qTpl.replace("<!--DAILY_CSS-->", dailyCss));
-  console.log(`已生成 bili-timeline.html + bili.html（${ok ? af[0] : "暂无 bili-apify 数据"}）`);
+  console.log(`已生成 bili-timeline.html + bili.html（${pickF || "暂无 bili-apify 数据"}）`);
 })();
 
 // 兜底：只有当上面没生成 bili.html 时，才用技能产物或占位符（避免覆盖 web/bili.html 生成的快讯页）
