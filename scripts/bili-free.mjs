@@ -58,7 +58,7 @@ async function videoTimeline(bvid, mid) {
         try {
           const r = await videoTimeline(v.bvid, mid);
           if (r.nm) name = r.nm;
-          const rec = { bvid: v.bvid, title: v.title, url: "https://www.bilibili.com/video/" + v.bvid, publishedAt: v.created ? new Date(v.created * 1000).toISOString() : "", source: r.source, entries: r.entries, rawText: r.rawText, timeline: r.timeline };
+          const rec = { bvid: v.bvid, title: v.title, url: "https://www.bilibili.com/video/" + v.bvid, pic: v.pic || "", dur: v.length || "", publishedAt: v.created ? new Date(v.created * 1000).toISOString() : "", source: r.source, entries: r.entries, rawText: r.rawText, timeline: r.timeline };
           videos.push(rec);
           for (const it of r.timeline) flat.push({ ...it, up: name || String(mid), bvid: v.bvid, source: r.source });
           console.log(`  ${v.bvid} 来源=${r.source} 条目=${r.entries}`);

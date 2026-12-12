@@ -42,7 +42,7 @@
   var data={}, filt="__all";
   var IMG="https://ai-xmon-b-0.aixmon-b352.workers.dev/img?u=";
   var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
-  function imgSrc(u){ if(!u) return ""; return (/twimg|pbs\.twimg/.test(u))? (IMG+encodeURIComponent(u)) : u; }
+  function imgSrc(u){ if(!u) return ""; return (/twimg|pbs\.twimg|hdslb/.test(u))? (IMG+encodeURIComponent(u)) : u; }
   var TIERS=[{p:5,t:"🔴 必看"},{p:4,t:"🟠 重点"},{p:3,t:"⚪ 值得一看"}];
   function hasMedia(x){return x.tweet&&((x.tweet.images&&x.tweet.images.length)||x.tweet.video);}
   function render(){
@@ -70,12 +70,17 @@
       items.forEach(function(x){
         var cf=(x.confidence!=null?Number(x.confidence):0.5);
         var twH='';
-        if(x.tweet){
+        if(x.tweet && ((x.tweet.images&&x.tweet.images.length)||x.tweet.video)){
           var imgs=(x.tweet.images||[]).map(function(u){var s=imgSrc(u);return '<a class="lb" href="'+esc(s)+'" data-src="'+esc(s)+'"><img loading="lazy" src="'+esc(s)+'" alt=""></a>';}).join('');
           var vid=x.tweet.video?('<video controls preload="none" src="'+esc(x.tweet.video)+'" style="max-width:100%;max-height:260px;border-radius:8px;margin-top:6px"></video>'):'';
-          twH='<div class="src"><div class="src-head"><a href="'+esc(x.tweet.url)+'" target="_blank" rel="noopener">@'+esc(x.tweet.author||'tweet')+'</a><span class="tier">贴文</span><span class="time">来源↗</span></div><p class="zh">'+esc((x.tweet.text||'').slice(0,500))+'</p>'+(imgs?'<div class="imgs">'+imgs+'</div>':'')+vid+'</div>';
+          twH='<div class="src"><div class="src-head"><a href="'+esc(x.tweet.url)+'" target="_blank" rel="noopener">@'+esc(x.tweet.author||'tweet')+'</a><span class="tier">贴文</span><span class="time">来源↗</span></div>'+(imgs?'<div class="imgs">'+imgs+'</div>':'')+vid+'</div>';
+        } else if(x.video && x.video.cover){
+          var cv=imgSrc(x.video.cover);
+          twH='<div class="src"><div class="src-head"><a href="'+esc(x.video.url)+'" target="_blank" rel="noopener">看B站原视频'+(x.video.dur?(' · '+esc(x.video.dur)):'')+'</a><span class="tier">视频</span><span class="time">来源↗</span></div><div class="imgs"><a class="lb" href="'+esc(cv)+'" data-src="'+esc(cv)+'"><img loading="lazy" src="'+esc(cv)+'" alt=""></a></div></div>';
+        } else if(x.tweet){
+          twH='<div class="src"><div class="src-head"><a href="'+esc(x.tweet.url)+'" target="_blank" rel="noopener">@'+esc(x.tweet.author||'tweet')+'</a><span class="time">来源↗</span></div><p class="zh">'+esc((x.tweet.text||'').slice(0,400))+'</p></div>';
         } else {
-          twH='<div class="src"><p class="sum" style="color:#9ca3af;margin:6px 0 0">该条暂未找到与标题严格一致的贴文（已保留清单本身）</p></div>';
+          twH='<div class="src"><p class="sum" style="color:#9ca3af;margin:6px 0 0">（暂无来源视频/贴文）</p></div>';
         }
         list+='<article class="card" id="e'+x._i+'" data-imp="'+t.p+'">'+
           '<header><span class="rank">'+x._i+'</span><h2><a class="anchor" href="#e'+x._i+'">'+esc(x.title)+'</a></h2></header>'+

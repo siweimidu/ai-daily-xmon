@@ -79,6 +79,18 @@ function bestSource(e, itemText) { const ib = bg(itemText || ""); const cand = (
     }
   }
   console.log("apify 补充(含实体校验):", fromApify);
+  // 每条清单匹配其来源 B站 视频（封面/时长/链接）→ 无贴文的条目也能看到相关图 + 视频
+  const vids = [];
+  for (const u of rep.ups || []) for (const v of u.videos || []) vids.push({ bvid: v.bvid, url: v.url, pic: v.pic || "", dur: v.dur || "", bg: bg((v.title || "") + " " + ((v.timeline || []).map((t) => t.title).join(" "))) });
+  let fromVideo = 0;
+  for (const it of cur) {
+    if (it.tweet && it.tweet.images && it.tweet.images.length) continue; // 已有贴文图就不再用视频封面
+    const ib = bg((it.title || "") + " " + (it.summary || ""));
+    let best = null, bj = 0;
+    for (const v of vids) { const j = jac(ib, v.bg); if (j > bj) { bj = j; best = v; } }
+    if (best && bj >= 0.05 && best.pic) { it.video = { bvid: best.bvid, cover: best.pic, dur: best.dur, url: best.url }; fromVideo++; }
+  }
+  console.log("来源视频封面补充(无贴文图者):", fromVideo);
   const keep = {}; for (const it of cur) if (it.tweet && ((it.tweet.images && it.tweet.images.length) || it.tweet.video)) keep[it.title] = it.tweet;
   fs.writeFileSync(FILE, JSON.stringify(rep, null, 2)); fs.writeFileSync(CACHE, JSON.stringify(keep, null, 2));
   const withImg = cur.filter((x) => x.tweet && ((x.tweet.images && x.tweet.images.length) || x.tweet.video)).length;
