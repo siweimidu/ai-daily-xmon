@@ -37,7 +37,21 @@ function mediaOf(tw) {
       if (u) imgs.push(u);
     } else if (u) imgs.push(u);
   }
-  return { images: [...new Set(imgs)].slice(0, 3), video };
+  return { images: [...new Set(imgs)], video };
+}
+// 按推文 id 抓原始推文【全部】配图：有图全附；无图返回空；视频/动图用其封面图（不塞 mp4）
+async function syndMedia(id) {
+  if (!id) return null;
+  try {
+    const r = await fetch(`https://cdn.syndication.twimg.com/tweet-result?id=${id}&lang=en&token=a`);
+    if (!r.ok) return null;
+    const j = await r.json();
+    if (!j || j.__typename !== "Tweet") return null;
+    const imgs = [];
+    if (Array.isArray(j.photos)) for (const p of j.photos) if (p && p.url) imgs.push(p.url);
+    if (Array.isArray(j.mediaDetails)) for (const m of j.mediaDetails) { const u = m && m.media_url_https; if (u && !imgs.includes(u)) imgs.push(u); }
+    return { images: [...new Set(imgs)] };
+  } catch (e) { return null; }
 }
 function twUrl(tw) { return tw.url || tw.twitterUrl || (tw.author && tw.author.userName && tw.id ? `https://x.com/${tw.author.userName}/status/${tw.id}` : ""); }
 function twHandle(tw) { if (tw.author && tw.author.userName) return String(tw.author.userName).toLowerCase(); const u = twUrl(tw); const m = u.match(/x\.com\/([^/]+)\//); return m ? m[1].toLowerCase() : ""; }
@@ -153,15 +167,9 @@ async function llmQuery(it) {
     console.log("站点live池补充(≥0.30):", fromLive);
   } catch (e) { console.log("live 池跳过:", e.message); }
 
-  // 4) Apify Top 逐条：覆盖/live 条目补图（按 id 命中），未配条目用 LLM 选贴
+  // 4) Apify Top 逐条：仅对「还没有贴文」的条目搜索对应官方/热门贴（LLM 选 + 启发式兜底）
   const idq = (u) => (String(u || "").match(/status\/(\d+)/) || [])[1];
-  let need = cur.filter((x) => {
-    if (!x.tweet) return true;
-    if ((x.tweet.images && x.tweet.images.length) || x.tweet.video) return false;
-    const c = cache[norm(x.title)];
-    if (c && c.url && idq(c.url) && idq(c.url) === idq(x.tweet.url)) return false; // 同一贴文已解析过，无图也不再重复搜
-    return true;
-  });
+  let need = cur.filter((x) => !x.tweet);
   if (TEST_NOS.length) need = need.filter((x) => TEST_NOS.includes(x.no));
   let fromApify = 0, imgAttached = 0;
   if (need.length && TOKENS.length) {
@@ -213,18 +221,14 @@ async function llmQuery(it) {
   }
   console.log("Apify 补图:", imgAttached, "| Apify+LLM 新配:", fromApify);
 
-  // 5) 来源 B 站视频封面（仅无贴文图的兜底）
-  const vids = [];
-  for (const u of rep.ups || []) for (const v of u.videos || []) vids.push({ bvid: v.bvid, url: v.url, pic: v.pic || "", dur: v.dur || "", bg: bg((v.title || "") + " " + ((v.timeline || []).map((t) => t.title).join(" "))) });
-  let fromVideo = 0;
-  for (const it of cur) {
-    if (it.tweet && it.tweet.images && it.tweet.images.length) continue;
-    const ib = bg((it.title || "") + " " + (it.summary || ""));
-    let best = null, bj = 0;
-    for (const v of vids) { const j = jac(ib, v.bg); if (j > bj) { bj = j; best = v; } }
-    if (best && bj >= 0.05 && best.pic) { it.video = { bvid: best.bvid, cover: best.pic, dur: best.dur, url: best.url }; fromVideo++; }
+  // 5) 按推文 id 抓原始推文的【全部】配图：有图全附、无图不配（绝不用 B 站封面凑图）
+  {
+    const tws = cur.filter((x) => x.tweet && x.tweet.url);
+    let si = 0; const SP = 8;
+    const w = async () => { while (si < tws.length) { const it = tws[si++]; const id = idq(it.tweet.url); if (!id) continue; const m = await syndMedia(id); if (m) { it.tweet.images = m.images; it.tweet.video = ""; } } };
+    await Promise.all(Array.from({ length: SP }, w));
+    console.log("按推文id补全原图(全部配图):", cur.filter((x) => x.tweet && x.tweet.images && x.tweet.images.length).length, "条带图");
   }
-  console.log("来源视频封面补充(无贴文图者):", fromVideo);
 
   const keep = {}; for (const it of cur) if (it.tweet) keep[norm(it.title)] = it.tweet;
   fs.writeFileSync(FILE, JSON.stringify(rep, null, 2)); fs.writeFileSync(CACHE, JSON.stringify(keep, null, 2));
