@@ -39,10 +39,10 @@ function bestSource(e) { const cand = (e && e.sources || []).map((s) => ({ s, im
   console.log("日报事件匹配(≥" + T_EVENT + "):", fromEvent, "/", cur.length);
   let cache = {}; try { cache = JSON.parse(fs.readFileSync(CACHE, "utf8")); } catch {}
   for (const it of cur) if (!it.tweet) { const c = cache[it.title]; if (c && ((c.images && c.images.length) || c.video)) it.tweet = c; }
-  // Apify：对剩余条目，按各自"具体型号/实体"搜，命中的推文必须含该实体，优先带图
+  // Apify：默认关闭(免费actor搜索质量差,易张冠李戴)；如需启用设 env APIFY_MATCH=1
   const need = cur.filter((x) => !x.tweet && specOf((x.title || "") + (x.summary || "")).size > 0);
   let fromApify = 0, pulled = 0;
-  if (need.length && TOKENS.length) {
+  if (process.env.APIFY_MATCH === "1" && need.length && TOKENS.length) {
     const terms = new Set(); for (const it of need) for (const x of (String((it.title || "") + " " + (it.summary || "")).match(ENT) || [])) { const t = x.trim(); if (t.length >= 3 && !GENERIC.has(normk(t))) terms.add(t); }
     const termList = [...terms].slice(0, MAX_TERMS); let tweets = [];
     if (termList.length) for (const token of TOKENS) { console.log("  apify …" + token.slice(-4)); const got = await runSearch(token, termList, MAX_TWEETS); if (got !== null) { tweets = got; break; } }
