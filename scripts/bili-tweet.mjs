@@ -82,11 +82,23 @@ async function runSearch(token, terms, maxItems) {
     const live = await (await fetch("https://ai-xmon-b-0.aixmon-b352.workers.dev/api/live?limit=200&f=all")).json();
     for (const it of live.items || []) { const tx = it.zh || it.text || ""; if (!tx || !it.url) continue; pool.push({ url: it.url, handle: it.handle || "", text: tx, images: (it.images || []).slice(0, 3), video: "", dur: "", tok: tok(tx + " " + (it.text || "")) }); }
   } catch (e) {}
+  // 再并入【当天日报已采集事件来源】——与清单同源的新闻，R2 真图，命中率和图片质量最高
+  try {
+    const rep2 = JSON.parse(fs.readFileSync(`report/out/${DAY}.json`, "utf8"));
+    const R2 = "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev";
+    const r2u = (s, m) => { const d = new Date(s.created_at * 1000); const y = d.getUTCFullYear(), mo = String(d.getUTCMonth() + 1).padStart(2, "0"), da = String(d.getUTCDate()).padStart(2, "0"); return `${R2}/media/${y}/${mo}/${da}/${s.id}/${m.kind}_${m.idx ?? 0}.${m.ext || "jpg"}`; };
+    for (const e of rep2.events || []) for (const s of e.sources || []) {
+      if (!s.id || !s.url) continue;
+      const imgs = (s.media || []).filter((m) => m.kind === "image" || m.kind === "thumb").map((m) => r2u(s, m));
+      const tx = (s.summary || s.zh || s.text || "");
+      pool.push({ url: s.url, handle: s.handle || "", text: tx, images: imgs.slice(0, 3), video: "", dur: "", tok: tok(tx + " " + (s.zh || "")) });
+    }
+  } catch (e) {}
   let matched = 0;
   for (const it of need) {
     const itk = tok((it.title || "") + " " + (it.summary || "")); const ents = (String((it.title || "") + (it.summary || "")).match(ENT) || []).map(keyOf);
     let best = null, bs = 0;
-    for (const p of pool) { let sh = 0; for (const x of itk) if (p.tok.has(x)) sh++; const entHit = ents.some((e) => e && keyOf(p.text).includes(e)); if (!entHit && sh < 3) continue; const sc = sh + (entHit ? 4 : 0); if (sc > bs) { bs = sc; best = p; } }
+    for (const p of pool) { let sh = 0; for (const x of itk) if (p.tok.has(x)) sh++; const entHit = ents.some((e) => e && keyOf(p.text).includes(e)); if (!entHit && sh < 3) continue; const sc = sh + (entHit ? 4 : 0) + (p.images && p.images.length ? 2 : 0) + (p.video ? 1 : 0); if (sc > bs) { bs = sc; best = p; } }
     if (best && bs >= 3) { const tw = { url: best.url, author: best.handle, text: best.text.slice(0, 200), images: best.images, video: best.video || "", dur: best.dur || "" }; it.tweet = tw; cache[norm(it.title)] = tw; matched++; }
   }
   // 清缓存：只保留今天 curated 的（防无限膨胀）
