@@ -124,13 +124,15 @@ if (latest) {
   console.log(`已生成 bili-timeline.html + bili.html（${ok ? af[0] : "暂无 bili-apify 数据"}）`);
 })();
 
-// 最新的 B 站快讯页 → bili.html（若上面未生成则由技能产物兜底；通常上面已用 web/bili.html 覆盖）
-const biliFiles = fs.existsSync(`${OUT}/bili.html`) ? [] : fs.readdirSync("report/out").filter((f) => /^bili-\d{4}-\d{2}-\d{2}\.html$/.test(f)).sort().reverse();
-if (biliFiles.length) {
-  fs.writeFileSync(`${OUT}/bili.html`, stripOldNav(fs.readFileSync(`report/out/${biliFiles[0]}`, "utf8")));
-  console.log(`bili.html = ${biliFiles[0]}`);
-} else {
-  fs.writeFileSync(`${OUT}/bili.html`, wrap("B站快讯", "bili.html", `<div style="padding:60px 20px;text-align:center;color:#6b7280">暂无 B 站快讯（每天 10:00 / 16:00 生成）</div>`));
+// 兜底：只有当上面没生成 bili.html 时，才用技能产物或占位符（避免覆盖 web/bili.html 生成的快讯页）
+if (!fs.existsSync(`${OUT}/bili.html`)) {
+  const biliFiles = fs.readdirSync("report/out").filter((f) => /^bili-\d{4}-\d{2}-\d{2}\.html$/.test(f)).sort().reverse();
+  if (biliFiles.length) {
+    fs.writeFileSync(`${OUT}/bili.html`, stripOldNav(fs.readFileSync(`report/out/${biliFiles[0]}`, "utf8")));
+    console.log(`bili.html = ${biliFiles[0]}`);
+  } else {
+    fs.writeFileSync(`${OUT}/bili.html`, wrap("B站快讯", "bili.html", `<div style="padding:60px 20px;text-align:center;color:#6b7280">暂无 B 站快讯</div>`));
+  }
 }
 
 // 3) 历史日报列表

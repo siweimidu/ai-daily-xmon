@@ -50,9 +50,10 @@
   function render(){
     document.getElementById('qdate').textContent=data.date||'';
     var cur=data.curated||[];
-    var withTw=cur.filter(function(x){return x.tweet;}).length;
-    document.getElementById('qstat').textContent=cur.length+' 条资讯 · '+withTw+' 条有贴文';
-    var list=cur.filter(function(x){return !q||match(x.title)||match(x.summary)||(x.ups||[]).some(match);});
+    var hasImg=function(x){return x.tweet&&((x.tweet.images&&x.tweet.images.length)||x.tweet.video);};
+    var shown=cur.filter(hasImg);
+    document.getElementById('qstat').textContent=shown.length+' 条（均含贴文图片） · 共 '+cur.length+' 条';
+    var list=shown.filter(function(x){return !q||match(x.title)||match(x.summary)||(x.ups||[]).some(match);});
     document.getElementById('qlist').innerHTML=list.map(function(x){
       var pr=Number(x.priority)||3, cf=(x.confidence!=null?Number(x.confidence):0.5);
       var prCls=pr>=5?'pill hi':'pill';

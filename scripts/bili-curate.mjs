@@ -38,10 +38,23 @@ async function chat(messages, { maxTokens = 6000 } = {}) {
   throw lastErr || new Error("LLM 调用失败");
 }
 function parseJsonArray(s) {
-  const t = String(s || "");
+  let t = String(s || "").trim().replace(/^```(?:json)?/i, "").replace(/```$/i, "").trim();
+  // 1) 整体 JSON：数组 / {items:[]} / {list:[]} / 单个对象
+  try {
+    const j = JSON.parse(t);
+    if (Array.isArray(j)) return j;
+    if (j && Array.isArray(j.items)) return j.items;
+    if (j && Array.isArray(j.list)) return j.list;
+    if (j && Array.isArray(j.data)) return j.data;
+    if (j && typeof j === "object" && (j.title || j.items)) return j.title ? [j] : [];
+  } catch {}
+  // 2) 截取 [ ... ] 数组
   const a = t.indexOf("["), b = t.lastIndexOf("]");
-  if (a < 0 || b < 0) return [];
-  try { return JSON.parse(t.slice(a, b + 1)); } catch { return []; }
+  if (a >= 0 && b > a) { try { const arr = JSON.parse(t.slice(a, b + 1)); if (Array.isArray(arr)) return arr; } catch {} }
+  // 3) 兜底：从首个 { 到末个 } 包成数组
+  const c = t.indexOf("{"), d = t.lastIndexOf("}");
+  if (c >= 0 && d > c) { try { const one = JSON.parse("[" + t.slice(c, d + 1) + "]"); if (Array.isArray(one)) return one; } catch {} }
+  return [];
 }
 
 (async () => {
@@ -51,7 +64,7 @@ function parseJsonArray(s) {
   if (!feed.length) { console.log("无时间轴原文，跳过 LLM 整理"); process.exit(0); }
   const content = await chat([{ role: "system", content: SYS }, { role: "user", content: JSON.stringify(feed) }]);
   const arr = parseJsonArray(content);
-  if (!arr.length) { console.error("LLM 返回无法解析：", String(content).slice(0, 200)); process.exit(2); }
+  if (!arr.length) { console.error("LLM 返回无法解析，保留旧 curated 跳过本轮整理：", String(content).slice(0, 160)); return; }
   const cleaned = arr.filter((x) => x && x.title).map((x, i) => ({
     no: i + 1, title: String(x.title).slice(0, 60), summary: String(x.summary || "").slice(0, 80),
     ups: Array.isArray(x.ups) ? x.ups : [], priority: Math.max(1, Math.min(5, Number(x.priority) || 3)),
