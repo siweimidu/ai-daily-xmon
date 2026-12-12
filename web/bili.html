@@ -47,14 +47,15 @@
   function hasMedia(x){return x.tweet&&((x.tweet.images&&x.tweet.images.length)||x.tweet.video);}
   function render(){
     var d=data.date||""; document.getElementById('qdate').textContent=d; document.getElementById('qdate2').textContent=d;
-    var cur=(data.curated||[]).filter(hasMedia);
+    var cur=(data.curated||[]);
+    cur=cur.filter(function(x){var t=String(x.title||"");return t.length>=5 && (/[A-Za-z][A-Za-z0-9]/.test(t) || t.length>=8) && !/^(早报|日报|概览|多项更新|资讯|周报|总结|开场|结尾)/.test(t);});
     cur.sort(function(a,b){ return (Number(b.priority)||0)-(Number(a.priority)||0) || (Number(b.confidence)||0)-(Number(a.confidence)||0); });
     cur.forEach(function(x,i){ x._i=i+1; });
     var cnt={}; cur.forEach(function(x){var p=Number(x.priority)||3; cnt[p]=(cnt[p]||0)+1;});
     var chips=''; TIERS.forEach(function(t){ if(cnt[t.p]) chips+='<button class="chip'+(filt===String(t.p)?' on':'')+'" data-p="'+t.p+'">'+t.t+' <span>'+cnt[t.p]+'</span></button>'; });
     chips+='<button class="chip'+(filt==="__all"?' on':'')+'" data-p="__all">全部</button>';
     document.getElementById('qchips').innerHTML=chips;
-    document.getElementById('qstat').textContent=cur.length+' 条（均已核对：标题↔贴文一致） · 共 '+(data.curated||[]).length+' 条';
+    document.getElementById('qstat').textContent=cur.length+' 条（筛选·去重·打分·排序后） · 含严格对应贴文 '+cur.filter(function(x){return !!x.tweet;}).length+' 条';
     document.getElementById('qsub').innerHTML='来源：B站 30 位 UP 当天视频时间轴清单 → 大模型去重/打分/排序 → 与当日日报新闻配对取对应的推特贴文（图文+来源链接）；仅保留标题与贴文一致者。';
     var lc='', rc='', list='';
     // 右栏：全部序号
@@ -68,14 +69,18 @@
       list+='<div class="sec sec-'+t.p+'" data-imp="'+t.p+'"><span>'+t.t+'</span><em>'+items.length+' 条</em></div>';
       items.forEach(function(x){
         var cf=(x.confidence!=null?Number(x.confidence):0.5);
-        var imgs=(x.tweet.images||[]).map(function(u){var s=imgSrc(u);return '<a class="lb" href="'+esc(s)+'" data-src="'+esc(s)+'"><img loading="lazy" src="'+esc(s)+'" alt=""></a>';}).join('');
-        var vid=x.tweet.video?('<video controls preload="none" src="'+esc(x.tweet.video)+'" style="max-width:100%;max-height:260px;border-radius:8px;margin-top:6px"></video>'):'';
+        var twH='';
+        if(x.tweet){
+          var imgs=(x.tweet.images||[]).map(function(u){var s=imgSrc(u);return '<a class="lb" href="'+esc(s)+'" data-src="'+esc(s)+'"><img loading="lazy" src="'+esc(s)+'" alt=""></a>';}).join('');
+          var vid=x.tweet.video?('<video controls preload="none" src="'+esc(x.tweet.video)+'" style="max-width:100%;max-height:260px;border-radius:8px;margin-top:6px"></video>'):'';
+          twH='<div class="src"><div class="src-head"><a href="'+esc(x.tweet.url)+'" target="_blank" rel="noopener">@'+esc(x.tweet.author||'tweet')+'</a><span class="tier">贴文</span><span class="time">来源↗</span></div><p class="zh">'+esc((x.tweet.text||'').slice(0,500))+'</p>'+(imgs?'<div class="imgs">'+imgs+'</div>':'')+vid+'</div>';
+        } else {
+          twH='<div class="src"><p class="sum" style="color:#9ca3af;margin:6px 0 0">该条暂未找到与标题严格一致的贴文（已保留清单本身）</p></div>';
+        }
         list+='<article class="card" id="e'+x._i+'" data-imp="'+t.p+'">'+
           '<header><span class="rank">'+x._i+'</span><h2><a class="anchor" href="#e'+x._i+'">'+esc(x.title)+'</a></h2></header>'+
           '<div class="tags"><span class="cat">B站</span><span class="imp imp-'+t.p+'">重要度 '+t.p+'/5</span><span class="cat">置信度 '+(cf*100).toFixed(0)+'%</span></div>'+
-          '<div class="src"><div class="src-head"><a href="'+esc(x.tweet.url)+'" target="_blank" rel="noopener">@'+esc(x.tweet.author||'tweet')+'</a><span class="tier">贴文</span><span class="time">来源↗</span></div>'+
-          '<p class="zh">'+esc((x.tweet.text||'').slice(0,500))+'</p>'+(x.summary?'<p class="sum">'+esc(x.summary)+'</p>':'')+
-          (imgs?'<div class="imgs">'+imgs+'</div>':'')+vid+'</div></article>';
+          (x.summary?'<p class="sum">'+esc(x.summary)+'</p>':'')+twH+'</article>';
       });
     });
     document.getElementById('q-toc').innerHTML=lc||'<div class="sub">暂无</div>';
