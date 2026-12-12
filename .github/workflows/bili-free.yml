@@ -39,6 +39,7 @@ jobs:
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
           LLM_MODEL: ${{ secrets.LLM_MODEL }}
+          CRAWL4AI_KEYS: ${{ secrets.CRAWL4AI_KEYS }}
         run: node scripts/bili-tweet.mjs
       - name: 提交结果
         run: |

@@ -105,6 +105,60 @@ async function llmQuery(it) {
   return queryFor(it);
 }
 
+// —— Crawl4AI Cloud 爬虫（x-search：无 X session 时仅支持 from:账号 取该号最新推文，带 media）——
+const C4_KEYS = (() => { const s = process.env.CRAWL4AI_KEYS || process.env.CRAWL4AI_KEY || ""; return String(s).split(/[\s,]+/).map((x) => x.trim()).filter(Boolean); })();
+let __c4 = 0;
+const C4_MAP = [
+  [/openai|gpt|codex|chatgpt|sora|helio|astra|gpt-live/i, ["OpenAI", "OpenAIDevs"]],
+  [/anthropic|claude/i, ["AnthropicAI", "ClaudeAI", "ClaudeDevs", "ClaudeCode"]],
+  [/google|gemini|deepmind|veo|antigravity/i, ["GoogleDeepMind", "GoogleAI", "GeminiApp", "Google"]],
+  [/meta|llama|psi|surround/i, ["AIatMeta", "Meta"]],
+  [/microsoft|mai[ -]?code|copilot|moge|azure/i, ["MicrosoftAI", "MSFTResearch", "Microsoft"]],
+  [/nvidia|rubin|b300/i, ["nvidia", "NVIDIAAI"]],
+  [/deepseek/i, ["deepseek_ai"]],
+  [/alibaba|qwen|阿里/i, ["alibaba_qwen", "qwendevs", "AlibabaGroup"]],
+  [/tencent|hunyuan|腾讯/i, ["tencenthunyuan", "TencentCloud"]],
+  [/bytedance|seedance|sam ?tok|字节|seedream/i, ["ByteDance", "bytedanceseed_"]],
+  [/minimax|mim/i, ["MiniMax_AI", "MiniMaxAI"]],
+  [/kimi|moonshot|月之暗面/i, ["Kimi_Moonshot", "Moonshot_AI"]],
+  [/mistral/i, ["MistralAI"]],
+  [/grok|xai/i, ["grok", "xai"]],
+  [/unitree|宇树/i, ["UnitreeRobotics"]],
+  [/sensetime|商汤|sensenova/i, ["SenseTime_AI"]],
+  [/wechat|微信|wemm/i, ["Weixin_WeChat"]],
+  [/cloudflare|clef/i, ["Cloudflare"]],
+  [/kling|可灵/i, ["Kling_ai"]],
+  [/nous ?research|hermes/i, ["NousResearch"]],
+  [/opencode/i, ["opencode"]],
+  [/ace ?robotics|kairos/i, ["ace_robotics"]],
+  [/unsloth/i, ["UnslothAI"]],
+  [/hugging ?face|huggingpapers/i, ["HuggingPapers", "huggingface"]],
+  [/mozilla|firefox/i, ["mozilla"]],
+  [/semianalysis|rubin|nvl72/i, ["SemiAnalysis_"]],
+  [/suno/i, ["suno_ai"]],
+  [/perplexity/i, ["perplexity_ai"]],
+  [/runway/i, ["runwayml"]],
+  [/earendil|radius|pi\b/i, ["pidotdev"]],
+];
+function c4Handles(it) { const s = String(it.title || ""); const hs = new Set(); for (const [re, arr] of C4_MAP) if (re.test(s)) arr.forEach((h) => hs.add(h)); return [...hs].slice(0, 2); }
+async function c4Search(handle) {
+  if (!C4_KEYS.length) return [];
+  const key = C4_KEYS[__c4++ % C4_KEYS.length];
+  try {
+    const r = await fetch("https://api.crawl4ai.com/tools/x-search", { method: "POST", headers: { Authorization: "Bearer " + key, "Content-Type": "application/json" }, body: JSON.stringify({ query: "from:" + handle, mode: "latest", limit: 15 }) });
+    const j = await r.json();
+    const rows = j.rows || (j.data && j.data.rows) || [];
+    return rows.filter((x) => !x.is_retweet && !x.is_reply).map((x) => ({ url: x.url, id: String(x.id || ""), handle: String(x.author || handle).toLowerCase(), text: x.text || "", images: (x.media || []).slice(), video: "", views: x.views || 0, likes: x.likes || 0, rt: x.reposts || 0, reply: x.replies || 0, created: x.created || "" }));
+  } catch (e) { return []; }
+}
+function chooseCand(it, cands) {
+  if (!cands || !cands.length) return null;
+  const s = (it.title || "") + " " + (it.summary || ""); const ispec = [...specOf(s)]; const ib = bg(s);
+  const now = Date.now();
+  const scored = cands.map((c) => { const nt = normk(c.text); const so = ispec.filter((k) => nt.includes(k)).length; const j = jac(ib, bg(c.text)); const age = c.created ? (now - Date.parse(c.created)) / 864e5 : 99; const rec = age < 1.5 ? 2 : age < 3 ? 1.2 : age < 6 ? 0.3 : -2.5; const sc = (isOfficial(c.handle) ? 2 : 0) + so * 2.5 + j * 4 + rec + Math.log10(1 + (c.views || 0)) * 0.3 + (c.images && c.images.length ? 0.3 : 0); return { c, sc, so, j, age }; }).filter((x) => (x.so > 0 || x.j >= 0.08) && x.age <= 7).sort((a, b) => b.sc - a.sc);
+  return scored.length ? scored[0].c : null;
+}
+
 (async () => {
   const rep = JSON.parse(fs.readFileSync(FILE, "utf8"));
   const cur = rep.curated || [];
@@ -172,7 +226,7 @@ async function llmQuery(it) {
   let need = cur.filter((x) => !x.tweet);
   if (TEST_NOS.length) need = need.filter((x) => TEST_NOS.includes(x.no));
   let fromApify = 0, imgAttached = 0;
-  if (need.length && TOKENS.length) {
+  if (need.length && (TOKENS.length || C4_KEYS.length)) {
     console.log("Apify 待处理条目:", need.length, "| tokens:", TOKENS.length);
     let idx = 0;
     const applyItem = async (it, list) => {
@@ -210,14 +264,26 @@ async function llmQuery(it) {
     const lane = async (token) => {
       while (idx < need.length) {
         const it = need[idx++];
-        if (it.tweet && it.tweet.images && it.tweet.images.length) continue;
-        let qs;
-        if (it.tweet && it.tweet.via === "override") qs = (ovQs.get(norm(it.title)) || [queryFor(it)]).slice(0, 3);
-        else qs = [queryFor(it)];
-        for (const q of qs) { const list = await apifyTop(token, q); const ok = await applyItem(it, list); if (ok) break; }
+        if (it.tweet) continue;
+        // ① 先用 Crawl4AI 按官方账号拉其最新推文（官方优先、带 media），LLM 核验是否同一件事
+        if (C4_KEYS.length) {
+          const hs = c4Handles(it);
+          if (hs.length) {
+            let cands = [];
+            for (const h of hs) cands = cands.concat(await c4Search(h));
+            if (cands.length) {
+              cands.sort((a, b) => { const da = a.created ? Date.parse(a.created) : 0, db = b.created ? Date.parse(b.created) : 0; return db - da || (b.views || 0) - (a.views || 0); });
+              const top = cands.slice(0, 12);
+              const pick = await llmPick(it, top);
+              if (pick && pick.pick >= 0) { const c = top[pick.pick]; it.tweet = { url: c.url, author: c.handle, text: pick.zh || String(c.text || "").slice(0, 180), images: (c.images || []).slice(), video: "", via: "crawl4ai", sim: 0.7 }; fromApify++; continue; }
+            }
+          }
+        }
+        // ② 再用 Apify Top 关键词通用搜索兜底（覆盖非官方/未映射账号）
+        const q = queryFor(it); const list = await apifyTop(token, q); await applyItem(it, list);
       }
     };
-    await Promise.all(TOKENS.slice(0, 6).map(lane));
+    await Promise.all((TOKENS.length ? TOKENS : [null]).slice(0, 6).map(lane));
   }
   console.log("Apify 补图:", imgAttached, "| Apify+LLM 新配:", fromApify);
 
