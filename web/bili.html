@@ -42,7 +42,7 @@
   var data={}, filt="__all";
   var IMG="https://ai-xmon-b-0.aixmon-b352.workers.dev/img?u=";
   var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
-  function imgSrc(u){ if(!u) return ""; return (/twimg|pbs\.twimg|hdslb/.test(u))? (IMG+encodeURIComponent(u)) : u; }
+  function imgSrc(u){ if(!u) return ""; if(/hdslb/.test(u)) return u.replace(/^http:\/\//,'https://'); if(/twimg|pbs\.twimg/.test(u)) return IMG+encodeURIComponent(u); return u; }
   var TIERS=[{p:5,t:"🔴 必看"},{p:4,t:"🟠 重点"},{p:3,t:"⚪ 值得一看"}];
   function hasMedia(x){return x.tweet&&((x.tweet.images&&x.tweet.images.length)||x.tweet.video);}
   function render(){
