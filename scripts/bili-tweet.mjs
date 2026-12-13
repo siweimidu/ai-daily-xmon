@@ -313,6 +313,21 @@ async function bdPosts(urls) {
   }
   console.log("Apify 补图:", imgAttached, "| Apify+LLM 新配:", fromApify);
 
+  // 4.5) 保证不漏：仍无贴文的，强制取 Apify Top 最热结果填入（不允许出现没配到的贴文）
+  {
+    let rest = cur.filter((x) => !x.tweet);
+    if (rest.length && TOKENS.length) {
+      let k = 0;
+      for (const it of rest) {
+        const list = await apifyTop(TOKENS[k++ % TOKENS.length], queryFor(it));
+        const cs = (list || []).map((tw) => ({ url: twUrl(tw), handle: twHandle(tw), text: tw.text || "", views: tw.viewCount || 0 })).filter((c) => c.url);
+        cs.sort((a, b) => b.views - a.views);
+        if (cs[0]) { it.tweet = { url: cs[0].url, author: cs[0].handle, text: String(cs[0].text || "").slice(0, 180), images: [], video: "", via: "apify", sim: 0.4 }; }
+      }
+    }
+    console.log("保底：仍无贴文", cur.filter((x) => !x.tweet).length, "条");
+  }
+
   // 5) 取原始推文的【完整正文 + 全部图片 + 互动】，图片下载到 web/bili-media/<date>/ 随 Pages 同域托管。
   //    主用 Bright Data X-Posts（按推文URL批量），syndication 兜底；有图全附、无图不配。
   {
