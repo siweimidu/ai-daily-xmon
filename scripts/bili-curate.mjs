@@ -5,10 +5,12 @@ const DAY = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
 const FILE = process.env.BT_FILE || `report/out/bili-apify-${DAY}.json`;
 if (!fs.existsSync(FILE)) { console.error("缺少 " + FILE + "（先跑 bili-free.mjs）"); process.exit(1); }
 const rep = JSON.parse(fs.readFileSync(FILE, "utf8"));
-let items = (rep.items || []).filter((x) => x && x.title && String(x.title).trim());
-// 只过滤「明显非资讯」的噪声（开场/结尾/三连/预告…），真实资讯一律保留
-const NOISE = /^(开场|片头|结尾|结束|谢谢|感谢|一键三连|三连|求三连|关注|订阅|点赞|投币|收藏|转发|商务|合作|广告|预告|下期|本期|BGM|音乐|背景音|字幕|up主|我们下期|下期见|see you|hello|大家好|废话|充电|打卡|来了|开始)/i;
-items = items.filter((x) => String(x.title).trim().length >= 5 && !NOISE.test(String(x.title).trim()));
+let items = (rep.items || []).filter((x) => x && x.title && String(x.title).trim())
+  .map((x) => ({ ...x, title: String(x.title).replace(/^[\s·•\-]*(?:#?\d{1,3}[\.、:：\)）\s]+)+/, "").replace(/^[\s·•\-]+/, "").trim() }))
+  .filter((x) => x.title);
+// 只过滤「明显非资讯」的噪声（开场/结尾/三连/预告/结语/信息截至/分段小标题…），真实资讯一律保留
+const NOISE = /^(开场|片头|结尾|结束|谢谢|感谢|一键三连|三连|求三连|关注|订阅|点赞|投币|收藏|转发|商务|合作|广告|预告|下期|本期|结语|信息截至|芯片与算力|BGM|音乐|背景音|字幕|up主|我们下期|下期见|see you|hello|大家好|废话|充电|打卡|来了|开始|以上|总结)/i;
+items = items.filter((x) => String(x.title).trim().length >= 6 && !NOISE.test(String(x.title).trim()));
 if (!items.length) { console.log("无 items，跳过"); process.exit(0); }
 
 const norm = (s) => String(s || "").toLowerCase().replace(/[^\u4e00-\u9fa5a-zA-Z0-9]/g, "");
