@@ -289,18 +289,20 @@ async function bdPosts(urls) {
   const twA = cur.filter((x) => x.tweet).length;
   console.log("检索完成: 配上", twA, "/", cur.length, "| 未找到", cur.length - twA);
 
-  // 同一条推文只能对应一个条目：重复的保留「标题↔推文」最贴合的那条，其余置未找到
+  // 近重复条目共享同一条已配推文（严格：共享≥2个产品/型号代号 + ≥1个事件词 + 标题相似≥0.20），绝不张冠李戴；不再“抢走”导致留空
   {
-    const byUrl = new Map();
-    for (const it of cur) if (it.tweet && it.tweet.url) { if (!byUrl.has(it.tweet.url)) byUrl.set(it.tweet.url, []); byUrl.get(it.tweet.url).push(it); }
-    let dup = 0;
-    for (const [u, arr] of byUrl) {
-      if (arr.length <= 1) continue;
-      let best = arr[0], bj = -1;
-      for (const it of arr) { const j = jac(bg(it.title || ""), bg(it.tweet.text || "")); if (j > bj) { bj = j; best = it; } }
-      for (const it of arr) if (it !== best) { it.tweet = null; it.unmatched = true; dup++; }
+    const CODES = /(kimi|k3\.1|moonshot|月之暗面|昇腾|ascend|gemini\s*\d?|gpt-?[\d.]+|astra|deepseek|harness|qwen|claude|opus|krypton|carbon|neon|helium|inkling|hunyuan|混元|minimax|m4|perplexity|replit|bedrock|grok|sora|veo|suno|codex|agent arena|fable)/gi;
+    const EVT = /(适配|训练|推理|出货|营收|收入|发布|更新|上线|涨价|价格|五折|会员|榜单|登顶|开源|融资|收购|合作|芯片|检查点|幻觉|提速|速度|恢复|降速|成本|额度|直播|视频|图片|数学|证明|泄漏|泄露|跳票|推迟|上市|财报)/g;
+    const co = (s) => new Set((String(s).match(CODES) || []).map((x) => x.toLowerCase().replace(/\s+/g, "")));
+    const ev = (s) => new Set(String(s).match(EVT) || []);
+    const mi = cur.filter((x) => x.tweet); let prop = 0;
+    for (const it of cur) {
+      if (it.tweet) continue;
+      const ic = co(it.title), ie = ev(it.title); let best = null, bs = 0;
+      for (const m of mi) { const mc = co(m.title), me = ev(m.title); const sc = [...ic].filter((x) => mc.has(x)).length; const se = [...ie].filter((x) => me.has(x)).length; const jj = jac(bg(it.title), bg(m.title)); if (sc >= 2 && se >= 1 && jj >= 0.20) { const s = sc * 2 + se + jj; if (s > bs) { bs = s; best = m; } } }
+      if (best) { it.tweet = { ...best.tweet, via: "dup" }; delete it.unmatched; prop++; }
     }
-    console.log("同推文去重:", dup, "条; 去重后配上:", cur.filter((x) => x.tweet).length);
+    console.log("近重复共享推文:", prop, "条; 配上:", cur.filter((x) => x.tweet).length);
   }
 
   // 5) 媒体：优先墙内 R2；apify 的 twimg 图/视频下载到本地同域托管；失效视频清掉
