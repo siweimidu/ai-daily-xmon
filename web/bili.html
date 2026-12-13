@@ -44,7 +44,7 @@
   var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
   function fmt(n){n=Number(n)||0; return n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?(n/1e3).toFixed(n>=1e4?0:1)+'k':String(n);}
   function imgSrc(u){ if(!u) return ""; return (/twimg|pbs\.twimg/.test(u))? (IMG+encodeURIComponent(u)) : u; }
-  var TIERS=[{p:5,t:"🔴 必看"},{p:4,t:"🟠 重点"},{p:3,t:"⚪ 值得一看"}];
+  var TIERS=[{p:5,t:"🔴 必看"},{p:4,t:"🟠 重点"},{p:3,t:"⚪ 值得一看"},{p:2,t:"🟡 参考"},{p:1,t:"⚫ 其它"}];
   function hasMedia(x){return x.tweet&&((x.tweet.images&&x.tweet.images.length)||x.tweet.video);}
   function render(){
     var d=data.date||""; document.getElementById('qdate').textContent=d; document.getElementById('qdate2').textContent=d;
@@ -76,7 +76,8 @@
           var vid=x.tweet.video?('<video controls preload="none" src="'+esc(x.tweet.video)+'" style="max-width:100%;max-height:260px;border-radius:8px;margin-top:6px"></video>'):'';
           var body=x.tweet.text?('<p class="zh">'+esc(String(x.tweet.text).slice(0,900))+'</p>'):'';
           var meta=(x.tweet.views||x.tweet.likes)?('<div style="color:#9ca3af;font-size:12px;margin-top:6px">👁 '+fmt(x.tweet.views)+' · ♥ '+fmt(x.tweet.likes)+'</div>'):'';
-          twH='<div class="src"><div class="src-head"><a href="'+esc(x.tweet.url)+'" target="_blank" rel="noopener">@'+esc(x.tweet.author||'tweet')+'</a><span class="tier">贴文</span><span class="time">来源↗</span></div>'+body+(imgs?'<div class="imgs">'+imgs+'</div>':'')+vid+meta+'</div>';
+          var nm=x.tweet.name?('<b style="color:#111;font-weight:600">'+esc(x.tweet.name)+'</b> '):'';
+          twH='<div class="src"><div class="src-head"><a href="'+esc(x.tweet.url)+'" target="_blank" rel="noopener">'+nm+'<span style="color:#9ca3af;font-size:12px;font-weight:400">@'+esc(x.tweet.author||'tweet')+'</span></a><span class="tier">贴文</span><span class="time">来源↗</span></div>'+body+(imgs?'<div class="imgs">'+imgs+'</div>':'')+vid+meta+'</div>';
         } else {
           twH='<div class="src"><p class="sum" style="color:#9ca3af;margin:6px 0 0">暂无对应推特贴文</p></div>';
         }

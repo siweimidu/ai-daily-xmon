@@ -52,19 +52,26 @@ async function syndMedia(id) {
     if (Array.isArray(j.mediaDetails)) for (const m of j.mediaDetails) { const u = m && m.media_url_https; if (u && !imgs.includes(u)) imgs.push(u); }
     const text = (j.note_tweet && j.note_tweet.text) || j.text || "";
     const likes = j.favorite_count || 0;
-    return { images: [...new Set(imgs)], text, likes, views: j.views || j.view_count || 0 };
+    return { images: [...new Set(imgs)], text, name: (j.user && j.user.name) || "", likes, views: j.views || j.view_count || 0 };
   } catch (e) { return null; }
+}
+async function trChunk(ch) {
+  const q = encodeURIComponent(ch);
+  const tries = [
+    async () => { const r = await fetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=zh-CN&dt=t&q=" + q); const j = await r.json(); return (j[0] || []).map((x) => x[0]).join(""); },
+    async () => { const r = await fetch("https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=auto&tl=zh-CN&q=" + q); const j = await r.json(); const a = Array.isArray(j) ? j : (j && j[0]); return Array.isArray(a) ? a.map((x) => Array.isArray(x) ? x[0] : x).join("") : (a || ""); },
+    async () => { const r = await fetch("https://lingva.ml/api/v1/auto/zh/" + q); const j = await r.json(); return j && j.translation; },
+    async () => { const r = await fetch("https://lingva.thedaviddelta.com/api/v1/auto/zh/" + q); const j = await r.json(); return j && j.translation; },
+    async () => { const r = await fetch("https://api.mymemory.translated.net/get?q=" + encodeURIComponent(ch.slice(0, 480)) + "&langpair=auto|zh-CN"); const j = await r.json(); return j && j.responseData && j.responseData.translatedText; },
+  ];
+  for (const fn of tries) { try { const v = await fn(); if (v && String(v).trim()) return String(v).trim(); } catch { } }
+  return "";
 }
 async function translateZh(text) {
   const t = String(text || "").trim(); if (!t) return t;
   const chunks = []; for (let i = 0; i < t.length; i += 1800) chunks.push(t.slice(i, i + 1800));
   const out = [];
-  for (const ch of chunks) {
-    let zh = null;
-    try { const r = await fetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=zh-CN&dt=t&q=" + encodeURIComponent(ch)); const j = await r.json(); zh = (j[0] || []).map((x) => x[0]).join(""); } catch { }
-    if (!zh) { try { const r = await fetch("https://api.mymemory.translated.net/get?q=" + encodeURIComponent(ch.slice(0, 480)) + "&langpair=auto|zh-CN"); const j = await r.json(); zh = j && j.responseData && j.responseData.translatedText; } catch { } }
-    out.push(zh || ch);
-  }
+  for (const ch of chunks) { const zh = await trChunk(ch); out.push(zh || ch); }
   return out.join("");
 }
 function twUrl(tw) { return tw.url || tw.twitterUrl || (tw.author && tw.author.userName && tw.id ? `https://x.com/${tw.author.userName}/status/${tw.id}` : ""); }
@@ -374,12 +381,14 @@ async function bdPosts(urls) {
         const rec = bdMap.get(id) || bdMap.get(it.tweet.url);
         if (rec) {
           if (rec.description && String(rec.description).trim()) it.tweet.text = String(rec.description).trim();
+          if (rec.name && String(rec.name).trim()) it.tweet.name = String(rec.name).trim();
           if (rec.likes) it.tweet.likes = rec.likes; if (rec.views) it.tweet.views = rec.views; if (rec.reposts) it.tweet.rt = rec.reposts;
           const photos = Array.isArray(rec.photos) ? rec.photos.filter(Boolean) : [];
           await applyImages(it, id, photos); it.tweet.video = ""; await saveVideo(it, id, rec); continue;
         }
         const m = await syndMedia(id); if (!m) continue;
         await applyImages(it, id, m.images);
+        if (m.name && String(m.name).trim()) it.tweet.name = String(m.name).trim();
         if (m.text && String(m.text).trim()) it.tweet.text = String(m.text).trim();
         if (m.likes) it.tweet.likes = m.likes; if (m.views) it.tweet.views = m.views;
       }
