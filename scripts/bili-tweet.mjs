@@ -253,6 +253,13 @@ async function bdPosts(urls) {
     return -2;
   }
   const applyMatch = (it, c, via) => { it.tweet = { url: c.url, author: (c.handle || "").replace(/^@/, ""), name: c.name || "", text: String(c.text || "").slice(0, 900), images: (c.images || []).slice(0, 4), video: c.video || "", likes: c.likes || 0, views: c.views || 0, via }; delete it.unmatched; };
+  // 水推过滤：已记录/纯链接/太短/转发占位 一律不用作贴文
+  const isJunk = (t) => {
+    let s = String(t || "").replace(/https?:\/\/\S+/g, "").replace(/t\.co\/\S+/g, "").replace(/\s+/g, " ").trim();
+    if (s.length < 16) return true;
+    if (/^(已记录|记录一下|记录[:：]|🧵|🗞|🔗|link[:：]?|RT\s*@|转推)/i.test(s)) return true;
+    return false;
+  };
   const wallFor = (it, n) => { const ib = bg((it.title || "") + " " + (it.summary || "")); return WALL.map((c) => ({ c, j: jac(ib, c._bg) })).filter((x) => x.j > 0.03).sort((a, b) => b.j - a.j).slice(0, n || 8).map((x) => x.c); };
 
   // 4) 每条：LLM 英文关键词 → Apify 精确搜 → 同事件裁判（apify 为主 + wall 补充）
@@ -261,7 +268,7 @@ async function bdPosts(urls) {
     let apifyCands = [];
     if (token && !process.env.BT_NOAPIFY) {
       const list = await apifyTop(token, q);
-      apifyCands = (list || []).map((tw) => { const mt = mediaOf(tw); return { handle: twHandle(tw), url: twUrl(tw), name: (tw.author && tw.author.name) || "", text: tw.text || "", images: mt.images || [], video: mt.video || "", likes: tw.likeCount || 0, views: tw.viewCount || 0 }; }).filter((c) => c.url && c.text);
+      apifyCands = (list || []).map((tw) => { const mt = mediaOf(tw); return { handle: twHandle(tw), url: twUrl(tw), name: (tw.author && tw.author.name) || "", text: tw.text || "", images: mt.images || [], video: mt.video || "", likes: tw.likeCount || 0, views: tw.viewCount || 0 }; }).filter((c) => c.url && c.text && !isJunk(c.text));
     }
     const seen = new Set(); const cands = [];
     for (const c of [...apifyCands, ...wallFor(it, 10)]) { if (!c.url || seen.has(c.url)) continue; seen.add(c.url); cands.push(c); }
@@ -280,6 +287,20 @@ async function bdPosts(urls) {
   }));
   const twA = cur.filter((x) => x.tweet).length;
   console.log("检索完成: 配上", twA, "/", cur.length, "| 未找到", cur.length - twA);
+
+  // 同一条推文只能对应一个条目：重复的保留「标题↔推文」最贴合的那条，其余置未找到
+  {
+    const byUrl = new Map();
+    for (const it of cur) if (it.tweet && it.tweet.url) { if (!byUrl.has(it.tweet.url)) byUrl.set(it.tweet.url, []); byUrl.get(it.tweet.url).push(it); }
+    let dup = 0;
+    for (const [u, arr] of byUrl) {
+      if (arr.length <= 1) continue;
+      let best = arr[0], bj = -1;
+      for (const it of arr) { const j = jac(bg(it.title || ""), bg(it.tweet.text || "")); if (j > bj) { bj = j; best = it; } }
+      for (const it of arr) if (it !== best) { it.tweet = null; it.unmatched = true; dup++; }
+    }
+    console.log("同推文去重:", dup, "条; 去重后配上:", cur.filter((x) => x.tweet).length);
+  }
 
   // 5) 媒体：优先墙内 R2；apify 的 twimg 图/视频下载到本地同域托管；失效视频清掉
   {
