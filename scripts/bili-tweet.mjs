@@ -323,6 +323,14 @@ async function bdPosts(urls) {
     const bdMap = await bdPosts(tws.map((x) => x.tweet.url));
     if (BD_TOKEN) { let hit = 0; for (const it of tws) { const id = idq(it.tweet.url); if (bdMap.get(id) || bdMap.get(it.tweet.url)) hit++; } console.log("Bright Data 命中:", hit, "/", tws.length); }
     const dl = async (u) => { try { const r = await fetch(u); if (!r.ok) return null; const b = Buffer.from(await r.arrayBuffer()); if (b.length < 400) return null; return b; } catch { return null; } };
+    const VID_MAX = 60 * 1024 * 1024;
+    async function saveVideo(it, id, rec) {
+      const vids = Array.isArray(rec.videos) ? rec.videos.filter((v) => v && (v.video_url || v.url)) : [];
+      const cand = vids.find((v) => !v.duration || Number(v.duration) <= 300000); // ≤5分钟
+      if (!cand) return;
+      const url = cand.video_url || cand.url;
+      try { const r = await fetch(url); if (!r.ok) return; const len = Number(r.headers.get("content-length") || 0); if (len && len > VID_MAX) return; const b = Buffer.from(await r.arrayBuffer()); if (b.length > VID_MAX) return; const rel = `./bili-media/${DATE}/${id}_v.mp4`; fs.writeFileSync(`${base}/${DATE}/${id}_v.mp4`, b); it.tweet.video = rel; } catch { }
+    }
     async function applyImages(it, id, imgUrls) {
       const out = [];
       for (let i = 0; i < imgUrls.length; i++) {
@@ -341,7 +349,7 @@ async function bdPosts(urls) {
           if (rec.description && String(rec.description).trim()) it.tweet.text = String(rec.description).trim();
           if (rec.likes) it.tweet.likes = rec.likes; if (rec.views) it.tweet.views = rec.views; if (rec.reposts) it.tweet.rt = rec.reposts;
           const photos = Array.isArray(rec.photos) ? rec.photos.filter(Boolean) : [];
-          await applyImages(it, id, photos); continue;
+          await applyImages(it, id, photos); it.tweet.video = ""; await saveVideo(it, id, rec); continue;
         }
         const m = await syndMedia(id); if (!m) continue;
         await applyImages(it, id, m.images);
