@@ -490,6 +490,7 @@ function cluster(items) {
         created_at: x.created_at,
         zh: x.zh,
         summary: x.summary,
+        name: x.author_name || x.name || "",
         metrics: JSON.parse(x.metrics_json || "{}"),
         media: JSON.parse(x.media_json || "[]"),
         quoted: x.quoted_json ? JSON.parse(x.quoted_json) : null,
@@ -863,7 +864,7 @@ function renderHtml(report, opts = {}) {
             : "";
           const m = s.metrics || {};
           return `<div class="src">
-            <div class="src-head"><a href="${esc(s.url)}" target="_blank">@${esc(s.handle)}</a>
+            <div class="src-head"><a href="${esc(s.url)}" target="_blank">${s.name ? `<b style="color:#111;font-weight:600">${esc(s.name)}</b> ` : ""}<span style="color:#9ca3af;font-size:12px;font-weight:400">@${esc(s.handle)}</span></a>
               <span class="tier">${esc(s.tier)}</span>
               <span class="time">${fmtCST(s.created_at)}</span></div>
             ${s.zh ? `<p class="zh">${esc(s.zh)}</p>` : ""}
