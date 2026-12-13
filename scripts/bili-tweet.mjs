@@ -161,6 +161,30 @@ function chooseCand(it, cands) {
   return scored.length ? scored[0].c : null;
 }
 
+// —— Bright Data MCP（X-Posts 数据集 scraper：按推文URL批量取 完整正文/全部图片/互动）——
+const BD_TOKEN = process.env.BRIGHTDATA_TOKEN || (process.env.BRIGHTDATA_TOKENS || "").split(/[\s,]+/).filter(Boolean)[0] || "";
+const BD_DS = process.env.BRIGHTDATA_DATASET || "gd_lwxkxvnf1cynvib9co";
+function bdParse(txt) { const m = String(txt || "").match(/=====UNTRUSTED_[a-f0-9]+_BEGIN=====([\s\S]*?)=====UNTRUSTED_[a-f0-9]+_END=====/); const body = m ? m[1] : String(txt || ""); const a = body.indexOf("{"), b = body.lastIndexOf("}"); if (a < 0 || b <= a) return null; try { return JSON.parse(body.slice(a, b + 1)); } catch { return null; } }
+async function bdPosts(urls) {
+  const map = new Map();
+  if (!BD_TOKEN || !urls.length) return map;
+  let SID = ""; const base = "https://mcp.brightdata.com/mcp?token=" + BD_TOKEN;
+  async function rpc(id, method, params) { const r = await fetch(base, { method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream", ...(SID ? { "mcp-session-id": SID } : {}) }, body: JSON.stringify({ jsonrpc: "2.0", id, method, params: params || {} }) }); const sid = r.headers.get("mcp-session-id"); if (sid) SID = sid; const t = await r.text(); let p = t; if (t.includes("data:")) { const ls = t.split(/\n/).filter((l) => l.startsWith("data:")).map((l) => l.slice(5).trim()); p = ls[ls.length - 1] || t; } try { return JSON.parse(p); } catch { return null; } }
+  async function call(name, args) { const j = await rpc(10, "tools/call", { name, arguments: args }); const c = j && j.result && j.result.content; return Array.isArray(c) ? c.map((x) => x.text || "").join("\n") : ""; }
+  try {
+    await rpc(1, "initialize", { protocolVersion: "2025-03-26", capabilities: {}, clientInfo: { name: "dsh", version: "1" } });
+    await rpc(2, "notifications/initialized", {}).catch(() => {});
+    const uniq = [...new Set(urls.filter(Boolean))];
+    for (let i = 0; i < uniq.length; i += 12) {
+      const chunk = uniq.slice(i, i + 12);
+      const out = await call("run_scraper", { dataset_id: BD_DS, method: "collect_by_url", input: chunk.map((u) => ({ url: u })) });
+      const j = bdParse(out);
+      if (j && j.status === "ready" && Array.isArray(j.data)) for (const d of j.data) { if (!d) continue; const k = d.url || ("https://x.com/" + (d.user_posted || "") + "/status/" + d.id); if (k) map.set(k, d); if (d.id) map.set(String(d.id), d); }
+    }
+  } catch (e) { if (process.env.BT_DEBUG) console.log("BD ERR", e.message); }
+  return map;
+}
+
 (async () => {
   const rep = JSON.parse(fs.readFileSync(FILE, "utf8"));
   const cur = rep.curated || [];
@@ -289,36 +313,43 @@ function chooseCand(it, cands) {
   }
   console.log("Apify 补图:", imgAttached, "| Apify+LLM 新配:", fromApify);
 
-  // 5) 按推文 id 抓原始推文的【全部】配图，并下载到 web/bili-media/<date>/ 随 Pages 托管（与页面同域，最稳）。
-  //    有图全附、无图不配；下载失败的图回退原始 URL（走 worker 代理）。
+  // 5) 取原始推文的【完整正文 + 全部图片 + 互动】，图片下载到 web/bili-media/<date>/ 随 Pages 同域托管。
+  //    主用 Bright Data X-Posts（按推文URL批量），syndication 兜底；有图全附、无图不配。
   {
     const DATE = rep.date || DAY;
     const base = "web/bili-media";
     try { fs.mkdirSync(`${base}/${DATE}`, { recursive: true }); } catch {}
-    const dl = async (u) => { try { const r = await fetch(u); if (!r.ok) return null; const b = Buffer.from(await r.arrayBuffer()); if (b.length < 400) return null; return b; } catch { return null; } };
     const tws = cur.filter((x) => x.tweet && x.tweet.url);
-    let si = 0; const SP = 8;
+    const bdMap = await bdPosts(tws.map((x) => x.tweet.url));
+    if (BD_TOKEN) { let hit = 0; for (const it of tws) { const id = idq(it.tweet.url); if (bdMap.get(id) || bdMap.get(it.tweet.url)) hit++; } console.log("Bright Data 命中:", hit, "/", tws.length); }
+    const dl = async (u) => { try { const r = await fetch(u); if (!r.ok) return null; const b = Buffer.from(await r.arrayBuffer()); if (b.length < 400) return null; return b; } catch { return null; } };
+    async function applyImages(it, id, imgUrls) {
+      const out = [];
+      for (let i = 0; i < imgUrls.length; i++) {
+        const u = imgUrls[i]; const ext = (String(u).match(/\.(jpg|jpeg|png|webp|gif)/i)?.[1] || "jpg").toLowerCase().replace("jpeg", "jpg");
+        const rel = `./bili-media/${DATE}/${id}_${i}.${ext}`; const buf = await dl(u);
+        if (buf) { try { fs.writeFileSync(`${base}/${DATE}/${id}_${i}.${ext}`, buf); out.push(rel); } catch { out.push(u); } } else out.push(u);
+      }
+      it.tweet.images = out; it.tweet.video = "";
+    }
+    let si = 0; const SP = 6;
     const w = async () => {
       while (si < tws.length) {
         const it = tws[si++]; const id = idq(it.tweet.url); if (!id) continue;
-        const m = await syndMedia(id); if (!m) continue;
-        const outImgs = [];
-        for (let i = 0; i < m.images.length; i++) {
-          const u = m.images[i];
-          const ext = (String(u).match(/\.(jpg|jpeg|png|webp|gif)/i)?.[1] || "jpg").toLowerCase().replace("jpeg", "jpg");
-          const rel = `./bili-media/${DATE}/${id}_${i}.${ext}`;
-          const buf = await dl(u);
-          if (buf) { try { fs.writeFileSync(`${base}/${DATE}/${id}_${i}.${ext}`, buf); outImgs.push(rel); } catch { outImgs.push(u); } }
-          else outImgs.push(u);
+        const rec = bdMap.get(id) || bdMap.get(it.tweet.url);
+        if (rec) {
+          if (rec.description && String(rec.description).trim()) it.tweet.text = String(rec.description).trim();
+          if (rec.likes) it.tweet.likes = rec.likes; if (rec.views) it.tweet.views = rec.views; if (rec.reposts) it.tweet.rt = rec.reposts;
+          const photos = Array.isArray(rec.photos) ? rec.photos.filter(Boolean) : [];
+          await applyImages(it, id, photos); continue;
         }
-        it.tweet.images = outImgs; it.tweet.video = "";
+        const m = await syndMedia(id); if (!m) continue;
+        await applyImages(it, id, m.images);
         if (m.text && String(m.text).trim()) it.tweet.text = String(m.text).trim();
-        if (m.likes) it.tweet.likes = m.likes;
-        if (m.views) it.tweet.views = m.views;
+        if (m.likes) it.tweet.likes = m.likes; if (m.views) it.tweet.views = m.views;
       }
     };
     await Promise.all(Array.from({ length: SP }, w));
-    // 只保留最近 3 天，控制仓库体积
     try { const ds = fs.readdirSync(base).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort().reverse(); for (const d of ds.slice(3)) fs.rmSync(`${base}/${d}`, { recursive: true, force: true }); } catch {}
     const localN = cur.filter((x) => x.tweet && x.tweet.images && x.tweet.images.some((u) => String(u).startsWith("./bili-media/"))).length;
     console.log("配图(本地托管):", cur.filter((x) => x.tweet && x.tweet.images && x.tweet.images.length).length, "条带图 | 已落地:", localN, "| 多图:", cur.filter((x) => x.tweet && x.tweet.images && x.tweet.images.length > 1).length);
