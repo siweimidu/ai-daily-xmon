@@ -39,6 +39,8 @@ jobs:
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
           LLM_MODEL: ${{ secrets.LLM_MODEL }}
+          BT_LLM_POOL_JSON: ${{ secrets.BT_LLM_POOL_JSON }}
+          APIFY_ITEM_MAX: "40"
           CRAWL4AI_KEYS: ${{ secrets.CRAWL4AI_KEYS }}
           BRIGHTDATA_TOKEN: ${{ secrets.BRIGHTDATA_TOKEN }}
         run: node scripts/bili-tweet.mjs

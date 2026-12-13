@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>B站快讯 · AI 日报</title>
+<title>AI 快讯 · AI 日报</title>
 <link rel="alternate" type="application/rss+xml" title="AI 日报 RSS" href="./feed.xml">
 <style>
 <!--DAILY_CSS-->
@@ -9,14 +9,14 @@
 <nav class="nav4"><div class="nav4-in">
   <a class="n" href="./">今天的日报</a>
   <a class="n" href="./live.html">实时快讯</a>
-  <a class="n on" href="./bili.html">B站快讯</a>
-  <a class="n" href="./bili-timeline.html">B站时间轴</a>
+  <a class="n on" href="./bili.html">AI 快讯</a>
+  <a class="n" href="./bili-timeline.html">时间轴</a>
   <a class="n" href="./agent.html">Agent 接入</a>
   <a class="n" href="./feed.xml">RSS</a>
   <a class="arc" href="./archive.html">历史日报 →</a>
 </div></nav>
 <div class="topbar"><div class="topbar-in">
-  <div class="brand">B站快讯 · <span id="qdate"></span></div>
+  <div class="brand">AI 快讯 · <span id="qdate"></span></div>
   <div class="stats" id="qstat">加载中…</div>
   <div class="chips" id="qchips"></div>
 </div></div>
@@ -26,7 +26,7 @@
     <div class="toc-body" id="q-toc"></div>
   </aside>
   <main>
-    <h1>B站快讯 · <span id="qdate2"></span></h1>
+    <h1>AI 快讯 · <span id="qdate2"></span></h1>
     <div class="sub" id="qsub"></div>
     <div id="qlist"><div class="sub">正在载入…</div></div>
   </main>
@@ -50,14 +50,20 @@
     var d=data.date||""; document.getElementById('qdate').textContent=d; document.getElementById('qdate2').textContent=d;
     var cur=(data.curated||[]);
     cur=cur.filter(function(x){var t=String(x.title||"");return t.length>=5 && (/[A-Za-z][A-Za-z0-9]/.test(t) || t.length>=8) && !/^(早报|日报|概览|多项更新|资讯|周报|总结|开场|结尾)/.test(t);});
-    cur.sort(function(a,b){ return (Number(b.priority)||0)-(Number(a.priority)||0) || (Number(b.confidence)||0)-(Number(a.confidence)||0); });
+    cur.sort(function(a,b){
+      var pa=Number(a.priority)||0, pb=Number(b.priority)||0; if(pb!==pa) return pb-pa;
+      var ma=a.tweet?((a.tweet.images&&a.tweet.images.length)?2:(a.tweet.video?1.5:1)):0;
+      var mb=b.tweet?((b.tweet.images&&b.tweet.images.length)?2:(b.tweet.video?1.5:1)):0;
+      if(mb!==ma) return mb-ma;
+      return (Number(b.confidence)||0)-(Number(a.confidence)||0);
+    });
     cur.forEach(function(x,i){ x._i=i+1; });
     var cnt={}; cur.forEach(function(x){var p=Number(x.priority)||3; cnt[p]=(cnt[p]||0)+1;});
     var chips=''; TIERS.forEach(function(t){ if(cnt[t.p]) chips+='<button class="chip'+(filt===String(t.p)?' on':'')+'" data-p="'+t.p+'">'+t.t+' <span>'+cnt[t.p]+'</span></button>'; });
     chips+='<button class="chip'+(filt==="__all"?' on':'')+'" data-p="__all">全部</button>';
     document.getElementById('qchips').innerHTML=chips;
     document.getElementById('qstat').textContent=cur.length+' 条（筛选·去重·打分·排序后） · 已配对应贴文 '+cur.filter(function(x){return !!x.tweet;}).length+' 条 · 未找到 '+cur.filter(function(x){return !x.tweet;}).length+' 条';
-    document.getElementById('qsub').innerHTML='来源：B站 30 位 UP 当天视频时间轴清单 → 大模型去重/打分/排序 → 与当日日报新闻配对取对应的推特贴文（图文+来源链接）；仅保留标题与贴文一致者。';
+    document.getElementById('qsub').innerHTML='来源：30 位 UP 主当天视频时间轴清单 → 大模型去重/打分/排序 → 每条按同一事件精确检索对应的推特贴文（正文+配图+视频+原文链接）；仅保留与标题确实为同一件事者，检索不到则如实标注。';
     var lc='', rc='', list='';
     // 右栏：全部序号
     cur.forEach(function(x){ rc+='<a class="toc-item" href="#e'+x._i+'"><b>'+x._i+'</b>'+esc(x.title)+'</a>'; });
@@ -79,12 +85,11 @@
           var nm=x.tweet.name?('<b style="color:#111;font-weight:600">'+esc(x.tweet.name)+'</b> '):'';
           twH='<div class="src"><div class="src-head"><a href="'+esc(x.tweet.url)+'" target="_blank" rel="noopener">'+nm+'<span style="color:#9ca3af;font-size:12px;font-weight:400">@'+esc(x.tweet.author||'tweet')+'</span></a><span class="tier">贴文</span><span class="time">来源↗</span></div>'+body+(imgs?'<div class="imgs">'+imgs+'</div>':'')+vid+meta+'</div>';
         } else {
-          var srcA=x.srcUrl?('<a href="'+esc(x.srcUrl)+'" target="_blank" rel="noopener" style="color:#2563eb;font-size:12px;margin-left:10px">B站来源 ↗</a>'):'';
-          twH='<div class="src"><div class="src-head"><span style="color:#b45309;font-weight:600;font-size:13px">未找到对应推文</span>'+srcA+'</div></div>';
+          twH='<div class="src"><div class="src-head"><span style="color:#b45309;font-weight:600;font-size:13px">未找到对应推文</span></div></div>';
         }
         list+='<article class="card" id="e'+x._i+'" data-imp="'+t.p+'">'+
           '<header><span class="rank">'+x._i+'</span><h2><a class="anchor" href="#e'+x._i+'">'+esc(x.title)+'</a></h2></header>'+
-          '<div class="tags"><span class="cat">B站</span><span class="imp imp-'+t.p+'">重要度 '+t.p+'/5</span><span class="cat">置信度 '+(cf*100).toFixed(0)+'%</span></div>'+
+          '<div class="tags"><span class="imp imp-'+t.p+'">重要度 '+t.p+'/5</span><span class="cat">置信度 '+(cf*100).toFixed(0)+'%</span></div>'+
           (x.summary?'<p class="sum">'+esc(x.summary)+'</p>':'')+twH+'</article>';
       });
     });
@@ -103,7 +108,7 @@
     if(!lb._kb){ lb._kb=1; document.addEventListener('keydown',function(e){ if(!lb.classList.contains('on'))return; if(e.key==='Escape')hide(); else if(e.key==='ArrowLeft')show(cur-1); else if(e.key==='ArrowRight')show(cur+1); }); }
   }
   document.getElementById('qchips').addEventListener('click',function(e){var b=e.target.closest('.chip'); if(!b)return; filt=b.getAttribute('data-p'); render();});
-  fetch('./bili-quick.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){data=j||{};render();}).catch(function(){document.getElementById('qlist').innerHTML='<div class="sub">暂无 B站快讯数据（云端跑完即生成）。</div>';});
+  fetch('./bili-quick.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){data=j||{};render();}).catch(function(){document.getElementById('qlist').innerHTML='<div class="sub">暂无快讯数据（云端跑完即生成）。</div>';});
 })();
 </script>
 </html>
