@@ -56,7 +56,7 @@
     var chips=''; TIERS.forEach(function(t){ if(cnt[t.p]) chips+='<button class="chip'+(filt===String(t.p)?' on':'')+'" data-p="'+t.p+'">'+t.t+' <span>'+cnt[t.p]+'</span></button>'; });
     chips+='<button class="chip'+(filt==="__all"?' on':'')+'" data-p="__all">全部</button>';
     document.getElementById('qchips').innerHTML=chips;
-    document.getElementById('qstat').textContent=cur.length+' 条（筛选·去重·打分·排序后） · 含严格对应贴文 '+cur.filter(function(x){return !!x.tweet;}).length+' 条';
+    document.getElementById('qstat').textContent=cur.length+' 条（筛选·去重·打分·排序后） · 已配对应贴文 '+cur.filter(function(x){return !!x.tweet;}).length+' 条 · 未找到 '+cur.filter(function(x){return !x.tweet;}).length+' 条';
     document.getElementById('qsub').innerHTML='来源：B站 30 位 UP 当天视频时间轴清单 → 大模型去重/打分/排序 → 与当日日报新闻配对取对应的推特贴文（图文+来源链接）；仅保留标题与贴文一致者。';
     var lc='', rc='', list='';
     // 右栏：全部序号
@@ -79,7 +79,8 @@
           var nm=x.tweet.name?('<b style="color:#111;font-weight:600">'+esc(x.tweet.name)+'</b> '):'';
           twH='<div class="src"><div class="src-head"><a href="'+esc(x.tweet.url)+'" target="_blank" rel="noopener">'+nm+'<span style="color:#9ca3af;font-size:12px;font-weight:400">@'+esc(x.tweet.author||'tweet')+'</span></a><span class="tier">贴文</span><span class="time">来源↗</span></div>'+body+(imgs?'<div class="imgs">'+imgs+'</div>':'')+vid+meta+'</div>';
         } else {
-          twH='<div class="src"><p class="sum" style="color:#9ca3af;margin:6px 0 0">暂无对应推特贴文</p></div>';
+          var srcA=x.srcUrl?('<a href="'+esc(x.srcUrl)+'" target="_blank" rel="noopener" style="color:#2563eb;font-size:12px;margin-left:10px">B站来源 ↗</a>'):'';
+          twH='<div class="src"><div class="src-head"><span style="color:#b45309;font-weight:600;font-size:13px">未找到对应推文</span>'+srcA+'</div></div>';
         }
         list+='<article class="card" id="e'+x._i+'" data-imp="'+t.p+'">'+
           '<header><span class="rank">'+x._i+'</span><h2><a class="anchor" href="#e'+x._i+'">'+esc(x.title)+'</a></h2></header>'+
