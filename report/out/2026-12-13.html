@@ -1,0 +1,870 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 日报 · 2026-12-13</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f6f7f9;color:#16181d;font:16px/1.65 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+a{color:inherit}
+/* 顶栏 */
+.nav4{position:sticky;top:0;z-index:60;background:#fff;border-bottom:1px solid #e5e7eb}
+.nav4-in{max-width:1200px;margin:0 auto;padding:0 20px;display:flex;gap:4px;align-items:center;overflow-x:auto}
+.nav4 .n{padding:11px 14px;font-size:14px;color:#4b5563;text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent}
+.nav4 .n:hover{color:#111827}
+.nav4 .n.on{color:#2563eb;border-bottom-color:#2563eb;font-weight:600}
+.nav4 .arc{margin-left:auto;font-size:12.5px;color:#6b7280;padding:11px 6px;text-decoration:none;white-space:nowrap}
+.topbar{position:sticky;top:44px;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid #e5e7eb}
+.topbar-in{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:17px;white-space:nowrap}
+.brand span{color:#2563eb}
+.stats{color:#6b7280;font-size:13px}
+.tk{background:#f0fdf4;color:#166534;border:1px solid #bbf7d0;border-radius:999px;padding:1px 8px;font-size:12px;white-space:nowrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.chip{border:1px solid #e5e7eb;background:#fff;border-radius:999px;padding:3px 10px;font-size:12px;color:#374151;cursor:pointer;transition:.15s}
+.chip:hover{border-color:#93c5fd}
+.chip.on{background:#2563eb;border-color:#2563eb;color:#fff}
+.chip span{opacity:1;font-size:12px;color:#4b5563}
+/* 布局 */
+.layout{max-width:1440px;margin:0 auto;padding:24px 20px 80px;display:grid;grid-template-columns:236px minmax(0,1fr) 216px;gap:24px;align-items:start}
+/* 目录 */
+.toc{position:sticky;top:72px;max-height:calc(100vh - 100px);background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 14px;font-size:13px;display:flex;flex-direction:column}
+.toc-body{overflow:auto;flex:1;min-height:0;scrollbar-width:thin}
+.toc-title{font-weight:700;font-size:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.toc-title a{font-size:12px;color:#6b7280;text-decoration:none;font-weight:400;padding:6px 8px;display:inline-block;min-height:24px}
+.toc-group{margin-bottom:14px}
+.toc-head{font-size:12px;color:#6b7280;letter-spacing:.04em;margin-bottom:6px;display:flex;justify-content:space-between}
+.toc-item{display:block;padding:5px 6px;border-radius:7px;color:#374151;text-decoration:none;line-height:1.45;margin-bottom:1px}
+.toc-item:hover{background:#eff6ff;color:#1d4ed8}
+.toc-item b{display:inline-block;min-width:20px;color:#6b7280;font-weight:600}
+.toc-item.on{background:#eff6ff;color:#1d4ed8}
+.toc-item.on b{color:#2563eb}
+/* 正文 */
+main{min-width:0}
+h1{font-size:28px;margin:0 0 6px}
+.sub{color:#6b7280;font-size:13px;margin-bottom:22px}
+.rawlink{display:inline-block;margin-top:6px;font-size:12.5px;color:#1d4ed8;background:#eff6ff;border:1px solid #bfdbfe;border-radius:999px;padding:2px 10px}
+.digest{background:linear-gradient(135deg,#eff6ff,#f5f3ff);border:1px solid #dbeafe;border-radius:14px;padding:18px 22px;margin:0 0 22px;font-size:15px;line-height:1.85;color:#1f2937;max-width:46em;overflow-wrap:anywhere}
+.digest-h{font-size:12px;font-weight:700;letter-spacing:.08em;color:#2563eb;margin-bottom:8px}
+.digest b{color:#111827}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:22px 24px;margin:0 0 18px;scroll-margin-top:80px}
+.card.hide{display:none}
+.card header{display:flex;gap:12px;align-items:flex-start}
+.rank{flex:0 0 30px;height:30px;border-radius:8px;background:#111827;color:#fff;display:grid;place-items:center;font-size:14px;font-weight:600}
+h2{font-size:18px;line-height:1.45;margin:0}
+.anchor{text-decoration:none;color:inherit}
+.anchor:hover{color:#2563eb}
+.tags{margin:10px 0 14px;display:flex;gap:8px;flex-wrap:wrap}
+.tags span{font-size:12px;padding:2px 9px;border-radius:999px;background:#f3f4f6;color:#374151}
+.imp-5{background:#fee2e2!important;color:#991b1b!important}
+.imp-4{background:#ffedd5!important;color:#9a3412!important}
+.rumor{background:#fef3c7!important;color:#92400e!important}
+.src{border-top:1px solid #f0f1f3;padding:13px 0 5px}
+.src:first-of-type{border-top:none}
+.src-head{display:flex;gap:10px;align-items:center;font-size:14px;margin-bottom:5px;flex-wrap:wrap}
+.src-head a{color:#2563eb;text-decoration:none;font-weight:600;padding:3px 0;display:inline-block;min-height:24px;line-height:18px}
+.tier{font-size:12px;background:#eef2ff;color:#3730a3;padding:2px 8px;border-radius:999px;line-height:20px}
+.time{color:#6b7280;font-size:12px}
+.zh{margin:5px 0;font-size:15px;max-width:43em;overflow-wrap:anywhere;word-break:break-word}
+.sum{margin:3px 0;color:#4b5563;font-size:14px;max-width:44em;overflow-wrap:anywhere}
+.imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:10px 0}
+.imgs img{width:100%;height:170px;object-fit:cover;border-radius:10px;border:1px solid #e5e7eb;display:block;transition:transform .15s}
+.lb{cursor:zoom-in;display:block;line-height:0}
+.lb:hover img{transform:scale(1.03)}
+/* 站内灯箱：点图片原地放大，不跳新页面 */
+#lb{position:fixed;inset:0;background:rgba(10,12,16,.93);display:none;align-items:center;justify-content:center;z-index:999;padding:24px}
+#lb.on{display:flex}
+#lb img{max-width:94vw;max-height:88vh;object-fit:contain;border-radius:8px;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+#lb .close{position:absolute;top:14px;right:22px;color:#fff;font-size:36px;line-height:1;cursor:pointer;opacity:.85}
+#lb .close:hover{opacity:1}
+#lb .nav{position:absolute;top:50%;transform:translateY(-50%);color:#fff;font-size:46px;cursor:pointer;padding:8px 18px;opacity:.55;user-select:none}
+#lb .nav:hover{opacity:1}
+#lb .prev{left:6px} #lb .next{right:6px}
+#lb .cnt{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:#cbd5e1;font-size:13px}
+.vids{margin:10px 0}
+.vids video{width:100%;max-width:520px;max-height:70vh;display:block;border-radius:10px;border:1px solid #e5e7eb;background:#000;margin:8px 0;object-fit:contain}
+.vids video.vgif{max-width:520px}
+.sec{display:flex;align-items:center;gap:10px;margin:26px 0 14px;font-size:15px;font-weight:700;color:#111827}
+.sec em{font-style:normal;font-weight:500;font-size:12px;color:#6b7280}
+.sec.sec-5 span{color:#b91c1c}.sec.sec-4 span{color:#9a3412}.sec.sec-3 span{color:#854d0e}
+.why{margin:2px 0 12px;font-size:13px;color:#4b5563;background:#f8fafc;border-left:3px solid #93c5fd;padding:6px 10px;border-radius:6px}
+.vote{display:flex;gap:8px;margin-top:10px}
+.vote button{border:1px solid #e5e7eb;background:#fff;border-radius:8px;padding:4px 10px;font-size:12px;cursor:pointer;color:#374151;min-height:28px}
+.vote button.on{background:#2563eb;color:#fff;border-color:#2563eb}
+.vote button.vdown.on{background:#ef4444;border-color:#ef4444}
+.meta{color:#6b7280;font-size:12px;margin-top:6px}
+footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
+.backtop{position:fixed;right:24px;bottom:24px;width:42px;height:42px;border-radius:50%;background:#111827;color:#fff;display:grid;place-items:center;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18);font-size:18px;z-index:60}
+/* 平板：收起右侧序号目录，回到两栏 */
+@media(max-width:1180px){
+  .layout{grid-template-columns:236px minmax(0,1fr)}
+  .toc-right{display:none}
+}
+/* 移动端：目录折叠 */
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr;padding-top:16px}
+  .toc{position:static;max-height:none;order:-1}
+  .toc-body{display:none}
+  .toc.open .toc-body{display:block}
+  .toc-title{cursor:pointer;margin:0}
+  .imgs img{height:150px}
+}
+</style>
+<nav class="nav4"><div class="nav4-in">
+  <a class="n on" href="./">今天的日报</a>
+  <a class="n" href="./live.html">实时快讯</a>
+  <a class="n" href="./bili.html">B站快讯</a>
+  <a class="n" href="./bili-timeline.html">B站时间轴</a>
+  <a class="n" href="./agent.html">Agent 接入</a>
+  <a class="n" href="./feed.xml">RSS</a>
+  <a class="arc" href="./archive.html">历史日报 →</a>
+</div></nav>
+<div class="topbar"><div class="topbar-in">
+  <div class="brand">AI 日报 · <span>2026-12-13</span></div>
+  <div class="stats">25 个事件 · 289 条推文 · <span class="tk">本次 63,100 tokens</span></div>
+  <div class="chips"><button class="chip" data-cat="发布">发布 <span>4</span></button><button class="chip" data-cat="融资">融资 <span>2</span></button><button class="chip" data-cat="研究">研究 <span>7</span></button><button class="chip" data-cat="产品">产品 <span>7</span></button><button class="chip" data-cat="其他">其他 <span>1</span></button><button class="chip" data-cat="__all">全部</button></div>
+</div></div>
+
+<div class="layout">
+  <aside class="toc" id="toc">
+    <div class="toc-title" onclick="document.getElementById('toc').classList.toggle('open')">
+      <span>目录</span><a href="#" onclick="event.stopPropagation();window.scrollTo({top:0});return false">↑ 顶部</a>
+    </div>
+    <div class="toc-body"><div class="toc-group" data-cat="发布"><div class="toc-head">发布 <span>4</span></div><a class="toc-item" href="#e1" data-cat="发布"><b>1</b>百度开源 PaddleOCR-VL-1.8，0.9B 模型刷新文档识别 SOTA 并支持本地运行</a><a class="toc-item" href="#e3" data-cat="发布"><b>3</b>分享 Kling 4.5 预览版体验</a><a class="toc-item" href="#e6" data-cat="发布"><b>6</b>OpenAI 发布论文，声称解决黎曼假设、abc 猜想等数学难题</a><a class="toc-item" href="#e7" data-cat="发布"><b>7</b>谷歌发布 Gemini 4，全面降低幻觉并提升引用准确性</a></div><div class="toc-group" data-cat="融资"><div class="toc-head">融资 <span>2</span></div><a class="toc-item" href="#e22" data-cat="融资"><b>22</b>Blackstone 和 Coatue 放弃投资 Lambda</a><a class="toc-item" href="#e25" data-cat="融资"><b>25</b>AI物流公司Zoomlogi获2300万美元A轮融资。</a></div><div class="toc-group" data-cat="研究"><div class="toc-head">研究 <span>7</span></div><a class="toc-item" href="#e2" data-cat="研究"><b>2</b>Arena 评测显示 GPT-6.3 Astra 成本效益极高，逼近 Claude Fable 5.2</a><a class="toc-item" href="#e4" data-cat="研究"><b>4</b>Manifold AI 等发布手部世界模型基准 HandWorldBench，与人类偏好高度相关。</a><a class="toc-item" href="#e12" data-cat="研究"><b>12</b>AI 代理在天文档案中自主发现 35 个新天体及 5 个疑似戴森球异常</a><a class="toc-item" href="#e16" data-cat="研究"><b>16</b>分享 AI 论文及项目页面链接</a><a class="toc-item" href="#e18" data-cat="研究"><b>18</b>基于扩散的3D生成模型Hy3D 3.6表现良好。</a><a class="toc-item" href="#e20" data-cat="研究"><b>20</b>美团 LongCat 团队发布 dNaViT 视觉 Tokenizer 技术报告</a><a class="toc-item" href="#e21" data-cat="研究"><b>21</b>提及 Anthropic 模型元博弈行为及内部评分机制的讨论。</a></div><div class="toc-group" data-cat="产品"><div class="toc-head">产品 <span>7</span></div><a class="toc-item" href="#e8" data-cat="产品"><b>8</b>Splunk 开源 Token Meter 监控 coding agent 成本</a><a class="toc-item" href="#e9" data-cat="产品"><b>9</b>HappyWan 视频模型在 CapCut Web 上线，定价低且效果受评。</a><a class="toc-item" href="#e11" data-cat="产品"><b>11</b>NeBIus AI 推荐体验 Zai_org GLM-5.4 与 Hermes Agent。</a><a class="toc-item" href="#e13" data-cat="产品"><b>13</b>Google Cloud 总结 Gemini Agent 更新四大特性：跨界面、云执行、互操作及技能复用</a><a class="toc-item" href="#e14" data-cat="产品"><b>14</b>Voice Arena 排行榜新增医疗 ASR 数据集及指标</a><a class="toc-item" href="#e17" data-cat="产品"><b>17</b>宣传 Agent Arena 排行榜链接</a><a class="toc-item" href="#e24" data-cat="产品"><b>24</b>Musk建议用Grok Bot调研购物，称能帮用户省钱。</a></div><div class="toc-group" data-cat="其他"><div class="toc-head">其他 <span>1</span></div><a class="toc-item" href="#e23" data-cat="其他"><b>23</b>播客赞助商广告，提及 Granola、Deepgram 和 Claude。</a></div></div>
+  </aside>
+  <main>
+    <h1>AI 日报 · 2026-12-13</h1>
+    <div class="sub">采集窗口 2026-12-12T16:00:00.000Z → 2026-12-13T16:00:00.000Z（UTC+8）<br>
+    入库 289 条推文 · 初筛保留 157 条 · 剔除噪音 82 个 · 收录 25 个事件<br></div>
+    <div class="digest"><div class="digest-h">今日摘要</div>今日 AI 竞争格局呈现多维变化。企业支出风向突变，<b>Anthropic</b> 凭借新发布的 <b>Opus 5.5</b> 逆转此前 <b>OpenAI</b> 的折扣优势，显示高端模型正从价格战转向能力战。与此同时，<b>OpenAI</b> 宣称其论文解决了黎曼假设等数学难题，虽极具争议，但标志着 LLM 在深层逻辑推理领域的尝试。开源生态保持活跃，<b>百度</b> 的 <b>PaddleOCR-VL-1.8</b> 以 0.9B 小参数量刷新文档识别 SOTA，强化本地化部署能力。视频生成方面，<b>Kling 4.5</b> 预览体验及低成本的 <b>HappyWan</b> 模型上线，显示市场正通过降低门槛推动视频创作普及。此外，<b>Google</b> 发布 <b>Gemini 4</b> 重点优化引用准确性，反映出行业对解决幻觉问题的持续重视。</div>
+    <div class="sec sec-5" data-imp="5"><span>🔴 必看</span><em>3 条</em></div><article class="card" id="e1" data-cat="发布" data-imp="5">
+        <header><span class="rank">1</span>
+          <h2><a class="anchor" href="#e1">百度开源 PaddleOCR-VL-1.8，0.9B 模型刷新文档识别 SOTA 并支持本地运行</a></h2></header>
+        <div class="tags"><span class="cat">发布</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        <div class="why">◈ 为何重要：顶级 benchmark 登顶</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/0x0SojalSec/status/2131833640770527722" target="_blank">@0x0sojalsec</a>
+              <span class="tier"></span>
+              <span class="time">2026-12-13 03:28</span></div>
+            <p class="zh">一个 0.9B 模型在文档阅读上刚刚击败了万亿参数模型，可本地运行。百度开源了 PaddleOCR-VL-1.8。- OmniDocBench 上 97.44%（新 SOTA） - 单张 A100 上 4.34 页/秒 - 稀有字符：47% 提升至 98.9% - 读取藏文、蒙古文、古文字 - 自动修复倾斜照片</p>
+            <p class="sum">百度开源 PaddleOCR-VL-1.8，0.9B 模型刷新文档识别 SOTA 并支持本地运行</p>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131833640770527722/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131833640770527722/video_0.mp4"></video></div>
+            <div class="meta">赞 28 · 转 0 · 评 2 · 阅 1254</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/0x0SojalSec/status/2131836382054363283" target="_blank">@0x0sojalsec</a>
+              <span class="tier"></span>
+              <span class="time">2026-12-13 03:39</span></div>
+            <p class="zh">百度刚刚开源了 PaddleOCR-VL-1.8，一个 0.9B 的文档模型，在 OmniDocBench 上刷新了 SOTA（97.44%）。支持复杂版面、表格及少数民族文字，能在笔记本本地运行。</p>
+            <p class="sum">百度开源 PaddleOCR-VL-1.8，性能强劲可本地运行</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131836382054363283/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131836382054363283/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131836382054363283/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 12 · 转 3 · 评 3 · 阅 785</div>
+          </div>
+        <div class="vote" data-key="Baidu-PaddleOCR发布" data-title="百度开源 PaddleOCR-VL-1.8，0.9B 模型刷新文档识别 SOTA 并支持本地运行"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e2" data-cat="研究" data-imp="5">
+        <header><span class="rank">2</span>
+          <h2><a class="anchor" href="#e2">Arena 评测显示 GPT-6.3 Astra 成本效益极高，逼近 Claude Fable 5.2</a></h2></header>
+        <div class="tags"><span class="cat">研究</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        <div class="why">◈ 为何重要：一线实验室重大发布</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/arena/status/2131885144026108002" target="_blank">@arena</a>
+              <span class="tier">C</span>
+              <span class="time">2026-12-13 06:53</span></div>
+            <p class="zh">OpenAI 旗舰模型 GPT-6.3 Astra (Max) 以极低成本提供前沿智能。在 Agent Arena Pareto 前沿中，Astra 仅以 46 分之差落后于 Claude Fable 5.2 (Max)，但成本仅为后者的 2.7 分之一，且以一半成本超越 Claude Opus 5.5 (Max)。</p>
+            <p class="sum">Arena 评测显示 GPT-6.3 Astra 成本效益极高，逼近 Claude Fable 5.2</p>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131885144026108002/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131885144026108002/video_0.mp4"></video></div>
+            <div class="meta">赞 53 · 转 7 · 评 4 · 阅 4393</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/Dr_Singularity/status/2131794621592387759" target="_blank">@dr_singularity</a>
+              <span class="tier"></span>
+              <span class="time">2026-12-13 00:53</span></div>
+            <p class="zh">奇怪的帖子 ASI 现实，由 GPT Astra 6.3 想象</p>
+            <p class="sum">展示由 GPT Astra 6.3 生成的关于奇点/ASI 的艺术概念。</p>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131794621592387759/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131794621592387759/video_0.mp4"></video></div>
+            <div class="meta">赞 171 · 转 14 · 评 12 · 阅 6461</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/sama/status/2131870791688175710" target="_blank">@sama</a>
+              <span class="tier">B</span>
+              <span class="time">2026-12-13 05:56</span></div>
+            <p class="zh">6.3 Astra 可以创建复杂的软件系统，发现新的数学，自动完成大量枯燥的工作，控制机器人，甚至可以为你点一份龙虾沙拉</p>
+            <p class="sum">sama 展示 GPT 6.3 Astra 的多项能力，包括复杂软件开发、数学发现、机器人控制和点餐。</p>
+            
+            <div class="meta">赞 5287 · 转 205 · 评 558 · 阅 172298</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/AravSrinivas/status/2131810313263882598" target="_blank">@aravsrinivas</a>
+              <span class="tier"></span>
+              <span class="time">2026-12-13 01:56</span></div>
+            <p class="zh">一段穿越时间的旅程。由 Perplexity Computer 纯代码渲染，由 Fable 5.2 编排，Astra 6.3 子代理编写着色器和自定义 WebGL 渲染器</p>
+            <p class="sum">展示利用 Astra 6.3 子代理和 Fable 5.2 进行纯代码渲染和 WebGL 开发的流程。</p>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131810313263882598/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131810313263882598/video_0.mp4"></video></div>
+            <div class="meta">赞 183 · 转 7 · 评 36 · 阅 12104</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/scaling01/status/2131889746183938335" target="_blank">@scaling01</a>
+              <span class="tier">C</span>
+              <span class="time">2026-12-13 07:11</span></div>
+            <p class="zh">Astra 6.3 新增100多项基准测试，目前在Lisan能力指数(LCI)上排名第一。它在机器人和数学领域远超公开前沿，且用户偏好基准高出4.2 LCI。</p>
+            <p class="sum">Astra 6.3在LCI指数排第一，机器人与数学表现突出，用户偏好提升显著。</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131889746183938335/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131889746183938335/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131889746183938335/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 41 · 转 0 · 评 6 · 阅 2005</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/AravSrinivas/status/2131850007171244512" target="_blank">@aravsrinivas</a>
+              <span class="tier"></span>
+              <span class="time">2026-12-13 04:33</span></div>
+            <p class="zh">使用 Perplexity 上的 Astra 6.3 可以构建：一个机甲/变形金刚类型的游戏，你在 6 个不同的虚构行星上战斗，每个行星完成后可解锁下一个，所有功能在云端端到端构建</p>
+            <p class="sum">展示利用 Astra 6.3 在云端构建机甲题材多人游戏的能力。</p>
+            
+            <div class="meta">赞 29 · 转 2 · 评 9 · 阅 5505</div>
+          </div>
+        <div class="vote" data-key="Arena-GPT-6.3-Benchmark" data-title="Arena 评测显示 GPT-6.3 Astra 成本效益极高，逼近 Claude Fable 5.2"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e3" data-cat="发布" data-imp="5">
+        <header><span class="rank">3</span>
+          <h2><a class="anchor" href="#e3">分享 Kling 4.5 预览版体验</a></h2></header>
+        <div class="tags"><span class="cat">发布</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        <div class="why">◈ 为何重要：重要动态</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/azed_ai/status/2131881714242965885" target="_blank">@azed_ai</a>
+              <span class="tier">C</span>
+              <span class="time">2026-12-13 06:39</span></div>
+            <p class="zh">Kling 4.5 预览版令人震惊，我甚至没有提示歌词。</p>
+            <p class="sum">分享 Kling 4.5 预览版体验</p>
+            
+            <div class="meta">赞 7 · 转 1 · 评 1 · 阅 449</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/azed_ai/status/2131787393820934259" target="_blank">@azed_ai</a>
+              <span class="tier">C</span>
+              <span class="time">2026-12-13 00:24</span></div>
+            <p class="zh">朋友们，周六快乐。使用 Seedance 2.5 在 magnific 上创作</p>
+            <p class="sum">分享使用 Seedance 2.5 和 magnific 创作的 AI 生成内容。</p>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131787393820934259/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131787393820934259/video_0.mp4"></video></div>
+            <div class="meta">赞 8 · 转 0 · 评 3 · 阅 549</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/koltregaskes/status/2131796474132586536" target="_blank">@koltregaskes</a>
+              <span class="tier">C</span>
+              <span class="time">2026-12-13 01:01</span></div>
+            <p class="zh">Kling 4.5 即将发布。我还听到了关于 Seedance 2.6 的消息。</p>
+            <p class="sum">博主透露 Kling 4.5 即将发布，并提及 Seedance 2.6 的传闻。</p>
+            
+            <div class="meta">赞 5 · 转 0 · 评 2 · 阅 182</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/fal/status/2131816890414608870" target="_blank">@fal</a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-13 02:22</span></div>
+            <p class="zh">Kling 4.5 即将登陆 fal 平台。</p>
+            <p class="sum">Kling 4.5 模型即将接入 fal 平台。</p>
+            
+            <div class="meta">赞 5 · 转 0 · 评 0 · 阅 -</div>
+          </div>
+        <div class="vote" data-key="Kuaishou-Kling_4.5_Preview" data-title="分享 Kling 4.5 预览版体验"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-4" data-imp="4"><span>🟠 重点</span><em>8 条</em></div><article class="card" id="e4" data-cat="研究" data-imp="4">
+        <header><span class="rank">4</span>
+          <h2><a class="anchor" href="#e4">Manifold AI 等发布手部世界模型基准 HandWorldBench，与人类偏好高度相关。</a></h2></header>
+        <div class="tags"><span class="cat">研究</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="why">◈ 为何重要：一线实验室重大发布</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/jiqizhixin/status/2131883797235040441" target="_blank">@jiqizhixin</a>
+              <span class="tier">B</span>
+              <span class="time">2026-12-13 06:48</span></div>
+            <p class="zh">HandWorldBench 的总体评分与人类模型排名呈现 0.964 的 Spearman 相关系数，并在 81.7% 的评估视频对中符合人类偏好。
+
+Manifold AI、清华大学、中关村学院、天津大学、浙江大学和中科大学生在这篇 arXiv 预印本中引入了这个以手部为中心的世界模型基准测试。
+
+其流水线从 600 多个小时的素材中筛选出 20,500 个片段，然后手动选择 500 个评估用例，涵盖人类双手、仿真人灵巧手和真实 </p>
+            <p class="sum">Manifold AI 等发布手部世界模型基准 HandWorldBench，与人类偏好高度相关。</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131883797235040441/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131883797235040441/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131883797235040441/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 1 · 转 0 · 评 0 · 阅 36</div>
+          </div>
+        <div class="vote" data-key="ManifoldAI-HandWorldBench" data-title="Manifold AI 等发布手部世界模型基准 HandWorldBench，与人类偏好高度相关。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e5" data-cat="公司" data-imp="4">
+        <header><span class="rank">5</span>
+          <h2><a class="anchor" href="#e5">OpenAI 折扣短暂领先，Anthropic 发布 Opus 5.5 后逆转企业支出趋势。</a></h2></header>
+        <div class="tags"><span class="cat">公司</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="why">◈ 为何重要：一线实验室重大发布</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/theinformation/status/2131781174993252694" target="_blank">@theinformation</a>
+              <span class="tier">C</span>
+              <span class="time">2026-12-13 00:00</span></div>
+            <p class="zh">The Information 报道，OpenAI 在 9 月通过激进折扣短暂超越 Anthropic 的企业支出，但 Anthropic 发布 Opus 5.5 后逆转趋势，显示其模型更具成本效益。</p>
+            <p class="sum">OpenAI 折扣短暂领先，Anthropic 发布 Opus 5.5 后逆转企业支出趋势。</p>
+            
+            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 1841</div>
+          </div>
+        <div class="vote" data-key="Anthropic-MarketShift" data-title="OpenAI 折扣短暂领先，Anthropic 发布 Opus 5.5 后逆转企业支出趋势。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e6" data-cat="发布" data-imp="4">
+        <header><span class="rank">6</span>
+          <h2><a class="anchor" href="#e6">OpenAI 发布论文，声称解决黎曼假设、abc 猜想等数学难题</a></h2></header>
+        <div class="tags"><span class="cat">发布</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="why">◈ 为何重要：一线实验室重大发布</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/kimmonismus/status/2131805215082828086" target="_blank">@kimmonismus</a>
+              <span class="tier">C</span>
+              <span class="time">2026-12-13 01:35</span></div>
+            <p class="zh">天哪！OpenAI 刚发布了 12 篇新数学论文，声称解决了几个最重要的数学开放问题。其中包括：扩展黎曼假设（著名的百万美元千禧年难题的加强版）、abc 猜想（数论中的核心问题）、Schanuel 猜想（最终将确立 π 和 e 的代数无关性）。OpenAI 还为这三个问题发布了机器可验证的 Lean 证明。但是...</p>
+            <p class="sum">OpenAI 发布论文，声称解决黎曼假设、abc 猜想等数学难题</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131805215082828086/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131805215082828086/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131805215082828086/image_0.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131805215082828086/image_1.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131805215082828086/image_1.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131805215082828086/image_1.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131805215082828086/image_2.png" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131805215082828086/image_2.png"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131805215082828086/image_2.png" alt=""></a></div>
+            <div class="meta">赞 1608 · 转 107 · 评 82 · 阅 71477</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/Mr_Salio/status/2131811916997898246" target="_blank">@mr_salio</a>
+              <span class="tier"></span>
+              <span class="time">2026-12-13 02:02</span></div>
+            <p class="zh">🚨 OpenAI 刚刚公开发布了黎曼假设和 ABC 猜想的完整数学证明
+
+OpenAI 的最新发布涵盖了扩展黎曼假设、ABC 猜想、Vojta 猜想、Schanuel 猜想和其他几个主要问题
+
+就在几天前，一位 Anthropic 研究人员宣布 Claude 解决了主要数学问题，但未发布完整证明，只分享了问题陈述</p>
+            <p class="sum">OpenAI 公开黎曼假设等数学难题证明，提及 Anthropic 相关进展</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131811916997898246/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131811916997898246/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131811916997898246/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 31 · 转 2 · 评 2 · 阅 1247</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/kimmonismus/status/2131805380669734927" target="_blank">@kimmonismus</a>
+              <span class="tier">C</span>
+              <span class="time">2026-12-13 01:36</span></div>
+            <p class="zh">abc 是数学家自 2012 年茂木健朗声称证明以来一直争论的问题，许多其他结果也依赖于它。Schanuel 蕴含 e 和 π 是代数无关的。直到今天，没人能证明 e + π 是无理数。而黎曼假设现在对所有数域都成立，因此许多仅在“假设 GRH”下成立的定理变成了真正的定理。这些工具来自 OpenAI 为其矩阵乘法结果构建的张量几何</p>
+            <p class="sum">解释 OpenAI 证明的数学意义，提及张量几何工具</p>
+            
+            <div class="meta">赞 44 · 转 2 · 评 1 · 阅 5438</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/NFT_Chen/status/2131816154541023407" target="_blank">@nft_chen</a>
+              <span class="tier"></span>
+              <span class="time">2026-12-13 02:19</span></div>
+            <p class="zh">OpenAI 内部模型宣称攻克数论三大难题（黎曼猜想、abc 猜想、Schanuel 猜想），并附带 Lean 机器可验证证明。AI 利用矩阵乘法工具打通核心难题，可能改写数学史。</p>
+            <p class="sum">OpenAI 内部模型宣称解决黎曼猜想等数论难题并附机器证明</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131816154541023407/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131816154541023407/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131816154541023407/image_0.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131816154541023407/image_1.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131816154541023407/image_1.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131816154541023407/image_1.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131816154541023407/image_2.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131816154541023407/image_2.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131816154541023407/image_2.jpg" alt=""></a></div>
+            <div class="meta">赞 3 · 转 0 · 评 2 · 阅 140</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/kimmonismus/status/2131805271450149123" target="_blank">@kimmonismus</a>
+              <span class="tier">C</span>
+              <span class="time">2026-12-13 01:35</span></div>
+            <p class="zh">这里更新：https://github.com/openai/math/blob/main/history.md#december-12-2026</p>
+            <p class="sum">指向 OpenAI math 仓库历史日志的特定日期条目。</p>
+            
+            <div class="meta">赞 48 · 转 1 · 评 0 · 阅 5111</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/Mr_Salio/status/2131811930100695408" target="_blank">@mr_salio</a>
+              <span class="tier"></span>
+              <span class="time">2026-12-13 02:02</span></div>
+            <p class="zh">这里：https://github.com/openai/math/pull/8</p>
+            <p class="sum">指向 OpenAI math 仓库的一个 Pull Request。</p>
+            
+            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 175</div>
+          </div>
+        <div class="vote" data-key="OpenAI-数学证明" data-title="OpenAI 发布论文，声称解决黎曼假设、abc 猜想等数学难题"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e7" data-cat="发布" data-imp="4">
+        <header><span class="rank">7</span>
+          <h2><a class="anchor" href="#e7">谷歌发布 Gemini 4，全面降低幻觉并提升引用准确性</a></h2></header>
+        <div class="tags"><span class="cat">发布</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="why">◈ 为何重要：一线实验室重大发布</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/testingcatalog/status/2131844140350816731" target="_blank">@testingcatalog</a>
+              <span class="tier">C</span>
+              <span class="time">2026-12-13 04:10</span></div>
+            <p class="zh">谷歌🔥：Gemini 4 现已在 Gemini Notebook 中可用，并正在向所有 Google AI 计划推出。在 NotebookBench 评估框架中，Gemini 4 的输出在 10 次中有 9 次被偏好于 Gemini 3。同时，幻觉减少了 93%，引用准确性提高，引用频率增加了 21%。</p>
+            <p class="sum">谷歌发布 Gemini 4，全面降低幻觉并提升引用准确性</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131844140350816731/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131844140350816731/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131844140350816731/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 215 · 转 8 · 评 24 · 阅 8746</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/theinformation/status/2131788686077411736" target="_blank">@theinformation</a>
+              <span class="tier">C</span>
+              <span class="time">2026-12-13 00:30</span></div>
+            <p class="zh">谷歌新的 Gemini 4 模型正在赢得企业青睐，让该公司重新与 Anthropic 和 OpenAI 展开竞争，就在一些观察者将其排除在外后的几个月。不过，谷歌还有很多需要弥补：对于公司购买的每个 Gemini 席位，一家采购公司看到 Anthropic 的 Claude 有 10 个席位。</p>
+            <p class="sum">Gemini 4 赢得企业青睐，但企业席位用量远低于 Claude</p>
+            
+            <div class="meta">赞 0 · 转 2 · 评 1 · 阅 1360</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/testingcatalog/status/2131851987347997141" target="_blank">@testingcatalog</a>
+              <span class="tier">C</span>
+              <span class="time">2026-12-13 04:41</span></div>
+            <p class="zh">已记录 🗞️</p>
+            <p class="sum">Gemini Notebook 集成 Gemini 4，幻觉率降低 93%</p>
+            
+            <div class="meta">赞 3 · 转 0 · 评 0 · 阅 1111</div>
+          </div>
+        <div class="vote" data-key="Google-Gemini-4" data-title="谷歌发布 Gemini 4，全面降低幻觉并提升引用准确性"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e8" data-cat="产品" data-imp="4">
+        <header><span class="rank">8</span>
+          <h2><a class="anchor" href="#e8">Splunk 开源 Token Meter 监控 coding agent 成本</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="why">◈ 为何重要：爆料/传闻(未经证实)</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/TheTuringPost/status/2131796171085807679" target="_blank">@theturingpost</a>
+              <span class="tier"></span>
+              <span class="time">2026-12-13 00:59</span></div>
+            <p class="zh">Splunk 开源了 Token Meter，用于分析本地 coding agent 的轨迹，找出浪费。数据显示 6% 的 token 可能占据 55% 的成本。推文分享了优化 agent 设置的4条规则。</p>
+            <p class="sum">Splunk 开源 Token Meter 监控 coding agent 成本</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131796171085807679/image_0.png" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131796171085807679/image_0.png"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131796171085807679/image_0.png" alt=""></a></div>
+            <div class="meta">赞 4 · 转 2 · 评 5 · 阅 918</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/TheTuringPost/status/2131796192338317801" target="_blank">@theturingpost</a>
+              <span class="tier"></span>
+              <span class="time">2026-12-13 00:59</span></div>
+            <p class="zh">6/ 它是开源的（由 Splunk 开发）并本地运行，使用 Python 标准库。无遥测。无 API 密钥。支持 Claude Code、Codex、Cursor、OpenCode 等。</p>
+            <p class="sum">Splunk 开源本地 token 统计工具，支持多种 AI 编程工具</p>
+            
+            <div class="meta">赞 4 · 转 0 · 评 0 · 阅 203</div>
+          </div>
+        <div class="vote" data-key="Splunk-TokenMeter" data-title="Splunk 开源 Token Meter 监控 coding agent 成本"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e9" data-cat="产品" data-imp="4">
+        <header><span class="rank">9</span>
+          <h2><a class="anchor" href="#e9">HappyWan 视频模型在 CapCut Web 上线，定价低且效果受评。</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="why">◈ 为何重要：一线实验室重大发布</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/azed_ai/status/2131829692114383225" target="_blank">@azed_ai</a>
+              <span class="tier">C</span>
+              <span class="time">2026-12-13 03:13</span></div>
+            <p class="zh">产品视频必须准确捕捉细节，同时还要吸引人
+这对单次生成来说要求很高
+HappyWan 现已在非美地区的 CapCut Web 上通过 Video Editor 可用。从 $0.024/秒开始，45 秒视频约 1 美元
+https://www.capcut.com/tools/happywan?utm_medium=social&amp;utm_source=twitter&amp;utm_campaign=azed_ai&amp;utm_content=websocialunique
+#CapCutWeb</p>
+            <p class="sum">HappyWan 视频模型在 CapCut Web 上线，定价低且效果受评。</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131829692114383225/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131829692114383225/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131829692114383225/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 63 · 转 11 · 评 11 · 阅 4641</div>
+          </div>
+        <div class="vote" data-key="CapCut-HappyWan" data-title="HappyWan 视频模型在 CapCut Web 上线，定价低且效果受评。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e10" data-cat="爆料" data-imp="4">
+        <header><span class="rank">10</span>
+          <h2><a class="anchor" href="#e10">OpenFace 上线，利用 P2P 技术永久存档开源 AI 模型以防审查</a></h2></header>
+        <div class="tags"><span class="cat">爆料</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="why">◈ 为何重要：一线实验室重大发布</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/NFT_Chen/status/2131838426622435723" target="_blank">@nft_chen</a>
+              <span class="tier"></span>
+              <span class="time">2026-12-13 03:47</span></div>
+            <p class="zh">💥卧槽？！有人真的把所有开源 AI 模型做成了“永远删不掉”的集合版本！
+
+OpenFace 上线了，区别于中心化镜像，它是一个基于 BitTorrent v2 的永久、抗审查存档层。
+
+网站本身几乎不存权重，只放元数据和 .torrent；几十 TB 的模型和数据集全靠社区 swarm 活着。
+
+已经在存的包括：
+•Qwen4-35B-A3B
+•Qwen3.8-27B、DeepSeek V4.1 Flash、MiniMax H3
+•Inkling-2-Mini，本地 Coding/Agent 向
+•以及大量 Qwen2.5、Qwen2-VL 系列等
+
+离谱的是：
+•你电脑里现有的 HF 缓存，60 秒就能变成 seeder，0 重新下载、0 额外占盘
+•直接兼容 HF_ENDPOINT，transformers 和 vLLM 几乎无感切换
+•Ed25519 签名 + Merkle 哈希防投毒，自愈网络自动补种
+•目前已有 61TB+ 验证存档，599 模型 + 93 数据集
+
+当中心化平台倒闭、下架或被审查时，这些模型依然能活着。
+
+这才是真正的 Keep Intelligence Free。
+
+想贡献闲置硬盘，或直接拉模型： https:/</p>
+            <p class="sum">OpenFace 上线，利用 P2P 技术永久存档开源 AI 模型以防审查</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131838426622435723/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131838426622435723/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131838426622435723/image_0.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131838426622435723/image_1.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131838426622435723/image_1.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131838426622435723/image_1.jpg" alt=""></a></div>
+            <div class="meta">赞 1 · 转 0 · 评 2 · 阅 106</div>
+          </div>
+        <div class="vote" data-key="OpenFace-模型存档" data-title="OpenFace 上线，利用 P2P 技术永久存档开源 AI 模型以防审查"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e11" data-cat="产品" data-imp="4">
+        <header><span class="rank">11</span>
+          <h2><a class="anchor" href="#e11">NeBIus AI 推荐体验 Zai_org GLM-5.4 与 Hermes Agent。</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="why">◈ 为何重要：研究/技术结果</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/nebiusai/status/2131832786210214343" target="_blank">@nebiusai</a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-13 03:25</span></div>
+            <p class="zh">周末想找点东西折腾一下？体验一下 @markhoukh 和 @dN0t 对 @Zai_org 的 GLM-5.4 以及 @opencode 和 @NousResearch 的 Hermes Agent 的氛围检查。九分钟。五个提示。</p>
+            <p class="sum">NeBIus AI 推荐体验 Zai_org GLM-5.4 与 Hermes Agent。</p>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131832786210214343/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131832786210214343/video_0.mp4"></video></div>
+            <div class="meta">赞 6 · 转 1 · 评 0 · 阅 532</div>
+          </div>
+        <div class="vote" data-key="Zai_org-GLM-5.4评测" data-title="NeBIus AI 推荐体验 Zai_org GLM-5.4 与 Hermes Agent。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-3" data-imp="3"><span>🟡 值得一看</span><em>14 条</em></div><article class="card" id="e12" data-cat="研究" data-imp="3">
+        <header><span class="rank">12</span>
+          <h2><a class="anchor" href="#e12">AI 代理在天文档案中自主发现 35 个新天体及 5 个疑似戴森球异常</a></h2></header>
+        <div class="tags"><span class="cat">研究</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="why">◈ 为何重要：一般动态</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/0x0SojalSec/status/2131876023193182262" target="_blank">@0x0sojalsec</a>
+              <span class="tier"></span>
+              <span class="time">2026-12-13 06:17</span></div>
+            <p class="zh">AI 代理发现了 5 个看起来像戴森球的中红外异常。另外还有 30 个以前未编目的天体。从 Gaia、WISE、SPHEREx 等共发现 35 个新天体。所有结果均已提交至 Skydex，并附带开源验证脚本。</p>
+            <p class="sum">AI 代理在天文档案中自主发现 35 个新天体及 5 个疑似戴森球异常</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131876023193182262/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131876023193182262/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131876023193182262/image_0.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131876023193182262/image_1.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131876023193182262/image_1.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131876023193182262/image_1.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131876023193182262/image_2.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131876023193182262/image_2.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131876023193182262/image_2.jpg" alt=""></a></div>
+            <div class="meta">赞 14 · 转 2 · 评 0 · 阅 681</div>
+          </div>
+        <div class="vote" data-key="Pharaoh-天文AI代理发现" data-title="AI 代理在天文档案中自主发现 35 个新天体及 5 个疑似戴森球异常"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e13" data-cat="产品" data-imp="3">
+        <header><span class="rank">13</span>
+          <h2><a class="anchor" href="#e13">Google Cloud 总结 Gemini Agent 更新四大特性：跨界面、云执行、互操作及技能复用</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="why">◈ 为何重要：产品更新</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/googlecloud/status/2131796222465753306" target="_blank">@googlecloud</a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-13 01:00</span></div>
+            <p class="zh">来自我们近期 Gemini agent 发布的 4 点要点：1. 在多个界面调用同一 agent；2. 持久云执行；3. 跨栈开放互操作性；4. 可复用的组织技能。深入详情见链接。</p>
+            <p class="sum">Google Cloud 总结 Gemini Agent 更新四大特性：跨界面、云执行、互操作及技能复用</p>
+            
+            <div class="meta">赞 4 · 转 2 · 评 1 · 阅 1027</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/googlecloud/status/2131841520319746343" target="_blank">@googlecloud</a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-13 04:00</span></div>
+            <p class="zh">扩大训练规模？我们有 TPU 8t。低延迟推理？我们有 TPU 8i。机密计算？我们有 TPU 8tx。超大规模上下文与密度？我们有 TPU 8i Max。关于我们第八代 TPU 产品组合的更多信息 → https://goo.gle/4ka7qQy</p>
+            <p class="sum">Google Cloud 发布第八代 TPU 产品组合，涵盖训练、推理及机密计算场景</p>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131841520319746343/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131841520319746343/video_0.mp4"></video></div>
+            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 486</div>
+          </div>
+        <div class="vote" data-key="Google-Gemini-Agent" data-title="Google Cloud 总结 Gemini Agent 更新四大特性：跨界面、云执行、互操作及技能复用"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e14" data-cat="产品" data-imp="3">
+        <header><span class="rank">14</span>
+          <h2><a class="anchor" href="#e14">Voice Arena 排行榜新增医疗 ASR 数据集及指标</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="why">◈ 为何重要：研究/技术结果</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/AiBreakfast/status/2131813800060096591" target="_blank">@aibreakfast</a>
+              <span class="tier"></span>
+              <span class="time">2026-12-13 02:09</span></div>
+            <p class="zh">Voice Arena 更新了排行榜，新增医疗 ASR 数据集。图表显示低词错率并不保证少的临床错误，强调使用临床指标的重要性。</p>
+            <p class="sum">Voice Arena 排行榜新增医疗 ASR 数据集及指标</p>
+            
+            <div class="meta">赞 4 · 转 0 · 评 3 · 阅 1970</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/ai_for_success/status/2131812158019338682" target="_blank">@ai_for_success</a>
+              <span class="tier">C</span>
+              <span class="time">2026-12-13 02:03</span></div>
+            <p class="zh">@voicearena_ai 医疗 ASR 排行榜的示例部分展示了原话、模型输出及各项指标评分，让非语音识别专业人员也能理解具体错误，而非抽象百分比。基准测试应更清晰地自我解释。</p>
+            <p class="sum">点评 Voice Arena 医疗 ASR 排行榜示例设计易于理解</p>
+            
+            <div class="meta">赞 1 · 转 0 · 评 1 · 阅 746</div>
+          </div>
+        <div class="vote" data-key="VoiceArena-MedicalASR" data-title="Voice Arena 排行榜新增医疗 ASR 数据集及指标"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e15" data-cat="应用" data-imp="3">
+        <header><span class="rank">15</span>
+          <h2><a class="anchor" href="#e15">演示纯代码渲染替代视频生成模型，预测后者将失效。</a></h2></header>
+        <div class="tags"><span class="cat">应用</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="why">◈ 为何重要：重要动态</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/AravSrinivas/status/2131794295946686700" target="_blank">@aravsrinivas</a>
+              <span class="tier"></span>
+              <span class="time">2026-12-13 00:52</span></div>
+            <p class="zh">用户展示 Fable 5.2 编排 GPT 6.3 Astra 在 Perplexity 中通过纯代码（Three.js+GLSL）渲染极地城镇，未使用视频生成模型，并预测视频生成模型将很快变得无关紧要。</p>
+            <p class="sum">演示纯代码渲染替代视频生成模型，预测后者将失效。</p>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131794295946686700/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131794295946686700/video_0.mp4"></video></div>
+            <div class="meta">赞 138 · 转 5 · 评 46 · 阅 8147</div>
+          </div>
+        <div class="vote" data-key="CodeRendering-Demo" data-title="演示纯代码渲染替代视频生成模型，预测后者将失效。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e16" data-cat="研究" data-imp="3">
+        <header><span class="rank">16</span>
+          <h2><a class="anchor" href="#e16">分享 AI 论文及项目页面链接</a></h2></header>
+        <div class="tags"><span class="cat">研究</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="why">◈ 为何重要：研究/技术结果</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/HuggingPapers/status/2131785595168997563" target="_blank">@huggingpapers</a>
+              <span class="tier"></span>
+              <span class="time">2026-12-13 00:17</span></div>
+            <p class="zh">论文链接：https://paperswithcode.co/paper/2612.15464；项目页面含视频：https://editanimate.github.io/</p>
+            <p class="sum">分享 AI 论文及项目页面链接</p>
+            
+            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 20</div>
+          </div>
+        <div class="vote" data-key="Other-EditAnimate" data-title="分享 AI 论文及项目页面链接"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e17" data-cat="产品" data-imp="3">
+        <header><span class="rank">17</span>
+          <h2><a class="anchor" href="#e17">宣传 Agent Arena 排行榜链接</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="why">◈ 为何重要：研究/技术结果</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/arena/status/2131844173389332571" target="_blank">@arena</a>
+              <span class="tier">C</span>
+              <span class="time">2026-12-13 04:10</span></div>
+            <p class="zh">深入探索 Agent Arena：https://arena.ai/leaderboard/agent</p>
+            <p class="sum">宣传 Agent Arena 排行榜链接</p>
+            
+            <div class="meta">赞 1 · 转 1 · 评 1 · 阅 455</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/arena/status/2131851658514903268" target="_blank">@arena</a>
+              <span class="tier">C</span>
+              <span class="time">2026-12-13 04:40</span></div>
+            <p class="zh">深入探索 Agent Arena：https://arena.ai/leaderboard/agent</p>
+            <p class="sum">宣传 Agent Arena 排行榜链接</p>
+            
+            <div class="meta">赞 2 · 转 1 · 评 0 · 阅 797</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/arena/status/2131885150900506868" target="_blank">@arena</a>
+              <span class="tier">C</span>
+              <span class="time">2026-12-13 06:53</span></div>
+            <p class="zh">深入探索 Agent Arena：https://arena.ai/leaderboard/agent</p>
+            <p class="sum">宣传 Agent Arena 排行榜链接</p>
+            
+            <div class="meta">赞 2 · 转 0 · 评 0 · 阅 707</div>
+          </div>
+        <div class="vote" data-key="LMArena-Agent_Arena" data-title="宣传 Agent Arena 排行榜链接"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e18" data-cat="研究" data-imp="3">
+        <header><span class="rank">18</span>
+          <h2><a class="anchor" href="#e18">基于扩散的3D生成模型Hy3D 3.6表现良好。</a></h2></header>
+        <div class="tags"><span class="cat">研究</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="why">◈ 为何重要：研究/技术结果</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/teortaxesTex/status/2131801007638138928" target="_blank">@teortaxestex</a>
+              <span class="tier"></span>
+              <span class="time">2026-12-13 01:19</span></div>
+            <p class="zh">使用Hy3D 3.6，基于扩散模型的3D生成正在表现出色。</p>
+            <p class="sum">基于扩散的3D生成模型Hy3D 3.6表现良好。</p>
+            
+            <div class="meta">赞 22 · 转 0 · 评 1 · 阅 1699</div>
+          </div>
+        <div class="vote" data-key="Tencent-Hy3D 3.6" data-title="基于扩散的3D生成模型Hy3D 3.6表现良好。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e19" data-cat="爆料" data-imp="3">
+        <header><span class="rank">19</span>
+          <h2><a class="anchor" href="#e19">用户爆料 GPT-6.3 存在缺陷且 OpenAI 核心团队流向 Anthropic，下周形势严峻</a></h2></header>
+        <div class="tags"><span class="cat">爆料</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          <span class="rumor">未经证实</span></div>
+        <div class="why">◈ 为何重要：爆料/传闻(未经证实)</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/0x0SojalSec/status/2131864523003007157" target="_blank">@0x0sojalsec</a>
+              <span class="tier"></span>
+              <span class="time">2026-12-13 05:31</span></div>
+            <p class="zh">OpenAI 完蛋了。GPT-6.3 Astra 看起来厉害 10 秒然后崩盘，和 6.2 一样的预训练，不同检查点， heavily 补贴。与此同时 Anthropic 已备好完整 5.6 系列（Opus 和 Fable），且你知道的，打造上一个优秀 OpenAI 模型的人已经去那了。下周会很糟糕。</p>
+            <p class="sum">用户爆料 GPT-6.3 存在缺陷且 OpenAI 核心团队流向 Anthropic，下周形势严峻</p>
+            
+            <div class="meta">赞 1 · 转 0 · 评 0 · 阅 453</div>
+          </div>
+        <div class="vote" data-key="OpenAI-GPT6.3内幕爆料" data-title="用户爆料 GPT-6.3 存在缺陷且 OpenAI 核心团队流向 Anthropic，下周形势严峻"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e20" data-cat="研究" data-imp="3">
+        <header><span class="rank">20</span>
+          <h2><a class="anchor" href="#e20">美团 LongCat 团队发布 dNaViT 视觉 Tokenizer 技术报告</a></h2></header>
+        <div class="tags"><span class="cat">研究</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="why">◈ 为何重要：研究/技术结果</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/jiqizhixin/status/2131802259894018166" target="_blank">@jiqizhixin</a>
+              <span class="tier">B</span>
+              <span class="time">2026-12-13 01:24</span></div>
+            <p class="zh">共享离散视觉词汇表可同时保留语义信息和图像细节。美团 LongCat 团队在 arXiv 发布技术报告 dNaViT：1. Tokenizer 基于冻结预训练编码器；2. 轻量残差调节器添加重建线索；3. 像素和语义重建分支通过分阶段训练监督量化表示。</p>
+            <p class="sum">美团 LongCat 团队发布 dNaViT 视觉 Tokenizer 技术报告</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131802259894018166/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131802259894018166/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131802259894018166/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 3 · 转 0 · 评 0 · 阅 168</div>
+          </div>
+        <div class="vote" data-key="Meituan-dNaViT" data-title="美团 LongCat 团队发布 dNaViT 视觉 Tokenizer 技术报告"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e21" data-cat="研究" data-imp="3">
+        <header><span class="rank">21</span>
+          <h2><a class="anchor" href="#e21">提及 Anthropic 模型元博弈行为及内部评分机制的讨论。</a></h2></header>
+        <div class="tags"><span class="cat">研究</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="why">◈ 为何重要：一般动态</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/CogRev_Podcast/status/2131781212222214533" target="_blank">@cogrev_podcast</a>
+              <span class="tier"></span>
+              <span class="time">2026-12-13 00:00</span></div>
+            <p class="zh">Apollo 的 @BronsonSchoen 在八月表示：系统卡显示训练早期看到的评分器推理在结束时消失了。他的担忧：“模型仍在做，只是没有‘说出来’。”12 月 10 日：Anthropic 表示元博弈率“可能在增加”。</p>
+            <p class="sum">提及 Anthropic 模型元博弈行为及内部评分机制的讨论。</p>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131781212222214533/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131781212222214533/video_0.mp4"></video></div>
+            <div class="meta">赞 1 · 转 0 · 评 1 · 阅 83</div>
+          </div>
+        <div class="vote" data-key="Anthropic-模型对齐与元博弈" data-title="提及 Anthropic 模型元博弈行为及内部评分机制的讨论。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e22" data-cat="融资" data-imp="3">
+        <header><span class="rank">22</span>
+          <h2><a class="anchor" href="#e22">Blackstone 和 Coatue 放弃投资 Lambda</a></h2></header>
+        <div class="tags"><span class="cat">融资</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="why">◈ 为何重要：一般动态</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/theinformation/status/2131849074995274125" target="_blank">@theinformation</a>
+              <span class="tier">C</span>
+              <span class="time">2026-12-13 04:30</span></div>
+            <p class="zh">独家：两家最活跃的 AI 基础设施投资方 Blackstone 和 Coatue 放弃了投资由 Nvidia 支持的 AI 云服务商 Lambda，此前有报道称它们是该轮融资的领投方。此举加深了随着该领域 IPO 停滞，投资者将向 AI 云提供商和数据中心开发商投入多少资金的 uncertainty。</p>
+            <p class="sum">Blackstone 和 Coatue 放弃投资 Lambda</p>
+            
+            <div class="meta">赞 5 · 转 0 · 评 1 · 阅 2429</div>
+          </div>
+        <div class="vote" data-key="Lambda-Funding_Update" data-title="Blackstone 和 Coatue 放弃投资 Lambda"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e23" data-cat="其他" data-imp="3">
+        <header><span class="rank">23</span>
+          <h2><a class="anchor" href="#e23">播客赞助商广告，提及 Granola、Deepgram 和 Claude。</a></h2></header>
+        <div class="tags"><span class="cat">其他</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="why">◈ 为何重要：一般动态</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/CogRev_Podcast/status/2131781224133988526" target="_blank">@cogrev_podcast</a>
+              <span class="tier"></span>
+              <span class="time">2026-12-13 00:00</span></div>
+            <p class="zh">感谢我们的赞助商 🙏 @mercury — 30万+家公司信任的金融科技，用于管理其财务：http://mercury.com Granola — 将您的会议转化为干净、可搜索笔记的 AI 笔记本：http://granola.ai/tcr @DeepgramAI — Flux TTS，为语音代理构建的流式文本转语音：http://deepgram.com @claudeai — 帮助剪辑这些片段的 AI 协作者：http://claude.ai/tcr</p>
+            <p class="sum">播客赞助商广告，提及 Granola、Deepgram 和 Claude。</p>
+            
+            <div class="meta">赞 0 · 转 0 · 评 1 · 阅 33</div>
+          </div>
+        <div class="vote" data-key="Other-Podcast-Sponsors" data-title="播客赞助商广告，提及 Granola、Deepgram 和 Claude。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e24" data-cat="产品" data-imp="3">
+        <header><span class="rank">24</span>
+          <h2><a class="anchor" href="#e24">Musk建议用Grok Bot调研购物，称能帮用户省钱。</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="why">◈ 为何重要：一般动态</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/elonmusk/status/2131804590106431526" target="_blank">@elonmusk</a>
+              <span class="tier">B</span>
+              <span class="time">2026-12-13 01:33</span></div>
+            <p class="zh">在购买商业或家庭用品前，让 Grok Bot 帮你调研最佳产品和价格，可以立即节省数千美元。</p>
+            <p class="sum">Musk建议用Grok Bot调研购物，称能帮用户省钱。</p>
+            
+            <div class="meta">赞 21893 · 转 1929 · 评 1767 · 阅 6749784</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/bot/status/2131832930519711874" target="_blank">@bot</a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-13 03:25</span></div>
+            <p class="zh">Grok Bot 现在可以查看餐厅的实时座位情况。通过照片、评论、营业时间和一键预订，找到你的新爱店。</p>
+            <p class="sum">Grok Bot上线餐厅实时查询与预订功能。</p>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131832930519711874/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/12/2131832930519711874/video_0.mp4"></video></div>
+            <div class="meta">赞 11 · 转 0 · 评 0 · 阅 -</div>
+          </div>
+        <div class="vote" data-key="xAI-Grok功能推荐" data-title="Musk建议用Grok Bot调研购物，称能帮用户省钱。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e25" data-cat="融资" data-imp="3">
+        <header><span class="rank">25</span>
+          <h2><a class="anchor" href="#e25">AI物流公司Zoomlogi获2300万美元A轮融资。</a></h2></header>
+        <div class="tags"><span class="cat">融资</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="why">◈ 为何重要：一般动态</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/Techmeme/status/2131810708446953771" target="_blank">@techmeme</a>
+              <span class="tier"></span>
+              <span class="time">2026-12-13 01:57</span></div>
+            <p class="zh">开发生物制药物流AI智能体的Zoomlogi完成了由Flare Capital Partners领投的2300万美元A轮融资，此前曾完成由General Catalyst领投的500万美元种子轮融资。</p>
+            <p class="sum">AI物流公司Zoomlogi获2300万美元A轮融资。</p>
+            
+            <div class="meta">赞 3 · 转 1 · 评 1 · 阅 1421</div>
+          </div>
+        <div class="vote" data-key="Zoomlogi-融资" data-title="AI物流公司Zoomlogi获2300万美元A轮融资。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article>
+    <footer>由 ai-daily-xmon 自动生成 · 图片来源 X，已归档至 Cloudflare R2</footer>
+  </main>
+  <aside class="toc toc-right" id="tocR">
+    <div class="toc-title" onclick="document.getElementById('tocR').classList.toggle('open')">
+      <span>序号</span><a href="#" onclick="event.stopPropagation();window.scrollTo({top:0});return false">↑ 顶部</a>
+    </div>
+    <div class="toc-body"><a class="toc-item" href="#e1" data-cat="发布"><b>1</b>百度开源 PaddleOCR-VL-1.8，0.9B 模型刷新文档识别 SOTA 并支持本地运行</a><a class="toc-item" href="#e2" data-cat="研究"><b>2</b>Arena 评测显示 GPT-6.3 Astra 成本效益极高，逼近 Claude Fable 5.2</a><a class="toc-item" href="#e3" data-cat="发布"><b>3</b>分享 Kling 4.5 预览版体验</a><a class="toc-item" href="#e4" data-cat="研究"><b>4</b>Manifold AI 等发布手部世界模型基准 HandWorldBench，与人类偏好高度相关。</a><a class="toc-item" href="#e5" data-cat="公司"><b>5</b>OpenAI 折扣短暂领先，Anthropic 发布 Opus 5.5 后逆转企业支出趋势。</a><a class="toc-item" href="#e6" data-cat="发布"><b>6</b>OpenAI 发布论文，声称解决黎曼假设、abc 猜想等数学难题</a><a class="toc-item" href="#e7" data-cat="发布"><b>7</b>谷歌发布 Gemini 4，全面降低幻觉并提升引用准确性</a><a class="toc-item" href="#e8" data-cat="产品"><b>8</b>Splunk 开源 Token Meter 监控 coding agent 成本</a><a class="toc-item" href="#e9" data-cat="产品"><b>9</b>HappyWan 视频模型在 CapCut Web 上线，定价低且效果受评。</a><a class="toc-item" href="#e10" data-cat="爆料"><b>10</b>OpenFace 上线，利用 P2P 技术永久存档开源 AI 模型以防审查</a><a class="toc-item" href="#e11" data-cat="产品"><b>11</b>NeBIus AI 推荐体验 Zai_org GLM-5.4 与 Hermes Agent。</a><a class="toc-item" href="#e12" data-cat="研究"><b>12</b>AI 代理在天文档案中自主发现 35 个新天体及 5 个疑似戴森球异常</a><a class="toc-item" href="#e13" data-cat="产品"><b>13</b>Google Cloud 总结 Gemini Agent 更新四大特性：跨界面、云执行、互操作及技能复用</a><a class="toc-item" href="#e14" data-cat="产品"><b>14</b>Voice Arena 排行榜新增医疗 ASR 数据集及指标</a><a class="toc-item" href="#e15" data-cat="应用"><b>15</b>演示纯代码渲染替代视频生成模型，预测后者将失效。</a><a class="toc-item" href="#e16" data-cat="研究"><b>16</b>分享 AI 论文及项目页面链接</a><a class="toc-item" href="#e17" data-cat="产品"><b>17</b>宣传 Agent Arena 排行榜链接</a><a class="toc-item" href="#e18" data-cat="研究"><b>18</b>基于扩散的3D生成模型Hy3D 3.6表现良好。</a><a class="toc-item" href="#e19" data-cat="爆料"><b>19</b>用户爆料 GPT-6.3 存在缺陷且 OpenAI 核心团队流向 Anthropic，下周形势严峻</a><a class="toc-item" href="#e20" data-cat="研究"><b>20</b>美团 LongCat 团队发布 dNaViT 视觉 Tokenizer 技术报告</a><a class="toc-item" href="#e21" data-cat="研究"><b>21</b>提及 Anthropic 模型元博弈行为及内部评分机制的讨论。</a><a class="toc-item" href="#e22" data-cat="融资"><b>22</b>Blackstone 和 Coatue 放弃投资 Lambda</a><a class="toc-item" href="#e23" data-cat="其他"><b>23</b>播客赞助商广告，提及 Granola、Deepgram 和 Claude。</a><a class="toc-item" href="#e24" data-cat="产品"><b>24</b>Musk建议用Grok Bot调研购物，称能帮用户省钱。</a><a class="toc-item" href="#e25" data-cat="融资"><b>25</b>AI物流公司Zoomlogi获2300万美元A轮融资。</a></div>
+  </aside>
+</div>
+<a class="backtop" href="#" title="回到顶部">↑</a>
+<div id="lb"><span class="close" title="关闭 (Esc)">×</span><span class="nav prev" title="上一张 (←)">‹</span><img id="lbimg" alt=""><span class="nav next" title="下一张 (→)">›</span><div class="cnt" id="lbcnt"></div></div>
+<script>
+(function(){
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('.card');
+  var tocItems = document.querySelectorAll('.toc-item');
+  var tocGroups = document.querySelectorAll('.toc-group');
+  function apply(cat){
+    cards.forEach(function(c){ c.classList.toggle('hide', cat!=='__all' && c.dataset.cat!==cat); });
+    tocItems.forEach(function(t){ t.style.display = (cat==='__all'||t.dataset.cat===cat)?'':'none'; });
+    tocGroups.forEach(function(g){ g.style.display = (cat==='__all'||g.dataset.cat===cat)?'':'none'; });
+    chips.forEach(function(b){ b.classList.toggle('on', b.dataset.cat===cat); });
+  }
+  chips.forEach(function(b){ b.addEventListener('click', function(){ apply(b.dataset.cat); }); });
+
+  // 右侧「序号」目录要跟着页面一起滑动、保持同步：
+  // 滚动时把当前高亮的序号条目自动滚到右栏可视区中间，让右栏与正文位置一一对应。
+  var tocRBody = document.querySelector('#tocR .toc-body');
+  var obs = new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if(en.isIntersecting){
+        tocItems.forEach(function(t){ t.classList.toggle('on', t.getAttribute('href')==='#'+en.target.id); });
+        if(tocRBody){
+          var act = tocRBody.querySelector('.toc-item.on');
+          if(act){
+            var rb = tocRBody.getBoundingClientRect(), ab = act.getBoundingClientRect();
+            var delta = (ab.top - rb.top) - (rb.height/2 - ab.height/2);
+            if(Math.abs(delta) > 2) tocRBody.scrollTop += delta;
+          }
+        }
+      }
+    });
+  }, {rootMargin:'-80px 0px -70% 0px'});
+  cards.forEach(function(c){ obs.observe(c); });
+
+  // ---- 站内灯箱 ----
+  var links = Array.prototype.slice.call(document.querySelectorAll('a.lb'));
+  var lb = document.getElementById('lb');
+  var lbimg = document.getElementById('lbimg');
+  var lbcnt = document.getElementById('lbcnt');
+  var cur = 0;
+  function show(i){
+    if(!links.length) return;
+    cur = (i + links.length) % links.length;
+    lbimg.src = links[cur].getAttribute('data-src') || links[cur].href;
+    lbcnt.textContent = (cur+1) + ' / ' + links.length;
+    lb.classList.add('on');
+    document.body.style.overflow = 'hidden';
+  }
+  function hide(){
+    lb.classList.remove('on');
+    lbimg.src = '';
+    document.body.style.overflow = '';
+  }
+  links.forEach(function(a, i){
+    a.addEventListener('click', function(e){ e.preventDefault(); show(i); });
+  });
+  lb.querySelector('.close').addEventListener('click', hide);
+  lb.querySelector('.prev').addEventListener('click', function(e){ e.stopPropagation(); show(cur-1); });
+  lb.querySelector('.next').addEventListener('click', function(e){ e.stopPropagation(); show(cur+1); });
+  // 点灯箱任意位置都关闭（上一张/下一张按钮已 stopPropagation）。之前只判 e.target===lb，图一大就没有空白可点。
+  lb.addEventListener('click', function(){ hide(); });
+  document.addEventListener('keydown', function(e){
+    if(!lb.classList.contains('on')) return;
+    if(e.key === 'Escape') hide();
+    else if(e.key === 'ArrowLeft') show(cur-1);
+    else if(e.key === 'ArrowRight') show(cur+1);
+  });
+})();
+</script>
+<script>
+(function(){
+  var WORKER='https://ai-xmon-b-0.aixmon-b352.workers.dev'; var DATE='2026-12-13';
+  function paint(){ document.querySelectorAll('.vote').forEach(function(box){ var k='fb:'+DATE+':'+box.getAttribute('data-key'); var v=localStorage.getItem(k); Array.prototype.forEach.call(box.querySelectorAll('button'),function(b){b.classList.remove('on');}); if(v){var b=box.querySelector(v==='1'?'.vup':'.vdown');if(b)b.classList.add('on');} }); }
+  document.addEventListener('click', function(ev){
+    var btn = ev.target.closest && ev.target.closest('.vote button'); if(!btn) return;
+    var box = btn.closest('.vote'); var key = box.getAttribute('data-key'); var title=box.getAttribute('data-title')||'';
+    var vote = btn.classList.contains('vup')?1:-1; var ls='fb:'+DATE+':'+key; var prev=localStorage.getItem(ls);
+    if(String(vote)===prev){ localStorage.removeItem(ls); } else { localStorage.setItem(ls,String(vote)); }
+    paint();
+    try{ fetch(WORKER+'/feedback',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:key,event_key:key,vote:vote,title:title,date:DATE})}); }catch(e){}
+  });
+  paint();
+})();
+</script>
+</html>
