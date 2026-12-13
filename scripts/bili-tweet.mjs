@@ -399,6 +399,31 @@ async function bdPosts(urls) {
     console.log("配图(本地托管):", cur.filter((x) => x.tweet && x.tweet.images && x.tweet.images.length).length, "条带图 | 已落地:", localN, "| 多图:", cur.filter((x) => x.tweet && x.tweet.images && x.tweet.images.length > 1).length);
   }
 
+  // 5.5) 推文墙(wall-*.json) 兜底补充：推文+来源链接+中文+图片+R2视频(≤5min)+作者名（墙里是已采集的真实推文，含历史条目）
+  {
+    const norm2 = (s) => String(s || "").toLowerCase().replace(/[^\u4e00-\u9fa5a-zA-Z0-9]/g, "");
+    const bg2 = (s) => { const t = norm2(s); const g = new Set(); for (let i = 0; i < t.length - 1; i++) g.add(t.slice(i, i + 2)); return g; };
+    const contain = (a, b) => { if (!a.size) return 0; let n = 0; for (const x of a) if (b.has(x)) n++; return n / a.size; };
+    const pool = new Map();
+    try { for (const f of fs.readdirSync("report/out").filter((x) => /^wall-\d{4}-\d{2}-\d{2}\.json$/.test(x)).sort().reverse().slice(0, 5)) { const jj = JSON.parse(fs.readFileSync("report/out/" + f, "utf8")); for (const it of jj.items || []) if (it && it.id && !pool.has(String(it.id))) pool.set(String(it.id), it); } } catch { }
+    const wall = [...pool.values()].map((x) => ({ ...x, _bg: bg2((x.zh || "") + " " + (x.text || "")) }));
+    if (wall.length) {
+      for (const it of cur) {
+        let w = null;
+        if (it.tweet) w = pool.get(idq(it.tweet.url)) || null;
+        if (!w) { const b1 = bg2(it.title + " " + (it.summary || "")); let bj = 0; for (const x of wall) { const j = contain(b1, x._bg); if (j > bj) { bj = j; w = x; } } if (bj < 0.4) w = null; }
+        if (!w) continue;
+        if (!it.tweet) it.tweet = { url: w.url, author: w.handle, name: w.name || "", text: w.zh || w.text || "", images: (w.images || []).slice(), video: "", likes: w.likes || 0, views: w.views || 0, via: "wall", sim: 0.6 };
+        if ((!it.tweet.images || !it.tweet.images.length) && w.images && w.images.length) it.tweet.images = w.images.slice();
+        if (!it.tweet.video && w.video && w.video.url && (!w.video.duration || Number(w.video.duration) <= 300)) { it.tweet.video = w.video.url; if (w.video.poster && (!it.tweet.images || !it.tweet.images.length)) it.tweet.images = [w.video.poster]; }
+        if (!it.tweet.name && w.name) it.tweet.name = w.name;
+        if ((!it.tweet.text || String(it.tweet.text).length < 5) && (w.zh || w.text)) it.tweet.text = w.zh || w.text;
+        if (!it.tweet.likes) it.tweet.likes = w.likes || 0; if (!it.tweet.views) it.tweet.views = w.views || 0;
+      }
+      console.log("推文墙补充：有推文", cur.filter((x) => x.tweet).length, "/", cur.length, "| 有图", cur.filter((x) => x.tweet && x.tweet.images && x.tweet.images.length).length, "| 视频", cur.filter((x) => x.tweet && x.tweet.video).length);
+    }
+  }
+
   // 6) 正文翻译成中文（免费翻译：Google gtx，回退 MyMemory）
   {
     const cjkRatio = (s) => { const t = String(s || ""); if (!t) return 0; return (t.match(/[\u4e00-\u9fa5]/g) || []).length / t.length; };
