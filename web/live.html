@@ -145,8 +145,7 @@
       '<header><span class="rank">'+rank+'</span><h2><a class="anchor" href="#'+id+'">'+esc(title)+'</a>'+flags+'</h2></header>'+
       '<div class="tags"><span class="cat">'+esc(cat)+'</span></div>'+
       '<div class="src">'+
-        '<div class="src-head"><a href="'+esc(it.url)+'" target="_blank">@'+esc(it.handle)+'</a>'+
-          (it.name?' <span class="tier">'+esc(it.name)+'</span>':'')+
+        '<div class="src-head"><a href="'+esc(it.url)+'" target="_blank">'+(it.name?'<b style="color:#111;font-weight:600">'+esc(it.name)+'</b> ':'')+'<span style="color:#9ca3af;font-size:12px;font-weight:400">@'+esc(it.handle)+'</span></a>'+
           '<span class="time">'+cst(it.created_at)+'</span></div>'+
         '<p class="zh">'+body+'</p>'+
         imgs+
