@@ -92,7 +92,7 @@
         }
         list+='<article class="card" id="e'+x._i+'" data-imp="'+t.p+'">'+
           '<header><span class="rank">'+x._i+'</span><h2><a class="anchor" href="#e'+x._i+'">'+esc(x.title)+'</a></h2></header>'+
-          '<div class="tags"><span class="imp imp-'+t.p+'">重要度 '+t.p+'/5</span><span class="cat">置信度 '+(cf*100).toFixed(0)+'%</span></div>'+
+          '<div class="tags">'+(x.date?'<span class="cat">📅 '+esc(x.date)+'</span>':'')+'<span class="imp imp-'+t.p+'">重要度 '+t.p+'/5</span><span class="cat">置信度 '+(cf*100).toFixed(0)+'%</span></div>'+
           (x.summary?'<p class="sum">'+esc(x.summary)+'</p>':'')+twH+'</article>';
       });
     });

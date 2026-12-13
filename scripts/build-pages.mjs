@@ -113,19 +113,44 @@ if (latest) {
 (function buildBili() {
   let af = [];
   try { af = fs.readdirSync("report/out").filter((f) => /^bili-apify-\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort().reverse(); } catch {}
-  // 选「最新的非空文件」：用户要求保留所有不重复内容，贴文多少不作为淘汰依据（af 已按日期倒序）
-  const info = [];
-  for (const f of af) { try { const j = JSON.parse(fs.readFileSync("report/out/" + f, "utf8")); const c = j.curated || []; if (c.length) info.push({ f, ratio: c.filter((x) => x.tweet).length / c.length }); } catch {} }
-  const pickF = info.length ? info[0].f : null;
+  const pickF = af.length ? af[0] : null;
+  const date = pickF ? ((pickF.match(/(\d{4}-\d{2}-\d{2})/) || [])[1] || "") : new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
+  const R2B = (process.env.R2_PUBLIC_BASE || "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev").replace(/\/$/, "");
+  const mediaUrl = (s, m) => { const d = new Date((s.created_at || 0) * 1000); const y = d.getUTCFullYear(), mo = String(d.getUTCMonth() + 1).padStart(2, "0"), da = String(d.getUTCDate()).padStart(2, "0"); const ext = m.ext || (m.kind === "video" ? "mp4" : "jpg"); return R2B + "/media/" + y + "/" + mo + "/" + da + "/" + s.id + "/" + m.kind + "_" + (m.idx == null ? 0 : m.idx) + "." + ext; };
+  let quick = null;
+  // 优先：用「当天日报的 bili_items」——已语义去重、已配推文+R2图文(数据库里现成的)
+  try {
+    const repF = "report/out/" + date + ".json";
+    if (fs.existsSync(repF)) {
+      const rep = JSON.parse(fs.readFileSync(repF, "utf8"));
+      const bi = rep.bili_items || [];
+      const ws = rep.window && rep.window.start, we = rep.window && rep.window.end;
+      const inWin = (s) => !ws || ((s.created_at || 0) >= ws && (s.created_at || 0) < (we || 9e18));
+      const curated = [];
+      for (const b of bi) {
+        const ss = (b.sources || []).filter((s) => s && s.url && inWin(s));
+        if (!ss.length) continue; // 只收今天窗口内的
+        const hasM = (s) => (s.media || []).some((m) => m.kind === "image" || m.kind === "thumb" || m.kind === "video");
+        ss.sort((a, c) => (hasM(c) ? 1 : 0) - (hasM(a) ? 1 : 0) || ((c.metrics && c.metrics.views) || 0) - ((a.metrics && a.metrics.views) || 0));
+        const s = ss[0];
+        const imgs = (s.media || []).filter((m) => m.kind === "image" || m.kind === "thumb").map((m) => mediaUrl(s, m));
+        const vm = (s.media || []).find((m) => m.kind === "video");
+        const imp = Number(b.importance) || 3;
+        curated.push({ title: b.title_zh || "", priority: imp, confidence: Math.max(0.5, Math.min(0.95, 0.58 + 0.06 * imp + (imgs.length ? 0.05 : 0))), date: rep.date || date, no: curated.length + 1, tweet: { url: s.url, author: (s.handle || "").replace(/^@/, ""), name: s.name || "", text: String(s.zh || s.tweet_zh || s.summary || "").slice(0, 900), images: imgs.slice(0, 4), video: vm ? mediaUrl(s, vm) : "", likes: (s.metrics && s.metrics.likes) || 0, views: (s.metrics && s.metrics.views) || 0, via: "dailyreport" } });
+      }
+      if (curated.length) quick = { date: rep.date || date, curated };
+    }
+  } catch (e) { console.log("从日报 bili_items 构建失败，回退 bili-apify：", e.message); }
   let dailyCss = "";
   try { const idx = fs.readFileSync(`${OUT}/index.html`, "utf8"); const m = idx.match(/<style>([\s\S]*?)<\/style>/); if (m) dailyCss = m[1]; } catch {}
   let ok = false;
-  if (pickF) { try { fs.copyFileSync("report/out/" + pickF, `${OUT}/bili-apify.json`); fs.copyFileSync("report/out/" + pickF, `${OUT}/bili-quick.json`); ok = true; } catch {} }
+  if (quick) { try { fs.writeFileSync(`${OUT}/bili-quick.json`, JSON.stringify(quick)); ok = true; console.log(`bili-quick ← 当天日报 bili_items：${quick.curated.length} 条，有图 ${quick.curated.filter((x) => x.tweet.images.length).length}，有视频 ${quick.curated.filter((x) => x.tweet.video).length}`); } catch {} }
+  if (pickF) { try { fs.copyFileSync("report/out/" + pickF, `${OUT}/bili-apify.json`); if (!ok) { fs.copyFileSync("report/out/" + pickF, `${OUT}/bili-quick.json`); ok = true; console.log("bili-quick ← 回退 bili-apify：" + pickF); } } catch {} }
   const tlTpl = fs.readFileSync("web/bili-timeline.html", "utf8");
   fs.writeFileSync(`${OUT}/bili-timeline.html`, tlTpl.replace("<!--DAILY_CSS-->", dailyCss));
   const qTpl = fs.readFileSync("web/bili.html", "utf8");
   fs.writeFileSync(`${OUT}/bili.html`, qTpl.replace("<!--DAILY_CSS-->", dailyCss));
-  console.log(`已生成 bili-timeline.html + bili.html（${pickF || "暂无 bili-apify 数据"}）`);
+  console.log(`已生成 bili-timeline.html + bili.html`);
   try { if (fs.existsSync("web/bili-media")) fs.cpSync("web/bili-media", `${OUT}/bili-media`, { recursive: true }); } catch {}
 })();
 
