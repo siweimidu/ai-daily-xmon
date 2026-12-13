@@ -55,6 +55,18 @@ async function syndMedia(id) {
     return { images: [...new Set(imgs)], text, likes, views: j.views || j.view_count || 0 };
   } catch (e) { return null; }
 }
+async function translateZh(text) {
+  const t = String(text || "").trim(); if (!t) return t;
+  const chunks = []; for (let i = 0; i < t.length; i += 1800) chunks.push(t.slice(i, i + 1800));
+  const out = [];
+  for (const ch of chunks) {
+    let zh = null;
+    try { const r = await fetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=zh-CN&dt=t&q=" + encodeURIComponent(ch)); const j = await r.json(); zh = (j[0] || []).map((x) => x[0]).join(""); } catch { }
+    if (!zh) { try { const r = await fetch("https://api.mymemory.translated.net/get?q=" + encodeURIComponent(ch.slice(0, 480)) + "&langpair=auto|zh-CN"); const j = await r.json(); zh = j && j.responseData && j.responseData.translatedText; } catch { } }
+    out.push(zh || ch);
+  }
+  return out.join("");
+}
 function twUrl(tw) { return tw.url || tw.twitterUrl || (tw.author && tw.author.userName && tw.id ? `https://x.com/${tw.author.userName}/status/${tw.id}` : ""); }
 function twHandle(tw) { if (tw.author && tw.author.userName) return String(tw.author.userName).toLowerCase(); const u = twUrl(tw); const m = u.match(/x\.com\/([^/]+)\//); return m ? m[1].toLowerCase() : ""; }
 
@@ -88,7 +100,7 @@ async function chat(messages, opts) { await __acquire(); try { return await chat
 function parseObj(s) { let t = String(s || "").trim().replace(/^```(?:json)?/i, "").replace(/```$/i, "").trim(); try { return JSON.parse(t); } catch {} const a = t.indexOf("{"), b = t.lastIndexOf("}"); if (a >= 0 && b > a) { try { return JSON.parse(t.slice(a, b + 1)); } catch {} } return null; }
 async function llmPick(it, cands) {
   const lines = cands.map((c, i) => `#${i} @${c.handle}${isOfficial(c.handle) ? "(官方)" : ""} 粉丝${c.followers || 0} 浏览${c.views || 0} 赞${c.likes || 0} ${String(c.text || "").replace(/\s+/g, " ").slice(0, 160)}`);
-  const sys = `你在把一条中文 AI 资讯，匹配到 X 上报道同一件事的推文。优先官方账号(标注"官方")，其次互动量高的；必须确实是同一件事，否则 pick=-1。只输出 JSON：{"pick": 序号或-1, "zh": "不超过40字的中文事实摘要"}`;
+  const sys = `判断候选里是否有【确实报道同一条新闻】的推文：公司、产品、事件都要一致才算；只是同公司/同领域但不同事件的一律不算（pick=-1）。优先官方账号(标注"官方")，其次互动量高的。只输出 JSON：{"pick": 序号或-1, "zh": "不超过40字的中文事实摘要"}`;
   const usr = `资讯标题：${it.title}\n摘要：${it.summary || ""}\n\n候选推文：\n${lines.join("\n")}\n\n选择最匹配的一条。`;
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
@@ -376,6 +388,14 @@ async function bdPosts(urls) {
     try { const ds = fs.readdirSync(base).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort().reverse(); for (const d of ds.slice(3)) fs.rmSync(`${base}/${d}`, { recursive: true, force: true }); } catch {}
     const localN = cur.filter((x) => x.tweet && x.tweet.images && x.tweet.images.some((u) => String(u).startsWith("./bili-media/"))).length;
     console.log("配图(本地托管):", cur.filter((x) => x.tweet && x.tweet.images && x.tweet.images.length).length, "条带图 | 已落地:", localN, "| 多图:", cur.filter((x) => x.tweet && x.tweet.images && x.tweet.images.length > 1).length);
+  }
+
+  // 6) 正文翻译成中文（免费翻译：Google gtx，回退 MyMemory）
+  {
+    const cjkRatio = (s) => { const t = String(s || ""); if (!t) return 0; return (t.match(/[\u4e00-\u9fa5]/g) || []).length / t.length; };
+    let nt = 0;
+    for (const it of cur) { if (!it.tweet || !it.tweet.text) continue; const t = String(it.tweet.text); if (cjkRatio(t) > 0.4) continue; const zh = await translateZh(t); if (zh && zh !== t) { if (!it.tweet.src) it.tweet.src = t; it.tweet.text = zh; nt++; } }
+    console.log("翻译成中文:", nt, "条");
   }
 
   const keep = {}; for (const it of cur) if (it.tweet) keep[norm(it.title)] = it.tweet;
