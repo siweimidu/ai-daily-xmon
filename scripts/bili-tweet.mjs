@@ -50,7 +50,9 @@ async function syndMedia(id) {
     const imgs = [];
     if (Array.isArray(j.photos)) for (const p of j.photos) if (p && p.url) imgs.push(p.url);
     if (Array.isArray(j.mediaDetails)) for (const m of j.mediaDetails) { const u = m && m.media_url_https; if (u && !imgs.includes(u)) imgs.push(u); }
-    return { images: [...new Set(imgs)] };
+    const text = (j.note_tweet && j.note_tweet.text) || j.text || "";
+    const likes = j.favorite_count || 0;
+    return { images: [...new Set(imgs)], text, likes, views: j.views || j.view_count || 0 };
   } catch (e) { return null; }
 }
 function twUrl(tw) { return tw.url || tw.twitterUrl || (tw.author && tw.author.userName && tw.id ? `https://x.com/${tw.author.userName}/status/${tw.id}` : ""); }
@@ -310,6 +312,9 @@ function chooseCand(it, cands) {
           else outImgs.push(u);
         }
         it.tweet.images = outImgs; it.tweet.video = "";
+        if (m.text && String(m.text).trim()) it.tweet.text = String(m.text).trim();
+        if (m.likes) it.tweet.likes = m.likes;
+        if (m.views) it.tweet.views = m.views;
       }
     };
     await Promise.all(Array.from({ length: SP }, w));
