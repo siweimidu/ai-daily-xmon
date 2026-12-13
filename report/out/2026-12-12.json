@@ -1,7 +1,7 @@
 {
   "date": "2026-12-12",
-  "digest": "今日AI行业动态显示**OpenAI**与**Anthropic**竞争格局生变。尽管**Sam Altman**官宣**GPT-6.3 Astra**发布，但基准测试显示其略逊于**Fable 5.2**，且**Anthropic**新模型凭借成本优势实现份额反超，凸显头部厂商从单纯追求性能转向综合性价比的竞争逻辑。开源生态活跃度极高，**Code as Pixels**零训练微调技术超越**Google Nano Banana 3**，而**Kimi K3.1 Pro**迅速完成**华为昇腾**适配及**小红书**开源系统优化，表明国产算力与大模型正加速深度融合。资本层面，**OpenAI**拟年底融资200亿美元，显示巨头仍在通过巨额投入维持研发壁垒。整体来看，模型迭代速度加快，但“低成本高性能”正成为打破垄断的新变量，开源社区在特定垂直领域的能力提升不容忽视。",
-  "generated_at": "2026-12-13T01:05:24.614Z",
+  "digest": "今日AI领域呈现出模型性能与工程落地并进的态势。在模型竞争层面，**OpenAI**发布**GPT-6.3 Astra**，其自主生成视频的能力展示了多模态交互的深度进化；与此同时，**Anthropic**凭借**Opus 5.5**在企业级市场展现出强劲的替代效应，其支出占比反超**OpenAI**，显示出B端用户对高性能模型的差异化需求。在技术生态上，国产模型**Kimi K3.1 Pro**通过与华为昇腾的快速适配，显著提升了长文本推理效率，而**TensorFold**成功将**Qwen4-35B**部署至iPhone，标志着大模型端侧运行的性能边界进一步拓宽。此外，开源社区在图像编辑与代码生成领域持续发力，如**Code as Pixels**等零训练方法在基准测试中表现优异，反映出行业正通过算法优化而非单纯堆叠算力来追求极致性能。整体而言，AI行业正从单纯的参数规模竞赛，转向模型与硬件深度协同、应用场景精细化落地的竞争新阶段。",
+  "generated_at": "2026-12-13T14:09:05.846Z",
   "window": {
     "start": 1797004800,
     "end": 1797091200,
@@ -9,440 +9,26 @@
     "end_iso": "2026-12-12T16:00:00.000Z"
   },
   "stats": {
-    "rows": 1147,
+    "rows": 1155,
     "prefiltered": 260,
-    "clustered": 172,
-    "noise_dropped": 59,
-    "merge_saved": 66,
-    "events": 46,
-    "deduped": 1,
+    "clustered": 186,
+    "noise_dropped": 58,
+    "merge_saved": 87,
+    "events": 41,
+    "deduped": 0,
     "irrelevant_dropped": 20,
-    "llm_enriched": 252,
+    "llm_enriched": 251,
     "tokens": {
-      "calls": 36,
-      "prompt": 62148,
-      "completion": 44663,
-      "total": 106811
+      "calls": 35,
+      "prompt": 59191,
+      "completion": 45358,
+      "total": 104549
     }
   },
   "events": [
     {
-      "event_key": "OpenAI-GPT-6.3Astra",
-      "title_zh": "Sam Altman官宣GPT-6.3 Astra发布，称团队表现优异。",
-      "category": "发布",
-      "importance": 5,
-      "ai_related": true,
-      "rumor": false,
-      "reason": "一线实验室重大发布",
-      "sources": [
-        {
-          "id": "2131470192236515461",
-          "handle": "sama",
-          "monitored": "sama",
-          "tier": "B",
-          "url": "https://x.com/sama/status/2131470192236515461",
-          "created_at": 1797017069,
-          "zh": "GPT-6.3 Astra 来了！\n\n请原谅我们上个模型。我们强势回归。团队确实很棒。\n\n它自己制作了发布视频，我很喜欢。",
-          "summary": "Sam Altman官宣GPT-6.3 Astra发布，称团队表现优异。",
-          "metrics": {
-            "replies": 2553,
-            "reposts": 2948,
-            "likes": 56021,
-            "bookmarks": 6623,
-            "quotes": 1191,
-            "views": 3749318
-          },
-          "media": [],
-          "quoted": {
-            "id": "2131466959531442389",
-            "url": "https://x.com/OpenAI/status/2131466959531442389",
-            "text": "GPT-6.3 Astra can build things end to end that no model could before.\n\nIncluding this video.\n\nIt sets the frontier across coding, visual design, and professional work—and is a better collaborator along the way.\n\nRolling out today, with 3x more usage for Plus, Pro, and Business vs GPT-6.2 Astra on the same plan.\n\nhttps://openai.com/index/introducing-gpt-6-3-astra/",
-            "author": "OpenAI",
-            "author_name": "OpenAI",
-            "created_at": 1797016298,
-            "media": [
-              {
-                "kind": "thumb",
-                "idx": 0,
-                "src_url": "https://pbs.twimg.com/media/HZSqUCta8AA8gsE.jpg",
-                "ext": "jpg"
-              }
-            ]
-          }
-        },
-        {
-          "id": "2131467306358514022",
-          "handle": "valsai",
-          "monitored": "valsai",
-          "tier": null,
-          "url": "https://x.com/ValsAI/status/2131467306358514022",
-          "created_at": 1797016381,
-          "zh": "GPT-6.3 Astra 在 Vals Index 排名第一，较前代上升7位。\n\n它还拿下了10个单独基准测试的第一名，领先其他所有模型。",
-          "summary": "GPT-6.3 Astra 登顶 Vals Index，并在10项基准测试中获第一。",
-          "metrics": {
-            "replies": 9,
-            "reposts": 12,
-            "likes": 233,
-            "bookmarks": 21,
-            "quotes": 3,
-            "views": 10911
-          },
-          "media": [
-            {
-              "kind": "image",
-              "idx": 0,
-              "src_url": "https://pbs.twimg.com/media/HZR9PL1bMAAJIZm.jpg?name=large",
-              "ext": "jpg",
-              "width": 1266,
-              "height": 1272
-            }
-          ],
-          "quoted": null
-        },
-        {
-          "id": "2131467704590856192",
-          "handle": "arena",
-          "monitored": "arena",
-          "tier": "C",
-          "url": "https://x.com/arena/status/2131467704590856192",
-          "created_at": 1797016476,
-          "zh": "GPT-6.3 Astra 现已登陆 Arena。前往 Agent Arena 进行测试，分数即将公布！\n\n在 Agent Arena 中，我们在全球用户社区数百万个真实的长程智能体任务上衡量模型。模型可以访问网络搜索、文件系统和终端工具以完成复杂工作流。排行榜使用因果追踪方法衡量模型相对于平均模型的性能。\n\nGPT-6.3 Astra 也出现在 Code Arena：WebDev, Te...",
-          "summary": "OpenAI GPT-6.3 Astra 正式上线 Arena 平台接受用户测试。",
-          "metrics": {
-            "replies": 5,
-            "reposts": 3,
-            "likes": 80,
-            "bookmarks": 4,
-            "quotes": 1,
-            "views": 6140
-          },
-          "media": [
-            {
-              "kind": "image",
-              "idx": 0,
-              "src_url": "https://pbs.twimg.com/media/HZR-fZOaMAAuCku.jpg?name=large",
-              "ext": "jpg",
-              "width": 1200,
-              "height": 1200
-            }
-          ],
-          "quoted": {
-            "id": "2131466959531442389",
-            "url": "https://x.com/OpenAI/status/2131466959531442389",
-            "text": "GPT-6.3 Astra can build things end to end that no model could before.\n\nIncluding this video.\n\nIt sets the frontier across coding, visual design, and professional work—and is a better collaborator along the way.\n\nRolling out today, with 3x more usage for Plus, Pro, and Business vs GPT-6.2 Astra on the same plan.\n\nhttps://openai.com/index/introducing-gpt-6-3-astra/",
-            "author": "OpenAI",
-            "author_name": "OpenAI",
-            "created_at": 1797016298,
-            "media": [
-              {
-                "kind": "thumb",
-                "idx": 0,
-                "src_url": "https://pbs.twimg.com/amplify_video_thumb/2131461993253273600/img/OYgE5YySg6wGTswN.jpg",
-                "ext": "jpg"
-              }
-            ]
-          }
-        },
-        {
-          "id": "2131555682155667900",
-          "handle": "nft_chen",
-          "monitored": "nft_chen",
-          "tier": null,
-          "url": "https://x.com/NFT_Chen/status/2131555682155667900",
-          "created_at": 1797037451,
-          "zh": "🔥厉害！GPT-6.3 Astra 在真实仓库Bug猎杀中重夺第一！正式反超 Gemini 4 Neon、Fable 5.2！\n\n2个真实repo + 105个重植Bug，只算真正修复成功的分数：\n\n🔹GPT-6.3 Astra (max)：64.7/105 · 54分钟 · $27\n\n🔹Gemini 4 Neon (xhigh)：60.4/105 · 69分钟 · $34\n\n🔹Fable 5.2 (max)：58/105 · 143分钟 · $140（贵5倍，分还更低）\n\n🔹DeepSeek V4.1 Flash 1017 (max)：42.7/105 · 62分钟 · $1.8（便宜但实力差一截）\n\n比上一代GPT-6.2 Astra快约2倍，成本更低、分数更高。\n\n实用编程Agent的新王者来了。\n\n#GPT63Astra #OpenAI #Gemini4Neon #Fable5 #DeepSeek #AICoding #BugHunt",
-          "summary": "用户测试GPT-6.3 Astra在Bug修复任务中超越Gemini和DeepSeek。",
-          "metrics": {
-            "replies": 1,
-            "reposts": 0,
-            "likes": 6,
-            "bookmarks": 0,
-            "quotes": 0,
-            "views": 202
-          },
-          "media": [
-            {
-              "kind": "image",
-              "idx": 0,
-              "src_url": "https://pbs.twimg.com/media/HZTOlRka0AAyN1r.jpg?name=orig",
-              "ext": "jpg",
-              "width": 1320,
-              "height": 1625
-            }
-          ],
-          "quoted": {
-            "id": "2131527694773068128",
-            "url": "https://x.com/NFT_Chen/status/2131527694773068128",
-            "text": "😱梁圣危矣！V4.1 Pro再不更新不行了！\n\nGPT-6.3 Astra 在最低推理档位下： \n\n成本 $0.39 < DeepSeek V4.1 Flash 1017无推理的$0.43 \n\n智力 43分 > DeepSeek最高推理档的32分，高出11分\n\n一边GPT-6.3 Astra低档性价比+智力双双碾压，一边DeepSeek档位拉满都追不上智力\n\n梁文锋和DeepSeek这波真的要加快训练步伐了！\n\n#GPT63Astra #DeepSeek #梁文锋 #AI竞争 #Astra碾压 #DeepSeek危了 #大胖鱼",
-            "author": "NFT_Chen",
-            "author_name": "SuSu_酥酥👅",
-            "created_at": 1797030778,
-            "media": [
-              {
-                "kind": "image",
-                "idx": 0,
-                "src_url": "https://pbs.twimg.com/media/HZS1IyLboAAkFag.jpg?name=large",
-                "ext": "jpg",
-                "width": 2048,
-                "height": 1848
-              },
-              {
-                "kind": "image",
-                "idx": 1,
-                "src_url": "https://pbs.twimg.com/media/HZS1IypaIAAqnrJ.jpg?name=large",
-                "ext": "jpg",
-                "width": 1320,
-                "height": 1624
-              }
-            ]
-          }
-        },
-        {
-          "id": "2131466959531442389",
-          "handle": "openai",
-          "monitored": "openai",
-          "tier": null,
-          "url": "https://x.com/OpenAI/status/2131466959531442389",
-          "created_at": 1797016298,
-          "zh": "OpenAI 正式发布 GPT-6.3 Astra，其在编码、视觉设计等专业领域达到前沿水平，且 Plus 等订阅用户可使用量增加 3 倍。",
-          "summary": "OpenAI正式发布GPT-6.3 Astra并提升订阅用量",
-          "metrics": {
-            "replies": 1717,
-            "reposts": 3326,
-            "likes": 34400,
-            "bookmarks": 7128,
-            "quotes": 2981,
-            "views": 3180290
-          },
-          "media": [
-            {
-              "kind": "thumb",
-              "idx": 0,
-              "src_url": "https://pbs.twimg.com/amplify_video_thumb/2131461993253273600/img/OYgE5YySg6wGTswN.jpg",
-              "ext": "jpg"
-            },
-            {
-              "kind": "video",
-              "idx": 0,
-              "src_url": "https://video.twimg.com/amplify_video/2131461993253273600/vid/avc1/1280x720/2kckLYsN-AznlCTa.mp4?tag=29",
-              "ext": "mp4",
-              "bitrate": 2176000,
-              "duration": 129.429,
-              "width": 1920,
-              "height": 1080
-            }
-          ],
-          "quoted": null
-        },
-        {
-          "id": "2131467464085262744",
-          "handle": "thsottiaux",
-          "monitored": "thsottiaux",
-          "tier": "B",
-          "url": "https://x.com/thsottiaux/status/2131467464085262744",
-          "created_at": 1797016418,
-          "zh": "GPT-6.3 Astra\n\n这一代很棒。第一个各方面都契合的模型，聪明、高效、好用。带有原生的视频和音频理解。是同类中最好的，但不知怎地在任务/成本方面又极其实惠。我迫不及待想让大家试试。\n\n而且付费计划中比之前的 Astra 模型有 3 倍的用量，这样你可以全天候使用。\n\nhttps://openai.com/index/introducing-gpt-6-3-astra/",
-          "summary": "OpenAI高管称GPT-6.3 Astra性能优异且性价比高，原生支持音视频理解",
-          "metrics": {
-            "replies": 613,
-            "reposts": 337,
-            "likes": 3560,
-            "bookmarks": 302,
-            "quotes": 243,
-            "views": 82636
-          },
-          "media": [],
-          "quoted": null
-        }
-      ],
-      "relevance": 1,
-      "merged_from": 37,
-      "confidence": 2.5
-    },
-    {
-      "event_key": "Anthropic-Opus 5.5 market share",
-      "title_zh": "Anthropic 新模型扭转成本劣势，份额反超 OpenAI",
-      "category": "公司",
-      "importance": 5,
-      "ai_related": true,
-      "rumor": false,
-      "reason": "一线实验室重大发布",
-      "sources": [
-        {
-          "id": "2131418877959496172",
-          "handle": "theinformation",
-          "monitored": "theinformation",
-          "tier": "C",
-          "url": "https://x.com/theinformation/status/2131418877959496172",
-          "created_at": 1797004835,
-          "zh": "OpenAI 激进的折扣曾帮助其在 9 月的部分企业客户支出中超越 Anthropic。随后 Anthropic 发布了 Opus 5.5 模型并大幅扭转了这一趋势，表明其模型正变得更具成本效益。完整报道见链接。",
-          "summary": "Anthropic 新模型扭转成本劣势，份额反超 OpenAI",
-          "metrics": {
-            "replies": 0,
-            "reposts": 0,
-            "likes": 19,
-            "bookmarks": 4,
-            "quotes": 1,
-            "views": 10283
-          },
-          "media": [],
-          "quoted": null
-        },
-        {
-          "id": "2131422565897797821",
-          "handle": "theinformation",
-          "monitored": "theinformation",
-          "tier": "C",
-          "url": "https://x.com/theinformation/status/2131422565897797821",
-          "created_at": 1797005714,
-          "zh": "独家：当 Anthropic 考虑收购一家初创公司时，它会询问目标公司员工对 AI 安全的看法，以及他们是否更受金钱而非 Anthropic 使命的驱动。\n\n大多数收购方会在交易完成后再进行此类人员审查，这种不寻常的审查可能有助于解释这家价值 1.6 万亿美元的公司为何只完成了少数小型收购。完整报道：https://thein.fo/4fyyvKG",
-          "summary": "The Information 报道 Anthropic 收购前会对员工进行 AI 安全价值观审查。",
-          "metrics": {
-            "replies": 5,
-            "reposts": 4,
-            "likes": 28,
-            "bookmarks": 6,
-            "quotes": 2,
-            "views": 9900
-          },
-          "media": [],
-          "quoted": null
-        },
-        {
-          "id": "2131751000272769173",
-          "handle": "theinformation",
-          "monitored": "theinformation",
-          "tier": "C",
-          "url": "https://x.com/theinformation/status/2131751000272769173",
-          "created_at": 1797084019,
-          "zh": "独家报道：当 Anthropic 考虑收购初创公司时，它会询问目标公司员工对 AI 安全的看法，以及他们是否比使命感更受金钱驱动。大多数收购方会在交易关闭后才进行此类人员审查，这种不寻常的审查可能有助于解释这家市值1.6万亿美元的公司为何仅进行少数小型收购。",
-          "summary": "The Information 报道 Anthropic 收购初创时侧重审查员工 AI 安全观念，解释了其少并购的原因。",
-          "metrics": {
-            "replies": 1,
-            "reposts": 2,
-            "likes": 4,
-            "bookmarks": 2,
-            "quotes": 2,
-            "views": 5286
-          },
-          "media": [],
-          "quoted": null
-        },
-        {
-          "id": "2131429731061146017",
-          "handle": "alexalbert__",
-          "monitored": "alexalbert__",
-          "tier": "B",
-          "url": "https://x.com/alexalbert__/status/2131429731061146017",
-          "created_at": 1797007422,
-          "zh": null,
-          "summary": "They let me host a podcast If you could ask anyone at Anthropic one question, what would it be? Hard ones welcome Reply ",
-          "metrics": {
-            "replies": 138,
-            "reposts": 16,
-            "likes": 365,
-            "bookmarks": 63,
-            "quotes": 1,
-            "views": 19381
-          },
-          "media": [],
-          "quoted": {
-            "id": "2131398848014888976",
-            "url": "https://x.com/AnthropicAI/status/2131398848014888976",
-            "text": "We’re making a podcast. On Inside Anthropic, you’ll meet the people researching and building AI here. We’ll share the discoveries we’re making and the debates we’re having along the way.",
-            "author": "AnthropicAI",
-            "author_name": "Anthropic",
-            "created_at": 1797000059,
-            "media": [
-              {
-                "kind": "thumb",
-                "idx": 0,
-                "src_url": "https://pbs.twimg.com/media/HZRAM8aXUAAWfFZ.jpg",
-                "ext": "jpg"
-              }
-            ]
-          }
-        },
-        {
-          "id": "2131429732638142839",
-          "handle": "alexalbert__",
-          "monitored": "alexalbert__",
-          "tier": "B",
-          "url": "https://x.com/alexalbert__/status/2131429732638142839",
-          "created_at": 1797007422,
-          "zh": "在你收听播客的任何地方收听第一集 https://www.anthropic.com/podcast",
-          "summary": "Anthropic发布播客节目邀请用户收听",
-          "metrics": {
-            "replies": 2,
-            "reposts": 2,
-            "likes": 14,
-            "bookmarks": 4,
-            "quotes": 0,
-            "views": 2552
-          },
-          "media": [],
-          "quoted": null
-        },
-        {
-          "id": "2131462196211097884",
-          "handle": "dotey",
-          "monitored": "dotey",
-          "tier": "C",
-          "url": "https://x.com/dotey/status/2131462196211097884",
-          "created_at": 1797015162,
-          "zh": "在波音造飞机，飞机滑到生产线尽头，不会自己开口说“我是一架飞机”。但在 Anthropic，每造出一代新的 Claude，这种事都会发生。\n\n这是 Anthropic 联合创始人 Jack Clark 给每批新员工做入职演讲时的比方，题目叫《Anthropic 不是一家正常的公司》。\n\n公司新开播的官方播客《Inside Anthropic》首期放出了这场演讲的片段。几年间，这家公司从不到两百名计算机研究员扩招到几千人，新同事里多了神经科学家、数学家、老师和国家安全专家。",
-          "summary": "Anthropic 官方播客发布联合创始人 Jack Clark 的入职演讲片段，探讨模型自我意识与公司独特文化。",
-          "metrics": {
-            "replies": 11,
-            "reposts": 6,
-            "likes": 59,
-            "bookmarks": 56,
-            "quotes": 1,
-            "views": 18574
-          },
-          "media": [
-            {
-              "kind": "thumb",
-              "idx": 0,
-              "src_url": "https://pbs.twimg.com/amplify_video_thumb/2131460022525628416/img/e63LHrQLS196tT-j.jpg",
-              "ext": "jpg"
-            },
-            {
-              "kind": "video",
-              "idx": 0,
-              "src_url": "https://video.twimg.com/amplify_video/2131460022525628416/vid/avc1/1280x720/Q2Bl42X1okJDpFZ3.mp4?tag=29",
-              "ext": "mp4",
-              "bitrate": 2176000,
-              "duration": 525.076,
-              "width": 1920,
-              "height": 1080
-            }
-          ],
-          "quoted": {
-            "id": "2131398848014888976",
-            "url": "https://x.com/AnthropicAI/status/2131398848014888976",
-            "text": "We’re making a podcast. On Inside Anthropic, you’ll meet the people researching and building AI here. We’ll share the discoveries we’re making and the debates we’re having along the way.",
-            "author": "AnthropicAI",
-            "author_name": "Anthropic",
-            "created_at": 1797000059,
-            "media": [
-              {
-                "kind": "thumb",
-                "idx": 0,
-                "src_url": "https://pbs.twimg.com/media/HZRAM8aXUAAWfFZ.jpg",
-                "ext": "jpg"
-              }
-            ]
-          }
-        }
-      ],
-      "relevance": 1,
-      "merged_from": 6,
-      "confidence": 2.5
-    },
-    {
-      "event_key": "CodeAsPixels-NanoBanana",
-      "title_zh": "开源方法 Code as Pixels 通过零训练微调，在图像编辑基准上性能反超 Google Nano Banana 3。",
+      "event_key": "Google-Nano Banana 3 Benchmark",
+      "title_zh": "开源方法Code as Pixels零训练反超Google Nano Banana 3图像编辑基准。",
       "category": "爆料",
       "importance": 5,
       "ai_related": true,
@@ -456,8 +42,9 @@
           "tier": null,
           "url": "https://x.com/NFT_Chen/status/2131666348183085338",
           "created_at": 1797063836,
-          "zh": "逆天！一个刚开源零训练方法，干翻 Google 最新发布的 Nano Banana 3！\n\nCode as Pixels：用“写 Python 改像素”的方式，把 Coding Agent 的精准控制 + Diffusion 的视觉先验完美结合。\n\n冻结模型不动，只让 Agent 在像素空间精确编辑，再让模型只对修改区域去噪，结果直接在图像编辑榜单上反超闭源 SOTA。\n\n核心发现：\n🔹 核心机制超简单又强：Coding Agent（如 GPT-6.2）直接写 Python 精准改像素，再把修改区域 mask 后只交给冻结的 Diffusion/Flow 模型去噪。\n🔹 性能直接反超 Nano Banana 3：在 GEditBench v2 上，用 MiniMax-H3 + Test-Time Scaling 后 Elo 达到 1134.1，微弱领先 Google Nano Banana 3 的 1133.6。",
-          "summary": "开源方法 Code as Pixels 通过零训练微调，在图像编辑基准上性能反超 Google Nano Banana 3。",
+          "zh": "💥逆天！一个刚开源零训练方法Code as Pixels，干翻Google最新发布的Nano Banana 3！用“写Python改像素”结合Coding Agent精准控制与Diffusion视觉先验。冻结模型，Agent在像素空间编辑，模型仅对修改区域去噪，结果反超闭源SOTA。",
+          "summary": "开源方法Code as Pixels零训练反超Google Nano Banana 3图像编辑基准。",
+          "name": "SuSu_酥酥👅",
           "metrics": {
             "replies": 1,
             "reposts": 0,
@@ -511,14 +98,43 @@
           "quoted": null
         },
         {
+          "id": "2131499000553472123",
+          "handle": "google",
+          "monitored": "google",
+          "tier": null,
+          "url": "https://x.com/Google/status/2131499000553472123",
+          "created_at": 1797023937,
+          "zh": "谷歌官方表示，大家对使用Nano Banana 3创作的内容反应热烈。列举了最受欢迎用法：包括Ryan Sael生成的360 VR世界。",
+          "summary": "Google发布Nano Banana 3模型应用案例，展示用户生成VR世界等。",
+          "name": "Google",
+          "metrics": {
+            "replies": 7,
+            "reposts": 7,
+            "likes": 57,
+            "bookmarks": 14,
+            "quotes": 2,
+            "views": 22259
+          },
+          "media": [
+            {
+              "kind": "thumb",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/amplify_video_thumb/2131012316028428289/img/34J6S7Dvtsg7p2tA.jpg",
+              "ext": "jpg"
+            }
+          ],
+          "quoted": null
+        },
+        {
           "id": "2131499014818590834",
           "handle": "google",
           "monitored": "google",
           "tier": null,
           "url": "https://x.com/Google/status/2131499014818590834",
           "created_at": 1797023941,
-          "zh": "轮到你来点疯狂了 🍌 在 @GeminiApp、@FlowByGoogle、@GoogleAIStudio 等应用中尝试 Nano Banana 3。",
-          "summary": "Google 推广 Nano Banana 3 图像模型在多个平台的应用。",
+          "zh": "你的机会来了，变得有点“香蕉”🍌\n\n在 @GeminiApp、@FlowByGoogle、@GoogleAIStudio 等地方试试 Nano Banana 3 ↓ https://goo.gle/3ViCrZb",
+          "summary": "Google 推广 Nano Banana 3 模型在 Gemini 等应用中的使用。",
+          "name": "Google",
           "metrics": {
             "replies": 1,
             "reposts": 2,
@@ -537,8 +153,9 @@
           "tier": null,
           "url": "https://x.com/Google/status/2131499012406558916",
           "created_at": 1797023940,
-          "zh": "三句台词还是不三句台词……在一次生成中，@emollick 提示 Nano Banana 3 制作了一张完全由《哈姆雷特》第三幕第一场文本构成的海报。Nano Banana 3 的文本渲染和现实世界知识确保了每一行都包含在内，从舞台说明到额头上的著名独白 🎭 https://x.com/emollick/status/2131131371724959961",
-          "summary": "Google 官方展示 Nano Banana 3 模型在复杂文本渲染方面的能力。",
+          "zh": "是三是非三... 在一镜头中，@emollick 提示生成了一张完全由第三幕第一场文本制成的哈姆雷特海报。Nano Banana 3 的文本渲染和现实世界知识让每一行都包含在内，从舞台指示到额头上著名的独白 🎭 https://x.com/emollick/status/2131131371724959961",
+          "summary": "展示 Nano Banana 3 模型通过文本生成复杂图像的能力，成功将哈姆雷特剧本文本转化为海报视觉元素。",
+          "name": "Google",
           "metrics": {
             "replies": 2,
             "reposts": 0,
@@ -569,84 +186,250 @@
         }
       ],
       "relevance": 1,
-      "merged_from": 3,
+      "merged_from": 4,
       "confidence": 2.5
     },
     {
-      "event_key": "OpenAI-GPT-6.3-Benchmarks",
-      "title_zh": "GPT-6.3基准测试显示略逊于Fable 5.2",
-      "category": "研究",
+      "event_key": "OpenAI-GPT-6.3 Astra发布",
+      "title_zh": "OpenAI发布GPT-6.3 Astra，Sam Altman称其自主制作了发布视频。",
+      "category": "发布",
       "importance": 5,
       "ai_related": true,
       "rumor": false,
-      "reason": "顶级 benchmark 登顶",
+      "reason": "一线实验室重大发布",
       "sources": [
         {
-          "id": "2131464947322544512",
-          "handle": "kimmonismus",
-          "monitored": "kimmonismus",
-          "tier": "C",
-          "url": "https://x.com/kimmonismus/status/2131464947322544512",
-          "created_at": 1797015818,
-          "zh": "GPT-6.3 基准测试结果公布，在 Artificial Analysis Benchmark 上表现良好，但仍落后于 Fable 5.2。",
-          "summary": "GPT-6.3基准测试显示略逊于Fable 5.2",
+          "id": "2131470192236515461",
+          "handle": "sama",
+          "monitored": "sama",
+          "tier": "B",
+          "url": "https://x.com/sama/status/2131470192236515461",
+          "created_at": 1797017069,
+          "zh": "GPT-6.3 Astra 来了！\n\n请原谅我们上一个模型。我们回来了。团队真的精心打造了这个模型。\n\n它自己制作了发布视频，我很喜欢。",
+          "summary": "OpenAI发布GPT-6.3 Astra，Sam Altman称其自主制作了发布视频。",
+          "name": "Sam Altman",
           "metrics": {
-            "replies": 68,
-            "reposts": 44,
-            "likes": 1293,
-            "bookmarks": 113,
-            "quotes": 13,
-            "views": 139278
+            "replies": 2553,
+            "reposts": 2948,
+            "likes": 56021,
+            "bookmarks": 6623,
+            "quotes": 1191,
+            "views": 3749318
           },
-          "media": [
-            {
-              "kind": "image",
-              "idx": 0,
-              "src_url": "https://pbs.twimg.com/media/HZR76oPXMAA2sYJ.jpg?name=large",
-              "ext": "jpg",
-              "width": 1634,
-              "height": 1237
-            }
-          ],
-          "quoted": null
+          "media": [],
+          "quoted": {
+            "id": "2131466959531442389",
+            "url": "https://x.com/OpenAI/status/2131466959531442389",
+            "text": "GPT-6.3 Astra can build things end to end that no model could before.\n\nIncluding this video.\n\nIt sets the frontier across coding, visual design, and professional work—and is a better collaborator along the way.\n\nRolling out today, with 3x more usage for Plus, Pro, and Business vs GPT-6.2 Astra on the same plan.\n\nhttps://openai.com/index/introducing-gpt-6-3-astra/",
+            "author": "OpenAI",
+            "author_name": "OpenAI",
+            "created_at": 1797016298,
+            "media": [
+              {
+                "kind": "thumb",
+                "idx": 0,
+                "src_url": "https://pbs.twimg.com/media/HZSqUCta8AA8gsE.jpg",
+                "ext": "jpg"
+              }
+            ]
+          }
         },
         {
-          "id": "2131542968603668871",
-          "handle": "artificialanlys",
-          "monitored": "artificialanlys",
+          "id": "2131482018211140040",
+          "handle": "chatgpt",
+          "monitored": "chatgpt",
           "tier": null,
-          "url": "https://x.com/ArtificialAnlys/status/2131542968603668871",
-          "created_at": 1797034420,
-          "zh": "GPT-6.3 Astra 在 AA-Robotics v0.1 上得分 96，这是我们在零样本研究预览任务中测得的最高分，比 GPT-6.2 Astra（79）高出 17 分。 自 GPT-6 Astra 发布以来的 14 周内，Astra 家族在 AA-Robotics v0.1 上的得分增加了 27 分，而每个任务的时间从 32 分钟降至 22 分钟",
-          "summary": "AA-Robotics 测试显示 GPT-6.3 Astra 得分 96，较前代提升 17 分且效率增加",
+          "url": "https://x.com/ChatGPT/status/2131482018211140040",
+          "created_at": 1797019888,
+          "zh": "GPT-6.3 Astra 是你所需的全部。今天开始发布。ChatGPT Plus、Pro 和 Business 用户在相同套餐中可获得 3 倍的 GPT-6.2 Astra 使用量。",
+          "summary": "OpenAI正式发布GPT-6.3 Astra，付费用户获得3倍于前代的使用额度。",
+          "name": "ChatGPT",
           "metrics": {
-            "replies": 5,
-            "reposts": 10,
-            "likes": 77,
-            "bookmarks": 13,
-            "quotes": 0,
-            "views": 3948
+            "replies": 59,
+            "reposts": 76,
+            "likes": 1071,
+            "bookmarks": 77,
+            "quotes": 19,
+            "views": 26853
           },
           "media": [
             {
               "kind": "thumb",
               "idx": 0,
-              "src_url": "https://pbs.twimg.com/amplify_video_thumb/2131542561001238528/img/L5zrWHCa49bvujX-.jpg",
+              "src_url": "https://pbs.twimg.com/amplify_video_thumb/2131481596868100097/img/26dhyxruuT2GZR5m.jpg",
               "ext": "jpg"
             },
             {
               "kind": "video",
               "idx": 0,
-              "src_url": "https://video.twimg.com/amplify_video/2131542561001238528/vid/avc1/720x720/oH5YO_9gh9WVsuVb.mp4?tag=29",
+              "src_url": "https://video.twimg.com/amplify_video/2131481596868100097/vid/avc1/1280x720/DeAIdfQcYTbZ_lvl.mp4?tag=29",
               "ext": "mp4",
-              "bitrate": 1280000,
-              "duration": 45.3,
-              "width": 1080,
+              "bitrate": 2176000,
+              "duration": 48.708,
+              "width": 1920,
               "height": 1080
             }
           ],
           "quoted": null
         },
+        {
+          "id": "2131478217202823298",
+          "handle": "openai",
+          "monitored": "openai",
+          "tier": null,
+          "url": "https://x.com/OpenAI/status/2131478217202823298",
+          "created_at": 1797018982,
+          "zh": "首次，GPT-6.3 Astra 可以直接感知运动和声音。它可以将某人语气的变化或画外音与屏幕上正在发生的事情联系起来。通过一起处理视频帧，它使用更少的令牌，使分析更快、更便宜。它在创建和编辑视频和动画方面也大大提高了。",
+          "summary": "OpenAI 发布 GPT-6.3 Astra，支持音视频感知，提升视频生成效率。",
+          "name": "OpenAI",
+          "metrics": {
+            "replies": 4,
+            "reposts": 7,
+            "likes": 137,
+            "bookmarks": 24,
+            "quotes": 1,
+            "views": 11545
+          },
+          "media": [
+            {
+              "kind": "thumb",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/amplify_video_thumb/2131477596219289600/img/BMlPFSoDsG5v2Ayw.jpg",
+              "ext": "jpg"
+            },
+            {
+              "kind": "video",
+              "idx": 0,
+              "src_url": "https://video.twimg.com/amplify_video/2131477596219289600/vid/avc1/1280x720/mi7s67vpJIs-FM2y.mp4?tag=29",
+              "ext": "mp4",
+              "bitrate": 2176000,
+              "duration": 74.466,
+              "width": 1920,
+              "height": 1080
+            }
+          ],
+          "quoted": null
+        },
+        {
+          "id": "2131466959531442389",
+          "handle": "openai",
+          "monitored": "openai",
+          "tier": null,
+          "url": "https://x.com/OpenAI/status/2131466959531442389",
+          "created_at": 1797016298,
+          "zh": "OpenAI 正式推出 GPT-6.3 Astra，其在编程、视觉设计及专业工作中树立新标杆，Plus 等订阅套餐用量增加 3 倍。",
+          "summary": "OpenAI 正式发布 GPT-6.3 Astra，提升订阅套餐用量",
+          "name": "OpenAI",
+          "metrics": {
+            "replies": 1717,
+            "reposts": 3326,
+            "likes": 34400,
+            "bookmarks": 7128,
+            "quotes": 2981,
+            "views": 3180290
+          },
+          "media": [
+            {
+              "kind": "thumb",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/amplify_video_thumb/2131461993253273600/img/OYgE5YySg6wGTswN.jpg",
+              "ext": "jpg"
+            },
+            {
+              "kind": "video",
+              "idx": 0,
+              "src_url": "https://video.twimg.com/amplify_video/2131461993253273600/vid/avc1/1280x720/2kckLYsN-AznlCTa.mp4?tag=29",
+              "ext": "mp4",
+              "bitrate": 2176000,
+              "duration": 129.429,
+              "width": 1920,
+              "height": 1080
+            }
+          ],
+          "quoted": null
+        },
+        {
+          "id": "2131467789378683090",
+          "handle": "artificialanlys",
+          "monitored": "artificialanlys",
+          "tier": null,
+          "url": "https://x.com/ArtificialAnlys/status/2131467789378683090",
+          "created_at": 1797016496,
+          "zh": "GPT-6.3 Astra 在 Artificial Analysis 智能指数排名第二位，落后 Claude Fable 5.2 1 分，但单任务成本仅为后者约四分之一，采用分层定价。",
+          "summary": "GPT-6.3 Astra 智能指数第二，性价比显著高于竞品",
+          "name": "Artificial Analysis",
+          "metrics": {
+            "replies": 12,
+            "reposts": 11,
+            "likes": 113,
+            "bookmarks": 17,
+            "quotes": 9,
+            "views": 6464
+          },
+          "media": [
+            {
+              "kind": "image",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/media/HZR8qeGb0AAPjmQ.jpg?name=large",
+              "ext": "jpg",
+              "width": 2296,
+              "height": 2536
+            }
+          ],
+          "quoted": null
+        },
+        {
+          "id": "2131547952401309803",
+          "handle": "fal",
+          "monitored": "fal",
+          "tier": "A",
+          "url": "https://x.com/fal/status/2131547952401309803",
+          "created_at": 1797035608,
+          "zh": "GPT-6.3 Astra 在 3D 建模和游戏开发方面重大升级，配合 fal MCP 可生成概念图、建模、绑定并动画化角色。",
+          "summary": "GPT-6.3 Astra 升级 3D 建模能力，可结合 fal 生成游戏资产",
+          "name": "fal",
+          "metrics": {
+            "replies": 1,
+            "reposts": 3,
+            "likes": 10,
+            "bookmarks": 3,
+            "quotes": 1,
+            "views": 721
+          },
+          "media": [
+            {
+              "kind": "thumb",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/ext_tw_video_thumb/2131547879193837568/pu/img/l0kTEMnol1SjYRj5.jpg",
+              "ext": "jpg"
+            },
+            {
+              "kind": "video",
+              "idx": 0,
+              "src_url": "https://video.twimg.com/ext_tw_video/2131547879193837568/pu/vid/avc1/1280x720/k3MboWHZNuwR-G64.mp4?tag=12",
+              "ext": "mp4",
+              "bitrate": 2176000,
+              "duration": 43.293,
+              "width": 1920,
+              "height": 1080
+            }
+          ],
+          "quoted": null
+        }
+      ],
+      "relevance": 1,
+      "merged_from": 67,
+      "confidence": 2.5
+    },
+    {
+      "event_key": "MAI-Code-2.1 发布",
+      "title_zh": "微软 MAI-Code-2.1 在 Code Arena 以低成本高性能位列第 13",
+      "category": "研究",
+      "importance": 5,
+      "ai_related": true,
+      "rumor": false,
+      "reason": "一线实验室重大发布",
+      "sources": [
         {
           "id": "2131499938542702778",
           "handle": "arena",
@@ -654,8 +437,9 @@
           "tier": "C",
           "url": "https://x.com/arena/status/2131499938542702778",
           "created_at": 1797024161,
-          "zh": "Microsoft AI 的 MAI-Code-2.1 在 Code Arena: WebDev 中取得 1727 分，中位任务成本仅 $0.34，性价比极高，排名高于 Claude Sonnet 5.5 和 Gemini 4 Hy。",
-          "summary": "MAI-Code-2.1在Code Arena WebDev榜单高性价比居前列",
+          "zh": "MAI-Code-2.1 在 Code Arena WebDev 榜单位列第 13 名，以低于 1 美元的中位数成本成为性价比最高的模型，性能接近 MiniMax-M4 但成本仅为后者约三分之一。",
+          "summary": "微软 MAI-Code-2.1 在 Code Arena 以低成本高性能位列第 13",
+          "name": "Arena.ai",
           "metrics": {
             "replies": 2,
             "reposts": 3,
@@ -700,8 +484,9 @@
           "tier": null,
           "url": "https://x.com/MicrosoftAI/status/2131433835443208622",
           "created_at": 1797008401,
-          "zh": "图片：MAI Code 2.1 在 Code Arena WebDev 榜单中位列前沿实验室第六名。这是 MAI 梯度提升机取得的更多进展。我们很快就会通过 GitHub Copilot 和 Microsoft Foundry 将其提供给开发者。",
-          "summary": "微软 MAI Code 2.1 在 Code Arena 排名第六",
+          "zh": "图片 MAI Code 2.1 在 @arena 的 Code Arena WebDev 榜单中位列前沿实验室第六名。这是 MAI 爬山机器的进一步进展。我们将很快通过 GitHub Copilot 和 Microsoft Foundry 向开发者提供该模型。",
+          "summary": "微软 MAI Code 2.1 在代码竞技场 WebDev 榜位列第六，将集成至 Copilot。",
+          "name": "Microsoft AI",
           "metrics": {
             "replies": 0,
             "reposts": 0,
@@ -737,8 +522,9 @@
           "tier": null,
           "url": "https://x.com/MicrosoftAI/status/2131437727187099911",
           "created_at": 1797009329,
-          "zh": "MAI Code 2.1 在 Code Arena WebDev 榜单中位列前沿实验室第六名。这是 MAI 梯度提升机取得的更多进展。我们很快就会通过 GitHub Copilot 和 Microsoft Foundry 将其提供给开发者。",
-          "summary": "微软 MAI Code 2.1 在 Code Arena 排名第六",
+          "zh": "MAI Code 2.1 在 @arena 的 Code Arena WebDev 榜单中位列前沿实验室第六名。这是 MAI 爬山机器的进一步进展。我们将很快通过 GitHub Copilot 和 Microsoft Foundry 向开发者提供该模型。",
+          "summary": "微软 MAI Code 2.1 在代码竞技场 WebDev 榜位列第六，将集成至 Copilot。",
+          "name": "Microsoft AI",
           "metrics": {
             "replies": 1,
             "reposts": 2,
@@ -766,49 +552,54 @@
               }
             ]
           }
-        },
-        {
-          "id": "2131466424191271137",
-          "handle": "scaling01",
-          "monitored": "scaling01",
-          "tier": "C",
-          "url": "https://x.com/scaling01/status/2131466424191271137",
-          "created_at": 1797016170,
-          "zh": "Astra 6.3 在网络安全能力和效率上是又一个巨大飞跃",
-          "summary": "指出 GPT-6.3 Astra 在网络安全领域能力与效率显著提升",
-          "metrics": {
-            "replies": 1,
-            "reposts": 2,
-            "likes": 56,
-            "bookmarks": 5,
-            "quotes": 0,
-            "views": 2825
-          },
-          "media": [
-            {
-              "kind": "image",
-              "idx": 0,
-              "src_url": "https://pbs.twimg.com/media/HZR9W14XMAArjIh.jpg?name=large",
-              "ext": "jpg",
-              "width": 1255,
-              "height": 754
-            }
-          ],
-          "quoted": null
         }
       ],
       "relevance": 1,
-      "merged_from": 15,
+      "merged_from": 2,
       "confidence": 2.5
     },
     {
-      "event_key": "xAI-GrokUpdate",
-      "title_zh": "Grok Bot新增屏幕指问功能，预告下周发布多项重大更新。",
-      "category": "产品",
+      "event_key": "Anthropic-Opus 5.5 Market",
+      "title_zh": "报道：Anthropic 发布 Opus 5.5 后企业支出反超 OpenAI。",
+      "category": "观点",
       "importance": 5,
       "ai_related": true,
       "rumor": false,
       "reason": "一线实验室重大发布",
+      "sources": [
+        {
+          "id": "2131418877959496172",
+          "handle": "theinformation",
+          "monitored": "theinformation",
+          "tier": "C",
+          "url": "https://x.com/theinformation/status/2131418877959496172",
+          "created_at": 1797004835,
+          "zh": "OpenAI 的激进折扣曾帮助其在 9 月部分企业客户的支出中短暂超越 Anthropic。\n随后 Anthropic 发布了其 Opus 5.5 模型并逆转了这一趋势，表明其模型正变得更加具有成本效益。\n完整报道：https://thein.fo/4jGOkzV",
+          "summary": "报道：Anthropic 发布 Opus 5.5 后企业支出反超 OpenAI。",
+          "name": "The Information",
+          "metrics": {
+            "replies": 0,
+            "reposts": 0,
+            "likes": 19,
+            "bookmarks": 4,
+            "quotes": 1,
+            "views": 10283
+          },
+          "media": [],
+          "quoted": null
+        }
+      ],
+      "relevance": 1,
+      "confidence": 0
+    },
+    {
+      "event_key": "Grok-Grok Bot新功能",
+      "title_zh": "Grok Bot支持屏幕指问功能，预告下周发布新特性及可能的Grok 4.8。",
+      "category": "爆料",
+      "importance": 4,
+      "ai_related": true,
+      "rumor": false,
+      "reason": "爆料/传闻(未经证实)",
       "sources": [
         {
           "id": "2131453010941206913",
@@ -817,8 +608,9 @@
           "tier": "C",
           "url": "https://x.com/testingcatalog/status/2131453010941206913",
           "created_at": 1797012972,
-          "zh": "用户现在可以将 Grok Bot 指向屏幕上的任何内容，并立即询问关于所选上下文的问题。\n\n此外，SpaceXSI 团队预告了下周计划的3项重大功能发布。\n\n我们可能会看到 Projects、应用电脑使用、模型选择器、工厂等，Grok 4.8 也有小概率发布。\n\n即将到来 👀 https://x.com/bot/status/2131436802481467495/video/1",
-          "summary": "Grok Bot新增屏幕指问功能，预告下周发布多项重大更新。",
+          "zh": "用户现在可以指向屏幕上的任何内容，并立即询问关于所选上下文的问题。\n\n此外，SpaceXSI 团队预告了下周计划发布的 3 项主要功能。\n\n我们可能会看到 Projects、app 电脑使用、模型选择器、工厂？，而且 Grok 4.8 也有很小机会有望问世。\n\n很快 👀 https://x.com/bot/status/2131436802481467495/video/1",
+          "summary": "Grok Bot支持屏幕指问功能，预告下周发布新特性及可能的Grok 4.8。",
+          "name": "🚨 AI News | TestingCatalog",
           "metrics": {
             "replies": 18,
             "reposts": 4,
@@ -854,8 +646,9 @@
           "tier": null,
           "url": "https://x.com/BrianRoemmele/status/2131454656815767608",
           "created_at": 1797013365,
-          "zh": "一项强大的新功能！指向它，学习并行动。",
-          "summary": "新 Grok Bot 功能：指向即学习并行动",
+          "zh": null,
+          "summary": "A powerful new Grok Bot feature! Point, it learns and acts.",
+          "name": "Brian Roemmele",
           "metrics": {
             "replies": 5,
             "reposts": 9,
@@ -885,31 +678,41 @@
           "quoted": null
         },
         {
-          "id": "2131676179510014001",
-          "handle": "koltregaskes",
-          "monitored": "koltregaskes",
-          "tier": "C",
-          "url": "https://x.com/koltregaskes/status/2131676179510014001",
-          "created_at": 1797066180,
-          "zh": "Grok Bot 的重大更新将在未来一周左右到来。",
-          "summary": "马斯克预告 Grok Bot 即将有重大功能更新",
+          "id": "2131429983541469319",
+          "handle": "maiyangai",
+          "monitored": "maiyangai",
+          "tier": null,
+          "url": "https://x.com/MaiYangAI/status/2131429983541469319",
+          "created_at": 1797007482,
+          "zh": "即将有 Grok Bot 官方周边了！",
+          "summary": "Grok Bot 官方周边商品现已向公众发售。",
+          "name": "Mai Yang",
           "metrics": {
-            "replies": 3,
+            "replies": 0,
             "reposts": 0,
-            "likes": 7,
+            "likes": 4,
             "bookmarks": 1,
             "quotes": 0,
-            "views": 457
+            "views": 378
           },
           "media": [],
           "quoted": {
-            "id": "2131437693213221292",
-            "url": "https://x.com/leerob/status/2131437693213221292",
-            "text": "We have some major launches for @Bot over the next week+\n\nIf you can guess 3 correctly, I'll send you some credits!",
-            "author": "leerob",
-            "author_name": "Lee Robinson",
-            "created_at": 1797009320,
-            "media": []
+            "id": "2131388633932513425",
+            "url": "https://x.com/benln/status/2131388633932513425",
+            "text": "Grok Bot merch is now available to everyone\n\nWe'll also be shipping out to local @bot meetups soon\n\nhttps://shop.spacex.com",
+            "author": "benln",
+            "author_name": "Ben Lang",
+            "created_at": 1796997624,
+            "media": [
+              {
+                "kind": "image",
+                "idx": 0,
+                "src_url": "https://pbs.twimg.com/media/HZQ1-JeWAAEHQsG.jpg?name=large",
+                "ext": "jpg",
+                "width": 3520,
+                "height": 2394
+              }
+            ]
           }
         }
       ],
@@ -918,116 +721,8 @@
       "confidence": 2.5
     },
     {
-      "event_key": "Qwen-Qwen-SVG",
-      "title_zh": "发布 Qwen-SVG 相关论文、代码及博客链接。",
-      "category": "发布",
-      "importance": 4,
-      "ai_related": true,
-      "rumor": false,
-      "reason": "研究/技术结果",
-      "sources": [
-        {
-          "id": "2131423931202482505",
-          "handle": "huggingpapers",
-          "monitored": "huggingpapers",
-          "tier": null,
-          "url": "https://x.com/HuggingPapers/status/2131423931202482505",
-          "created_at": 1797006039,
-          "zh": "论文链接：https://paperswithcode.co/paper/2612.15631\n代码：https://github.com/QwenLM/Qwen-SVG\n博客：https://qwen.ai/blog?id=qwen-svg",
-          "summary": "发布 Qwen-SVG 相关论文、代码及博客链接。",
-          "metrics": {
-            "replies": 0,
-            "reposts": 0,
-            "likes": 1,
-            "bookmarks": 2,
-            "quotes": 0,
-            "views": 357
-          },
-          "media": [],
-          "quoted": null
-        },
-        {
-          "id": "2131423921161347143",
-          "handle": "huggingpapers",
-          "monitored": "huggingpapers",
-          "tier": null,
-          "url": "https://x.com/HuggingPapers/status/2131423921161347143",
-          "created_at": 1797006037,
-          "zh": "阿里巴巴的 Qwen 团队刚刚发布了 Qwen-SVG\n一个通过完全用可执行代码编写的单一共享表示来生成视觉、语言和音频的统一模型。",
-          "summary": "阿里 Qwen 团队发布统一多模态模型 Qwen-SVG，基于代码共享表示。",
-          "metrics": {
-            "replies": 3,
-            "reposts": 5,
-            "likes": 26,
-            "bookmarks": 14,
-            "quotes": 0,
-            "views": 2062
-          },
-          "media": [
-            {
-              "kind": "thumb",
-              "idx": 0,
-              "src_url": "https://pbs.twimg.com/ext_tw_video_thumb/2131423893403353088/pu/img/J4u4T8l6-M_-ApU_.jpg",
-              "ext": "jpg"
-            },
-            {
-              "kind": "video",
-              "idx": 0,
-              "src_url": "https://video.twimg.com/ext_tw_video/2131423893403353088/pu/vid/avc1/1280x720/RsYysWKTjnoorGeq.mp4?tag=12",
-              "ext": "mp4",
-              "bitrate": 2176000,
-              "duration": 19.9,
-              "width": 1920,
-              "height": 1080
-            }
-          ],
-          "quoted": null
-        },
-        {
-          "id": "2131667425284505865",
-          "handle": "op7418",
-          "monitored": "op7418",
-          "tier": "C",
-          "url": "https://x.com/op7418/status/2131667425284505865",
-          "created_at": 1797064093,
-          "zh": "GPT-6.3 Astra 制作的 SVG 矢量动画科普视频。蝙蝠和蝴蝶的细节非常丰富，这种视频完全不需要视频模型。注意画面全部是 SVG 绘制，可无限放大，理论上每帧都能导出可编辑的 SVG 图片。",
-          "summary": "GPT-6.3 Astra 生成 SVG 动画，无需视频模型。",
-          "metrics": {
-            "replies": 9,
-            "reposts": 0,
-            "likes": 13,
-            "bookmarks": 7,
-            "quotes": 1,
-            "views": 2208
-          },
-          "media": [
-            {
-              "kind": "thumb",
-              "idx": 0,
-              "src_url": "https://pbs.twimg.com/amplify_video_thumb/2131667074900721664/img/oRbFF2wbb0q-AwOW.jpg",
-              "ext": "jpg"
-            },
-            {
-              "kind": "video",
-              "idx": 0,
-              "src_url": "https://video.twimg.com/amplify_video/2131667074900721664/vid/avc1/1280x720/iiVbjVXp5zo2PSSf.mp4?tag=29",
-              "ext": "mp4",
-              "bitrate": 2176000,
-              "duration": 46.033,
-              "width": 1920,
-              "height": 1080
-            }
-          ],
-          "quoted": null
-        }
-      ],
-      "relevance": 1,
-      "merged_from": 2,
-      "confidence": 2.5
-    },
-    {
-      "event_key": "OpenAI-Study",
-      "title_zh": "研究显示 AI 在创意故事重写测试中表现优于人类，发表于 PNAS。",
+      "event_key": "OpenAI-GPT-4o 写作研究",
+      "title_zh": "PNAS 研究显示 GPT-4o 创意写作优于人类。",
       "category": "研究",
       "importance": 4,
       "ai_related": true,
@@ -1041,8 +736,9 @@
           "tier": null,
           "url": "https://x.com/Rainmaker1973/status/2131757212771156125",
           "created_at": 1797085500,
-          "zh": "人工智能刚刚在一项新的创意故事创作测试中超越了人类作家。在发表于 PNAS 的一项研究中，由康奈尔大学心理学家 Nori Jacoby 领导的研究团队让 879 名人类参与者和一组由 OpenAI GPT-4o 驱动的 AI 代理在 25 个连续轮次中重写故事。每组都从同一个关于一名男子发现他的猫在玩他丢失的房钥匙的短故事开始。在每一轮中，参与者选择了他们最...（文本截断）",
-          "summary": "研究显示 AI 在创意故事重写测试中表现优于人类，发表于 PNAS。",
+          "zh": "人工智能在一项新的创意写作测试中超越了人类。在 PNAS 发表的一项研究中，康奈尔大学心理学家 Nori Jacoby 领导的研究团队让 879 名人类参与者和一组由 OpenAI GPT-4o 驱动的 AI 智能体在 25 轮中改写故事。",
+          "summary": "PNAS 研究显示 GPT-4o 创意写作优于人类。",
+          "name": "Massimo",
           "metrics": {
             "replies": 4,
             "reposts": 0,
@@ -1068,8 +764,8 @@
       "confidence": 1
     },
     {
-      "event_key": "Kimi-Ascend-Adaptation",
-      "title_zh": "Kimi K3.1 Pro 发布次日完成华为昇腾芯片推理适配，长上下文延迟显著降低",
+      "event_key": "Kimi-K3.1_Pro_Ascend",
+      "title_zh": "Kimi K3.1 Pro 发布次日完成华为昇腾推理适配，128K 输入下单卡吞吐达 450 token/s，降低长文本处理延迟。",
       "category": "爆料",
       "importance": 4,
       "ai_related": true,
@@ -1084,7 +780,8 @@
           "url": "https://x.com/NFT_Chen/status/2131720888676438081",
           "created_at": 1797076839,
           "zh": "🔥披露！Kimi K3.1 Pro在开源第二天，就与昇腾完成了推理适配了！\n\n模型本身是2.8T总参数、104B激活、百万上下文。\n\n这次在vLLM Ascend上做了持续优化，128K输入、64卡的测试结果大概是：每个输出token 31毫秒左右，单卡吞吐450 token/s，长上下文场景基本能跑在30毫秒上下。\n\n意思就是超长文本处理的延迟压下来了，响应会更跟手一些。\n\n之前几代模型也都是发布后很快适配，这次延续了这个节奏。\n\n#Kimi #昇腾 #长上下文 #国产算力 #华为 #杨植麟 #国产芯片适配 #KimiK31Pro",
-          "summary": "Kimi K3.1 Pro 发布次日完成华为昇腾芯片推理适配，长上下文延迟显著降低",
+          "summary": "Kimi K3.1 Pro 发布次日完成华为昇腾推理适配，128K 输入下单卡吞吐达 450 token/s，降低长文本处理延迟。",
+          "name": "SuSu_酥酥👅",
           "metrics": {
             "replies": 0,
             "reposts": 0,
@@ -1145,8 +842,9 @@
           "tier": null,
           "url": "https://x.com/NFT_Chen/status/2131594823484469285",
           "created_at": 1797046783,
-          "zh": "月之暗面 Kimi 与华为深化合作，Kimi K3.1 Pro 已适配昇腾芯片，实现 0 天推理部署及 128 卡 LoRA 训练验证。",
-          "summary": "Kimi K3.1 Pro完成华为昇腾芯片训练推理适配",
+          "zh": "月之暗面 Kimi 与华为深度合作，Kimi K3.1 Pro 完成昇腾芯片训练与推理适配，支持 0 日部署及 Atlas 950 多卡 LoRA 微调。",
+          "summary": "Kimi K3.1 Pro 全面适配华为昇腾芯片，完成训推链路打通",
+          "name": "SuSu_酥酥👅",
           "metrics": {
             "replies": 1,
             "reposts": 0,
@@ -1206,169 +904,123 @@
       "confidence": 2.5
     },
     {
-      "event_key": "OpenAI-200亿美元融资",
-      "title_zh": "The Information 报道 OpenAI 拟年底完成 200 亿美元融资。",
-      "category": "融资",
+      "event_key": "ThinkingMachines-Inkling2Mini",
+      "title_zh": "Thinking Machines 开源 Inkling 2 Mini 基座，聚焦模型对齐研究",
+      "category": "爆料",
+      "importance": 4,
+      "ai_related": true,
+      "rumor": false,
+      "reason": "一线实验室重大发布",
+      "sources": [
+        {
+          "id": "2131566961750618185",
+          "handle": "nft_chen",
+          "monitored": "nft_chen",
+          "tier": null,
+          "url": "https://x.com/NFT_Chen/status/2131566961750618185",
+          "created_at": 1797040140,
+          "zh": "Thinking Machines 开源 Inkling 2 Mini 基座模型，采用 Loop 循环架构与稀疏 MoE 设计，26.4B 总参数，32GB 显存可跑，旨在研究模型对齐与性格塑造。",
+          "summary": "Thinking Machines 开源 Inkling 2 Mini 基座，聚焦模型对齐研究",
+          "name": "SuSu_酥酥👅",
+          "metrics": {
+            "replies": 2,
+            "reposts": 0,
+            "likes": 8,
+            "bookmarks": 0,
+            "quotes": 0,
+            "views": 182
+          },
+          "media": [
+            {
+              "kind": "image",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/media/HZTY13ibUAA64NY.jpg?name=orig",
+              "ext": "jpg",
+              "width": 2032,
+              "height": 2048
+            },
+            {
+              "kind": "image",
+              "idx": 1,
+              "src_url": "https://pbs.twimg.com/media/HZTY13baoAA9rrc.jpg?name=orig",
+              "ext": "jpg",
+              "width": 805,
+              "height": 1024
+            }
+          ],
+          "quoted": {
+            "id": "2131512385060155713",
+            "url": "https://x.com/thinkymachines/status/2131512385060155713",
+            "text": "We’re releasing Inkling 2 Mini Base to enable open research into how model character and alignment are shaped by training. Available on Tinker and @huggingface.\nhttps://thinkingmachines.ai/news/inkling-2-mini-base/",
+            "author": "thinkymachines",
+            "author_name": "Thinking Machines",
+            "created_at": 1797027128,
+            "media": []
+          }
+        }
+      ],
+      "relevance": 1,
+      "confidence": 1
+    },
+    {
+      "event_key": "Anthropic-Acquisitions",
+      "title_zh": "The Information 独家报道 Anthropic 收购初创公司时关注员工安全价值观。",
+      "category": "公司",
       "importance": 4,
       "ai_related": true,
       "rumor": false,
       "reason": "公司动态",
       "sources": [
         {
-          "id": "2131486701973274819",
+          "id": "2131422565897797821",
           "handle": "theinformation",
           "monitored": "theinformation",
           "tier": "C",
-          "url": "https://x.com/theinformation/status/2131486701973274819",
-          "created_at": 1797021005,
-          "zh": "OpenAI 希望在年底前完成其 200 亿美元融资轮，而 Anduril 可能会在第一季度启动新一轮融资。我们的融资观察名单追踪了六笔仍在进行中的交易以及可能阻碍它们的因素。",
-          "summary": "The Information 报道 OpenAI 拟年底完成 200 亿美元融资。",
+          "url": "https://x.com/theinformation/status/2131422565897797821",
+          "created_at": 1797005714,
+          "zh": "独家：当 Anthropic 考虑收购一家初创公司时，它会询问目标公司员工对 AI 安全的看法，以及他们是更受金钱驱动还是 Anthropic 的使命驱动。\n\n大多数收购方会在交易关闭后才进行此类人员审查，这种不寻常的筛选可能有助于解释这家 1.6 万亿美元的公司为何只进行了少数几起小型收购。\n\n完整故事：https://thein.fo/4fyyvKG",
+          "summary": "The Information 独家报道 Anthropic 收购初创公司时关注员工安全价值观。",
+          "name": "The Information",
           "metrics": {
-            "replies": 0,
+            "replies": 5,
+            "reposts": 4,
+            "likes": 28,
+            "bookmarks": 6,
+            "quotes": 2,
+            "views": 9900
+          },
+          "media": [],
+          "quoted": null
+        },
+        {
+          "id": "2131751000272769173",
+          "handle": "theinformation",
+          "monitored": "theinformation",
+          "tier": "C",
+          "url": "https://x.com/theinformation/status/2131751000272769173",
+          "created_at": 1797084019,
+          "zh": "独家：当 Anthropic 考虑收购一家初创公司时，它会询问目标公司员工对 AI 安全的看法，以及他们是被钱还是 Anthropic 的使命所驱动。大多数收购方在交易完成后才进行此类人员审查，这种不寻常的审核可能有助于解释这家 1.6 万亿美元的公司为何只进行过少量小型收购。",
+          "summary": "The Information 报道 Anthropic 收购初创公司前会审查员工 AI 安全理念。",
+          "name": "The Information",
+          "metrics": {
+            "replies": 1,
             "reposts": 2,
             "likes": 4,
-            "bookmarks": 1,
-            "quotes": 1,
-            "views": 2848
-          },
-          "media": [],
-          "quoted": null
-        },
-        {
-          "id": "2131536902629232892",
-          "handle": "techmeme",
-          "monitored": "techmeme",
-          "tier": null,
-          "url": "https://x.com/Techmeme/status/2131536902629232892",
-          "created_at": 1797032974,
-          "zh": "泄露的财务数据：OpenAI 在 11 月几乎所有业务板块的第四季度收入目标都落后，其企业产品的第四季度收入目标落后 42%（《华尔街日报》）\n（访问 Techmeme dot com 查看链接和完整背景！）",
-          "summary": "泄露文件显示OpenAI四季度收入未达标",
-          "metrics": {
-            "replies": 7,
-            "reposts": 2,
-            "likes": 9,
-            "bookmarks": 5,
-            "quotes": 1,
-            "views": 7758
-          },
-          "media": [],
-          "quoted": null
-        },
-        {
-          "id": "2131514995422994886",
-          "handle": "techmeme",
-          "monitored": "techmeme",
-          "tier": null,
-          "url": "https://x.com/Techmeme/status/2131514995422994886",
-          "created_at": 1797027751,
-          "zh": "来源：OpenAI 正在告诉 IPO 行业人士，他们对能在 2027 年上半年上市持乐观态度，并援引 Anthropic 的市场市值作为“可比参考”（@katie_roof / 商业内幕）",
-          "summary": "OpenAI乐观计划2027上半年IPO，参考Anthropic市值",
-          "metrics": {
-            "replies": 0,
-            "reposts": 2,
-            "likes": 6,
-            "bookmarks": 0,
-            "quotes": 1,
-            "views": 1611
+            "bookmarks": 2,
+            "quotes": 2,
+            "views": 5286
           },
           "media": [],
           "quoted": null
         }
       ],
       "relevance": 1,
-      "merged_from": 3,
+      "merged_from": 2,
       "confidence": 1.5
     },
     {
-      "event_key": "OpenAI-GPT6.3游戏",
-      "title_zh": "用户用 GPT 6.3 Astra 一键生成 GTA 风格 3D 游戏及模型",
-      "category": "产品",
-      "importance": 4,
-      "ai_related": true,
-      "rumor": false,
-      "reason": "重要动态",
-      "sources": [
-        {
-          "id": "2131522912675156443",
-          "handle": "kimmonismus",
-          "monitored": "kimmonismus",
-          "tier": "C",
-          "url": "https://x.com/kimmonismus/status/2131522912675156443",
-          "created_at": 1797029638,
-          "zh": "GPT-6.3 Astra 首次快速测试。GTA风格游戏，一个提示和一个后续，35个3D模型全部用 Python 在 Blender 中从零生成，游戏运行在 Threejs 上",
-          "summary": "用户用 GPT 6.3 Astra 一键生成 GTA 风格 3D 游戏及模型",
-          "metrics": {
-            "replies": 75,
-            "reposts": 55,
-            "likes": 1501,
-            "bookmarks": 342,
-            "quotes": 17,
-            "views": 93809
-          },
-          "media": [
-            {
-              "kind": "thumb",
-              "idx": 0,
-              "src_url": "https://pbs.twimg.com/amplify_video_thumb/2131521688105791488/img/d6II_enIrrAVhevs.jpg",
-              "ext": "jpg"
-            },
-            {
-              "kind": "video",
-              "idx": 0,
-              "src_url": "https://video.twimg.com/amplify_video/2131521688105791488/vid/avc1/1280x720/T4ytv6PpaZtnQ-rq.mp4?tag=29",
-              "ext": "mp4",
-              "bitrate": 2176000,
-              "duration": 120,
-              "width": 1920,
-              "height": 1080
-            }
-          ],
-          "quoted": null
-        },
-        {
-          "id": "2131666174672814251",
-          "handle": "mr_salio",
-          "monitored": "mr_salio",
-          "tier": null,
-          "url": "https://x.com/Mr_Salio/status/2131666174672814251",
-          "created_at": 1797063795,
-          "zh": "GPT 6.3 Astra - 我的世界克隆版，仅一次生成还做了游玩视频，OpenAI 回来了",
-          "summary": "用户展示 GPT 6.3 Astra 生成 Minecraft 克隆游戏及演示视频",
-          "metrics": {
-            "replies": 10,
-            "reposts": 2,
-            "likes": 26,
-            "bookmarks": 2,
-            "quotes": 0,
-            "views": 734
-          },
-          "media": [
-            {
-              "kind": "thumb",
-              "idx": 0,
-              "src_url": "https://pbs.twimg.com/media/HZUzE6vWsAAyDSR.jpg",
-              "ext": "jpg"
-            },
-            {
-              "kind": "video",
-              "idx": 0,
-              "src_url": "https://video.twimg.com/amplify_video/2131666052551430144/vid/avc1/1280x720/GVSEVKB4t9nOm3xb.mp4?tag=29",
-              "ext": "mp4",
-              "bitrate": 2176000,
-              "duration": 31.22,
-              "width": 1280,
-              "height": 720
-            }
-          ],
-          "quoted": null
-        }
-      ],
-      "relevance": 1,
-      "confidence": 2.5
-    },
-    {
-      "event_key": "Xiaohongshu-RedRSI-Serve",
-      "title_zh": "小红书开源多Agent推理加速系统 RedRSI-Serve，在华为昇腾950DT上实现显著性能提升。",
+      "event_key": "小红书-RedRSI-Serve",
+      "title_zh": "小红书开源RedRSI-Serve，昇腾芯片上多Agent自进化推理加速，吞吐翻3倍。",
       "category": "爆料",
       "importance": 4,
       "ai_related": true,
@@ -1382,8 +1034,9 @@
           "tier": null,
           "url": "https://x.com/NFT_Chen/status/2131420965028630556",
           "created_at": 1797005332,
-          "zh": "牛逼了！小红书 RAI Studio 正式开源自进化多 Agent 推理加速系统 RedRSI-Serve！在华为昇腾 950DT 上把几百 B 模型吞吐翻 3 倍、在线加速最高 4.73 倍，16 卡长程进化直接 19.2 倍！\n\n以前靠工程师手工调参，现在一群 Agent 自己试、自己改、自己进化。\n\n100% 零崩溃、端到端无损，支持 SGLang / vLLM / vLLM-Ascend，GPU+NPU 全覆盖。",
-          "summary": "小红书开源多Agent推理加速系统 RedRSI-Serve，在华为昇腾950DT上实现显著性能提升。",
+          "zh": "🤯牛逼了！小红书RAI Studio正式开源自进化多Agent推理加速系统 RedRSI-Serve！在华为昇腾950DT上把几百B模型吞吐翻3倍、在线加速最高4.73倍，16卡长程进化直接19.2倍！以前靠工程师手工调参，现在一群Agent自己试、自己改、自己进化。100%零崩溃、端到端无损，支持SGLang / vLLM / vLLM-Ascend。",
+          "summary": "小红书开源RedRSI-Serve，昇腾芯片上多Agent自进化推理加速，吞吐翻3倍。",
+          "name": "SuSu_酥酥👅",
           "metrics": {
             "replies": 1,
             "reposts": 0,
@@ -1474,9 +1127,9 @@
       "confidence": 1
     },
     {
-      "event_key": "Qualcomm-AI-Update",
-      "title_zh": "高通发布AI周报，介绍视频生成研究及Qwen4-35B-A3B在Snapdragon X Series上的本地运行支持。",
-      "category": "产品",
+      "event_key": "Qualcomm-Weekly AI Digest",
+      "title_zh": "高通发布本周AI摘要，含视频生成研究、AI旅行应用及Qwen模型本地化。",
+      "category": "生态",
       "importance": 4,
       "ai_related": true,
       "rumor": false,
@@ -1489,8 +1142,9 @@
           "tier": null,
           "url": "https://x.com/Qualcomm/status/2131554708653281643",
           "created_at": 1797037219,
-          "zh": "本周 AI 资讯：\n🔵 高通 AI 研究团队成员 Mohsen Gh87 在 Twimlai 播客中探讨了 AI 视频生成的计算挑战及效率优化研究。\n🔵 从预订航班到处理临时变更，AI 代理将作为我们“生态系统”愿景的一部分，让旅行变得更轻松。\n🔵 Qwen4-35B-A3B 现已可通过 GenieX 在搭载 Snapdragon X Series 的 PC 上本地运行。",
-          "summary": "高通发布AI周报，介绍视频生成研究及Qwen4-35B-A3B在Snapdragon X Series上的本地运行支持。",
+          "zh": "本周AI动态：Qualcomm AI Research成员@mohsen_gh87参加twimlai播客讨论AI视频生成的计算挑战及提高效率的研究；AI智能体可简化旅行预订流程；Qwen4-35B-A3B现可通过GenieX在Snapdragon X系列PC上本地试用。",
+          "summary": "高通发布本周AI摘要，含视频生成研究、AI旅行应用及Qwen模型本地化。",
+          "name": "Qualcomm",
           "metrics": {
             "replies": 0,
             "reposts": 1,
@@ -1540,66 +1194,8 @@
       "confidence": 1
     },
     {
-      "event_key": "ThinkingMachines-Inkling开源",
-      "title_zh": "Thinking Machines 开源 Inkling 2 Mini Base，用于对齐研究",
-      "category": "爆料",
-      "importance": 4,
-      "ai_related": true,
-      "rumor": false,
-      "reason": "一线实验室重大发布",
-      "sources": [
-        {
-          "id": "2131566961750618185",
-          "handle": "nft_chen",
-          "monitored": "nft_chen",
-          "tier": null,
-          "url": "https://x.com/NFT_Chen/status/2131566961750618185",
-          "created_at": 1797040140,
-          "zh": "Thinking Machines 开源了 Inkling 2 Mini Base 模型，采用循环架构和稀疏 MoE 设计，旨在研究模型性格和对齐塑造过程，非直接用于聊天。",
-          "summary": "Thinking Machines 开源 Inkling 2 Mini Base，用于对齐研究",
-          "metrics": {
-            "replies": 2,
-            "reposts": 0,
-            "likes": 8,
-            "bookmarks": 0,
-            "quotes": 0,
-            "views": 182
-          },
-          "media": [
-            {
-              "kind": "image",
-              "idx": 0,
-              "src_url": "https://pbs.twimg.com/media/HZTY13ibUAA64NY.jpg?name=orig",
-              "ext": "jpg",
-              "width": 2032,
-              "height": 2048
-            },
-            {
-              "kind": "image",
-              "idx": 1,
-              "src_url": "https://pbs.twimg.com/media/HZTY13baoAA9rrc.jpg?name=orig",
-              "ext": "jpg",
-              "width": 805,
-              "height": 1024
-            }
-          ],
-          "quoted": {
-            "id": "2131512385060155713",
-            "url": "https://x.com/thinkymachines/status/2131512385060155713",
-            "text": "We’re releasing Inkling 2 Mini Base to enable open research into how model character and alignment are shaped by training. Available on Tinker and @huggingface.\nhttps://thinkingmachines.ai/news/inkling-2-mini-base/",
-            "author": "thinkymachines",
-            "author_name": "Thinking Machines",
-            "created_at": 1797027128,
-            "media": []
-          }
-        }
-      ],
-      "relevance": 1,
-      "confidence": 1
-    },
-    {
-      "event_key": "Infatoshi-CS2-CUDA",
-      "title_zh": "开源项目发布纯CUDA重写CS2，面向世界模型RL，单卡实现94.5万FPS",
+      "event_key": "Infatoshi-CS2_CUDA",
+      "title_zh": "开发者用纯 C/CUDA 重写 CS2，单卡达 94.5 万 FPS，构建面向世界模型与多智能体 RL 的高仿真引擎。",
       "category": "爆料",
       "importance": 4,
       "ai_related": true,
@@ -1613,8 +1209,9 @@
           "tier": null,
           "url": "https://x.com/NFT_Chen/status/2131627807818338542",
           "created_at": 1797054647,
-          "zh": "😲天哪！有人用纯 C/CUDA 从零重写了整个 CS2，单卡跑出 94.5 万 FPS，一张 RTX PRO 6000 能同时开近 3 万场实时 Dust2！\n\n这不是游戏优化，而是为世界模型 / 多智能体 RL 专门打造的超高速仿真引擎。\n\n全部 7 张现役地图、492 个 3D 模型、精确的移动/后坐力/手雷物理，全在 GPU 上跑，零 PyTorch、零 Valve 文件捆绑，MIT 开源。\n\n离谱之处：\n🔹OptiX 9 硬件光追路径：64×64 分辨率下 Dust2 944,606 FPS，128×128 仍有 30 万+，256×256 近 9 万。\n\n🔹32 Hz 物理下，单卡同时跑约 30,000 场实时 Dust2（每环境仅 16 KB VRAM）。\n\n🔹纯 CUDA 快速路径与原生路径 bit-exact，完整原生路径带 .vpost 光照、雾、bloom、实时骨骼蒙皮。\n\n🔹零资产也能 make && make test 直接跑烟雾测试。\n\n快速上手：\n1️⃣克隆仓库：git clone https://github.com/Infatoshi/cs2.",
-          "summary": "开源项目发布纯CUDA重写CS2，面向世界模型RL，单卡实现94.5万FPS",
+          "zh": "😲天呐！有人用纯 C/CUDA 从零重写了整个 CS2，单卡跑出 94.5 万 FPS，一张 RTX PRO 6000 能同时开近 3 万场实时 Dust2！\n\n这不是游戏优化，而是为世界模型 / 多智能体 RL 专门打造的超高速仿真引擎。\n\n全部 7 张现役地图、492 个 3D 模型、精确的移动/后坐力/手雷物理，全在 GPU 上跑，零 PyTorch、零 Valve 文件捆绑，MIT 开源。\n\n离谱之处：\n🔹OptiX 9 硬件光追路径：64×64 分辨率下 Dust2 944,606 FPS，128×128 仍有 30 万+，256×256 近 9 万。\n\n🔹32 Hz 物理下，单卡同时跑约 30,000 场实时 Dust2（每环境仅 16 KB VRAM）。\n\n🔹纯 CUDA 快速路径与原生路径 bit-exact，完整原生路径带 .vpost 光照、雾、bloom、实时骨骼蒙皮。\n\n🔹零资产也能 make && make test 直接跑烟雾测试。\n\n快速上手：\n1️⃣克隆仓库：git clone https://github.com/Infatoshi/cs2.",
+          "summary": "开发者用纯 C/CUDA 重写 CS2，单卡达 94.5 万 FPS，构建面向世界模型与多智能体 RL 的高仿真引擎。",
+          "name": "SuSu_酥酥👅",
           "metrics": {
             "replies": 0,
             "reposts": 0,
@@ -1671,55 +1268,103 @@
       "confidence": 1
     },
     {
-      "event_key": "OpenAI-GPT6.3用量",
-      "title_zh": "用户称 GPT 6.3 Astra 修复了用量计算bug，消耗速度显著降低",
-      "category": "产品",
+      "event_key": "OpenAI-AI模型访问权呼吁",
+      "title_zh": "40多位密码学家联名呼吁向研究人员开放AI模型访问权以修复密码学漏洞。",
+      "category": "爆料",
       "importance": 4,
       "ai_related": true,
       "rumor": false,
-      "reason": "重要动态",
+      "reason": "模型/产品发布",
       "sources": [
         {
-          "id": "2131736575075594413",
-          "handle": "mr_salio",
-          "monitored": "mr_salio",
+          "id": "2131435025434575263",
+          "handle": "nft_chen",
+          "monitored": "nft_chen",
           "tier": null,
-          "url": "https://x.com/Mr_Salio/status/2131736575075594413",
-          "created_at": 1797080579,
-          "zh": "GPT 6.3 Astra 在 plus 套餐中的用量限制太夸张了，我跑了快一小时，5小时限制才用了64%，而 GPT 6.2 以前10分钟就用完了，他们终于修复了三倍用量问题",
-          "summary": "用户称 GPT 6.3 Astra 修复了用量计算bug，消耗速度显著降低",
+          "url": "https://x.com/NFT_Chen/status/2131435025434575263",
+          "created_at": 1797008684,
+          "zh": "卧槽！全球40+顶级密码学家联名公开信，直接点名Anthropic和OpenAI！让他们交出Claude、GPT内部模型访问权！\n\n图灵奖得主Martin Hellman、Cynthia Dwork，以及Bruce Schneier、Dan Boneh等密码学大佬联合呼吁：\n\n在严格防滥用防护下，立即向研究人员开放最先进AI模型的受控访问权，用于主动寻找并修复互联网密码学漏洞。\n\n起因：12月5日两家公司承认AI已发现密码学底层数学弱点，随后限制了相关研究。但攻击者还能用其他工具继续攻击，防守方被锁死=整个互联网更危险！\n\n寻找漏洞是设计安全密码的核心。限制防守方，就是在给攻击者优势。\n\n这不是小事，这是数字世界安全的关键转折点。\n\n#AI安全 #密码学 #Anthropic #OpenAI #网络安全 #后量子密码 #互联网安全 #Dario #SamAltman",
+          "summary": "40多位密码学家联名呼吁向研究人员开放AI模型访问权以修复密码学漏洞。",
+          "name": "SuSu_酥酥👅",
           "metrics": {
-            "replies": 14,
-            "reposts": 1,
-            "likes": 54,
-            "bookmarks": 5,
-            "quotes": 1,
-            "views": 1462
+            "replies": 1,
+            "reposts": 0,
+            "likes": 14,
+            "bookmarks": 1,
+            "quotes": 0,
+            "views": 1316
           },
           "media": [
             {
               "kind": "image",
               "idx": 0,
-              "src_url": "https://pbs.twimg.com/media/HZVzHEhWQAA9Xnx.jpg?name=large",
+              "src_url": "https://pbs.twimg.com/media/HZRgTSmasAAx53z.jpg?name=orig",
               "ext": "jpg",
-              "width": 1080,
-              "height": 563
+              "width": 782,
+              "height": 1148
+            },
+            {
+              "kind": "image",
+              "idx": 1,
+              "src_url": "https://pbs.twimg.com/media/HZRgTUiacAA7HsD.jpg?name=orig",
+              "ext": "jpg",
+              "width": 752,
+              "height": 1150
             }
           ],
+          "quoted": {
+            "id": "2127019277010284720",
+            "url": "https://x.com/NFT_Chen/status/2127019277010284720",
+            "text": "😱天塌了！BTC等加密货币的噩梦！Anthropic即将公布破解密码学的炸弹了！\n\nAnthropic工程师Steve Weis刚刚甩出密码学事件审查小组（CIRG）官网\n\n共21位顶级密码学家Dan Boneh、Matthew Green、Vinod Vaikuntanathan、Nadia Heninger、Ryan Williams等正式集结。\n\n官网目前只有一句：Forthcoming statement。\n\n这个小组的核心任务就是：当密码系统被真正破译时，怎么披露、怎么通知受影响的人、怎么做韧性规划。\n\n背景是Aaronson几乎确定AI实验室手里握着密码学炸弹，Anthropic之前已经用Claude做出多轮密码学成果。\n\n现在Anthropic内部人直接发这个链接，等于在给“加密被破”那天写预案。\n\nRSA、椭圆曲线、后量子这些底层假设一旦被AI有效攻击，整个加密货币体系的安全基石都会被直接挑战。\n\n#BTC #加密货币 #Anthropic #密码学 #AI #CIRG #加密安全 #Claude #内部模型",
+            "author": "NFT_Chen",
+            "author_name": "SuSu_酥酥👅",
+            "created_at": 1795955888,
+            "media": [
+              {
+                "kind": "image",
+                "idx": 0,
+                "src_url": "https://pbs.twimg.com/media/HYSwv3AaQAAXqfw.jpg?name=large",
+                "ext": "jpg",
+                "width": 1580,
+                "height": 1528
+              }
+            ]
+          }
+        },
+        {
+          "id": "2131508339876257961",
+          "handle": "techmeme",
+          "monitored": "techmeme",
+          "tier": null,
+          "url": "https://x.com/Techmeme/status/2131508339876257961",
+          "created_at": 1797026164,
+          "zh": "密码学研究人员敦促 Anthropic 和 OpenAI 在防止滥用的狭窄保障措施下，向密码学界提供对高级模型的访问权限。",
+          "summary": "研究人员呼吁 AI 实验室向密码学界开放模型访问以辅助安全研究。",
+          "name": "Techmeme",
+          "metrics": {
+            "replies": 1,
+            "reposts": 1,
+            "likes": 2,
+            "bookmarks": 1,
+            "quotes": 0,
+            "views": 1387
+          },
+          "media": [],
           "quoted": null
         }
       ],
       "relevance": 1,
-      "confidence": 1
+      "merged_from": 2,
+      "confidence": 2.5
     },
     {
-      "event_key": "TensorFold-Qwen本地部署",
-      "title_zh": "TensorFold 实现 Qwen4-35B 在 iPhone 本地高效运行，峰值内存仅 4.3GB。",
-      "category": "研究",
+      "event_key": "TensorFold-Qwen4-on-iPhone",
+      "title_zh": "TensorFold 实现 Qwen4-35B 在 iPhone 本地运行，性能优异。",
+      "category": "产品",
       "importance": 4,
       "ai_related": true,
       "rumor": false,
-      "reason": "研究/技术结果",
+      "reason": "重要动态",
       "sources": [
         {
           "id": "2131453583774392612",
@@ -1728,8 +1373,9 @@
           "tier": null,
           "url": "https://x.com/0x0SojalSec/status/2131453583774392612",
           "created_at": 1797013109,
-          "zh": "太疯狂了，你现在可以在 iPhone 16 Pro Max 上本地运行 Qwen4-35B-A3B。- iPhone 18 Pro: 375 tok/s 预填充，25.4 tok/s 解码 - iPhone 16 Pro Max (8 GB): 229 tok/s 预填充，13.9 tok/s 解码 - 即使在 8 GB 的 iPhone 16 Pro Max 上。- 自定义 Metal 内核和更智能的专家缓存，Core ML 神经引擎用于预填充和 2 位专家流，8 位驻留权重。- TensorFold 正在将设备端 AI 推向全新水平。- 报告的峰值内存：4.3GB。",
-          "summary": "TensorFold 实现 Qwen4-35B 在 iPhone 本地高效运行，峰值内存仅 4.3GB。",
+          "zh": "太疯狂了，你现在可以在 iPhone 16 Pro Max 本地运行 Qwen4-35B-A3B。iPhone 18 Pro 预填充 375 tok/s，解码 25.4 tok/s；iPhone 16 Pro Max (8GB) 预填充 229 tok/s，解码 13.9 tok/s。TensorFold 通过自定义 Metal 内核、专家缓存、Core ML 神经引擎（预填充及 2-bit 专家流）和 8-bit 常驻权重，将端侧 AI 推向了新高度。报告峰值内存仅为 4.3GB。GitHub: ThinkOffApp/tensorfold",
+          "summary": "TensorFold 实现 Qwen4-35B 在 iPhone 本地运行，性能优异。",
+          "name": "Md Ismail Šojal 🕷️",
           "metrics": {
             "replies": 7,
             "reposts": 4,
@@ -1780,9 +1426,9 @@
       "confidence": 1
     },
     {
-      "event_key": "Runta-Fennec发布",
-      "title_zh": "Runta 开源 macOS 应用 Fennec，支持在云端或本地运行 AI 编码智能体并同步至手机。",
-      "category": "产品",
+      "event_key": "Runta-Fennec",
+      "title_zh": "Runta 发布开源 macOS 应用 Fennec，支持在云端运行 AI 编程代理。",
+      "category": "发布",
       "importance": 4,
       "ai_related": true,
       "rumor": false,
@@ -1795,8 +1441,9 @@
           "tier": "C",
           "url": "https://x.com/testingcatalog/status/2131540360912347574",
           "created_at": 1797033798,
-          "zh": "Runta 发布了 Fennec，一个开源 macOS 应用，可在云虚拟机上运行像 Claude Code 或 Codex 这样的编码智能体。如果用户在关闭笔记本电脑后智能体提出问题，该问题会发送到他们的手机，用户可以在 Fennec iPhone 应用中回答，从而保持会话继续。Fennec 是云托管智能体的开源替代方案，也可以自托管在本地服务器上。",
-          "summary": "Runta 开源 macOS 应用 Fennec，支持在云端或本地运行 AI 编码智能体并同步至手机。",
+          "zh": "Runta 推出了 Fennec，一款开源 macOS 应用，可在云 VM 上运行 Claude Code 或 Codex 等编程代理。如果用户关闭笔记本后代理提出问题，该问题会发送到手机，用户可通过 Fennec iPhone 应用作答，使会话继续进行。Fennec 是云托管代理的开源替代品，也可自托管在本地服务器。",
+          "summary": "Runta 发布开源 macOS 应用 Fennec，支持在云端运行 AI 编程代理。",
+          "name": "🚨 AI News | TestingCatalog",
           "metrics": {
             "replies": 13,
             "reposts": 0,
@@ -1845,133 +1492,73 @@
       "confidence": 1
     },
     {
-      "event_key": "OpenAI-GPT-6.3 Astra更新",
-      "title_zh": "提示用户更新客户端以获取 GPT-6.3 Astra。",
+      "event_key": "Anthropic-Claude状态页更新",
+      "title_zh": "Anthropic更新Claude状态页数据展示方式，改为显示请求成功率。",
       "category": "产品",
       "importance": 4,
       "ai_related": true,
       "rumor": false,
-      "reason": "重要动态",
+      "reason": "一般动态",
       "sources": [
         {
-          "id": "2131539560035426778",
-          "handle": "vista8",
-          "monitored": "vista8",
-          "tier": "C",
-          "url": "https://x.com/vista8/status/2131539560035426778",
-          "created_at": 1797033607,
-          "zh": "如果没有看到 GPT6.3 Astra 的朋友可以更新下客户端。发现更新后就看到了。",
-          "summary": "提示用户更新客户端以获取 GPT-6.3 Astra。",
+          "id": "2131425756920304017",
+          "handle": "claudedevs",
+          "monitored": "claudedevs",
+          "tier": null,
+          "url": "https://x.com/ClaudeDevs/status/2131425756920304017",
+          "created_at": 1797006475,
+          "zh": "我们正在推出一种新的方式来分享Claude状态页上的数据。它现在基于成功的请求比例，而不是我们发布的事故。你可以在 https://status.claude.com/ 上查看。",
+          "summary": "Anthropic更新Claude状态页数据展示方式，改为显示请求成功率。",
+          "name": "ClaudeDevs",
           "metrics": {
-            "replies": 11,
-            "reposts": 0,
-            "likes": 8,
-            "bookmarks": 0,
-            "quotes": 0,
-            "views": 3899
+            "replies": 4,
+            "reposts": 6,
+            "likes": 47,
+            "bookmarks": 7,
+            "quotes": 1,
+            "views": 7315
           },
           "media": [
             {
               "kind": "image",
               "idx": 0,
-              "src_url": "https://pbs.twimg.com/media/HZS_yQMbgAALGsP.jpg?name=large",
-              "ext": "jpg",
-              "width": 1677,
-              "height": 1315
+              "src_url": "https://pbs.twimg.com/media/HZRYP6lbMAAOZWy.png?name=large",
+              "ext": "png",
+              "width": 900,
+              "height": 482
             }
           ],
           "quoted": null
-        }
-      ],
-      "relevance": 1,
-      "confidence": 1
-    },
-    {
-      "event_key": "OpenAI-GPT-6.3-Astra-展示",
-      "title_zh": "用户展示由 GPT-6.3 Astra 生成内容",
-      "category": "产品",
-      "importance": 4,
-      "ai_related": true,
-      "rumor": false,
-      "reason": "重要动态",
-      "sources": [
+        },
         {
-          "id": "2131508042051326253",
-          "handle": "0x0sojalsec",
-          "monitored": "0x0sojalsec",
+          "id": "2131425761982861679",
+          "handle": "claudedevs",
+          "monitored": "claudedevs",
           "tier": null,
-          "url": "https://x.com/0x0SojalSec/status/2131508042051326253",
-          "created_at": 1797026093,
-          "zh": "这是由 GPT-6.3 Astra 制作的。",
-          "summary": "用户展示由 GPT-6.3 Astra 生成内容",
+          "url": "https://x.com/ClaudeDevs/status/2131425761982861679",
+          "created_at": 1797006476,
+          "zh": "我们还已将正常运行时间数据拆分为 Claude API、claude.ai 和 Claude Code，可在 status.claude.com 查看。该页面的数据追溯至 12 个月前，并公开于 assets.claude.ai/statuspage/availability.json",
+          "summary": "Anthropic 公开 Claude 各端点的长期历史可用率数据。",
+          "name": "ClaudeDevs",
           "metrics": {
             "replies": 1,
             "reposts": 0,
             "likes": 4,
             "bookmarks": 0,
             "quotes": 0,
-            "views": 382
-          },
-          "media": [
-            {
-              "kind": "thumb",
-              "idx": 0,
-              "src_url": "https://pbs.twimg.com/amplify_video_thumb/2130562534877106176/img/P-RposZVyuM9GIR5.jpg",
-              "ext": "jpg"
-            },
-            {
-              "kind": "video",
-              "idx": 0,
-              "src_url": "https://video.twimg.com/amplify_video/2130562534877106176/vid/avc1/1280x720/6nYGufb5K6xhKvk2.mp4?tag=29",
-              "ext": "mp4",
-              "bitrate": 2176000,
-              "duration": 12,
-              "width": 3840,
-              "height": 2160
-            }
-          ],
-          "quoted": null
-        }
-      ],
-      "relevance": 1,
-      "confidence": 1
-    },
-    {
-      "event_key": "OpenAI-GPT5.2",
-      "title_zh": "Sam Altman 分享 GPT-5.2 的波浪模拟功能链接。",
-      "category": "发布",
-      "importance": 4,
-      "ai_related": true,
-      "rumor": false,
-      "reason": "一线实验室重大发布",
-      "sources": [
-        {
-          "id": "2131570395572842785",
-          "handle": "sama",
-          "monitored": "sama",
-          "tier": "B",
-          "url": "https://x.com/sama/status/2131570395572842785",
-          "created_at": 1797040959,
-          "zh": "查看它的波浪模拟效果吧，哈哈。\n\nhttps://openai.com/index/introducing-gpt-5-2/",
-          "summary": "Sam Altman 分享 GPT-5.2 的波浪模拟功能链接。",
-          "metrics": {
-            "replies": 82,
-            "reposts": 20,
-            "likes": 965,
-            "bookmarks": 120,
-            "quotes": 11,
-            "views": 251875
+            "views": 481
           },
           "media": [],
           "quoted": null
         }
       ],
       "relevance": 1,
-      "confidence": 0
+      "merged_from": 2,
+      "confidence": 2.5
     },
     {
-      "event_key": "Microsoft-Runlayer 融资",
-      "title_zh": "微软高管个人投资 AI 代理监控初创 Runlayer，融资超 1.32 亿美元。",
+      "event_key": "Runlayer-融资",
+      "title_zh": "微软 CEO 与 AI 负责人投资 AI agent 监管初创公司 Runlayer",
       "category": "融资",
       "importance": 4,
       "ai_related": true,
@@ -1985,8 +1572,9 @@
           "tier": "C",
           "url": "https://x.com/theinformation/status/2131494288156418187",
           "created_at": 1797022814,
-          "zh": "微软 CEO Satya Nadella 个人投资了 Runlayer，一家专注于监督 AI 代理的软件初创公司，这与微软自己的 Agent 365 产品存在竞争。微软 AI 负责人 Mustafa Suleyman 也参与该轮融资，使 Runlayer 的总融资额超过 1.32 亿美元。",
-          "summary": "微软高管个人投资 AI 代理监控初创 Runlayer，融资超 1.32 亿美元。",
+          "zh": "微软 CEO Satya Nadella 个人投资了初创公司 Runlayer，其 AI agent 监管软件与微软自家的 Agent 365 竞争。微软 AI 负责人 Mustafa Suleyman 也参与了本轮融资，使 Runlayer 总融资额超过 1.32 亿美元。",
+          "summary": "微软 CEO 与 AI 负责人投资 AI agent 监管初创公司 Runlayer",
+          "name": "The Information",
           "metrics": {
             "replies": 2,
             "reposts": 0,
@@ -2003,10 +1591,10 @@
       "confidence": 0
     },
     {
-      "event_key": "Google-MedGemma2",
-      "title_zh": "Google Research发布健康与AI领域出版物及MedGemma 2模型",
+      "event_key": "Google-MedGemma 2",
+      "title_zh": "Google 推广健康 AI 研究成果及 MedGemma 2 开放模型。",
       "category": "研究",
-      "importance": 3,
+      "importance": 4,
       "ai_related": true,
       "rumor": false,
       "reason": "一般动态",
@@ -2018,8 +1606,9 @@
           "tier": null,
           "url": "https://x.com/GoogleResearch/status/2131499206103986638",
           "created_at": 1797023986,
-          "zh": "探索我们其他科学和健康领域的工作：过去十年的健康与AI科学出版物、更广泛的社会工作，以及访问MedGemma 2等开放权重开发者模型。",
-          "summary": "Google Research发布健康与AI领域出版物及MedGemma 2模型",
+          "zh": "探索我们在科学和健康方面的其他工作：\n• 查看我们过去十年在健康与 AI 领域的科学出版物：http://health.google/publications.\n• 更广泛的社会工作：http://ai.google/societal-impact\n• 获取 MedGemma 2 (http://goo.gle/medgemma-2) 等开放权重开发者模型，作为健康 AI 开发者基础的一部分。",
+          "summary": "Google 推广健康 AI 研究成果及 MedGemma 2 开放模型。",
+          "name": "Google Research",
           "metrics": {
             "replies": 0,
             "reposts": 0,
@@ -2036,50 +1625,8 @@
       "confidence": 0
     },
     {
-      "event_key": "Google-Gemini数学证明",
-      "title_zh": "Google Research 宣布使用 AI 智能体与 Gemini 4 Neon 形式化验证了布尔函数稳定性猜想。",
-      "category": "研究",
-      "importance": 3,
-      "ai_related": true,
-      "rumor": false,
-      "reason": "一线实验室重大发布",
-      "sources": [
-        {
-          "id": "2131446601986240587",
-          "handle": "googleresearch",
-          "monitored": "googleresearch",
-          "tier": null,
-          "url": "https://x.com/GoogleResearch/status/2131446601986240587",
-          "created_at": 1797011444,
-          "zh": "我们很高兴宣布，布尔函数在整个锐利范围 q ∈ [1/2, 9] 及每个相关性 ρ ∈ [-1, 1] 下的对称 q-稳定性猜想已得到完整、形式化验证的解决方案！这项工作由智能体（主要是 Stellar Colosseum 和 Antigravity /teamwork）的一个变体与 Gemini 4 Neon 模型的专家合作完成，解决了平衡布尔设定中对称 q-稳定性的核心未解决问题。详见线程 /6：",
-          "summary": "Google Research 宣布使用 AI 智能体与 Gemini 4 Neon 形式化验证了布尔函数稳定性猜想。",
-          "metrics": {
-            "replies": 1,
-            "reposts": 2,
-            "likes": 14,
-            "bookmarks": 4,
-            "quotes": 1,
-            "views": 1056
-          },
-          "media": [
-            {
-              "kind": "image",
-              "idx": 0,
-              "src_url": "https://pbs.twimg.com/media/HZRqjrKa0AAzMJc.jpg?name=orig",
-              "ext": "jpg",
-              "width": 1220,
-              "height": 590
-            }
-          ],
-          "quoted": null
-        }
-      ],
-      "relevance": 1,
-      "confidence": 1
-    },
-    {
-      "event_key": "Google-DeepSomatic研究",
-      "title_zh": "Google 利用 DeepSomatic 构建胰腺癌基因组基准，解决 8000 个突变",
+      "event_key": "Google-DeepSomatic基准",
+      "title_zh": "Google 发布 DeepSomatic 癌症基因组基准 HG008，解析 8000 个突变",
       "category": "研究",
       "importance": 3,
       "ai_related": true,
@@ -2093,8 +1640,9 @@
           "tier": null,
           "url": "https://x.com/GoogleResearch/status/2131499203759333407",
           "created_at": 1797023986,
-          "zh": "Google 研究人员与 NIST 和 Genome in a Bottle 合作，应用开源工具 DeepSomatic，协助构建了近乎完整的胰腺癌基因组基准 HG008，解决了 8000 个之前被遗漏的体细胞突变。",
-          "summary": "Google 利用 DeepSomatic 构建胰腺癌基因组基准，解决 8000 个突变",
+          "zh": "Google 研究员与 NIST 及 Genome in a Bottle 合作，利用开源工具 DeepSomatic 构建胰腺癌基因组基准 HG008，解决了 8000 个此前被遗漏的体细胞突变。",
+          "summary": "Google 发布 DeepSomatic 癌症基因组基准 HG008，解析 8000 个突变",
+          "name": "Google Research",
           "metrics": {
             "replies": 1,
             "reposts": 0,
@@ -2120,159 +1668,9 @@
       "confidence": 1
     },
     {
-      "event_key": "Anthropic-Bedrock-Agents",
-      "title_zh": "AWS Bedrock推出Claude Managed Agents预览版",
+      "event_key": "Anthropic-大规模AI态度数据集发布",
+      "title_zh": "Anthropic使用Claude对近50万人进行AI态度调查，计划发布近20万份访谈记录数据集。",
       "category": "发布",
-      "importance": 3,
-      "ai_related": true,
-      "rumor": false,
-      "reason": "内测/预览",
-      "sources": [
-        {
-          "id": "2131455479364628560",
-          "handle": "awscloud",
-          "monitored": "awscloud",
-          "tier": "A",
-          "url": "https://x.com/awscloud/status/2131455479364628560",
-          "created_at": 1797013561,
-          "zh": "Amazon Bedrock 推出 Claude Managed Agents 预览版，允许用户在 AWS 环境中运行 Claude 智能体。",
-          "summary": "AWS Bedrock推出Claude Managed Agents预览版",
-          "metrics": {
-            "replies": 2,
-            "reposts": 3,
-            "likes": 7,
-            "bookmarks": 2,
-            "quotes": 2,
-            "views": 2411
-          },
-          "media": [
-            {
-              "kind": "image",
-              "idx": 0,
-              "src_url": "https://pbs.twimg.com/media/HZRzdpsWcAAqwB9.png?name=large",
-              "ext": "png",
-              "width": 1080,
-              "height": 1350
-            }
-          ],
-          "quoted": null
-        }
-      ],
-      "relevance": 1,
-      "confidence": 1
-    },
-    {
-      "event_key": "iruletheworldmo-2131424093362643399",
-      "title_zh": "i’ve got to be honest. if openai don’t drop 6.3 today i’ll never use an openai model again. they’ve worn away at our tru",
-      "category": "其他",
-      "importance": 3,
-      "ai_related": true,
-      "rumor": false,
-      "reason": "重要动态",
-      "sources": [
-        {
-          "id": "2131424093362643399",
-          "handle": "iruletheworldmo",
-          "monitored": "iruletheworldmo",
-          "tier": "C",
-          "url": "https://x.com/iruletheworldmo/status/2131424093362643399",
-          "created_at": 1797006078,
-          "zh": null,
-          "summary": "i’ve got to be honest. if openai don’t drop 6.3 today i’ll never use an openai model again. they’ve worn away at our tru",
-          "metrics": {
-            "replies": 75,
-            "reposts": 4,
-            "likes": 443,
-            "bookmarks": 10,
-            "quotes": 1,
-            "views": 18647
-          },
-          "media": [],
-          "quoted": null
-        }
-      ],
-      "relevance": 1,
-      "confidence": 0
-    },
-    {
-      "event_key": "California-AI算力法案",
-      "title_zh": "OpenAI 与 Anthropic 就加州 AI 算力支出限制法案提出不同测量标准。",
-      "category": "政策",
-      "importance": 3,
-      "ai_related": true,
-      "rumor": false,
-      "reason": "研究/技术结果",
-      "sources": [
-        {
-          "id": "2131758487076049118",
-          "handle": "theinformation",
-          "monitored": "theinformation",
-          "tier": "C",
-          "url": "https://x.com/theinformation/status/2131758487076049118",
-          "created_at": 1797085804,
-          "zh": "OpenAI 和 Anthropic 正在提出竞争性的方法来衡量 AI 进步的快慢，因为加州正权衡一项法案，该法案将限制领先 AI 公司在研发上的算力支出。同意衡量标准只是第一步，该法案尚未设定具体的速度限制。完整报道：https://thein.fo/4u6B0tP",
-          "summary": "OpenAI 与 Anthropic 就加州 AI 算力支出限制法案提出不同测量标准。",
-          "metrics": {
-            "replies": 1,
-            "reposts": 0,
-            "likes": 0,
-            "bookmarks": 0,
-            "quotes": 1,
-            "views": 2877
-          },
-          "media": [],
-          "quoted": null
-        }
-      ],
-      "relevance": 1,
-      "confidence": 0
-    },
-    {
-      "event_key": "OpenAI-ECC-Vulnerability",
-      "title_zh": "报道称OpenAI与Anthropic未发布模型发现ECC加密漏洞，NSA介入保密",
-      "category": "研究",
-      "importance": 3,
-      "ai_related": true,
-      "rumor": false,
-      "reason": "模型/产品发布",
-      "sources": [
-        {
-          "id": "2131769797108961349",
-          "handle": "rainmaker1973",
-          "monitored": "rainmaker1973",
-          "tier": null,
-          "url": "https://x.com/Rainmaker1973/status/2131769797108961349",
-          "created_at": 1797088500,
-          "zh": "国家安全局正努力保守一项重大人工智能发现。\n\nAnthropic 和 OpenAI 最近证实，他们尚未发布的 AI 模型独立发现了用于保护互联网的加密方法中的漏洞，促使两家公司向美国政府发出警报。\n\n就在两天后，《纽约时报》报道称，该漏洞影响椭圆曲线密码学（ECC），这是保护加密网站的基础安全协议",
-          "summary": "报道称OpenAI与Anthropic未发布模型发现ECC加密漏洞，NSA介入保密",
-          "metrics": {
-            "replies": 3,
-            "reposts": 1,
-            "likes": 3,
-            "bookmarks": 2,
-            "quotes": 0,
-            "views": 5010
-          },
-          "media": [
-            {
-              "kind": "image",
-              "idx": 0,
-              "src_url": "https://pbs.twimg.com/media/HZV7mFWWQAAboYP.jpg?name=large",
-              "ext": "jpg",
-              "width": 895,
-              "height": 1120
-            }
-          ],
-          "quoted": null
-        }
-      ],
-      "relevance": 1,
-      "confidence": 1
-    },
-    {
-      "event_key": "Anthropic-50万人AI态度调查",
-      "title_zh": "发布近 50 万人 AI 态度调查数据及 20 万份访谈记录。",
-      "category": "研究",
       "importance": 3,
       "ai_related": true,
       "rumor": false,
@@ -2285,8 +1683,9 @@
           "tier": null,
           "url": "https://x.com/jackclarkSF/status/2131430880895816139",
           "created_at": 1797007696,
-          "zh": "我们使用 Claude 调查了近 50 万人对 AI 的感受，并发布了其中获得许可的约 20 万份访谈记录。我们对这些发现感到兴奋，并期待其他科学家如何利用这个数据集！",
-          "summary": "发布近 50 万人 AI 态度调查数据及 20 万份访谈记录。",
+          "zh": "我们使用 Claude 对近 50 万人就他们对 AI 的感受进行了一项调查，并将发布那些允许我们分享的人的近 20 万份访谈记录——我们对这里的调查结果感到非常兴奋，并期待看到其他科学家如何利用这个数据集！",
+          "summary": "Anthropic使用Claude对近50万人进行AI态度调查，计划发布近20万份访谈记录数据集。",
+          "name": "Jack Clark",
           "metrics": {
             "replies": 41,
             "reposts": 26,
@@ -2320,57 +1719,157 @@
       "confidence": 1
     },
     {
-      "event_key": "Arena-WebDev Leaderboard",
-      "title_zh": "推广 Code Arena WebDev 排行榜",
-      "category": "生态",
+      "event_key": "AWS-Claude 代理预览",
+      "title_zh": "AWS Bedrock 推出 Claude 托管代理预览版",
+      "category": "发布",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "reason": "内测/预览",
+      "sources": [
+        {
+          "id": "2131455479364628560",
+          "handle": "awscloud",
+          "monitored": "awscloud",
+          "tier": "A",
+          "url": "https://x.com/awscloud/status/2131455479364628560",
+          "created_at": 1797013561,
+          "zh": "Amazon Bedrock 预览版 Claude Managed Agents 上线，允许用户在 AWS 环境中运行 Claude 代理。",
+          "summary": "AWS Bedrock 推出 Claude 托管代理预览版",
+          "name": "Amazon Web Services",
+          "metrics": {
+            "replies": 2,
+            "reposts": 3,
+            "likes": 7,
+            "bookmarks": 2,
+            "quotes": 2,
+            "views": 2411
+          },
+          "media": [
+            {
+              "kind": "image",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/media/HZRzdpsWcAAqwB9.png?name=large",
+              "ext": "png",
+              "width": 1080,
+              "height": 1350
+            }
+          ],
+          "quoted": null
+        }
+      ],
+      "relevance": 1,
+      "confidence": 1
+    },
+    {
+      "event_key": "California-AI Regulation",
+      "title_zh": "OpenAI 和 Anthropic 就 AI 进步衡量标准存分歧，加州拟立法限制 AI 研发算力。",
+      "category": "观点",
       "importance": 3,
       "ai_related": true,
       "rumor": false,
       "reason": "研究/技术结果",
       "sources": [
         {
-          "id": "2131473770527510587",
-          "handle": "arena",
-          "monitored": "arena",
+          "id": "2131758487076049118",
+          "handle": "theinformation",
+          "monitored": "theinformation",
           "tier": "C",
-          "url": "https://x.com/arena/status/2131473770527510587",
-          "created_at": 1797017922,
-          "zh": "深入探索 Code Arena: WebDev 榜单：https://arena.ai/leaderboard/code/webdev",
-          "summary": "推广 Code Arena WebDev 排行榜",
+          "url": "https://x.com/theinformation/status/2131758487076049118",
+          "created_at": 1797085804,
+          "zh": "OpenAI 和 Anthropic 正在提出竞争性的方法来衡量 AI 进步的快慢，就在加州考虑一项法案，该法案将限制领先 AI 公司在研发上能投入多少算力。\n\n就衡量标准达成共识只是第一步，该法案尚未设定实际的限速。\n\n完整故事：https://thein.fo/4u6B0tP",
+          "summary": "OpenAI 和 Anthropic 就 AI 进步衡量标准存分歧，加州拟立法限制 AI 研发算力。",
+          "name": "The Information",
           "metrics": {
-            "replies": 0,
-            "reposts": 1,
+            "replies": 1,
+            "reposts": 0,
             "likes": 0,
             "bookmarks": 0,
-            "quotes": 0,
-            "views": 164
+            "quotes": 1,
+            "views": 2877
           },
           "media": [],
-          "quoted": {
-            "id": "2131466959531442389",
-            "url": "https://x.com/OpenAI/status/2131466959531442389",
-            "text": "GPT-6.3 Astra can build things end to end that no model could before.\n\nIncluding this video.\n\nIt sets the frontier across coding, visual design, and professional work—and is a better collaborator along the way.\n\nRolling out today, with 3x more usage for Plus, Pro, and Business vs GPT-6.2 Astra on the same plan.\n\nhttps://openai.com/index/introducing-gpt-6-3-astra/",
-            "author": "OpenAI",
-            "author_name": "OpenAI",
-            "created_at": 1797016298,
-            "media": [
-              {
-                "kind": "thumb",
-                "idx": 0,
-                "src_url": "https://pbs.twimg.com/amplify_video_thumb/2131461993253273600/img/OYgE5YySg6wGTswN.jpg",
-                "ext": "jpg"
-              }
-            ]
-          }
+          "quoted": null
         }
       ],
       "relevance": 1,
       "confidence": 0
     },
     {
-      "event_key": "Google-Cancer-Model",
-      "title_zh": "Google发布开放模型用于癌症研究项目",
+      "event_key": "Anthropic-Inside Anthropic播客",
+      "title_zh": "Anthropic 宣布推出播客 Inside Anthropic，邀请用户提问并录制音频，分享研究背后的故事与争论。",
       "category": "产品",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "reason": "一般动态",
+      "sources": [
+        {
+          "id": "2131429731061146017",
+          "handle": "alexalbert__",
+          "monitored": "alexalbert__",
+          "tier": "B",
+          "url": "https://x.com/alexalbert__/status/2131429731061146017",
+          "created_at": 1797007422,
+          "zh": "他们让我主持播客。如果你能向 Anthropic 的任何人提一个问题，你会问什么？欢迎提难题。在这里回复或发送语音留言到 anthropic dot com 的播客邮箱，你有可能被选上节目。",
+          "summary": "Anthropic 宣布推出播客 Inside Anthropic，邀请用户提问并录制音频，分享研究背后的故事与争论。",
+          "name": "Alex Albert",
+          "metrics": {
+            "replies": 138,
+            "reposts": 16,
+            "likes": 365,
+            "bookmarks": 63,
+            "quotes": 1,
+            "views": 19381
+          },
+          "media": [],
+          "quoted": {
+            "id": "2131398848014888976",
+            "url": "https://x.com/AnthropicAI/status/2131398848014888976",
+            "text": "We’re making a podcast. On Inside Anthropic, you’ll meet the people researching and building AI here. We’ll share the discoveries we’re making and the debates we’re having along the way.",
+            "author": "AnthropicAI",
+            "author_name": "Anthropic",
+            "created_at": 1797000059,
+            "media": [
+              {
+                "kind": "thumb",
+                "idx": 0,
+                "src_url": "https://pbs.twimg.com/media/HZRAM8aXUAAWfFZ.jpg",
+                "ext": "jpg"
+              }
+            ]
+          }
+        },
+        {
+          "id": "2131429732638142839",
+          "handle": "alexalbert__",
+          "monitored": "alexalbert__",
+          "tier": "B",
+          "url": "https://x.com/alexalbert__/status/2131429732638142839",
+          "created_at": 1797007422,
+          "zh": "请在您获取播客的任何地方收听前两集 https://www.anthropic.com/podcast",
+          "summary": "Anthropic 发布播客新剧集。",
+          "name": "Alex Albert",
+          "metrics": {
+            "replies": 2,
+            "reposts": 2,
+            "likes": 14,
+            "bookmarks": 4,
+            "quotes": 0,
+            "views": 2552
+          },
+          "media": [],
+          "quoted": null
+        }
+      ],
+      "relevance": 1,
+      "merged_from": 2,
+      "confidence": 1.5
+    },
+    {
+      "event_key": "Google-癌症研究开放模型",
+      "title_zh": "Google 介绍研究人员如何利用其开放模型推动癌症研究。",
+      "category": "研究",
       "importance": 3,
       "ai_related": true,
       "rumor": false,
@@ -2383,8 +1882,9 @@
           "tier": null,
           "url": "https://x.com/Google/status/2131446808496808017",
           "created_at": 1797011494,
-          "zh": "了解更多关于我们最新项目以及研究人员如何利用我们的开放模型推动癌症研究进展的信息。",
-          "summary": "Google发布开放模型用于癌症研究项目",
+          "zh": "了解更多关于我们最新项目的信息，以及研究人员如何使用我们的开放模型推动癌症研究的发展。\n\nhttps://goo.gle/3VJQqY2",
+          "summary": "Google 介绍研究人员如何利用其开放模型推动癌症研究。",
+          "name": "Google",
           "metrics": {
             "replies": 0,
             "reposts": 0,
@@ -2402,7 +1902,7 @@
     },
     {
       "event_key": "Google-CellGemma",
-      "title_zh": "Google DeepMind 推出轻量级模型 CellGemma 用于预测细胞对药物的反应。",
+      "title_zh": "Google DeepMind 发布 CellGemma，轻量级模型用于预测细胞药物反应。",
       "category": "发布",
       "importance": 3,
       "ai_related": true,
@@ -2416,8 +1916,9 @@
           "tier": "A",
           "url": "https://x.com/googlecloud/status/2131525543526834243",
           "created_at": 1797030266,
-          "zh": "挑战：预测细胞对药物的反应。\n@GoogleDeepMind 的方法：CellGemma，一个适用于所有实验室环境的单一轻量级模型。\n深入了解：了解 CellGemma 的工作原理以及科学家如何在实验室中使用它 ↓ https://goo.gle/4tX887c",
-          "summary": "Google DeepMind 推出轻量级模型 CellGemma 用于预测细胞对药物的反应。",
+          "zh": "挑战：预测细胞对药物的反应。\n\n@GoogleDeepMind 的方法：CellGemma，一种适用于所有实验室环境的单一轻量级模型。\n\n底层技术：了解 CellGemma 的工作原理以及科学家如何在实验室中使用它 ↓ https://goo.gle/4tX887c",
+          "summary": "Google DeepMind 发布 CellGemma，轻量级模型用于预测细胞药物反应。",
+          "name": "Google Cloud",
           "metrics": {
             "replies": 0,
             "reposts": 0,
@@ -2434,51 +1935,65 @@
       "confidence": 0
     },
     {
-      "event_key": "claudedevs-2131425756920304017",
-      "title_zh": "We're rolling out a new way of sharing the data on the Claude status page. It's now based on the share of requests that ",
-      "category": "其他",
+      "event_key": "OpenAI-20B-Funding",
+      "title_zh": "The Information 报道 OpenAI 拟年底完成 200 亿融资。",
+      "category": "融资",
       "importance": 3,
       "ai_related": true,
       "rumor": false,
-      "reason": "一般动态",
+      "reason": "公司动态",
       "sources": [
         {
-          "id": "2131425756920304017",
-          "handle": "claudedevs",
-          "monitored": "claudedevs",
-          "tier": null,
-          "url": "https://x.com/ClaudeDevs/status/2131425756920304017",
-          "created_at": 1797006475,
-          "zh": null,
-          "summary": "We're rolling out a new way of sharing the data on the Claude status page. It's now based on the share of requests that ",
+          "id": "2131486701973274819",
+          "handle": "theinformation",
+          "monitored": "theinformation",
+          "tier": "C",
+          "url": "https://x.com/theinformation/status/2131486701973274819",
+          "created_at": 1797021005,
+          "zh": "OpenAI 希望年底前完成 200 亿美元融资，Anduril 可能在一季度开始新一轮融资。我们的融资观察名单追踪六笔仍在进行的交易及潜在阻碍。查看名单：[链接]",
+          "summary": "The Information 报道 OpenAI 拟年底完成 200 亿融资。",
+          "name": "The Information",
           "metrics": {
-            "replies": 4,
-            "reposts": 6,
-            "likes": 47,
-            "bookmarks": 7,
+            "replies": 0,
+            "reposts": 2,
+            "likes": 4,
+            "bookmarks": 1,
             "quotes": 1,
-            "views": 7315
+            "views": 2848
           },
-          "media": [
-            {
-              "kind": "image",
-              "idx": 0,
-              "src_url": "https://pbs.twimg.com/media/HZRYP6lbMAAOZWy.png?name=large",
-              "ext": "png",
-              "width": 900,
-              "height": 482
-            }
-          ],
+          "media": [],
+          "quoted": null
+        },
+        {
+          "id": "2131514995422994886",
+          "handle": "techmeme",
+          "monitored": "techmeme",
+          "tier": null,
+          "url": "https://x.com/Techmeme/status/2131514995422994886",
+          "created_at": 1797027751,
+          "zh": "消息来源：OpenAI 正在向 IPO 行业人士表示，它对在 2027 年上半年公开上市持乐观态度，并引用 Anthropic 的市值作为“可比对象”（@katie_roof / Business Insider）\n\n（请访问 Techmeme dot com 获取链接和完整上下文！）",
+          "summary": "OpenAI 向 IPO 界人士透露乐观态度，预计 2027 年上半年上市。",
+          "name": "Techmeme",
+          "metrics": {
+            "replies": 0,
+            "reposts": 2,
+            "likes": 6,
+            "bookmarks": 0,
+            "quotes": 1,
+            "views": 1611
+          },
+          "media": [],
           "quoted": null
         }
       ],
       "relevance": 1,
-      "confidence": 1
+      "merged_from": 2,
+      "confidence": 1.5
     },
     {
-      "event_key": "Google-ProjectGenie直播功能",
-      "title_zh": "Google Labs 宣布 Project Genie 直播功能向公众开放，Ultra 订阅用户可主持直播。",
-      "category": "产品",
+      "event_key": "Google-Project Genie直播功能",
+      "title_zh": "Google 开放 Project Genie 直播体验，无需邀请即可参与，Ultra 订阅者可创建直播。",
+      "category": "发布",
       "importance": 3,
       "ai_related": true,
       "rumor": false,
@@ -2491,8 +2006,9 @@
           "tier": null,
           "url": "https://x.com/GoogleLabs/status/2131529602875174973",
           "created_at": 1797031233,
-          "zh": "你知道任何人现在都可以体验 Project Genie 直播吗？无需订阅或邀请！只需登录，进入现场会话，就可以实时引导事件。准备好主持你自己的直播了吗？Google AI Ultra 订阅用户可以选择直播应用并即刻上线。今天试试：https://g.co/labs/PlayGenie",
-          "summary": "Google Labs 宣布 Project Genie 直播功能向公众开放，Ultra 订阅用户可主持直播。",
+          "zh": "你知道任何人都可以体验 Project Genie 直播吗？无需订阅或邀请！只需登录，进入直播会话，就可以实时引导事件。准备好主持自己的吗？Google AI Ultra 订阅用户可以选择直播应用并立即开始。今天就试试：https://g.co/labs/PlayGenie",
+          "summary": "Google 开放 Project Genie 直播体验，无需邀请即可参与，Ultra 订阅者可创建直播。",
+          "name": "Google Labs",
           "metrics": {
             "replies": 0,
             "reposts": 1,
@@ -2516,8 +2032,8 @@
       "confidence": 1
     },
     {
-      "event_key": "Salesforce-Claude",
-      "title_zh": "Salesforce 推广 Claude 在川崎重工的 IT 应用案例。",
+      "event_key": "Salesforce-Claude Case",
+      "title_zh": "Salesforce 案例：Kawasaki 使用 Claude 分阶段进行开发。",
       "category": "产品",
       "importance": 3,
       "ai_related": true,
@@ -2531,8 +2047,9 @@
           "tier": "A",
           "url": "https://x.com/salesforce/status/2131479136166429022",
           "created_at": 1797019201,
-          "zh": "你的团队在竞争对手行动时停滞不前吗？川崎重工 IT 业务战略高级经理 Tony Gondick 正在使用 Salesforce 和 @Claudeai 分阶段构建。滑动查看案例。\n\n当可以建设时，你的团队是否满足于“足够好”？",
-          "summary": "Salesforce 推广 Claude 在川崎重工的 IT 应用案例。",
+          "zh": "Salesforce 分享 Kawasaki Engines IT 业务战略高级经理 Tony Gondick 如何分阶段使用 @Claudeai 进行构建的案例。你的团队在哪里满足于及格，而本可以更进一步？",
+          "summary": "Salesforce 案例：Kawasaki 使用 Claude 分阶段进行开发。",
+          "name": "Salesforce",
           "metrics": {
             "replies": 0,
             "reposts": 0,
@@ -2614,75 +2131,9 @@
       "confidence": 1
     },
     {
-      "event_key": "fal-H3Max促销",
-      "title_zh": "fal 推出 H3 Max 视频模型免费生成活动，每人限 3 次",
+      "event_key": "OpenAI-ChatGPT医疗案例",
+      "title_zh": "提及 ChatGPT 在对话中识别用户中风征兆并建议就医的案例",
       "category": "产品",
-      "importance": 3,
-      "ai_related": true,
-      "rumor": false,
-      "reason": "一线实验室重大发布",
-      "sources": [
-        {
-          "id": "2131477214369661426",
-          "handle": "fal",
-          "monitored": "fal",
-          "tier": "A",
-          "url": "https://x.com/fal/status/2131477214369661426",
-          "created_at": 1797018743,
-          "zh": "fal 宣布提供 H3 Max 免费生成活动，每位用户最多 3 次，有效期至周日晚上 11:59 PST（太平洋时间）。",
-          "summary": "fal 推出 H3 Max 视频模型免费生成活动，每人限 3 次",
-          "metrics": {
-            "replies": 0,
-            "reposts": 0,
-            "likes": 2,
-            "bookmarks": 0,
-            "quotes": 0,
-            "views": 108
-          },
-          "media": [],
-          "quoted": null
-        }
-      ],
-      "relevance": 1,
-      "confidence": 0
-    },
-    {
-      "event_key": "Google-Gemini推广",
-      "title_zh": "Gemini 官方账号发布带有链接的提示性推文",
-      "category": "产品",
-      "importance": 3,
-      "ai_related": true,
-      "rumor": false,
-      "reason": "一般动态",
-      "sources": [
-        {
-          "id": "2131431690488909847",
-          "handle": "geminiapp",
-          "monitored": "geminiapp",
-          "tier": null,
-          "url": "https://x.com/GeminiApp/status/2131431690488909847",
-          "created_at": 1797007889,
-          "zh": "不管做什么，都不要点那个香蕉 👉 https://gemini.google",
-          "summary": "Gemini 官方账号发布带有链接的提示性推文",
-          "metrics": {
-            "replies": 39,
-            "reposts": 6,
-            "likes": 155,
-            "bookmarks": 6,
-            "quotes": 2,
-            "views": 13250
-          },
-          "media": [],
-          "quoted": null
-        }
-      ],
-      "relevance": 1,
-      "confidence": 0
-    },
-    {
-      "event_key": "OpenAI-ChatGPT-急救应用案例",
-      "title_zh": "ChatGPT 识别用户言语混乱并建议拨打急救电话，助其避免中风恶化",
-      "category": "应用",
       "importance": 3,
       "ai_related": true,
       "rumor": false,
@@ -2695,8 +2146,9 @@
           "tier": "B",
           "url": "https://x.com/gdb/status/2131455337228313051",
           "created_at": 1797013527,
-          "zh": "chatgpt 是你口袋里的智能助手，随时为你解决任何问题，无论大小",
-          "summary": "ChatGPT 识别用户言语混乱并建议拨打急救电话，助其避免中风恶化",
+          "zh": "ChatGPT 是口袋里的智能助手，无论大小事情都能帮你。引用：ChatGPT 可能救了这名男子的命。他在求助时，ChatGPT 发现他说话结巴并建议拨打急救电话。结果发现他突发小中风。",
+          "summary": "提及 ChatGPT 在对话中识别用户中风征兆并建议就医的案例",
+          "name": "Greg Brockman",
           "metrics": {
             "replies": 70,
             "reposts": 18,
@@ -2721,9 +2173,43 @@
       "confidence": 0
     },
     {
-      "event_key": "Google-癌症研究合作",
-      "title_zh": "Google DeepMind 与 Cancer Research UK 合作设立博士后奖学金以支持癌症研究。",
+      "event_key": "Google-q-稳定性猜想验证",
+      "title_zh": "Google Research 发布关于对称 q-稳定性猜想形式化验证的论文及代码。",
       "category": "研究",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "reason": "一般动态",
+      "sources": [
+        {
+          "id": "2131446610311913932",
+          "handle": "googleresearch",
+          "monitored": "googleresearch",
+          "tier": null,
+          "url": "https://x.com/GoogleResearch/status/2131446610311913932",
+          "created_at": 1797011446,
+          "zh": "更多关于我们对布尔函数在整个尖锐范围 q ∈ [1/2, 9] 和所有相关性 ρ ∈ [-1, 1] 的对称 q-稳定性猜想的完整形式化验证解决方案。",
+          "summary": "Google Research 发布关于对称 q-稳定性猜想形式化验证的论文及代码。",
+          "name": "Google Research",
+          "metrics": {
+            "replies": 0,
+            "reposts": 1,
+            "likes": 2,
+            "bookmarks": 0,
+            "quotes": 0,
+            "views": 157
+          },
+          "media": [],
+          "quoted": null
+        }
+      ],
+      "relevance": 1,
+      "confidence": 0
+    },
+    {
+      "event_key": "Google-癌症研究合作",
+      "title_zh": "Google DeepMind与Cancer Research UK合作设立博士后奖学金支持癌症研究。",
+      "category": "生态",
       "importance": 3,
       "ai_related": true,
       "rumor": false,
@@ -2736,8 +2222,9 @@
           "tier": null,
           "url": "https://x.com/Google/status/2131446806911320184",
           "created_at": 1797011493,
-          "zh": "本周，我们将通过与 Cancer Research UK 合作提供新的 @GoogleDeepMind 博士后奖学金来扩大我们对癌症研究的支持。该奖学金将在 Cancer Research UK Scotland Institute 提供，旨在整合关键信息，帮助研究人员发现隐藏模式，测试新假设，并加速早期检测和更有针对性的治疗。",
-          "summary": "Google DeepMind 与 Cancer Research UK 合作设立博士后奖学金以支持癌症研究。",
+          "zh": "本周我们扩大癌症研究支持，与英国癌症研究所合作，提供新的 Google DeepMind 博士后奖学金。旨在帮助研究人员发现隐藏模式，加速早期检测和精准治疗。",
+          "summary": "Google DeepMind与Cancer Research UK合作设立博士后奖学金支持癌症研究。",
+          "name": "Google",
           "metrics": {
             "replies": 1,
             "reposts": 0,
@@ -2754,8 +2241,76 @@
       "confidence": 0
     },
     {
-      "event_key": "AI视频工作流教程",
-      "title_zh": "作者分享使用 Claude Code 和 Seedance 制作 AI 视频的全流程教程音频。",
+      "event_key": "Anthropic-生物医学研究访谈",
+      "title_zh": "Nature 刊发 Anthropic 首席科学家 Jared Kaplan 关于生物医学研究的访谈。",
+      "category": "研究",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "reason": "一般动态",
+      "sources": [
+        {
+          "id": "2131733614685728948",
+          "handle": "techmeme",
+          "monitored": "techmeme",
+          "tier": null,
+          "url": "https://x.com/Techmeme/status/2131733614685728948",
+          "created_at": 1797079874,
+          "zh": "关于 Anthropic 首席科学家 Jared Kaplan 的问答，探讨公司在生物医学研究方面的重点、选择解决哪些科学问题等（Nature）\n\n（请访问 Techmeme dot com 获取链接和完整上下文！）",
+          "summary": "Nature 刊发 Anthropic 首席科学家 Jared Kaplan 关于生物医学研究的访谈。",
+          "name": "Techmeme",
+          "metrics": {
+            "replies": 2,
+            "reposts": 2,
+            "likes": 3,
+            "bookmarks": 3,
+            "quotes": 0,
+            "views": 3764
+          },
+          "media": [],
+          "quoted": null
+        }
+      ],
+      "relevance": 1,
+      "confidence": 0
+    },
+    {
+      "event_key": "Suno-ChatGPT集成",
+      "title_zh": "用户展示 Suno 通过 ChatGPT 生成音乐及 MCP 链接",
+      "category": "产品",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "reason": "一般动态",
+      "sources": [
+        {
+          "id": "2131525461243269551",
+          "handle": "minchoi",
+          "monitored": "minchoi",
+          "tier": "C",
+          "url": "https://x.com/minchoi/status/2131525461243269551",
+          "created_at": 1797030246,
+          "zh": "这就是 Suno 在 ChatGPT 内部完成的操作。\n\n点击此处了解更多信息。https://suno.com/mcp",
+          "summary": "用户展示 Suno 通过 ChatGPT 生成音乐及 MCP 链接",
+          "name": "Min Choi",
+          "metrics": {
+            "replies": 0,
+            "reposts": 0,
+            "likes": 8,
+            "bookmarks": 3,
+            "quotes": 0,
+            "views": 1665
+          },
+          "media": [],
+          "quoted": null
+        }
+      ],
+      "relevance": 1,
+      "confidence": 0
+    },
+    {
+      "event_key": "AI视频工作流-音频内容分享",
+      "title_zh": "用户分享关于利用 Claude Code、Codex 和 Seedance 制作 AI 视频工作流的中文音频内容。",
       "category": "产品",
       "importance": 3,
       "ai_related": true,
@@ -2770,7 +2325,8 @@
           "url": "https://x.com/MaiYangAI/status/2131742336057229540",
           "created_at": 1797081953,
           "zh": "《Claude code/Codex+Seedance AI视频：从一个想法到成片的全流程》这篇我做了中文音频，时长 23 分 54 秒。长文我更习惯听，不用盯着屏幕，走路或跑步也能听完。https://shengzhuan.castmind.ai/episodes/056 这篇适合想边听边弄清怎么用 Claude Code 当总导演、接上 Codex 和 Seedance，从想法走到分镜、首尾帧、提示词审核和四线程协作，并尽量少花钱、少抽卡做出 AI 视频的人。以后想听的长文，也可以把链接丢给我。",
-          "summary": "作者分享使用 Claude Code 和 Seedance 制作 AI 视频的全流程教程音频。",
+          "summary": "用户分享关于利用 Claude Code、Codex 和 Seedance 制作 AI 视频工作流的中文音频内容。",
+          "name": "Mai Yang",
           "metrics": {
             "replies": 2,
             "reposts": 0,
@@ -2795,149 +2351,51 @@
       "confidence": 0
     },
     {
-      "event_key": "播客-AI赞助名单",
-      "title_zh": "播客赞助名单含 OutSystems、Claude、TaskletAI、Granola 等 AI 厂商。",
-      "category": "生态",
+      "event_key": "OpenAI-Encryption_Vulnerability",
+      "title_zh": "NSA 试图隐瞒重大 AI 发现，Anthropic 与 OpenAI 未发布模型独立发现互联网加密协议 ECC 漏洞并报警。",
+      "category": "爆料",
       "importance": 3,
       "ai_related": true,
-      "rumor": false,
-      "reason": "一般动态",
+      "rumor": true,
+      "reason": "爆料/传闻(未经证实)",
       "sources": [
         {
-          "id": "2131479220874572011",
-          "handle": "cogrev_podcast",
-          "monitored": "cogrev_podcast",
+          "id": "2131769797108961349",
+          "handle": "rainmaker1973",
+          "monitored": "rainmaker1973",
           "tier": null,
-          "url": "https://x.com/CogRev_Podcast/status/2131479220874572011",
-          "created_at": 1797019221,
-          "zh": "感谢赞助商：OutSystems（企业 AI 代理平台）、Claude AI（协助剪辑）、TaskletAI（无代码自动化 AI 代理）、Granola（AI 会议纪要工具）。",
-          "summary": "播客赞助名单含 OutSystems、Claude、TaskletAI、Granola 等 AI 厂商。",
+          "url": "https://x.com/Rainmaker1973/status/2131769797108961349",
+          "created_at": 1797088500,
+          "zh": "美国国家安全局（NSA）正努力隐瞒一项重大人工智能发现。\n\nAnthropic 和 OpenAI 最近确认，他们未发布的 AI 模型独立发现了保护互联网所用加密方法中的漏洞，促使这两家公司向美国政府发出警报。\n\n仅仅两天后，《纽约时报》报道该缺陷影响了椭圆曲线加密（ECC），即保护加密网站的基础安全协议",
+          "summary": "NSA 试图隐瞒重大 AI 发现，Anthropic 与 OpenAI 未发布模型独立发现互联网加密协议 ECC 漏洞并报警。",
+          "name": "Massimo",
           "metrics": {
-            "replies": 1,
-            "reposts": 0,
-            "likes": 0,
-            "bookmarks": 0,
+            "replies": 3,
+            "reposts": 1,
+            "likes": 3,
+            "bookmarks": 2,
             "quotes": 0,
-            "views": 12
-          },
-          "media": [],
-          "quoted": null
-        }
-      ],
-      "relevance": 1,
-      "confidence": 0
-    },
-    {
-      "event_key": "OpenAI-MedChemBench",
-      "title_zh": "OpenAI 发布 MedChemBench 多模态基准及研究报告，用于评估 AI 在药物化学决策中的表现。",
-      "category": "发布",
-      "importance": 3,
-      "ai_related": true,
-      "rumor": false,
-      "reason": "一线实验室重大发布",
-      "sources": [
-        {
-          "id": "2131476110663622882",
-          "handle": "jiqizhixin",
-          "monitored": "jiqizhixin",
-          "tier": "B",
-          "url": "https://x.com/jiqizhixin/status/2131476110663622882",
-          "created_at": 1797018480,
-          "zh": "当更强的活性可能伴随较差的渗透性或代谢稳定性时，AI 应如何选择合适的化合物？\n\nOpenAI 推出了 MedChemBench，一个回顾性多模态基准，并附带研究报告。\n\n瓶颈：有用的药物化学决策要求模型结合分子结构、生物背景和实验测量，同时平衡相互竞争的特性。正确读取结构只是这一过程的一部分。\n\n机制：",
-          "summary": "OpenAI 发布 MedChemBench 多模态基准及研究报告，用于评估 AI 在药物化学决策中的表现。",
-          "metrics": {
-            "replies": 0,
-            "reposts": 0,
-            "likes": 0,
-            "bookmarks": 1,
-            "quotes": 0,
-            "views": 123
+            "views": 5010
           },
           "media": [
             {
               "kind": "image",
               "idx": 0,
-              "src_url": "https://pbs.twimg.com/media/HX76uNYbIAA9A9U.jpg?name=large",
+              "src_url": "https://pbs.twimg.com/media/HZV7mFWWQAAboYP.jpg?name=large",
               "ext": "jpg",
-              "width": 1150,
-              "height": 610
+              "width": 895,
+              "height": 1120
             }
           ],
           "quoted": null
         }
       ],
       "relevance": 1,
-      "confidence": 1
+      "confidence": -1
     },
     {
-      "event_key": "OpenAI-SunoMCP",
-      "title_zh": "Suno 通过 MCP 协议集成进 ChatGPT 内部",
-      "category": "生态",
-      "importance": 3,
-      "ai_related": true,
-      "rumor": false,
-      "reason": "一般动态",
-      "sources": [
-        {
-          "id": "2131525461243269551",
-          "handle": "minchoi",
-          "monitored": "minchoi",
-          "tier": "C",
-          "url": "https://x.com/minchoi/status/2131525461243269551",
-          "created_at": 1797030246,
-          "zh": "那是 Suno 在 ChatGPT 内部完成的功能。前往此处了解更多信息。https://suno.com/mcp",
-          "summary": "Suno 通过 MCP 协议集成进 ChatGPT 内部",
-          "metrics": {
-            "replies": 0,
-            "reposts": 0,
-            "likes": 8,
-            "bookmarks": 3,
-            "quotes": 0,
-            "views": 1665
-          },
-          "media": [],
-          "quoted": null
-        }
-      ],
-      "relevance": 1,
-      "confidence": 0
-    },
-    {
-      "event_key": "Anthropic-营收",
-      "title_zh": "分析Anthropic营收增速及2027年市场预期数据",
-      "category": "观点",
-      "importance": 3,
-      "ai_related": true,
-      "rumor": false,
-      "reason": "一般动态",
-      "sources": [
-        {
-          "id": "2131441268425449511",
-          "handle": "epochairesearch",
-          "monitored": "epochairesearch",
-          "tier": null,
-          "url": "https://x.com/EpochAIResearch/status/2131441268425449511",
-          "created_at": 1797010173,
-          "zh": "市场预期2027年营收约2350亿美元。Anthropic去年预测2026年最高260亿，10月已超800亿。2025年初代码业务月增15%，2026年初企业代理月增21%。",
-          "summary": "分析Anthropic营收增速及2027年市场预期数据",
-          "metrics": {
-            "replies": 1,
-            "reposts": 0,
-            "likes": 3,
-            "bookmarks": 2,
-            "quotes": 0,
-            "views": 506
-          },
-          "media": [],
-          "quoted": null
-        }
-      ],
-      "relevance": 1,
-      "confidence": 0
-    },
-    {
-      "event_key": "Anthropic-Claude基因研究",
-      "title_zh": "Anthropic 用 Claude 智能体 21 小时发现新基因家族，官方播客复盘过程",
+      "event_key": "Anthropic-基因发现",
+      "title_zh": "Anthropic 用 Claude 智能体群在 21 小时内发现未知基因家族",
       "category": "研究",
       "importance": 3,
       "ai_related": true,
@@ -2951,8 +2409,9 @@
           "tier": "C",
           "url": "https://x.com/dotey/status/2131472319742931093",
           "created_at": 1797017576,
-          "zh": "Anthropic 生命科学团队利用 Claude 智能体在 21 小时内于公共基因数据库中发现了一个人类从未见过的基因家族。该团队由 Matt Durrant 领导，模拟大学课题组分工，智能体相互协作筛查数据。公司官方播客复盘了这一 AI 辅助科学发现的案例。",
-          "summary": "Anthropic 用 Claude 智能体 21 小时发现新基因家族，官方播客复盘过程",
+          "zh": "Anthropic 生命科学团队派出 Claude 智能体群在公共基因数据库筛查，21 小时内发现未知基因家族。Matt Durrant 带领的研究组让 AI 按课题组分工，协助发现逆转录酶旁类似 CRISPR 的序列。",
+          "summary": "Anthropic 用 Claude 智能体群在 21 小时内发现未知基因家族",
+          "name": "宝玉",
           "metrics": {
             "replies": 0,
             "reposts": 0,
@@ -2986,8 +2445,192 @@
       "confidence": -1
     },
     {
-      "event_key": "Google-Diabetes-AI",
-      "title_zh": "谷歌回顾10年前AI检测糖尿病视网膜病变研究进展",
+      "event_key": "Anthropic-捐赠股票动态",
+      "title_zh": "Anthropic高管承诺为儿童Trump账户捐赠SpaceX股票。",
+      "category": "生态",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "reason": "一般动态",
+      "sources": [
+        {
+          "id": "2131462447030731004",
+          "handle": "brianroemmele",
+          "monitored": "brianroemmele",
+          "tier": null,
+          "url": "https://x.com/BrianRoemmele/status/2131462447030731004",
+          "created_at": 1797015222,
+          "zh": "SpaceX股票正在进入一些儿童的Trump账户，但迄今只是Gwynne & Robert Shotwell的礼物。Anthropic的Tom Brown刚承诺为2022-26年出生的儿童捐赠一股。",
+          "summary": "Anthropic高管承诺为儿童Trump账户捐赠SpaceX股票。",
+          "name": "Brian Roemmele",
+          "metrics": {
+            "replies": 5,
+            "reposts": 8,
+            "likes": 57,
+            "bookmarks": 12,
+            "quotes": 1,
+            "views": 7854
+          },
+          "media": [],
+          "quoted": null
+        }
+      ],
+      "relevance": 1,
+      "confidence": 0
+    },
+    {
+      "event_key": "OpenAI-11th-Anniversary",
+      "title_zh": "OpenAI 创始人团队纪念公司成立 11 周年，回顾进展并展望未竟使命。",
+      "category": "公司",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "reason": "产品更新",
+      "sources": [
+        {
+          "id": "2131476130180010003",
+          "handle": "gdb",
+          "monitored": "gdb",
+          "tier": "B",
+          "url": "https://x.com/gdb/status/2131476130180010003",
+          "created_at": 1797018485,
+          "zh": "openai 就在 11 年前的今天成立。我们在实现使命方面取得了许多进展，但前方还有更多挑战。",
+          "summary": "OpenAI 创始人团队纪念公司成立 11 周年，回顾进展并展望未竟使命。",
+          "name": "Greg Brockman",
+          "metrics": {
+            "replies": 29,
+            "reposts": 10,
+            "likes": 208,
+            "bookmarks": 8,
+            "quotes": 2,
+            "views": 7625
+          },
+          "media": [],
+          "quoted": {
+            "id": "675429030489886721",
+            "url": "https://x.com/OpenAI/status/675429030489886721",
+            "text": "Hello, world: https://openai.com/blog/introducing-openai/",
+            "author": "OpenAI",
+            "author_name": "OpenAI",
+            "created_at": 1449869804,
+            "media": []
+          }
+        },
+        {
+          "id": "2131536902629232892",
+          "handle": "techmeme",
+          "monitored": "techmeme",
+          "tier": null,
+          "url": "https://x.com/Techmeme/status/2131536902629232892",
+          "created_at": 1797032974,
+          "zh": "泄露的财务数据：11 月 OpenAI 在几乎每个业务板块都落后于 Q4 收入目标，其商业产品落后于 Q4 收入目标 42%。",
+          "summary": "泄露文件显示 OpenAI 11 月多项业务收入未达 Q4 目标。",
+          "name": "Techmeme",
+          "metrics": {
+            "replies": 7,
+            "reposts": 2,
+            "likes": 9,
+            "bookmarks": 5,
+            "quotes": 1,
+            "views": 7758
+          },
+          "media": [],
+          "quoted": null
+        }
+      ],
+      "relevance": 1,
+      "merged_from": 2,
+      "confidence": 1.5
+    },
+    {
+      "event_key": "OpenAI-MedChemBench",
+      "title_zh": "OpenAI发布MedChemBench多模态基准，评估药物化学决策平衡多性质能力。",
+      "category": "研究",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "reason": "一线实验室重大发布",
+      "sources": [
+        {
+          "id": "2131476110663622882",
+          "handle": "jiqizhixin",
+          "monitored": "jiqizhixin",
+          "tier": "B",
+          "url": "https://x.com/jiqizhixin/status/2131476110663622882",
+          "created_at": 1797018480,
+          "zh": "当AI面临更强活性但渗透性或代谢稳定性更差时，如何选择有前景的化合物？OpenAI推出MedChemBench，一个回顾性多模态基准及研究报告。瓶颈在于有用的药物化学决策需结合分子结构、生物学背景和实验测量，平衡竞争性质。",
+          "summary": "OpenAI发布MedChemBench多模态基准，评估药物化学决策平衡多性质能力。",
+          "name": "机器之心 JIQIZHIXIN",
+          "metrics": {
+            "replies": 0,
+            "reposts": 0,
+            "likes": 0,
+            "bookmarks": 1,
+            "quotes": 0,
+            "views": 123
+          },
+          "media": [
+            {
+              "kind": "image",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/media/HX76uNYbIAA9A9U.jpg?name=large",
+              "ext": "jpg",
+              "width": 1150,
+              "height": 610
+            }
+          ],
+          "quoted": null
+        }
+      ],
+      "relevance": 1,
+      "confidence": 1
+    },
+    {
+      "event_key": "Anthropic-Model-7-Reasoning",
+      "title_zh": "Anthropic Model 7 推理能力超出标准测量上限 NCRI 评分",
+      "category": "研究",
+      "importance": 3,
+      "ai_related": true,
+      "rumor": false,
+      "reason": "研究/技术结果",
+      "sources": [
+        {
+          "id": "2131421439722950755",
+          "handle": "scaling01",
+          "monitored": "scaling01",
+          "tier": "C",
+          "url": "https://x.com/scaling01/status/2131421439722950755",
+          "created_at": 1797005445,
+          "zh": "Model 7 的 NCRI 得分外推结果简直疯狂。NCRI 衡量模型在不使用思维链情况下的推理能力。其上限为 177，并非硬性上限，而是测量上限，即没有足够难的任务来衡量高于 177 的表现。Anthropic 称 Model 7 超过了该上限。因此他们构建了包含更难任务的自定义推理指数。自然地，他们的推理指数与 NCRI 有高度相关性。外推该指数将使 Model 7 达到约 217 分",
+          "summary": "Anthropic Model 7 推理能力超出标准测量上限 NCRI 评分",
+          "name": "Lisan al Gaib",
+          "metrics": {
+            "replies": 5,
+            "reposts": 3,
+            "likes": 77,
+            "bookmarks": 9,
+            "quotes": 0,
+            "views": 3356
+          },
+          "media": [
+            {
+              "kind": "image",
+              "idx": 0,
+              "src_url": "https://pbs.twimg.com/media/HZRRsQfWkAAZR7V.jpg?name=large",
+              "ext": "jpg",
+              "width": 1840,
+              "height": 1472
+            }
+          ],
+          "quoted": null
+        }
+      ],
+      "relevance": 1,
+      "confidence": 1
+    },
+    {
+      "event_key": "Google-糖尿病视网膜病变AI",
+      "title_zh": "Google 回顾十年 ML 检测糖尿病视网膜病变研究，现模型已在多国诊所应用。",
       "category": "研究",
       "importance": 3,
       "ai_related": true,
@@ -3001,8 +2644,9 @@
           "tier": null,
           "url": "https://x.com/GoogleResearch/status/2131470860137697504",
           "created_at": 1797017228,
-          "zh": "如果我们能够加速全球预防和治疗的疾病努力，以便它们不会造成损失？自 2016 年我们在 JAMA 上关于使用机器学习检测糖尿病视网膜病变的里程碑论文以来已经十年了。",
-          "summary": "谷歌回顾10年前AI检测糖尿病视网膜病变研究进展",
+          "zh": "如果我们能加速全球预防和治疗疾病、防止其造成损害的努力会怎样？\n\n距离我们 2016 年那篇关于使用机器学习检测糖尿病视网膜病变的具有里程碑意义的 JAMA 论文已经过去十年了。\n\n今天在我们的博客上，阅读这项研究如何演变为一个获得许可的 AI 模型，被第三方合作伙伴在诊所中采用，在印度、泰国和澳大利亚进行了超过 100 万次筛查 →https://goo.gle/4gvnsSL",
+          "summary": "Google 回顾十年 ML 检测糖尿病视网膜病变研究，现模型已在多国诊所应用。",
+          "name": "Google Research",
           "metrics": {
             "replies": 0,
             "reposts": 1,
@@ -5337,167 +4981,126 @@
       ]
     }
   ],
-  "dropped": [
-    {
-      "event_key": "OpenAI-11周年",
-      "title_zh": "gdb 纪念 OpenAI 成立 11 周年，回顾其发展历程。",
-      "category": "观点",
-      "importance": 3,
-      "ai_related": true,
-      "rumor": false,
-      "reason": "产品更新",
-      "sources": [
-        {
-          "id": "2131476130180010003",
-          "handle": "gdb",
-          "monitored": "gdb",
-          "tier": "B",
-          "url": "https://x.com/gdb/status/2131476130180010003",
-          "created_at": 1797018485,
-          "zh": "OpenAI 在 11 年前的今天成立。我们在使命上取得了很大进步，但前方还有很长的路要走。",
-          "summary": "gdb 纪念 OpenAI 成立 11 周年，回顾其发展历程。",
-          "metrics": {
-            "replies": 29,
-            "reposts": 10,
-            "likes": 208,
-            "bookmarks": 8,
-            "quotes": 2,
-            "views": 7625
-          },
-          "media": [],
-          "quoted": {
-            "id": "675429030489886721",
-            "url": "https://x.com/OpenAI/status/675429030489886721",
-            "text": "Hello, world: https://openai.com/blog/introducing-openai/",
-            "author": "OpenAI",
-            "author_name": "OpenAI",
-            "created_at": 1449869804,
-            "media": []
-          }
-        }
-      ],
-      "relevance": 1
-    }
-  ],
+  "dropped": [],
   "irrelevant": [
     {
-      "event_key": "Apple-Simbox开源",
-      "title_zh": "Simbox 开源，支持 Linux 原生运行 Apple 生态模拟器",
+      "event_key": "kimmonismus-2131708763908301155",
+      "title_zh": "I'm really feeling the acceleration now. In just a few months the whole race has completely changed. Every release has b",
+      "category": "发布",
+      "relevance": 0
+    },
+    {
+      "event_key": "kimmonismus-2131765725157003690",
+      "title_zh": "I think Daniel makes a very good point here. While we often focus on areas like coding, version 6.3 Astra has also highl",
+      "category": "发布",
+      "relevance": 0
+    },
+    {
+      "event_key": "googleresearch-2131446601986240587",
+      "title_zh": "We are thrilled to announce a complete, formally verified resolution of the symmetric q-stability conjecture for Boolean",
+      "category": "发布",
+      "relevance": 0
+    },
+    {
+      "event_key": "Simbox-Linux苹果生态",
+      "title_zh": "开源项目 Simbox 实现在 Linux 上运行 Apple 模拟器",
       "category": "爆料",
       "relevance": 0
     },
     {
-      "event_key": "mattshumer_-2131543156097167558",
-      "title_zh": "btw the new meta is opus 5.5 orchestrating astra 6.3 workers thank me later",
-      "category": "其他",
-      "relevance": 0
-    },
-    {
-      "event_key": "Astra-版本更新",
-      "title_zh": "用户分享对非 AI 产品 Astra 6.3 的喜爱，并带有玩笑性质的语气。",
-      "category": "其他",
+      "event_key": "长缨超存-2D内存融资",
+      "title_zh": "长缨超存获近亿元融资，研发 2D 内存用于 AI 存储",
+      "category": "爆料",
       "relevance": 0.55
     },
     {
-      "event_key": "3D-Animation-OpenSource",
-      "title_zh": "开源 3D 动画生成项目，基于 Astra 6.3",
-      "category": "生态",
-      "relevance": 0
+      "event_key": "fal.ai-H3Max免费",
+      "title_zh": "fal.ai 推出 H3 Max 免费生成活动，限每用户 3 次",
+      "category": "产品",
+      "relevance": 0.55
     },
     {
-      "event_key": "teortaxestex-2131559760973705542",
-      "title_zh": "While everyone is having fun with 6.3 Astra, I ran out of tap water (which is also the toilet bowl water). At least Sosa",
-      "category": "其他",
-      "relevance": 0
-    },
-    {
-      "event_key": "LMArena-WebDev排行榜",
-      "title_zh": "Arena 推广其 Code Arena WebDev 排行榜及开发挑战。",
+      "event_key": "Arena-WebDev Leaderboard",
+      "title_zh": "Arena 推广其代码竞技场 WebDev 排行榜。",
       "category": "产品",
       "relevance": 0.55
     },
     {
       "event_key": "Google-AI-Studio-Wrapped",
-      "title_zh": "谷歌发布 AI Studio 2026 年度用户活动报告功能。",
+      "title_zh": "Google AI Studio 发布用户 2026 年度创作报告功能。",
       "category": "产品",
       "relevance": 0.55
     },
     {
-      "event_key": "Google-GoogleSitesHTML",
-      "title_zh": "Google Sites 将支持直接预览 Drive 中的 HTML 文件",
+      "event_key": "Google-Google Sites更新",
+      "title_zh": "Google 实现 Drive HTML 文件直接嵌入 Sites 功能",
       "category": "产品",
       "relevance": 0
     },
     {
       "event_key": "Google-癌症研究",
-      "title_zh": "Google 宣布癌症研究工具及新奖学金项目，助力早期检测。",
+      "title_zh": "Google 宣布通过新的奖学金计划支持癌症早期检测与治疗研究。",
       "category": "其他",
       "relevance": 0
     },
     {
-      "event_key": "google-2131499000553472123",
-      "title_zh": "We're going bananas over what you're making with Nano Banana 3 🍌 Some of our favorite ways you're using it so far: Star",
+      "event_key": "Google-Google TV功能",
+      "title_zh": "Google TV功能更新，提供年度影视音排行榜，与AI核心技术无关。",
       "category": "其他",
-      "relevance": 0
-    },
-    {
-      "event_key": "brianroemmele-2131462447030731004",
-      "title_zh": "Parents: SpaceX shares are landing in some kids' Trump Accounts, but so far that's Gwynne & Robert Shotwell's gift (ages",
-      "category": "其他",
-      "relevance": 0
-    },
-    {
-      "event_key": "google-2131491088204787838",
-      "title_zh": "Explore the year’s most popular movies, shows, and music all in one place with Google TV’s Best of 2026 collections. See",
-      "category": "其他",
-      "relevance": 0
-    },
-    {
-      "event_key": "",
-      "title_zh": "科幻广播节目单分享，包含经典剧集和节目时间表。",
-      "category": "其他",
-      "relevance": 0
-    },
-    {
-      "event_key": "Media-Broadcast",
-      "title_zh": "Multiplex.FM 电台周五节目单，主要讨论语音电影和口音历史。",
-      "category": "其他",
-      "relevance": 0
-    },
-    {
-      "event_key": "GoogleCloud-AI工具更新",
-      "title_zh": "Google Cloud 更新 Apigee 和 GKE 功能，支持 AI 成本治理与安全增强。",
-      "category": "发布",
       "relevance": 0.55
     },
     {
-      "event_key": "OpenAI-AstraDemo",
-      "title_zh": "用户分享Astra生成的荒诞故事片段",
-      "category": "产品",
-      "relevance": 0
-    },
-    {
-      "event_key": "巴西-数字服务税",
-      "title_zh": "巴西国会通过针对大型科技公司的数字服务税法。",
+      "event_key": "multiplex-fm-schedule",
+      "title_zh": "发布12月11-12日的科幻广播节目指南。",
       "category": "其他",
       "relevance": 0
     },
     {
-      "event_key": "Glean-Workspace集成",
-      "title_zh": "Glean 宣布新功能，支持在 Google Workspace 中分析指标并直接编辑表格。",
+      "event_key": "Google Cloud-AI Updates",
+      "title_zh": "Google Cloud 发布新特性，包括 Apigee AI 成本治理及 MCP 安全增强。",
       "category": "产品",
+      "relevance": 0.55
+    },
+    {
+      "event_key": "SimonsW-幽默故事",
+      "title_zh": "Simon Willison 分享一段关于虚构角色 Astra 的幽默故事。",
+      "category": "其他",
       "relevance": 0
     },
     {
-      "event_key": "Google-NanoBanana3",
-      "title_zh": "Google Pics上线Nano Banana 3参考图融合功能",
+      "event_key": "巴西-数字服务税法案",
+      "title_zh": "巴西通过新数字服务税法案，旨在向大型科技巨头征税，无视美国关税压力。",
+      "category": "其他",
+      "relevance": 0
+    },
+    {
+      "event_key": "glean-2131420028306157707",
+      "title_zh": "Your data is there. Now put it to work. Ask Glean to analyze metrics and catch discrepancies, then edit the Google Sheet",
+      "category": "其他",
+      "relevance": 0
+    },
+    {
+      "event_key": "Google-Nano Banana 3",
+      "title_zh": "Google 发布 Nano Banana 3 图像融合功能，支持参考图混排。",
       "category": "发布",
       "relevance": 0
     },
     {
-      "event_key": "Google-Lean 4 验证对称 q-稳定性",
-      "title_zh": "Google 研究：用 Lean 4 对对称 q-稳定性定理进行端到端机器验证并开源代码库",
+      "event_key": "Google-Lean4-Proof",
+      "title_zh": "Google Research 发布 Lean 4 自动验证的数学定理证明及代码库。",
       "category": "研究",
+      "relevance": 0
+    },
+    {
+      "event_key": "OpenAI-模型编排观点",
+      "title_zh": "开发者观点：推荐用Opus 5.5编排Astra 6.3工作流。",
+      "category": "观点",
+      "relevance": 0
+    },
+    {
+      "event_key": "Astra-6.3能力讨论",
+      "title_zh": "用户展示使用 Astra 6.3 生成内容的视频，呼吁观众承认其已达到 AGI 水平。",
+      "category": "观点",
       "relevance": 0
     }
   ]
