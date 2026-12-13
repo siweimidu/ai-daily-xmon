@@ -256,8 +256,9 @@ async function bdPosts(urls) {
   // 水推过滤：已记录/纯链接/太短/转发占位 一律不用作贴文
   const isJunk = (t) => {
     let s = String(t || "").replace(/https?:\/\/\S+/g, "").replace(/t\.co\/\S+/g, "").replace(/\s+/g, " ").trim();
-    if (s.length < 16) return true;
+    if (s.length < 18) return true;
     if (/^(已记录|记录一下|记录[:：]|🧵|🗞|🔗|link[:：]?|RT\s*@|转推)/i.test(s)) return true;
+    if (/已更新|已记录|已上线$|待更新$/.test(s) && s.length < 30) return true;
     return false;
   };
   const wallFor = (it, n) => { const ib = bg((it.title || "") + " " + (it.summary || "")); return WALL.map((c) => ({ c, j: jac(ib, c._bg) })).filter((x) => x.j > 0.03).sort((a, b) => b.j - a.j).slice(0, n || 8).map((x) => x.c); };
@@ -271,7 +272,7 @@ async function bdPosts(urls) {
       apifyCands = (list || []).map((tw) => { const mt = mediaOf(tw); return { handle: twHandle(tw), url: twUrl(tw), name: (tw.author && tw.author.name) || "", text: tw.text || "", images: mt.images || [], video: mt.video || "", likes: tw.likeCount || 0, views: tw.viewCount || 0 }; }).filter((c) => c.url && c.text && !isJunk(c.text));
     }
     const seen = new Set(); const cands = [];
-    for (const c of [...apifyCands, ...wallFor(it, 10)]) { if (!c.url || seen.has(c.url)) continue; seen.add(c.url); cands.push(c); }
+    for (const c of [...apifyCands, ...wallFor(it, 10)]) { if (!c.url || seen.has(c.url) || isJunk(c.text)) continue; seen.add(c.url); cands.push(c); }
     if (!cands.length) { it.tweet = null; it.unmatched = true; it._q = q; return; }
     const pk = await judgeEvent(it, cands.slice(0, 30));
     it._q = q;
