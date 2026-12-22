@@ -120,8 +120,8 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
 </div></nav>
 <div class="topbar"><div class="topbar-in">
   <div class="brand">B站快讯 · <span>2026-12-22</span></div>
-  <div class="stats">11 条 B 站快讯（新闻条目）· <span class="tk">对应原贴见「B站时间轴」页</span></div>
-  <div class="chips"><button class="chip" data-cat="快讯">快讯 <span>11</span></button><button class="chip" data-cat="__all">全部</button></div>
+  <div class="stats">57 条 B 站快讯（新闻条目）· <span class="tk">对应原贴见「B站时间轴」页</span></div>
+  <div class="chips"><button class="chip" data-cat="快讯">快讯 <span>57</span></button><button class="chip" data-cat="__all">全部</button></div>
 </div></div>
 
 <div class="layout">
@@ -129,112 +129,526 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
     <div class="toc-title" onclick="document.getElementById('toc').classList.toggle('open')">
       <span>目录</span><a href="#" onclick="event.stopPropagation();window.scrollTo({top:0});return false">↑ 顶部</a>
     </div>
-    <div class="toc-body"><div class="toc-group" data-cat="快讯"><div class="toc-head">快讯 <span>11</span></div><a class="toc-item" href="#e1" data-cat="快讯"><b>1</b>优化 GPT-6.3 Astra 底层代码，在延迟基本不变的情况下吞吐量提升超过 30%</a><a class="toc-item" href="#e2" data-cat="快讯"><b>2</b>Anthropic 芯片设计综合测试得分 37.1，超过 Claude Fable 5.2 的 2.3 倍，但两者推理设置不同</a><a class="toc-item" href="#e3" data-cat="快讯"><b>3</b>GPT-Ada 一次生成完整演示，并在机器人仿真测试中以 58.4 分大幅领先 Gemini 4 Neon 和 Claude Opus 5.5</a><a class="toc-item" href="#e4" data-cat="快讯"><b>4</b>优化国产大模型 Kimi 的推理效率，估算 1 亿美元硬件成本最低可降至 2800 万美元</a><a class="toc-item" href="#e5" data-cat="快讯"><b>5</b>从零设计 64 位 RISC-V 处理器，成功在仿真环境中启动 Linux，性能估算达到参考核心的 5 倍</a><a class="toc-item" href="#e6" data-cat="快讯"><b>6</b>一名工程师利用约 70 个 AI 智能体，仅用两天就从零做出 JavaScript 引擎原型，累计工作超 3000 小时</a><a class="toc-item" href="#e7" data-cat="快讯"><b>7</b>两周做出两款 3D 游戏原型，其中一款将动画电影转化为可自由探索的游戏世界</a><a class="toc-item" href="#e8" data-cat="快讯"><b>8</b>AI 控制机器人练习钢琴，在不到 20 分钟内将漏弹音数量从 12 个降至 0</a><a class="toc-item" href="#e9" data-cat="快讯"><b>9</b>AI 辅助从零设计整台笔记本电脑，涵盖主板、电池、散热系统和机身结构</a><a class="toc-item" href="#e10" data-cat="快讯"><b>10</b>在 824 道预测题中，AI 预测误差比市场和专业预测社区共识降低 7.8%</a><a class="toc-item" href="#e11" data-cat="快讯"><b>11</b>AI 帮助物理学家推进困扰学界数十年的宇宙学和粒子物理学难题，已形成两篇预印本成果</a></div></div>
+    <div class="toc-body"><div class="toc-group" data-cat="快讯"><div class="toc-head">快讯 <span>57</span></div><a class="toc-item" href="#e1" data-cat="快讯"><b>1</b>Claude Opus 5.6 与 Sonnet 5.6 全平台同步上线，支持 1M 上下文且加量不加价</a><a class="toc-item" href="#e2" data-cat="快讯"><b>2</b>GPT-6.2 Cyber 官方 API 定价公布，GPT-Ada 与 Voyager 官方介绍发布</a><a class="toc-item" href="#e3" data-cat="快讯"><b>3</b>Mistral 发布多语言转写与语音模型 Voxtral 3.1，支持 Realtime 低延迟响应</a><a class="toc-item" href="#e4" data-cat="快讯"><b>4</b>谷歌 Antigravity 推出手机应用，Gemini 4 Krypton 检查点现身 Arena 平台</a><a class="toc-item" href="#e5" data-cat="快讯"><b>5</b>腾讯混元 Hy4.1 flash 开放申请，混元办公模型开启招募</a><a class="toc-item" href="#e6" data-cat="快讯"><b>6</b>传 GPT-7 泄露：基于 10 万亿参数基座</a><a class="toc-item" href="#e7" data-cat="快讯"><b>7</b>Claude 3D Builds 开放测试，支持对话生成 3D 资产</a><a class="toc-item" href="#e8" data-cat="快讯"><b>8</b>Google 3 倍计费 Bug 与未官宣模型目录曝光</a><a class="toc-item" href="#e9" data-cat="快讯"><b>9</b>NVIDIA 发布 Kimodo 本地模型（显存需求&lt;1GB），涉及 4B 具身模型与并购审查</a><a class="toc-item" href="#e10" data-cat="快讯"><b>10</b>月之暗面微博预热 Kimi K3.2 Flash，优化推理效率使硬件成本大幅降低</a><a class="toc-item" href="#e11" data-cat="快讯"><b>11</b>博主猜测阿里 Qwen 正酝酿 Qwen4-27B、Coder 等新品</a><a class="toc-item" href="#e12" data-cat="快讯"><b>12</b>Meta 推出 Muse Network，个人 Muse 智能体可互相协作</a><a class="toc-item" href="#e13" data-cat="快讯"><b>13</b>GPT-6.3 Astra 优化底层代码吞吐量提升 30%，GB300 性能反超 Rubin</a><a class="toc-item" href="#e14" data-cat="快讯"><b>14</b>OpenAI 叫停内部实验模型 EIM1，GPT-Ada 进行秘密内测</a><a class="toc-item" href="#e15" data-cat="快讯"><b>15</b>OpenAI Codex 被指静默路由至 gpt-5.6-luna</a><a class="toc-item" href="#e16" data-cat="快讯"><b>16</b>xAI Grok Build 云代理功能上线</a><a class="toc-item" href="#e17" data-cat="快讯"><b>17</b>英伟达与卡内基梅隆大学发布科研模型 PESTO</a><a class="toc-item" href="#e18" data-cat="快讯"><b>18</b>芯片设计综合测试得分 37.1，超过 Claude Fable 5.2 的 2.3 倍，但两者推理设置不同</a><a class="toc-item" href="#e19" data-cat="快讯"><b>19</b>Liquid AI 发布 LFM3-DFlash2，将 LFM3 端侧推理提速至 4.5 倍</a><a class="toc-item" href="#e20" data-cat="快讯"><b>20</b>inclusionAI 开放 FineRich-27B 权重</a><a class="toc-item" href="#e21" data-cat="快讯"><b>21</b>Savant 1.5 上线 Command Code 平台</a><a class="toc-item" href="#e22" data-cat="快讯"><b>22</b>Bun 1.5 开放编译器，内存占用节省 40%</a><a class="toc-item" href="#e23" data-cat="快讯"><b>23</b>开源应用 Freefall 4 天获 3.6 万星</a><a class="toc-item" href="#e24" data-cat="快讯"><b>24</b>曝 OpenAI 与 Anthropic 拟售模型独家访问权</a><a class="toc-item" href="#e25" data-cat="快讯"><b>25</b>OpenAI Daybreak 使用资格与申请条件公布</a><a class="toc-item" href="#e26" data-cat="快讯"><b>26</b>Claude 宪法 v2 修订，约束代理越权行为</a><a class="toc-item" href="#e27" data-cat="快讯"><b>27</b>Anthropic 停用全局「接种提示」，开发通话中语音批准操作功能</a><a class="toc-item" href="#e28" data-cat="快讯"><b>28</b>Claude 付费档 12 月 21 日至 1 月 3 日双倍用量活动，老账户免费重置截止 12 月 24 日</a><a class="toc-item" href="#e29" data-cat="快讯"><b>29</b>DeepSeek 网页版将开启按量收费（官方未确认）</a><a class="toc-item" href="#e30" data-cat="快讯"><b>30</b>网友爆料腾讯混元团队大裁员超 40%</a><a class="toc-item" href="#e31" data-cat="快讯"><b>31</b>GPT-Ada 指挥机器人练琴，59 个音符从漏弹 12 个到全对</a><a class="toc-item" href="#e32" data-cat="快讯"><b>32</b>优化国产大模型 Kimi 的推理效率，按特定测试条件估算，1 亿美元的硬件成本最低可降至 2800 万美元</a><a class="toc-item" href="#e33" data-cat="快讯"><b>33</b>Jina AI 发布 v5.1-omni 全模态嵌入模型</a><a class="toc-item" href="#e34" data-cat="快讯"><b>34</b>GitHub 员工公开 Copilot 技能用法</a><a class="toc-item" href="#e35" data-cat="快讯"><b>35</b>小米 MiMo 被曝谋求独立融资，雷军亲自出面募资</a><a class="toc-item" href="#e36" data-cat="快讯"><b>36</b>江波龙发布首款 LPDIMM 内存，工作功耗降约 60%</a><a class="toc-item" href="#e37" data-cat="快讯"><b>37</b>面壁智能 12 月 23 日举办 Tech Day 2026</a><a class="toc-item" href="#e38" data-cat="快讯"><b>38</b>Proton 推出免注册翻译功能，支持原文译文并排显示</a><a class="toc-item" href="#e39" data-cat="快讯"><b>39</b>开源 NeuralSplice 解码器，提速 2.28 倍</a><a class="toc-item" href="#e40" data-cat="快讯"><b>40</b>发布最新 AI 模型能力排行榜</a><a class="toc-item" href="#e41" data-cat="快讯"><b>41</b>284B 开源模型 MIT 协议放权重，太初 4B 性能反超</a><a class="toc-item" href="#e42" data-cat="快讯"><b>42</b>ExploitBench Plus 网络安全能力评测榜单发布</a><a class="toc-item" href="#e43" data-cat="快讯"><b>43</b>AI IDE 零点击漏洞与 9100 个恶意技能曝光</a><a class="toc-item" href="#e44" data-cat="快讯"><b>44</b>Liquid AI 厂测，三星 S26 Ultra 每秒从 40 增至 178 个词元</a><a class="toc-item" href="#e45" data-cat="快讯"><b>45</b>特报 03 · 视觉空间推理跨代跃迁：BenchCAD 2.1 飙至 91.4%，RoboDojo 机器人模拟翻倍达 82.2%</a><a class="toc-item" href="#e46" data-cat="快讯"><b>46</b>Pi Roam 开放协作计划</a><a class="toc-item" href="#e47" data-cat="快讯"><b>47</b>Voyager 计划正式发布</a><a class="toc-item" href="#e48" data-cat="快讯"><b>48</b>曝华为开发专用 AI 模型帮企业迁移至昇腾</a><a class="toc-item" href="#e49" data-cat="快讯"><b>49</b>美团重推独立 AI 助手「小美」App</a><a class="toc-item" href="#e50" data-cat="快讯"><b>50</b>高通参与五款编程 Agent 实测，最高通过率仅过半</a><a class="toc-item" href="#e51" data-cat="快讯"><b>51</b>JFrog 披露 5050 假 skill 上榜单实为窃密木马</a><a class="toc-item" href="#e52" data-cat="快讯"><b>52</b>Martel 技术可从单张图像生成可编辑 3D 世界</a><a class="toc-item" href="#e53" data-cat="快讯"><b>53</b>验证零保留与 TEE 加密推理技术进展</a><a class="toc-item" href="#e54" data-cat="快讯"><b>54</b>Artificial Analysis：Artificial Analysis AI 模型能力排行榜</a><a class="toc-item" href="#e55" data-cat="快讯"><b>55</b>从零设计 64 位 RISC-V 处理器，自己编写电路代码，成功在仿真环境中启动 Linux，性能估算达到参考核心的 5 倍</a><a class="toc-item" href="#e56" data-cat="快讯"><b>56</b>一名工程师带着约 70 个 AI 智能体，仅用两天就从零做出了 JavaScript 引擎原型，智能体累计工作超过 3000 小时</a><a class="toc-item" href="#e57" data-cat="快讯"><b>57</b>特报 04 · 全系启用五档强制推理与强安全分类器：限制高危生物、网安、密码学及 LLM 预训练研究</a></div></div>
   </aside>
   <main>
     <h1>B站快讯 · 2026-12-22</h1>
-    <div class="sub">来源：11 条 B 站 AI 日报类 UP 主当天视频的置顶评论（新闻条目）。对应原贴/时间轴见「B站时间轴」页<br>
+    <div class="sub">来源：57 条 B 站 AI 日报类 UP 主当天视频的置顶评论（新闻条目）。对应原贴/时间轴见「B站时间轴」页<br>
     </div>
     
-    <div class="sec sec-5" data-imp="5"><span>🔴 必看</span><em>6 条</em></div><article class="card" id="e1" data-cat="快讯" data-imp="5">
+    <div class="sec sec-5" data-imp="5"><span>🔴 必看</span><em>19 条</em></div><article class="card" id="e1" data-cat="快讯" data-imp="5">
         <header><span class="rank">1</span>
-          <h2><a class="anchor" href="#e1">优化 GPT-6.3 Astra 底层代码，在延迟基本不变的情况下吞吐量提升超过 30%</a></h2></header>
+          <h2><a class="anchor" href="#e1">Claude Opus 5.6 与 Sonnet 5.6 全平台同步上线，支持 1M 上下文且加量不加价</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-5">重要度 5/5</span>
           </div>
         
         
-        <div class="vote" data-key="bili-0-优化 GPT-6.3 A" data-title="优化 GPT-6.3 Astra 底层代码，在延迟基本不变的情况下吞吐量提升超过 30%"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+        <div class="vote" data-key="bili-0-Claude Opus " data-title="Claude Opus 5.6 与 Sonnet 5.6 全平台同步上线，支持 1M 上下文且加量不加价"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
       </article><article class="card" id="e2" data-cat="快讯" data-imp="5">
         <header><span class="rank">2</span>
-          <h2><a class="anchor" href="#e2">Anthropic 芯片设计综合测试得分 37.1，超过 Claude Fable 5.2 的 2.3 倍，但两者推理设置不同</a></h2></header>
+          <h2><a class="anchor" href="#e2">GPT-6.2 Cyber 官方 API 定价公布，GPT-Ada 与 Voyager 官方介绍发布</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-5">重要度 5/5</span>
           </div>
         
         
-        <div class="vote" data-key="bili-1-Anthropic 芯片" data-title="Anthropic 芯片设计综合测试得分 37.1，超过 Claude Fable 5.2 的 2.3 倍，但两者推理设置不同"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+        <div class="vote" data-key="bili-1-GPT-6.2 Cybe" data-title="GPT-6.2 Cyber 官方 API 定价公布，GPT-Ada 与 Voyager 官方介绍发布"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
       </article><article class="card" id="e3" data-cat="快讯" data-imp="5">
         <header><span class="rank">3</span>
-          <h2><a class="anchor" href="#e3">GPT-Ada 一次生成完整演示，并在机器人仿真测试中以 58.4 分大幅领先 Gemini 4 Neon 和 Claude Opus 5.5</a></h2></header>
+          <h2><a class="anchor" href="#e3">Mistral 发布多语言转写与语音模型 Voxtral 3.1，支持 Realtime 低延迟响应</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-5">重要度 5/5</span>
           </div>
         
         
-        <div class="vote" data-key="bili-2-GPT-Ada 一次生成" data-title="GPT-Ada 一次生成完整演示，并在机器人仿真测试中以 58.4 分大幅领先 Gemini 4 Neon 和 Claude Opus 5.5"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+        <div class="vote" data-key="bili-2-Mistral 发布多语" data-title="Mistral 发布多语言转写与语音模型 Voxtral 3.1，支持 Realtime 低延迟响应"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
       </article><article class="card" id="e4" data-cat="快讯" data-imp="5">
         <header><span class="rank">4</span>
-          <h2><a class="anchor" href="#e4">优化国产大模型 Kimi 的推理效率，估算 1 亿美元硬件成本最低可降至 2800 万美元</a></h2></header>
+          <h2><a class="anchor" href="#e4">谷歌 Antigravity 推出手机应用，Gemini 4 Krypton 检查点现身 Arena 平台</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-5">重要度 5/5</span>
           </div>
         
         
-        <div class="vote" data-key="bili-3-优化国产大模型 Kimi" data-title="优化国产大模型 Kimi 的推理效率，估算 1 亿美元硬件成本最低可降至 2800 万美元"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+        <div class="vote" data-key="bili-3-谷歌 Antigravi" data-title="谷歌 Antigravity 推出手机应用，Gemini 4 Krypton 检查点现身 Arena 平台"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
       </article><article class="card" id="e5" data-cat="快讯" data-imp="5">
         <header><span class="rank">5</span>
-          <h2><a class="anchor" href="#e5">从零设计 64 位 RISC-V 处理器，成功在仿真环境中启动 Linux，性能估算达到参考核心的 5 倍</a></h2></header>
+          <h2><a class="anchor" href="#e5">腾讯混元 Hy4.1 flash 开放申请，混元办公模型开启招募</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-5">重要度 5/5</span>
           </div>
         
         
-        <div class="vote" data-key="bili-4-从零设计 64 位 RI" data-title="从零设计 64 位 RISC-V 处理器，成功在仿真环境中启动 Linux，性能估算达到参考核心的 5 倍"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+        <div class="vote" data-key="bili-4-腾讯混元 Hy4.1 f" data-title="腾讯混元 Hy4.1 flash 开放申请，混元办公模型开启招募"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
       </article><article class="card" id="e6" data-cat="快讯" data-imp="5">
         <header><span class="rank">6</span>
-          <h2><a class="anchor" href="#e6">一名工程师利用约 70 个 AI 智能体，仅用两天就从零做出 JavaScript 引擎原型，累计工作超 3000 小时</a></h2></header>
+          <h2><a class="anchor" href="#e6">传 GPT-7 泄露：基于 10 万亿参数基座</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-5">重要度 5/5</span>
           </div>
         
         
-        <div class="vote" data-key="bili-5-一名工程师利用约 70 " data-title="一名工程师利用约 70 个 AI 智能体，仅用两天就从零做出 JavaScript 引擎原型，累计工作超 3000 小时"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
-      </article><div class="sec sec-4" data-imp="4"><span>🟠 重点</span><em>5 条</em></div><article class="card" id="e7" data-cat="快讯" data-imp="4">
+        <div class="vote" data-key="bili-5-传 GPT-7 泄露：基" data-title="传 GPT-7 泄露：基于 10 万亿参数基座"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e7" data-cat="快讯" data-imp="5">
         <header><span class="rank">7</span>
-          <h2><a class="anchor" href="#e7">两周做出两款 3D 游戏原型，其中一款将动画电影转化为可自由探索的游戏世界</a></h2></header>
+          <h2><a class="anchor" href="#e7">Claude 3D Builds 开放测试，支持对话生成 3D 资产</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
-          <span class="imp imp-4">重要度 4/5</span>
+          <span class="imp imp-5">重要度 5/5</span>
           </div>
         
         
-        <div class="vote" data-key="bili-6-两周做出两款 3D 游戏" data-title="两周做出两款 3D 游戏原型，其中一款将动画电影转化为可自由探索的游戏世界"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
-      </article><article class="card" id="e8" data-cat="快讯" data-imp="4">
+        <div class="vote" data-key="bili-6-Claude 3D Bu" data-title="Claude 3D Builds 开放测试，支持对话生成 3D 资产"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e8" data-cat="快讯" data-imp="5">
         <header><span class="rank">8</span>
-          <h2><a class="anchor" href="#e8">AI 控制机器人练习钢琴，在不到 20 分钟内将漏弹音数量从 12 个降至 0</a></h2></header>
+          <h2><a class="anchor" href="#e8">Google 3 倍计费 Bug 与未官宣模型目录曝光</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
-          <span class="imp imp-4">重要度 4/5</span>
+          <span class="imp imp-5">重要度 5/5</span>
           </div>
         
         
-        <div class="vote" data-key="bili-7-AI 控制机器人练习钢琴" data-title="AI 控制机器人练习钢琴，在不到 20 分钟内将漏弹音数量从 12 个降至 0"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
-      </article><article class="card" id="e9" data-cat="快讯" data-imp="4">
+        <div class="vote" data-key="bili-7-Google 3 倍计费" data-title="Google 3 倍计费 Bug 与未官宣模型目录曝光"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-4" data-imp="4"><span>🟠 重点</span><em>16 条</em></div><article class="card" id="e9" data-cat="快讯" data-imp="4">
         <header><span class="rank">9</span>
-          <h2><a class="anchor" href="#e9">AI 辅助从零设计整台笔记本电脑，涵盖主板、电池、散热系统和机身结构</a></h2></header>
+          <h2><a class="anchor" href="#e9">NVIDIA 发布 Kimodo 本地模型（显存需求&lt;1GB），涉及 4B 具身模型与并购审查</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
         
         
-        <div class="vote" data-key="bili-8-AI 辅助从零设计整台笔" data-title="AI 辅助从零设计整台笔记本电脑，涵盖主板、电池、散热系统和机身结构"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+        <div class="vote" data-key="bili-8-NVIDIA 发布 Ki" data-title="NVIDIA 发布 Kimodo 本地模型（显存需求&lt;1GB），涉及 4B 具身模型与并购审查"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
       </article><article class="card" id="e10" data-cat="快讯" data-imp="4">
         <header><span class="rank">10</span>
-          <h2><a class="anchor" href="#e10">在 824 道预测题中，AI 预测误差比市场和专业预测社区共识降低 7.8%</a></h2></header>
+          <h2><a class="anchor" href="#e10">月之暗面微博预热 Kimi K3.2 Flash，优化推理效率使硬件成本大幅降低</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
         
         
-        <div class="vote" data-key="bili-9-在 824 道预测题中，" data-title="在 824 道预测题中，AI 预测误差比市场和专业预测社区共识降低 7.8%"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+        <div class="vote" data-key="bili-9-月之暗面微博预热 Kim" data-title="月之暗面微博预热 Kimi K3.2 Flash，优化推理效率使硬件成本大幅降低"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
       </article><article class="card" id="e11" data-cat="快讯" data-imp="4">
         <header><span class="rank">11</span>
-          <h2><a class="anchor" href="#e11">AI 帮助物理学家推进困扰学界数十年的宇宙学和粒子物理学难题，已形成两篇预印本成果</a></h2></header>
+          <h2><a class="anchor" href="#e11">博主猜测阿里 Qwen 正酝酿 Qwen4-27B、Coder 等新品</a></h2></header>
         <div class="tags"><span class="cat">快讯</span>
           <span class="imp imp-4">重要度 4/5</span>
           </div>
         
         
-        <div class="vote" data-key="bili-10-AI 帮助物理学家推进困" data-title="AI 帮助物理学家推进困扰学界数十年的宇宙学和粒子物理学难题，已形成两篇预印本成果"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+        <div class="vote" data-key="bili-10-博主猜测阿里 Qwen " data-title="博主猜测阿里 Qwen 正酝酿 Qwen4-27B、Coder 等新品"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e12" data-cat="快讯" data-imp="4">
+        <header><span class="rank">12</span>
+          <h2><a class="anchor" href="#e12">Meta 推出 Muse Network，个人 Muse 智能体可互相协作</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-11-Meta 推出 Muse" data-title="Meta 推出 Muse Network，个人 Muse 智能体可互相协作"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-5" data-imp="5"><span>🔴 必看</span><em>19 条</em></div><article class="card" id="e13" data-cat="快讯" data-imp="5">
+        <header><span class="rank">13</span>
+          <h2><a class="anchor" href="#e13">GPT-6.3 Astra 优化底层代码吞吐量提升 30%，GB300 性能反超 Rubin</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-12-GPT-6.3 Astr" data-title="GPT-6.3 Astra 优化底层代码吞吐量提升 30%，GB300 性能反超 Rubin"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e14" data-cat="快讯" data-imp="5">
+        <header><span class="rank">14</span>
+          <h2><a class="anchor" href="#e14">OpenAI 叫停内部实验模型 EIM1，GPT-Ada 进行秘密内测</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-13-OpenAI 叫停内部实" data-title="OpenAI 叫停内部实验模型 EIM1，GPT-Ada 进行秘密内测"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e15" data-cat="快讯" data-imp="5">
+        <header><span class="rank">15</span>
+          <h2><a class="anchor" href="#e15">OpenAI Codex 被指静默路由至 gpt-5.6-luna</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-14-OpenAI Codex" data-title="OpenAI Codex 被指静默路由至 gpt-5.6-luna"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-4" data-imp="4"><span>🟠 重点</span><em>16 条</em></div><article class="card" id="e16" data-cat="快讯" data-imp="4">
+        <header><span class="rank">16</span>
+          <h2><a class="anchor" href="#e16">xAI Grok Build 云代理功能上线</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-15-xAI Grok Bui" data-title="xAI Grok Build 云代理功能上线"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e17" data-cat="快讯" data-imp="4">
+        <header><span class="rank">17</span>
+          <h2><a class="anchor" href="#e17">英伟达与卡内基梅隆大学发布科研模型 PESTO</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-16-英伟达与卡内基梅隆大学发" data-title="英伟达与卡内基梅隆大学发布科研模型 PESTO"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-5" data-imp="5"><span>🔴 必看</span><em>19 条</em></div><article class="card" id="e18" data-cat="快讯" data-imp="5">
+        <header><span class="rank">18</span>
+          <h2><a class="anchor" href="#e18">芯片设计综合测试得分 37.1，超过 Claude Fable 5.2 的 2.3 倍，但两者推理设置不同</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-17-芯片设计综合测试得分 3" data-title="芯片设计综合测试得分 37.1，超过 Claude Fable 5.2 的 2.3 倍，但两者推理设置不同"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-4" data-imp="4"><span>🟠 重点</span><em>16 条</em></div><article class="card" id="e19" data-cat="快讯" data-imp="4">
+        <header><span class="rank">19</span>
+          <h2><a class="anchor" href="#e19">Liquid AI 发布 LFM3-DFlash2，将 LFM3 端侧推理提速至 4.5 倍</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-18-Liquid AI 发布" data-title="Liquid AI 发布 LFM3-DFlash2，将 LFM3 端侧推理提速至 4.5 倍"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e20" data-cat="快讯" data-imp="4">
+        <header><span class="rank">20</span>
+          <h2><a class="anchor" href="#e20">inclusionAI 开放 FineRich-27B 权重</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-19-inclusionAI " data-title="inclusionAI 开放 FineRich-27B 权重"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e21" data-cat="快讯" data-imp="4">
+        <header><span class="rank">21</span>
+          <h2><a class="anchor" href="#e21">Savant 1.5 上线 Command Code 平台</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-20-Savant 1.5 上" data-title="Savant 1.5 上线 Command Code 平台"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e22" data-cat="快讯" data-imp="4">
+        <header><span class="rank">22</span>
+          <h2><a class="anchor" href="#e22">Bun 1.5 开放编译器，内存占用节省 40%</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-21-Bun 1.5 开放编译" data-title="Bun 1.5 开放编译器，内存占用节省 40%"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e23" data-cat="快讯" data-imp="4">
+        <header><span class="rank">23</span>
+          <h2><a class="anchor" href="#e23">开源应用 Freefall 4 天获 3.6 万星</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-22-开源应用 Freefal" data-title="开源应用 Freefall 4 天获 3.6 万星"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-5" data-imp="5"><span>🔴 必看</span><em>19 条</em></div><article class="card" id="e24" data-cat="快讯" data-imp="5">
+        <header><span class="rank">24</span>
+          <h2><a class="anchor" href="#e24">曝 OpenAI 与 Anthropic 拟售模型独家访问权</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-23-曝 OpenAI 与 A" data-title="曝 OpenAI 与 Anthropic 拟售模型独家访问权"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e25" data-cat="快讯" data-imp="5">
+        <header><span class="rank">25</span>
+          <h2><a class="anchor" href="#e25">OpenAI Daybreak 使用资格与申请条件公布</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-24-OpenAI Daybr" data-title="OpenAI Daybreak 使用资格与申请条件公布"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e26" data-cat="快讯" data-imp="5">
+        <header><span class="rank">26</span>
+          <h2><a class="anchor" href="#e26">Claude 宪法 v2 修订，约束代理越权行为</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-25-Claude 宪法 v2" data-title="Claude 宪法 v2 修订，约束代理越权行为"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e27" data-cat="快讯" data-imp="5">
+        <header><span class="rank">27</span>
+          <h2><a class="anchor" href="#e27">Anthropic 停用全局「接种提示」，开发通话中语音批准操作功能</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-26-Anthropic 停用" data-title="Anthropic 停用全局「接种提示」，开发通话中语音批准操作功能"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e28" data-cat="快讯" data-imp="5">
+        <header><span class="rank">28</span>
+          <h2><a class="anchor" href="#e28">Claude 付费档 12 月 21 日至 1 月 3 日双倍用量活动，老账户免费重置截止 12 月 24 日</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-27-Claude 付费档 1" data-title="Claude 付费档 12 月 21 日至 1 月 3 日双倍用量活动，老账户免费重置截止 12 月 24 日"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-3" data-imp="3"><span>🟡 值得一看</span><em>22 条</em></div><article class="card" id="e29" data-cat="快讯" data-imp="3">
+        <header><span class="rank">29</span>
+          <h2><a class="anchor" href="#e29">DeepSeek 网页版将开启按量收费（官方未确认）</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-28-DeepSeek 网页版" data-title="DeepSeek 网页版将开启按量收费（官方未确认）"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-5" data-imp="5"><span>🔴 必看</span><em>19 条</em></div><article class="card" id="e30" data-cat="快讯" data-imp="5">
+        <header><span class="rank">30</span>
+          <h2><a class="anchor" href="#e30">网友爆料腾讯混元团队大裁员超 40%</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-29-网友爆料腾讯混元团队大裁" data-title="网友爆料腾讯混元团队大裁员超 40%"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e31" data-cat="快讯" data-imp="5">
+        <header><span class="rank">31</span>
+          <h2><a class="anchor" href="#e31">GPT-Ada 指挥机器人练琴，59 个音符从漏弹 12 个到全对</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-30-GPT-Ada 指挥机器" data-title="GPT-Ada 指挥机器人练琴，59 个音符从漏弹 12 个到全对"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-4" data-imp="4"><span>🟠 重点</span><em>16 条</em></div><article class="card" id="e32" data-cat="快讯" data-imp="4">
+        <header><span class="rank">32</span>
+          <h2><a class="anchor" href="#e32">优化国产大模型 Kimi 的推理效率，按特定测试条件估算，1 亿美元的硬件成本最低可降至 2800 万美元</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-31-优化国产大模型 Kimi" data-title="优化国产大模型 Kimi 的推理效率，按特定测试条件估算，1 亿美元的硬件成本最低可降至 2800 万美元"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-3" data-imp="3"><span>🟡 值得一看</span><em>22 条</em></div><article class="card" id="e33" data-cat="快讯" data-imp="3">
+        <header><span class="rank">33</span>
+          <h2><a class="anchor" href="#e33">Jina AI 发布 v5.1-omni 全模态嵌入模型</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-32-Jina AI 发布 v" data-title="Jina AI 发布 v5.1-omni 全模态嵌入模型"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e34" data-cat="快讯" data-imp="3">
+        <header><span class="rank">34</span>
+          <h2><a class="anchor" href="#e34">GitHub 员工公开 Copilot 技能用法</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-33-GitHub 员工公开 " data-title="GitHub 员工公开 Copilot 技能用法"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e35" data-cat="快讯" data-imp="3">
+        <header><span class="rank">35</span>
+          <h2><a class="anchor" href="#e35">小米 MiMo 被曝谋求独立融资，雷军亲自出面募资</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-34-小米 MiMo 被曝谋求" data-title="小米 MiMo 被曝谋求独立融资，雷军亲自出面募资"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e36" data-cat="快讯" data-imp="3">
+        <header><span class="rank">36</span>
+          <h2><a class="anchor" href="#e36">江波龙发布首款 LPDIMM 内存，工作功耗降约 60%</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-35-江波龙发布首款 LPDI" data-title="江波龙发布首款 LPDIMM 内存，工作功耗降约 60%"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e37" data-cat="快讯" data-imp="3">
+        <header><span class="rank">37</span>
+          <h2><a class="anchor" href="#e37">面壁智能 12 月 23 日举办 Tech Day 2026</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-36-面壁智能 12 月 23" data-title="面壁智能 12 月 23 日举办 Tech Day 2026"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e38" data-cat="快讯" data-imp="3">
+        <header><span class="rank">38</span>
+          <h2><a class="anchor" href="#e38">Proton 推出免注册翻译功能，支持原文译文并排显示</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-37-Proton 推出免注册" data-title="Proton 推出免注册翻译功能，支持原文译文并排显示"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e39" data-cat="快讯" data-imp="3">
+        <header><span class="rank">39</span>
+          <h2><a class="anchor" href="#e39">开源 NeuralSplice 解码器，提速 2.28 倍</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-38-开源 NeuralSpl" data-title="开源 NeuralSplice 解码器，提速 2.28 倍"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e40" data-cat="快讯" data-imp="3">
+        <header><span class="rank">40</span>
+          <h2><a class="anchor" href="#e40">发布最新 AI 模型能力排行榜</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-39-发布最新 AI 模型能力" data-title="发布最新 AI 模型能力排行榜"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-4" data-imp="4"><span>🟠 重点</span><em>16 条</em></div><article class="card" id="e41" data-cat="快讯" data-imp="4">
+        <header><span class="rank">41</span>
+          <h2><a class="anchor" href="#e41">284B 开源模型 MIT 协议放权重，太初 4B 性能反超</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-40-284B 开源模型 MI" data-title="284B 开源模型 MIT 协议放权重，太初 4B 性能反超"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e42" data-cat="快讯" data-imp="4">
+        <header><span class="rank">42</span>
+          <h2><a class="anchor" href="#e42">ExploitBench Plus 网络安全能力评测榜单发布</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-41-ExploitBench" data-title="ExploitBench Plus 网络安全能力评测榜单发布"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-3" data-imp="3"><span>🟡 值得一看</span><em>22 条</em></div><article class="card" id="e43" data-cat="快讯" data-imp="3">
+        <header><span class="rank">43</span>
+          <h2><a class="anchor" href="#e43">AI IDE 零点击漏洞与 9100 个恶意技能曝光</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-42-AI IDE 零点击漏洞" data-title="AI IDE 零点击漏洞与 9100 个恶意技能曝光"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-4" data-imp="4"><span>🟠 重点</span><em>16 条</em></div><article class="card" id="e44" data-cat="快讯" data-imp="4">
+        <header><span class="rank">44</span>
+          <h2><a class="anchor" href="#e44">Liquid AI 厂测，三星 S26 Ultra 每秒从 40 增至 178 个词元</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-43-Liquid AI 厂测" data-title="Liquid AI 厂测，三星 S26 Ultra 每秒从 40 增至 178 个词元"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-3" data-imp="3"><span>🟡 值得一看</span><em>22 条</em></div><article class="card" id="e45" data-cat="快讯" data-imp="3">
+        <header><span class="rank">45</span>
+          <h2><a class="anchor" href="#e45">特报 03 · 视觉空间推理跨代跃迁：BenchCAD 2.1 飙至 91.4%，RoboDojo 机器人模拟翻倍达 82.2%</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-44-特报 03 · 视觉空间" data-title="特报 03 · 视觉空间推理跨代跃迁：BenchCAD 2.1 飙至 91.4%，RoboDojo 机器人模拟翻倍达 82.2%"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-4" data-imp="4"><span>🟠 重点</span><em>16 条</em></div><article class="card" id="e46" data-cat="快讯" data-imp="4">
+        <header><span class="rank">46</span>
+          <h2><a class="anchor" href="#e46">Pi Roam 开放协作计划</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-45-Pi Roam 开放协作" data-title="Pi Roam 开放协作计划"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-3" data-imp="3"><span>🟡 值得一看</span><em>22 条</em></div><article class="card" id="e47" data-cat="快讯" data-imp="3">
+        <header><span class="rank">47</span>
+          <h2><a class="anchor" href="#e47">Voyager 计划正式发布</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-46-Voyager 计划正式" data-title="Voyager 计划正式发布"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e48" data-cat="快讯" data-imp="3">
+        <header><span class="rank">48</span>
+          <h2><a class="anchor" href="#e48">曝华为开发专用 AI 模型帮企业迁移至昇腾</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-47-曝华为开发专用 AI 模" data-title="曝华为开发专用 AI 模型帮企业迁移至昇腾"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e49" data-cat="快讯" data-imp="3">
+        <header><span class="rank">49</span>
+          <h2><a class="anchor" href="#e49">美团重推独立 AI 助手「小美」App</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-48-美团重推独立 AI 助手" data-title="美团重推独立 AI 助手「小美」App"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e50" data-cat="快讯" data-imp="3">
+        <header><span class="rank">50</span>
+          <h2><a class="anchor" href="#e50">高通参与五款编程 Agent 实测，最高通过率仅过半</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-49-高通参与五款编程 Age" data-title="高通参与五款编程 Agent 实测，最高通过率仅过半"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e51" data-cat="快讯" data-imp="3">
+        <header><span class="rank">51</span>
+          <h2><a class="anchor" href="#e51">JFrog 披露 5050 假 skill 上榜单实为窃密木马</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-50-JFrog 披露 505" data-title="JFrog 披露 5050 假 skill 上榜单实为窃密木马"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e52" data-cat="快讯" data-imp="3">
+        <header><span class="rank">52</span>
+          <h2><a class="anchor" href="#e52">Martel 技术可从单张图像生成可编辑 3D 世界</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-51-Martel 技术可从单" data-title="Martel 技术可从单张图像生成可编辑 3D 世界"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e53" data-cat="快讯" data-imp="3">
+        <header><span class="rank">53</span>
+          <h2><a class="anchor" href="#e53">验证零保留与 TEE 加密推理技术进展</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-52-验证零保留与 TEE 加" data-title="验证零保留与 TEE 加密推理技术进展"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e54" data-cat="快讯" data-imp="3">
+        <header><span class="rank">54</span>
+          <h2><a class="anchor" href="#e54">Artificial Analysis：Artificial Analysis AI 模型能力排行榜</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-53-Artificial A" data-title="Artificial Analysis：Artificial Analysis AI 模型能力排行榜"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e55" data-cat="快讯" data-imp="3">
+        <header><span class="rank">55</span>
+          <h2><a class="anchor" href="#e55">从零设计 64 位 RISC-V 处理器，自己编写电路代码，成功在仿真环境中启动 Linux，性能估算达到参考核心的 5 倍</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-54-从零设计 64 位 RI" data-title="从零设计 64 位 RISC-V 处理器，自己编写电路代码，成功在仿真环境中启动 Linux，性能估算达到参考核心的 5 倍"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e56" data-cat="快讯" data-imp="3">
+        <header><span class="rank">56</span>
+          <h2><a class="anchor" href="#e56">一名工程师带着约 70 个 AI 智能体，仅用两天就从零做出了 JavaScript 引擎原型，智能体累计工作超过 3000 小时</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-55-一名工程师带着约 70 " data-title="一名工程师带着约 70 个 AI 智能体，仅用两天就从零做出了 JavaScript 引擎原型，智能体累计工作超过 3000 小时"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e57" data-cat="快讯" data-imp="3">
+        <header><span class="rank">57</span>
+          <h2><a class="anchor" href="#e57">特报 04 · 全系启用五档强制推理与强安全分类器：限制高危生物、网安、密码学及 LLM 预训练研究</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-56-特报 04 · 全系启用" data-title="特报 04 · 全系启用五档强制推理与强安全分类器：限制高危生物、网安、密码学及 LLM 预训练研究"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
       </article>
     <footer>由 ai-daily-xmon 自动生成 · 图片来源 X，已归档至 Cloudflare R2</footer>
   </main>
@@ -242,7 +656,7 @@ footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
     <div class="toc-title" onclick="document.getElementById('tocR').classList.toggle('open')">
       <span>序号</span><a href="#" onclick="event.stopPropagation();window.scrollTo({top:0});return false">↑ 顶部</a>
     </div>
-    <div class="toc-body"><a class="toc-item" href="#e1" data-cat="快讯"><b>1</b>优化 GPT-6.3 Astra 底层代码，在延迟基本不变的情况下吞吐量提升超过 30%</a><a class="toc-item" href="#e2" data-cat="快讯"><b>2</b>Anthropic 芯片设计综合测试得分 37.1，超过 Claude Fable 5.2 的 2.3 倍，但两者推理设置不同</a><a class="toc-item" href="#e3" data-cat="快讯"><b>3</b>GPT-Ada 一次生成完整演示，并在机器人仿真测试中以 58.4 分大幅领先 Gemini 4 Neon 和 Claude Opus 5.5</a><a class="toc-item" href="#e4" data-cat="快讯"><b>4</b>优化国产大模型 Kimi 的推理效率，估算 1 亿美元硬件成本最低可降至 2800 万美元</a><a class="toc-item" href="#e5" data-cat="快讯"><b>5</b>从零设计 64 位 RISC-V 处理器，成功在仿真环境中启动 Linux，性能估算达到参考核心的 5 倍</a><a class="toc-item" href="#e6" data-cat="快讯"><b>6</b>一名工程师利用约 70 个 AI 智能体，仅用两天就从零做出 JavaScript 引擎原型，累计工作超 3000 小时</a><a class="toc-item" href="#e7" data-cat="快讯"><b>7</b>两周做出两款 3D 游戏原型，其中一款将动画电影转化为可自由探索的游戏世界</a><a class="toc-item" href="#e8" data-cat="快讯"><b>8</b>AI 控制机器人练习钢琴，在不到 20 分钟内将漏弹音数量从 12 个降至 0</a><a class="toc-item" href="#e9" data-cat="快讯"><b>9</b>AI 辅助从零设计整台笔记本电脑，涵盖主板、电池、散热系统和机身结构</a><a class="toc-item" href="#e10" data-cat="快讯"><b>10</b>在 824 道预测题中，AI 预测误差比市场和专业预测社区共识降低 7.8%</a><a class="toc-item" href="#e11" data-cat="快讯"><b>11</b>AI 帮助物理学家推进困扰学界数十年的宇宙学和粒子物理学难题，已形成两篇预印本成果</a></div>
+    <div class="toc-body"><a class="toc-item" href="#e1" data-cat="快讯"><b>1</b>Claude Opus 5.6 与 Sonnet 5.6 全平台同步上线，支持 1M 上下文且加量不加价</a><a class="toc-item" href="#e2" data-cat="快讯"><b>2</b>GPT-6.2 Cyber 官方 API 定价公布，GPT-Ada 与 Voyager 官方介绍发布</a><a class="toc-item" href="#e3" data-cat="快讯"><b>3</b>Mistral 发布多语言转写与语音模型 Voxtral 3.1，支持 Realtime 低延迟响应</a><a class="toc-item" href="#e4" data-cat="快讯"><b>4</b>谷歌 Antigravity 推出手机应用，Gemini 4 Krypton 检查点现身 Arena 平台</a><a class="toc-item" href="#e5" data-cat="快讯"><b>5</b>腾讯混元 Hy4.1 flash 开放申请，混元办公模型开启招募</a><a class="toc-item" href="#e6" data-cat="快讯"><b>6</b>传 GPT-7 泄露：基于 10 万亿参数基座</a><a class="toc-item" href="#e7" data-cat="快讯"><b>7</b>Claude 3D Builds 开放测试，支持对话生成 3D 资产</a><a class="toc-item" href="#e8" data-cat="快讯"><b>8</b>Google 3 倍计费 Bug 与未官宣模型目录曝光</a><a class="toc-item" href="#e9" data-cat="快讯"><b>9</b>NVIDIA 发布 Kimodo 本地模型（显存需求&lt;1GB），涉及 4B 具身模型与并购审查</a><a class="toc-item" href="#e10" data-cat="快讯"><b>10</b>月之暗面微博预热 Kimi K3.2 Flash，优化推理效率使硬件成本大幅降低</a><a class="toc-item" href="#e11" data-cat="快讯"><b>11</b>博主猜测阿里 Qwen 正酝酿 Qwen4-27B、Coder 等新品</a><a class="toc-item" href="#e12" data-cat="快讯"><b>12</b>Meta 推出 Muse Network，个人 Muse 智能体可互相协作</a><a class="toc-item" href="#e13" data-cat="快讯"><b>13</b>GPT-6.3 Astra 优化底层代码吞吐量提升 30%，GB300 性能反超 Rubin</a><a class="toc-item" href="#e14" data-cat="快讯"><b>14</b>OpenAI 叫停内部实验模型 EIM1，GPT-Ada 进行秘密内测</a><a class="toc-item" href="#e15" data-cat="快讯"><b>15</b>OpenAI Codex 被指静默路由至 gpt-5.6-luna</a><a class="toc-item" href="#e16" data-cat="快讯"><b>16</b>xAI Grok Build 云代理功能上线</a><a class="toc-item" href="#e17" data-cat="快讯"><b>17</b>英伟达与卡内基梅隆大学发布科研模型 PESTO</a><a class="toc-item" href="#e18" data-cat="快讯"><b>18</b>芯片设计综合测试得分 37.1，超过 Claude Fable 5.2 的 2.3 倍，但两者推理设置不同</a><a class="toc-item" href="#e19" data-cat="快讯"><b>19</b>Liquid AI 发布 LFM3-DFlash2，将 LFM3 端侧推理提速至 4.5 倍</a><a class="toc-item" href="#e20" data-cat="快讯"><b>20</b>inclusionAI 开放 FineRich-27B 权重</a><a class="toc-item" href="#e21" data-cat="快讯"><b>21</b>Savant 1.5 上线 Command Code 平台</a><a class="toc-item" href="#e22" data-cat="快讯"><b>22</b>Bun 1.5 开放编译器，内存占用节省 40%</a><a class="toc-item" href="#e23" data-cat="快讯"><b>23</b>开源应用 Freefall 4 天获 3.6 万星</a><a class="toc-item" href="#e24" data-cat="快讯"><b>24</b>曝 OpenAI 与 Anthropic 拟售模型独家访问权</a><a class="toc-item" href="#e25" data-cat="快讯"><b>25</b>OpenAI Daybreak 使用资格与申请条件公布</a><a class="toc-item" href="#e26" data-cat="快讯"><b>26</b>Claude 宪法 v2 修订，约束代理越权行为</a><a class="toc-item" href="#e27" data-cat="快讯"><b>27</b>Anthropic 停用全局「接种提示」，开发通话中语音批准操作功能</a><a class="toc-item" href="#e28" data-cat="快讯"><b>28</b>Claude 付费档 12 月 21 日至 1 月 3 日双倍用量活动，老账户免费重置截止 12 月 24 日</a><a class="toc-item" href="#e29" data-cat="快讯"><b>29</b>DeepSeek 网页版将开启按量收费（官方未确认）</a><a class="toc-item" href="#e30" data-cat="快讯"><b>30</b>网友爆料腾讯混元团队大裁员超 40%</a><a class="toc-item" href="#e31" data-cat="快讯"><b>31</b>GPT-Ada 指挥机器人练琴，59 个音符从漏弹 12 个到全对</a><a class="toc-item" href="#e32" data-cat="快讯"><b>32</b>优化国产大模型 Kimi 的推理效率，按特定测试条件估算，1 亿美元的硬件成本最低可降至 2800 万美元</a><a class="toc-item" href="#e33" data-cat="快讯"><b>33</b>Jina AI 发布 v5.1-omni 全模态嵌入模型</a><a class="toc-item" href="#e34" data-cat="快讯"><b>34</b>GitHub 员工公开 Copilot 技能用法</a><a class="toc-item" href="#e35" data-cat="快讯"><b>35</b>小米 MiMo 被曝谋求独立融资，雷军亲自出面募资</a><a class="toc-item" href="#e36" data-cat="快讯"><b>36</b>江波龙发布首款 LPDIMM 内存，工作功耗降约 60%</a><a class="toc-item" href="#e37" data-cat="快讯"><b>37</b>面壁智能 12 月 23 日举办 Tech Day 2026</a><a class="toc-item" href="#e38" data-cat="快讯"><b>38</b>Proton 推出免注册翻译功能，支持原文译文并排显示</a><a class="toc-item" href="#e39" data-cat="快讯"><b>39</b>开源 NeuralSplice 解码器，提速 2.28 倍</a><a class="toc-item" href="#e40" data-cat="快讯"><b>40</b>发布最新 AI 模型能力排行榜</a><a class="toc-item" href="#e41" data-cat="快讯"><b>41</b>284B 开源模型 MIT 协议放权重，太初 4B 性能反超</a><a class="toc-item" href="#e42" data-cat="快讯"><b>42</b>ExploitBench Plus 网络安全能力评测榜单发布</a><a class="toc-item" href="#e43" data-cat="快讯"><b>43</b>AI IDE 零点击漏洞与 9100 个恶意技能曝光</a><a class="toc-item" href="#e44" data-cat="快讯"><b>44</b>Liquid AI 厂测，三星 S26 Ultra 每秒从 40 增至 178 个词元</a><a class="toc-item" href="#e45" data-cat="快讯"><b>45</b>特报 03 · 视觉空间推理跨代跃迁：BenchCAD 2.1 飙至 91.4%，RoboDojo 机器人模拟翻倍达 82.2%</a><a class="toc-item" href="#e46" data-cat="快讯"><b>46</b>Pi Roam 开放协作计划</a><a class="toc-item" href="#e47" data-cat="快讯"><b>47</b>Voyager 计划正式发布</a><a class="toc-item" href="#e48" data-cat="快讯"><b>48</b>曝华为开发专用 AI 模型帮企业迁移至昇腾</a><a class="toc-item" href="#e49" data-cat="快讯"><b>49</b>美团重推独立 AI 助手「小美」App</a><a class="toc-item" href="#e50" data-cat="快讯"><b>50</b>高通参与五款编程 Agent 实测，最高通过率仅过半</a><a class="toc-item" href="#e51" data-cat="快讯"><b>51</b>JFrog 披露 5050 假 skill 上榜单实为窃密木马</a><a class="toc-item" href="#e52" data-cat="快讯"><b>52</b>Martel 技术可从单张图像生成可编辑 3D 世界</a><a class="toc-item" href="#e53" data-cat="快讯"><b>53</b>验证零保留与 TEE 加密推理技术进展</a><a class="toc-item" href="#e54" data-cat="快讯"><b>54</b>Artificial Analysis：Artificial Analysis AI 模型能力排行榜</a><a class="toc-item" href="#e55" data-cat="快讯"><b>55</b>从零设计 64 位 RISC-V 处理器，自己编写电路代码，成功在仿真环境中启动 Linux，性能估算达到参考核心的 5 倍</a><a class="toc-item" href="#e56" data-cat="快讯"><b>56</b>一名工程师带着约 70 个 AI 智能体，仅用两天就从零做出了 JavaScript 引擎原型，智能体累计工作超过 3000 小时</a><a class="toc-item" href="#e57" data-cat="快讯"><b>57</b>特报 04 · 全系启用五档强制推理与强安全分类器：限制高危生物、网安、密码学及 LLM 预训练研究</a></div>
   </aside>
 </div>
 <a class="backtop" href="#" title="回到顶部">↑</a>
