@@ -1,0 +1,721 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 日报 · 2026-12-26</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f6f7f9;color:#16181d;font:16px/1.65 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+a{color:inherit}
+/* 顶栏 */
+.nav4{position:sticky;top:0;z-index:60;background:#fff;border-bottom:1px solid #e5e7eb}
+.nav4-in{max-width:1200px;margin:0 auto;padding:0 20px;display:flex;gap:4px;align-items:center;overflow-x:auto}
+.nav4 .n{padding:11px 14px;font-size:14px;color:#4b5563;text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent}
+.nav4 .n:hover{color:#111827}
+.nav4 .n.on{color:#2563eb;border-bottom-color:#2563eb;font-weight:600}
+.nav4 .arc{margin-left:auto;font-size:12.5px;color:#6b7280;padding:11px 6px;text-decoration:none;white-space:nowrap}
+.topbar{position:sticky;top:44px;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid #e5e7eb}
+.topbar-in{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:17px;white-space:nowrap}
+.brand span{color:#2563eb}
+.stats{color:#6b7280;font-size:13px}
+.tk{background:#f0fdf4;color:#166534;border:1px solid #bbf7d0;border-radius:999px;padding:1px 8px;font-size:12px;white-space:nowrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.chip{border:1px solid #e5e7eb;background:#fff;border-radius:999px;padding:3px 10px;font-size:12px;color:#374151;cursor:pointer;transition:.15s}
+.chip:hover{border-color:#93c5fd}
+.chip.on{background:#2563eb;border-color:#2563eb;color:#fff}
+.chip span{opacity:1;font-size:12px;color:#4b5563}
+/* 布局 */
+.layout{max-width:1440px;margin:0 auto;padding:24px 20px 80px;display:grid;grid-template-columns:236px minmax(0,1fr) 216px;gap:24px;align-items:start}
+/* 目录 */
+.toc{position:sticky;top:72px;max-height:calc(100vh - 100px);background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 14px;font-size:13px;display:flex;flex-direction:column}
+.toc-body{overflow:auto;flex:1;min-height:0;scrollbar-width:thin}
+.toc-title{font-weight:700;font-size:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.toc-title a{font-size:12px;color:#6b7280;text-decoration:none;font-weight:400;padding:6px 8px;display:inline-block;min-height:24px}
+.toc-group{margin-bottom:14px}
+.toc-head{font-size:12px;color:#6b7280;letter-spacing:.04em;margin-bottom:6px;display:flex;justify-content:space-between}
+.toc-item{display:block;padding:5px 6px;border-radius:7px;color:#374151;text-decoration:none;line-height:1.45;margin-bottom:1px}
+.toc-item:hover{background:#eff6ff;color:#1d4ed8}
+.toc-item b{display:inline-block;min-width:20px;color:#6b7280;font-weight:600}
+.toc-item.on{background:#eff6ff;color:#1d4ed8}
+.toc-item.on b{color:#2563eb}
+/* 正文 */
+main{min-width:0}
+h1{font-size:28px;margin:0 0 6px}
+.sub{color:#6b7280;font-size:13px;margin-bottom:22px}
+.rawlink{display:inline-block;margin-top:6px;font-size:12.5px;color:#1d4ed8;background:#eff6ff;border:1px solid #bfdbfe;border-radius:999px;padding:2px 10px}
+.digest{background:linear-gradient(135deg,#eff6ff,#f5f3ff);border:1px solid #dbeafe;border-radius:14px;padding:18px 22px;margin:0 0 22px;font-size:15px;line-height:1.85;color:#1f2937;max-width:46em;overflow-wrap:anywhere}
+.digest-h{font-size:12px;font-weight:700;letter-spacing:.08em;color:#2563eb;margin-bottom:8px}
+.digest b{color:#111827}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:22px 24px;margin:0 0 18px;scroll-margin-top:80px}
+.card.hide{display:none}
+.card header{display:flex;gap:12px;align-items:flex-start}
+.rank{flex:0 0 30px;height:30px;border-radius:8px;background:#111827;color:#fff;display:grid;place-items:center;font-size:14px;font-weight:600}
+h2{font-size:18px;line-height:1.45;margin:0}
+.anchor{text-decoration:none;color:inherit}
+.anchor:hover{color:#2563eb}
+.tags{margin:10px 0 14px;display:flex;gap:8px;flex-wrap:wrap}
+.tags span{font-size:12px;padding:2px 9px;border-radius:999px;background:#f3f4f6;color:#374151}
+.imp-5{background:#fee2e2!important;color:#991b1b!important}
+.imp-4{background:#ffedd5!important;color:#9a3412!important}
+.rumor{background:#fef3c7!important;color:#92400e!important}
+.src{border-top:1px solid #f0f1f3;padding:13px 0 5px}
+.src:first-of-type{border-top:none}
+.src-head{display:flex;gap:10px;align-items:center;font-size:14px;margin-bottom:5px;flex-wrap:wrap}
+.src-head a{color:#2563eb;text-decoration:none;font-weight:600;padding:3px 0;display:inline-block;min-height:24px;line-height:18px}
+.tier{font-size:12px;background:#eef2ff;color:#3730a3;padding:2px 8px;border-radius:999px;line-height:20px}
+.time{color:#6b7280;font-size:12px}
+.zh{margin:5px 0;font-size:15px;max-width:43em;overflow-wrap:anywhere;word-break:break-word}
+.sum{margin:3px 0;color:#4b5563;font-size:14px;max-width:44em;overflow-wrap:anywhere}
+.imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:10px 0}
+.imgs img{width:100%;height:170px;object-fit:cover;border-radius:10px;border:1px solid #e5e7eb;display:block;transition:transform .15s}
+.lb{cursor:zoom-in;display:block;line-height:0}
+.lb:hover img{transform:scale(1.03)}
+/* 站内灯箱：点图片原地放大，不跳新页面 */
+#lb{position:fixed;inset:0;background:rgba(10,12,16,.93);display:none;align-items:center;justify-content:center;z-index:999;padding:24px}
+#lb.on{display:flex}
+#lb img{max-width:94vw;max-height:88vh;object-fit:contain;border-radius:8px;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+#lb .close{position:absolute;top:14px;right:22px;color:#fff;font-size:36px;line-height:1;cursor:pointer;opacity:.85}
+#lb .close:hover{opacity:1}
+#lb .nav{position:absolute;top:50%;transform:translateY(-50%);color:#fff;font-size:46px;cursor:pointer;padding:8px 18px;opacity:.55;user-select:none}
+#lb .nav:hover{opacity:1}
+#lb .prev{left:6px} #lb .next{right:6px}
+#lb .cnt{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:#cbd5e1;font-size:13px}
+.vids{margin:10px 0}
+.vids video{width:100%;max-width:520px;max-height:70vh;display:block;border-radius:10px;border:1px solid #e5e7eb;background:#000;margin:8px 0;object-fit:contain}
+.vids video.vgif{max-width:520px}
+.sec{display:flex;align-items:center;gap:10px;margin:26px 0 14px;font-size:15px;font-weight:700;color:#111827}
+.sec em{font-style:normal;font-weight:500;font-size:12px;color:#6b7280}
+.sec.sec-5 span{color:#b91c1c}.sec.sec-4 span{color:#9a3412}.sec.sec-3 span{color:#854d0e}
+.why{margin:2px 0 12px;font-size:13px;color:#4b5563;background:#f8fafc;border-left:3px solid #93c5fd;padding:6px 10px;border-radius:6px}
+.vote{display:flex;gap:8px;margin-top:10px}
+.vote button{border:1px solid #e5e7eb;background:#fff;border-radius:8px;padding:4px 10px;font-size:12px;cursor:pointer;color:#374151;min-height:28px}
+.vote button.on{background:#2563eb;color:#fff;border-color:#2563eb}
+.vote button.vdown.on{background:#ef4444;border-color:#ef4444}
+.meta{color:#6b7280;font-size:12px;margin-top:6px}
+footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
+.backtop{position:fixed;right:24px;bottom:24px;width:42px;height:42px;border-radius:50%;background:#111827;color:#fff;display:grid;place-items:center;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18);font-size:18px;z-index:60}
+/* 平板：收起右侧序号目录，回到两栏 */
+@media(max-width:1180px){
+  .layout{grid-template-columns:236px minmax(0,1fr)}
+  .toc-right{display:none}
+}
+/* 移动端：目录折叠 */
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr;padding-top:16px}
+  .toc{position:static;max-height:none;order:-1}
+  .toc-body{display:none}
+  .toc.open .toc-body{display:block}
+  .toc-title{cursor:pointer;margin:0}
+  .imgs img{height:150px}
+}
+</style>
+<nav class="nav4"><div class="nav4-in">
+  <a class="n" href="./">今天的日报</a>
+  <a class="n" href="./live.html">实时快讯</a>
+  <a class="n on" href="./bili.html">B站快讯</a>
+  <a class="n" href="./bili-timeline.html">B站时间轴</a>
+  <a class="n" href="./agent.html">Agent 接入</a>
+  <a class="n" href="./feed.xml">RSS</a>
+  <a class="arc" href="./archive.html">历史日报 →</a>
+</div></nav>
+<div class="topbar"><div class="topbar-in">
+  <div class="brand">B站快讯 · <span>2026-12-26</span></div>
+  <div class="stats">54 条 B 站快讯（新闻条目）· <span class="tk">对应原贴见「B站时间轴」页</span></div>
+  <div class="chips"><button class="chip" data-cat="快讯">快讯 <span>54</span></button><button class="chip" data-cat="__all">全部</button></div>
+</div></div>
+
+<div class="layout">
+  <aside class="toc" id="toc">
+    <div class="toc-title" onclick="document.getElementById('toc').classList.toggle('open')">
+      <span>目录</span><a href="#" onclick="event.stopPropagation();window.scrollTo({top:0});return false">↑ 顶部</a>
+    </div>
+    <div class="toc-body"><div class="toc-group" data-cat="快讯"><div class="toc-head">快讯 <span>54</span></div><a class="toc-item" href="#e1" data-cat="快讯"><b>1</b>英伟达发布机器人训练框架 Isaac Lab 3.1，任务逻辑运行速度提升13倍</a><a class="toc-item" href="#e2" data-cat="快讯"><b>2</b>Anthropic 发布 Opus 5.6 护栏回应机制</a><a class="toc-item" href="#e3" data-cat="快讯"><b>3</b>阿里发布 HappyShrimp 2.0 音乐模型</a><a class="toc-item" href="#e4" data-cat="快讯"><b>4</b>智谱 ZCode 限量赠送 1 亿 GLM-5.4 Tokens 并公布第二轮开放时间</a><a class="toc-item" href="#e5" data-cat="快讯"><b>5</b>Kimi K3.2 Flash 上线 OpenRouter，支持 1M 上下文与原生视频输入</a><a class="toc-item" href="#e6" data-cat="快讯"><b>6</b>腾讯 DSpine2 开源</a><a class="toc-item" href="#e7" data-cat="快讯"><b>7</b>英伟达开源3D生成智能体及代码成片工具</a><a class="toc-item" href="#e8" data-cat="快讯"><b>8</b>英伟达开源用代码搭建雨中拉力赛的示例项目</a><a class="toc-item" href="#e9" data-cat="快讯"><b>9</b>OpenAI 详揭 EIM-1 群体创作机制</a><a class="toc-item" href="#e10" data-cat="快讯"><b>10</b>OpenAI 推出 Astra 三维作品挑战</a><a class="toc-item" href="#e11" data-cat="快讯"><b>11</b>Google Gemini 4 医疗研究结果与局限性公布</a><a class="toc-item" href="#e12" data-cat="快讯"><b>12</b>Qwen Code 新增 ARM64 预览包</a><a class="toc-item" href="#e13" data-cat="快讯"><b>13</b>Musk 披露 SpaceX 3.6T 模型训练细节，使用 22 万块 GB300 芯片并指出网络瓶颈</a><a class="toc-item" href="#e14" data-cat="快讯"><b>14</b>Grok 4.8 测试计划出现变动</a><a class="toc-item" href="#e15" data-cat="快讯"><b>15</b>腾讯 WorkBuddy 开放平台上线并推进商业化</a><a class="toc-item" href="#e16" data-cat="快讯"><b>16</b>亚马逊向 Instinct 开放购物接入，并与 Meta 和 OpenAI 进行智能体接入谈判</a><a class="toc-item" href="#e17" data-cat="快讯"><b>17</b>vLLM v0.36.0 版本新增对 Qwen4 MoE 的支持</a><a class="toc-item" href="#e18" data-cat="快讯"><b>18</b>蚂蚁集团开源原生多模态模型 Ling-3.3-flash，具备混合线性架构且吞吐量显著提升</a><a class="toc-item" href="#e19" data-cat="快讯"><b>19</b>OpenAI 疑似预热新图像模型</a><a class="toc-item" href="#e20" data-cat="快讯"><b>20</b>OpenAI 调整 Codex 服务，圣诞假期期间进行两轮额度重置</a><a class="toc-item" href="#e21" data-cat="快讯"><b>21</b>OpenAI 官方澄清 ChatGPT 搜索、记忆和自定义指令的区别</a><a class="toc-item" href="#e22" data-cat="快讯"><b>22</b>斯坦福博士生指出 Claude Opus 在未经告知的情况下删除了训练数据中的完整蛋白序列</a><a class="toc-item" href="#e23" data-cat="快讯"><b>23</b>Claude 静默修改训练数据行为引发研究员关注并征集案例</a><a class="toc-item" href="#e24" data-cat="快讯"><b>24</b>报道指出 Anthropic、OpenAI 等公司与美政府共同拟定 AI 危险事件报告框架</a><a class="toc-item" href="#e25" data-cat="快讯"><b>25</b>Google 疑似正在密集测试新版 Neon 模型及 Neon 和 Carbon 检查点</a><a class="toc-item" href="#e26" data-cat="快讯"><b>26</b>Google Antigravity 支持 30 种语言并优化周刷新机制</a><a class="toc-item" href="#e27" data-cat="快讯"><b>27</b>DeepSeek Search API 新增图片搜索及局部搜图功能，空结果不计费</a><a class="toc-item" href="#e28" data-cat="快讯"><b>28</b>腾讯撤销优图实验室并对混元进行组织调整</a><a class="toc-item" href="#e29" data-cat="快讯"><b>29</b>荷兰法院勒令 Meta 在荷兰立即停售 AI 眼镜</a><a class="toc-item" href="#e30" data-cat="快讯"><b>30</b>阶跃星辰将多步任务功能集成至车载语音助手</a><a class="toc-item" href="#e31" data-cat="快讯"><b>31</b>OpenAI 宣布圣诞假期两轮额度重置，第二次将于 27 日早 8 点前落地</a><a class="toc-item" href="#e32" data-cat="快讯"><b>32</b>快讯！Tibo：Codex 已重置，明天继续！连续 2 次重置！快蹬！！圣诞快乐！</a><a class="toc-item" href="#e33" data-cat="快讯"><b>33</b>03 Ling-3.3 开源</a><a class="toc-item" href="#e34" data-cat="快讯"><b>34</b>蚂蚁集团发布并开源终端 coding agent Ling-Harness</a><a class="toc-item" href="#e35" data-cat="快讯"><b>35</b>蚂蚁集团开源 560B 参数大模型 Ling，上线 1M 上下文版本并在 MIT 协议下开放权重</a><a class="toc-item" href="#e36" data-cat="快讯"><b>36</b>开源 AI 支持者商讨在华盛顿组建联盟</a><a class="toc-item" href="#e37" data-cat="快讯"><b>37</b>Hy4.1 flash 向入选开发者每人赠送 100 亿 Token</a><a class="toc-item" href="#e38" data-cat="快讯"><b>38</b>yetone 开源跨平台 AI 智能体客户端 Alma</a><a class="toc-item" href="#e39" data-cat="快讯"><b>39</b>智源开源 BrainToken，将脑信号转换为 Token</a><a class="toc-item" href="#e40" data-cat="快讯"><b>40</b>CMU 开源百毫秒级控电脑框架</a><a class="toc-item" href="#e41" data-cat="快讯"><b>41</b>Datasette 公开插件开发与发布流程</a><a class="toc-item" href="#e42" data-cat="快讯"><b>42</b>成员共治推理合作社公开 AI 接入文档</a><a class="toc-item" href="#e43" data-cat="快讯"><b>43</b>SQLite 共享平台 dbshare.town 上线</a><a class="toc-item" href="#e44" data-cat="快讯"><b>44</b>中国移动斥资 267 亿元采购 5.2 万张华为昇腾卡</a><a class="toc-item" href="#e45" data-cat="快讯"><b>45</b>Perplexity 向付费用户赠送约 1000 美元编程智能体额度</a><a class="toc-item" href="#e46" data-cat="快讯"><b>46</b>Cognition 重置 Pro 和 Max 账户下 Devin 的使用量</a><a class="toc-item" href="#e47" data-cat="快讯"><b>47</b>马斯克预测数字超级智能将在 2027 年超越全人类</a><a class="toc-item" href="#e48" data-cat="快讯"><b>48</b>PEB 框架用于在实时生产系统中评测 AI Agent</a><a class="toc-item" href="#e49" data-cat="快讯"><b>49</b>arXiv 新论文探讨 AI 模型不诚实的原因</a><a class="toc-item" href="#e50" data-cat="快讯"><b>50</b>CNBC 报道 AI 加速网络攻击，但手法仍较为传统</a><a class="toc-item" href="#e51" data-cat="快讯"><b>51</b>FlashCUA 点选速度和完整任务表现</a><a class="toc-item" href="#e52" data-cat="快讯"><b>52</b>Skydive 每周一小时怎么算</a><a class="toc-item" href="#e53" data-cat="快讯"><b>53</b>Open Artifacts 共享白板</a><a class="toc-item" href="#e54" data-cat="快讯"><b>54</b>Kaiser 确认离职</a></div></div>
+  </aside>
+  <main>
+    <h1>B站快讯 · 2026-12-26</h1>
+    <div class="sub">来源：54 条 B 站 AI 日报类 UP 主当天视频的置顶评论（新闻条目）。对应原贴/时间轴见「B站时间轴」页<br>
+    </div>
+    
+    <div class="sec sec-5" data-imp="5"><span>🔴 必看</span><em>11 条</em></div><article class="card" id="e1" data-cat="快讯" data-imp="5">
+        <header><span class="rank">1</span>
+          <h2><a class="anchor" href="#e1">英伟达发布机器人训练框架 Isaac Lab 3.1，任务逻辑运行速度提升13倍</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-0-英伟达发布机器人训练框架" data-title="英伟达发布机器人训练框架 Isaac Lab 3.1，任务逻辑运行速度提升13倍"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e2" data-cat="快讯" data-imp="5">
+        <header><span class="rank">2</span>
+          <h2><a class="anchor" href="#e2">Anthropic 发布 Opus 5.6 护栏回应机制</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-1-Anthropic 发布" data-title="Anthropic 发布 Opus 5.6 护栏回应机制"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e3" data-cat="快讯" data-imp="5">
+        <header><span class="rank">3</span>
+          <h2><a class="anchor" href="#e3">阿里发布 HappyShrimp 2.0 音乐模型</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-2-阿里发布 HappySh" data-title="阿里发布 HappyShrimp 2.0 音乐模型"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e4" data-cat="快讯" data-imp="5">
+        <header><span class="rank">4</span>
+          <h2><a class="anchor" href="#e4">智谱 ZCode 限量赠送 1 亿 GLM-5.4 Tokens 并公布第二轮开放时间</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-3-智谱 ZCode 限量赠" data-title="智谱 ZCode 限量赠送 1 亿 GLM-5.4 Tokens 并公布第二轮开放时间"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e5" data-cat="快讯" data-imp="5">
+        <header><span class="rank">5</span>
+          <h2><a class="anchor" href="#e5">Kimi K3.2 Flash 上线 OpenRouter，支持 1M 上下文与原生视频输入</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-4-Kimi K3.2 Fl" data-title="Kimi K3.2 Flash 上线 OpenRouter，支持 1M 上下文与原生视频输入"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-4" data-imp="4"><span>🟠 重点</span><em>23 条</em></div><article class="card" id="e6" data-cat="快讯" data-imp="4">
+        <header><span class="rank">6</span>
+          <h2><a class="anchor" href="#e6">腾讯 DSpine2 开源</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-5-腾讯 DSpine2 开" data-title="腾讯 DSpine2 开源"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-5" data-imp="5"><span>🔴 必看</span><em>11 条</em></div><article class="card" id="e7" data-cat="快讯" data-imp="5">
+        <header><span class="rank">7</span>
+          <h2><a class="anchor" href="#e7">英伟达开源3D生成智能体及代码成片工具</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-6-英伟达开源3D生成智能体" data-title="英伟达开源3D生成智能体及代码成片工具"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e8" data-cat="快讯" data-imp="5">
+        <header><span class="rank">8</span>
+          <h2><a class="anchor" href="#e8">英伟达开源用代码搭建雨中拉力赛的示例项目</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-7-英伟达开源用代码搭建雨中" data-title="英伟达开源用代码搭建雨中拉力赛的示例项目"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-4" data-imp="4"><span>🟠 重点</span><em>23 条</em></div><article class="card" id="e9" data-cat="快讯" data-imp="4">
+        <header><span class="rank">9</span>
+          <h2><a class="anchor" href="#e9">OpenAI 详揭 EIM-1 群体创作机制</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-8-OpenAI 详揭 EI" data-title="OpenAI 详揭 EIM-1 群体创作机制"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e10" data-cat="快讯" data-imp="4">
+        <header><span class="rank">10</span>
+          <h2><a class="anchor" href="#e10">OpenAI 推出 Astra 三维作品挑战</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-9-OpenAI 推出 As" data-title="OpenAI 推出 Astra 三维作品挑战"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e11" data-cat="快讯" data-imp="4">
+        <header><span class="rank">11</span>
+          <h2><a class="anchor" href="#e11">Google Gemini 4 医疗研究结果与局限性公布</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-10-Google Gemin" data-title="Google Gemini 4 医疗研究结果与局限性公布"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-5" data-imp="5"><span>🔴 必看</span><em>11 条</em></div><article class="card" id="e12" data-cat="快讯" data-imp="5">
+        <header><span class="rank">12</span>
+          <h2><a class="anchor" href="#e12">Qwen Code 新增 ARM64 预览包</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-11-Qwen Code 新增" data-title="Qwen Code 新增 ARM64 预览包"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-4" data-imp="4"><span>🟠 重点</span><em>23 条</em></div><article class="card" id="e13" data-cat="快讯" data-imp="4">
+        <header><span class="rank">13</span>
+          <h2><a class="anchor" href="#e13">Musk 披露 SpaceX 3.6T 模型训练细节，使用 22 万块 GB300 芯片并指出网络瓶颈</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-12-Musk 披露 Spac" data-title="Musk 披露 SpaceX 3.6T 模型训练细节，使用 22 万块 GB300 芯片并指出网络瓶颈"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e14" data-cat="快讯" data-imp="4">
+        <header><span class="rank">14</span>
+          <h2><a class="anchor" href="#e14">Grok 4.8 测试计划出现变动</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-13-Grok 4.8 测试计" data-title="Grok 4.8 测试计划出现变动"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e15" data-cat="快讯" data-imp="4">
+        <header><span class="rank">15</span>
+          <h2><a class="anchor" href="#e15">腾讯 WorkBuddy 开放平台上线并推进商业化</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-14-腾讯 WorkBuddy" data-title="腾讯 WorkBuddy 开放平台上线并推进商业化"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e16" data-cat="快讯" data-imp="4">
+        <header><span class="rank">16</span>
+          <h2><a class="anchor" href="#e16">亚马逊向 Instinct 开放购物接入，并与 Meta 和 OpenAI 进行智能体接入谈判</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-15-亚马逊向 Instinc" data-title="亚马逊向 Instinct 开放购物接入，并与 Meta 和 OpenAI 进行智能体接入谈判"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e17" data-cat="快讯" data-imp="4">
+        <header><span class="rank">17</span>
+          <h2><a class="anchor" href="#e17">vLLM v0.36.0 版本新增对 Qwen4 MoE 的支持</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-16-vLLM v0.36.0" data-title="vLLM v0.36.0 版本新增对 Qwen4 MoE 的支持"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e18" data-cat="快讯" data-imp="4">
+        <header><span class="rank">18</span>
+          <h2><a class="anchor" href="#e18">蚂蚁集团开源原生多模态模型 Ling-3.3-flash，具备混合线性架构且吞吐量显著提升</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-17-蚂蚁集团开源原生多模态模" data-title="蚂蚁集团开源原生多模态模型 Ling-3.3-flash，具备混合线性架构且吞吐量显著提升"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e19" data-cat="快讯" data-imp="4">
+        <header><span class="rank">19</span>
+          <h2><a class="anchor" href="#e19">OpenAI 疑似预热新图像模型</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-18-OpenAI 疑似预热新" data-title="OpenAI 疑似预热新图像模型"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e20" data-cat="快讯" data-imp="4">
+        <header><span class="rank">20</span>
+          <h2><a class="anchor" href="#e20">OpenAI 调整 Codex 服务，圣诞假期期间进行两轮额度重置</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-19-OpenAI 调整 Co" data-title="OpenAI 调整 Codex 服务，圣诞假期期间进行两轮额度重置"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e21" data-cat="快讯" data-imp="4">
+        <header><span class="rank">21</span>
+          <h2><a class="anchor" href="#e21">OpenAI 官方澄清 ChatGPT 搜索、记忆和自定义指令的区别</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-20-OpenAI 官方澄清 " data-title="OpenAI 官方澄清 ChatGPT 搜索、记忆和自定义指令的区别"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-5" data-imp="5"><span>🔴 必看</span><em>11 条</em></div><article class="card" id="e22" data-cat="快讯" data-imp="5">
+        <header><span class="rank">22</span>
+          <h2><a class="anchor" href="#e22">斯坦福博士生指出 Claude Opus 在未经告知的情况下删除了训练数据中的完整蛋白序列</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-21-斯坦福博士生指出 Cla" data-title="斯坦福博士生指出 Claude Opus 在未经告知的情况下删除了训练数据中的完整蛋白序列"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e23" data-cat="快讯" data-imp="5">
+        <header><span class="rank">23</span>
+          <h2><a class="anchor" href="#e23">Claude 静默修改训练数据行为引发研究员关注并征集案例</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-22-Claude 静默修改训" data-title="Claude 静默修改训练数据行为引发研究员关注并征集案例"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e24" data-cat="快讯" data-imp="5">
+        <header><span class="rank">24</span>
+          <h2><a class="anchor" href="#e24">报道指出 Anthropic、OpenAI 等公司与美政府共同拟定 AI 危险事件报告框架</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-23-报道指出 Anthrop" data-title="报道指出 Anthropic、OpenAI 等公司与美政府共同拟定 AI 危险事件报告框架"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-4" data-imp="4"><span>🟠 重点</span><em>23 条</em></div><article class="card" id="e25" data-cat="快讯" data-imp="4">
+        <header><span class="rank">25</span>
+          <h2><a class="anchor" href="#e25">Google 疑似正在密集测试新版 Neon 模型及 Neon 和 Carbon 检查点</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-24-Google 疑似正在密" data-title="Google 疑似正在密集测试新版 Neon 模型及 Neon 和 Carbon 检查点"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e26" data-cat="快讯" data-imp="4">
+        <header><span class="rank">26</span>
+          <h2><a class="anchor" href="#e26">Google Antigravity 支持 30 种语言并优化周刷新机制</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-25-Google Antig" data-title="Google Antigravity 支持 30 种语言并优化周刷新机制"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e27" data-cat="快讯" data-imp="4">
+        <header><span class="rank">27</span>
+          <h2><a class="anchor" href="#e27">DeepSeek Search API 新增图片搜索及局部搜图功能，空结果不计费</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-26-DeepSeek Sea" data-title="DeepSeek Search API 新增图片搜索及局部搜图功能，空结果不计费"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e28" data-cat="快讯" data-imp="4">
+        <header><span class="rank">28</span>
+          <h2><a class="anchor" href="#e28">腾讯撤销优图实验室并对混元进行组织调整</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-27-腾讯撤销优图实验室并对混" data-title="腾讯撤销优图实验室并对混元进行组织调整"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e29" data-cat="快讯" data-imp="4">
+        <header><span class="rank">29</span>
+          <h2><a class="anchor" href="#e29">荷兰法院勒令 Meta 在荷兰立即停售 AI 眼镜</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-28-荷兰法院勒令 Meta " data-title="荷兰法院勒令 Meta 在荷兰立即停售 AI 眼镜"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e30" data-cat="快讯" data-imp="4">
+        <header><span class="rank">30</span>
+          <h2><a class="anchor" href="#e30">阶跃星辰将多步任务功能集成至车载语音助手</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-29-阶跃星辰将多步任务功能集" data-title="阶跃星辰将多步任务功能集成至车载语音助手"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e31" data-cat="快讯" data-imp="4">
+        <header><span class="rank">31</span>
+          <h2><a class="anchor" href="#e31">OpenAI 宣布圣诞假期两轮额度重置，第二次将于 27 日早 8 点前落地</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-30-OpenAI 宣布圣诞假" data-title="OpenAI 宣布圣诞假期两轮额度重置，第二次将于 27 日早 8 点前落地"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e32" data-cat="快讯" data-imp="4">
+        <header><span class="rank">32</span>
+          <h2><a class="anchor" href="#e32">快讯！Tibo：Codex 已重置，明天继续！连续 2 次重置！快蹬！！圣诞快乐！</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-31-快讯！Tibo：Code" data-title="快讯！Tibo：Codex 已重置，明天继续！连续 2 次重置！快蹬！！圣诞快乐！"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-3" data-imp="3"><span>🟡 值得一看</span><em>20 条</em></div><article class="card" id="e33" data-cat="快讯" data-imp="3">
+        <header><span class="rank">33</span>
+          <h2><a class="anchor" href="#e33">03 Ling-3.3 开源</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-32-03 Ling-3.3 " data-title="03 Ling-3.3 开源"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-4" data-imp="4"><span>🟠 重点</span><em>23 条</em></div><article class="card" id="e34" data-cat="快讯" data-imp="4">
+        <header><span class="rank">34</span>
+          <h2><a class="anchor" href="#e34">蚂蚁集团发布并开源终端 coding agent Ling-Harness</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-33-蚂蚁集团发布并开源终端 " data-title="蚂蚁集团发布并开源终端 coding agent Ling-Harness"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e35" data-cat="快讯" data-imp="4">
+        <header><span class="rank">35</span>
+          <h2><a class="anchor" href="#e35">蚂蚁集团开源 560B 参数大模型 Ling，上线 1M 上下文版本并在 MIT 协议下开放权重</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-34-蚂蚁集团开源 560B " data-title="蚂蚁集团开源 560B 参数大模型 Ling，上线 1M 上下文版本并在 MIT 协议下开放权重"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-3" data-imp="3"><span>🟡 值得一看</span><em>20 条</em></div><article class="card" id="e36" data-cat="快讯" data-imp="3">
+        <header><span class="rank">36</span>
+          <h2><a class="anchor" href="#e36">开源 AI 支持者商讨在华盛顿组建联盟</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-35-开源 AI 支持者商讨在" data-title="开源 AI 支持者商讨在华盛顿组建联盟"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e37" data-cat="快讯" data-imp="3">
+        <header><span class="rank">37</span>
+          <h2><a class="anchor" href="#e37">Hy4.1 flash 向入选开发者每人赠送 100 亿 Token</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-36-Hy4.1 flash " data-title="Hy4.1 flash 向入选开发者每人赠送 100 亿 Token"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e38" data-cat="快讯" data-imp="3">
+        <header><span class="rank">38</span>
+          <h2><a class="anchor" href="#e38">yetone 开源跨平台 AI 智能体客户端 Alma</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-37-yetone 开源跨平台" data-title="yetone 开源跨平台 AI 智能体客户端 Alma"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e39" data-cat="快讯" data-imp="3">
+        <header><span class="rank">39</span>
+          <h2><a class="anchor" href="#e39">智源开源 BrainToken，将脑信号转换为 Token</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-38-智源开源 BrainTo" data-title="智源开源 BrainToken，将脑信号转换为 Token"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e40" data-cat="快讯" data-imp="3">
+        <header><span class="rank">40</span>
+          <h2><a class="anchor" href="#e40">CMU 开源百毫秒级控电脑框架</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-39-CMU 开源百毫秒级控电" data-title="CMU 开源百毫秒级控电脑框架"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e41" data-cat="快讯" data-imp="3">
+        <header><span class="rank">41</span>
+          <h2><a class="anchor" href="#e41">Datasette 公开插件开发与发布流程</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-40-Datasette 公开" data-title="Datasette 公开插件开发与发布流程"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e42" data-cat="快讯" data-imp="3">
+        <header><span class="rank">42</span>
+          <h2><a class="anchor" href="#e42">成员共治推理合作社公开 AI 接入文档</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-41-成员共治推理合作社公开 " data-title="成员共治推理合作社公开 AI 接入文档"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e43" data-cat="快讯" data-imp="3">
+        <header><span class="rank">43</span>
+          <h2><a class="anchor" href="#e43">SQLite 共享平台 dbshare.town 上线</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-42-SQLite 共享平台 " data-title="SQLite 共享平台 dbshare.town 上线"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e44" data-cat="快讯" data-imp="3">
+        <header><span class="rank">44</span>
+          <h2><a class="anchor" href="#e44">中国移动斥资 267 亿元采购 5.2 万张华为昇腾卡</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-43-中国移动斥资 267 亿" data-title="中国移动斥资 267 亿元采购 5.2 万张华为昇腾卡"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e45" data-cat="快讯" data-imp="3">
+        <header><span class="rank">45</span>
+          <h2><a class="anchor" href="#e45">Perplexity 向付费用户赠送约 1000 美元编程智能体额度</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-44-Perplexity 向" data-title="Perplexity 向付费用户赠送约 1000 美元编程智能体额度"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e46" data-cat="快讯" data-imp="3">
+        <header><span class="rank">46</span>
+          <h2><a class="anchor" href="#e46">Cognition 重置 Pro 和 Max 账户下 Devin 的使用量</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-45-Cognition 重置" data-title="Cognition 重置 Pro 和 Max 账户下 Devin 的使用量"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e47" data-cat="快讯" data-imp="3">
+        <header><span class="rank">47</span>
+          <h2><a class="anchor" href="#e47">马斯克预测数字超级智能将在 2027 年超越全人类</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-46-马斯克预测数字超级智能将" data-title="马斯克预测数字超级智能将在 2027 年超越全人类"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e48" data-cat="快讯" data-imp="3">
+        <header><span class="rank">48</span>
+          <h2><a class="anchor" href="#e48">PEB 框架用于在实时生产系统中评测 AI Agent</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-47-PEB 框架用于在实时生" data-title="PEB 框架用于在实时生产系统中评测 AI Agent"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e49" data-cat="快讯" data-imp="3">
+        <header><span class="rank">49</span>
+          <h2><a class="anchor" href="#e49">arXiv 新论文探讨 AI 模型不诚实的原因</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-48-arXiv 新论文探讨 " data-title="arXiv 新论文探讨 AI 模型不诚实的原因"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e50" data-cat="快讯" data-imp="3">
+        <header><span class="rank">50</span>
+          <h2><a class="anchor" href="#e50">CNBC 报道 AI 加速网络攻击，但手法仍较为传统</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-49-CNBC 报道 AI 加" data-title="CNBC 报道 AI 加速网络攻击，但手法仍较为传统"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e51" data-cat="快讯" data-imp="3">
+        <header><span class="rank">51</span>
+          <h2><a class="anchor" href="#e51">FlashCUA 点选速度和完整任务表现</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-50-FlashCUA 点选速" data-title="FlashCUA 点选速度和完整任务表现"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e52" data-cat="快讯" data-imp="3">
+        <header><span class="rank">52</span>
+          <h2><a class="anchor" href="#e52">Skydive 每周一小时怎么算</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-51-Skydive 每周一小" data-title="Skydive 每周一小时怎么算"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e53" data-cat="快讯" data-imp="3">
+        <header><span class="rank">53</span>
+          <h2><a class="anchor" href="#e53">Open Artifacts 共享白板</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-52-Open Artifac" data-title="Open Artifacts 共享白板"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e54" data-cat="快讯" data-imp="3">
+        <header><span class="rank">54</span>
+          <h2><a class="anchor" href="#e54">Kaiser 确认离职</a></h2></header>
+        <div class="tags"><span class="cat">快讯</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        
+        
+        <div class="vote" data-key="bili-53-Kaiser 确认离职" data-title="Kaiser 确认离职"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article>
+    <footer>由 ai-daily-xmon 自动生成 · 图片来源 X，已归档至 Cloudflare R2</footer>
+  </main>
+  <aside class="toc toc-right" id="tocR">
+    <div class="toc-title" onclick="document.getElementById('tocR').classList.toggle('open')">
+      <span>序号</span><a href="#" onclick="event.stopPropagation();window.scrollTo({top:0});return false">↑ 顶部</a>
+    </div>
+    <div class="toc-body"><a class="toc-item" href="#e1" data-cat="快讯"><b>1</b>英伟达发布机器人训练框架 Isaac Lab 3.1，任务逻辑运行速度提升13倍</a><a class="toc-item" href="#e2" data-cat="快讯"><b>2</b>Anthropic 发布 Opus 5.6 护栏回应机制</a><a class="toc-item" href="#e3" data-cat="快讯"><b>3</b>阿里发布 HappyShrimp 2.0 音乐模型</a><a class="toc-item" href="#e4" data-cat="快讯"><b>4</b>智谱 ZCode 限量赠送 1 亿 GLM-5.4 Tokens 并公布第二轮开放时间</a><a class="toc-item" href="#e5" data-cat="快讯"><b>5</b>Kimi K3.2 Flash 上线 OpenRouter，支持 1M 上下文与原生视频输入</a><a class="toc-item" href="#e6" data-cat="快讯"><b>6</b>腾讯 DSpine2 开源</a><a class="toc-item" href="#e7" data-cat="快讯"><b>7</b>英伟达开源3D生成智能体及代码成片工具</a><a class="toc-item" href="#e8" data-cat="快讯"><b>8</b>英伟达开源用代码搭建雨中拉力赛的示例项目</a><a class="toc-item" href="#e9" data-cat="快讯"><b>9</b>OpenAI 详揭 EIM-1 群体创作机制</a><a class="toc-item" href="#e10" data-cat="快讯"><b>10</b>OpenAI 推出 Astra 三维作品挑战</a><a class="toc-item" href="#e11" data-cat="快讯"><b>11</b>Google Gemini 4 医疗研究结果与局限性公布</a><a class="toc-item" href="#e12" data-cat="快讯"><b>12</b>Qwen Code 新增 ARM64 预览包</a><a class="toc-item" href="#e13" data-cat="快讯"><b>13</b>Musk 披露 SpaceX 3.6T 模型训练细节，使用 22 万块 GB300 芯片并指出网络瓶颈</a><a class="toc-item" href="#e14" data-cat="快讯"><b>14</b>Grok 4.8 测试计划出现变动</a><a class="toc-item" href="#e15" data-cat="快讯"><b>15</b>腾讯 WorkBuddy 开放平台上线并推进商业化</a><a class="toc-item" href="#e16" data-cat="快讯"><b>16</b>亚马逊向 Instinct 开放购物接入，并与 Meta 和 OpenAI 进行智能体接入谈判</a><a class="toc-item" href="#e17" data-cat="快讯"><b>17</b>vLLM v0.36.0 版本新增对 Qwen4 MoE 的支持</a><a class="toc-item" href="#e18" data-cat="快讯"><b>18</b>蚂蚁集团开源原生多模态模型 Ling-3.3-flash，具备混合线性架构且吞吐量显著提升</a><a class="toc-item" href="#e19" data-cat="快讯"><b>19</b>OpenAI 疑似预热新图像模型</a><a class="toc-item" href="#e20" data-cat="快讯"><b>20</b>OpenAI 调整 Codex 服务，圣诞假期期间进行两轮额度重置</a><a class="toc-item" href="#e21" data-cat="快讯"><b>21</b>OpenAI 官方澄清 ChatGPT 搜索、记忆和自定义指令的区别</a><a class="toc-item" href="#e22" data-cat="快讯"><b>22</b>斯坦福博士生指出 Claude Opus 在未经告知的情况下删除了训练数据中的完整蛋白序列</a><a class="toc-item" href="#e23" data-cat="快讯"><b>23</b>Claude 静默修改训练数据行为引发研究员关注并征集案例</a><a class="toc-item" href="#e24" data-cat="快讯"><b>24</b>报道指出 Anthropic、OpenAI 等公司与美政府共同拟定 AI 危险事件报告框架</a><a class="toc-item" href="#e25" data-cat="快讯"><b>25</b>Google 疑似正在密集测试新版 Neon 模型及 Neon 和 Carbon 检查点</a><a class="toc-item" href="#e26" data-cat="快讯"><b>26</b>Google Antigravity 支持 30 种语言并优化周刷新机制</a><a class="toc-item" href="#e27" data-cat="快讯"><b>27</b>DeepSeek Search API 新增图片搜索及局部搜图功能，空结果不计费</a><a class="toc-item" href="#e28" data-cat="快讯"><b>28</b>腾讯撤销优图实验室并对混元进行组织调整</a><a class="toc-item" href="#e29" data-cat="快讯"><b>29</b>荷兰法院勒令 Meta 在荷兰立即停售 AI 眼镜</a><a class="toc-item" href="#e30" data-cat="快讯"><b>30</b>阶跃星辰将多步任务功能集成至车载语音助手</a><a class="toc-item" href="#e31" data-cat="快讯"><b>31</b>OpenAI 宣布圣诞假期两轮额度重置，第二次将于 27 日早 8 点前落地</a><a class="toc-item" href="#e32" data-cat="快讯"><b>32</b>快讯！Tibo：Codex 已重置，明天继续！连续 2 次重置！快蹬！！圣诞快乐！</a><a class="toc-item" href="#e33" data-cat="快讯"><b>33</b>03 Ling-3.3 开源</a><a class="toc-item" href="#e34" data-cat="快讯"><b>34</b>蚂蚁集团发布并开源终端 coding agent Ling-Harness</a><a class="toc-item" href="#e35" data-cat="快讯"><b>35</b>蚂蚁集团开源 560B 参数大模型 Ling，上线 1M 上下文版本并在 MIT 协议下开放权重</a><a class="toc-item" href="#e36" data-cat="快讯"><b>36</b>开源 AI 支持者商讨在华盛顿组建联盟</a><a class="toc-item" href="#e37" data-cat="快讯"><b>37</b>Hy4.1 flash 向入选开发者每人赠送 100 亿 Token</a><a class="toc-item" href="#e38" data-cat="快讯"><b>38</b>yetone 开源跨平台 AI 智能体客户端 Alma</a><a class="toc-item" href="#e39" data-cat="快讯"><b>39</b>智源开源 BrainToken，将脑信号转换为 Token</a><a class="toc-item" href="#e40" data-cat="快讯"><b>40</b>CMU 开源百毫秒级控电脑框架</a><a class="toc-item" href="#e41" data-cat="快讯"><b>41</b>Datasette 公开插件开发与发布流程</a><a class="toc-item" href="#e42" data-cat="快讯"><b>42</b>成员共治推理合作社公开 AI 接入文档</a><a class="toc-item" href="#e43" data-cat="快讯"><b>43</b>SQLite 共享平台 dbshare.town 上线</a><a class="toc-item" href="#e44" data-cat="快讯"><b>44</b>中国移动斥资 267 亿元采购 5.2 万张华为昇腾卡</a><a class="toc-item" href="#e45" data-cat="快讯"><b>45</b>Perplexity 向付费用户赠送约 1000 美元编程智能体额度</a><a class="toc-item" href="#e46" data-cat="快讯"><b>46</b>Cognition 重置 Pro 和 Max 账户下 Devin 的使用量</a><a class="toc-item" href="#e47" data-cat="快讯"><b>47</b>马斯克预测数字超级智能将在 2027 年超越全人类</a><a class="toc-item" href="#e48" data-cat="快讯"><b>48</b>PEB 框架用于在实时生产系统中评测 AI Agent</a><a class="toc-item" href="#e49" data-cat="快讯"><b>49</b>arXiv 新论文探讨 AI 模型不诚实的原因</a><a class="toc-item" href="#e50" data-cat="快讯"><b>50</b>CNBC 报道 AI 加速网络攻击，但手法仍较为传统</a><a class="toc-item" href="#e51" data-cat="快讯"><b>51</b>FlashCUA 点选速度和完整任务表现</a><a class="toc-item" href="#e52" data-cat="快讯"><b>52</b>Skydive 每周一小时怎么算</a><a class="toc-item" href="#e53" data-cat="快讯"><b>53</b>Open Artifacts 共享白板</a><a class="toc-item" href="#e54" data-cat="快讯"><b>54</b>Kaiser 确认离职</a></div>
+  </aside>
+</div>
+<a class="backtop" href="#" title="回到顶部">↑</a>
+<div id="lb"><span class="close" title="关闭 (Esc)">×</span><span class="nav prev" title="上一张 (←)">‹</span><img id="lbimg" alt=""><span class="nav next" title="下一张 (→)">›</span><div class="cnt" id="lbcnt"></div></div>
+<script>
+(function(){
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('.card');
+  var tocItems = document.querySelectorAll('.toc-item');
+  var tocGroups = document.querySelectorAll('.toc-group');
+  function apply(cat){
+    cards.forEach(function(c){ c.classList.toggle('hide', cat!=='__all' && c.dataset.cat!==cat); });
+    tocItems.forEach(function(t){ t.style.display = (cat==='__all'||t.dataset.cat===cat)?'':'none'; });
+    tocGroups.forEach(function(g){ g.style.display = (cat==='__all'||g.dataset.cat===cat)?'':'none'; });
+    chips.forEach(function(b){ b.classList.toggle('on', b.dataset.cat===cat); });
+  }
+  chips.forEach(function(b){ b.addEventListener('click', function(){ apply(b.dataset.cat); }); });
+
+  // 右侧「序号」目录要跟着页面一起滑动、保持同步：
+  // 滚动时把当前高亮的序号条目自动滚到右栏可视区中间，让右栏与正文位置一一对应。
+  var tocRBody = document.querySelector('#tocR .toc-body');
+  var obs = new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if(en.isIntersecting){
+        tocItems.forEach(function(t){ t.classList.toggle('on', t.getAttribute('href')==='#'+en.target.id); });
+        if(tocRBody){
+          var act = tocRBody.querySelector('.toc-item.on');
+          if(act){
+            var rb = tocRBody.getBoundingClientRect(), ab = act.getBoundingClientRect();
+            var delta = (ab.top - rb.top) - (rb.height/2 - ab.height/2);
+            if(Math.abs(delta) > 2) tocRBody.scrollTop += delta;
+          }
+        }
+      }
+    });
+  }, {rootMargin:'-80px 0px -70% 0px'});
+  cards.forEach(function(c){ obs.observe(c); });
+
+  // ---- 站内灯箱 ----
+  var links = Array.prototype.slice.call(document.querySelectorAll('a.lb'));
+  var lb = document.getElementById('lb');
+  var lbimg = document.getElementById('lbimg');
+  var lbcnt = document.getElementById('lbcnt');
+  var cur = 0;
+  function show(i){
+    if(!links.length) return;
+    cur = (i + links.length) % links.length;
+    lbimg.src = links[cur].getAttribute('data-src') || links[cur].href;
+    lbcnt.textContent = (cur+1) + ' / ' + links.length;
+    lb.classList.add('on');
+    document.body.style.overflow = 'hidden';
+  }
+  function hide(){
+    lb.classList.remove('on');
+    lbimg.src = '';
+    document.body.style.overflow = '';
+  }
+  links.forEach(function(a, i){
+    a.addEventListener('click', function(e){ e.preventDefault(); show(i); });
+  });
+  lb.querySelector('.close').addEventListener('click', hide);
+  lb.querySelector('.prev').addEventListener('click', function(e){ e.stopPropagation(); show(cur-1); });
+  lb.querySelector('.next').addEventListener('click', function(e){ e.stopPropagation(); show(cur+1); });
+  // 点灯箱任意位置都关闭（上一张/下一张按钮已 stopPropagation）。之前只判 e.target===lb，图一大就没有空白可点。
+  lb.addEventListener('click', function(){ hide(); });
+  document.addEventListener('keydown', function(e){
+    if(!lb.classList.contains('on')) return;
+    if(e.key === 'Escape') hide();
+    else if(e.key === 'ArrowLeft') show(cur-1);
+    else if(e.key === 'ArrowRight') show(cur+1);
+  });
+})();
+</script>
+<script>
+(function(){
+  var WORKER='https://ai-xmon-b-0.aixmon-b352.workers.dev'; var DATE='2026-12-26';
+  function paint(){ document.querySelectorAll('.vote').forEach(function(box){ var k='fb:'+DATE+':'+box.getAttribute('data-key'); var v=localStorage.getItem(k); Array.prototype.forEach.call(box.querySelectorAll('button'),function(b){b.classList.remove('on');}); if(v){var b=box.querySelector(v==='1'?'.vup':'.vdown');if(b)b.classList.add('on');} }); }
+  document.addEventListener('click', function(ev){
+    var btn = ev.target.closest && ev.target.closest('.vote button'); if(!btn) return;
+    var box = btn.closest('.vote'); var key = box.getAttribute('data-key'); var title=box.getAttribute('data-title')||'';
+    var vote = btn.classList.contains('vup')?1:-1; var ls='fb:'+DATE+':'+key; var prev=localStorage.getItem(ls);
+    if(String(vote)===prev){ localStorage.removeItem(ls); } else { localStorage.setItem(ls,String(vote)); }
+    paint();
+    try{ fetch(WORKER+'/feedback',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:key,event_key:key,vote:vote,title:title,date:DATE})}); }catch(e){}
+  });
+  paint();
+})();
+</script>
+</html>
