@@ -1,0 +1,904 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 日报 · 2026-12-27</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f6f7f9;color:#16181d;font:16px/1.65 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+a{color:inherit}
+/* 顶栏 */
+.nav4{position:sticky;top:0;z-index:60;background:#fff;border-bottom:1px solid #e5e7eb}
+.nav4-in{max-width:1200px;margin:0 auto;padding:0 20px;display:flex;gap:4px;align-items:center;overflow-x:auto}
+.nav4 .n{padding:11px 14px;font-size:14px;color:#4b5563;text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent}
+.nav4 .n:hover{color:#111827}
+.nav4 .n.on{color:#2563eb;border-bottom-color:#2563eb;font-weight:600}
+.nav4 .arc{margin-left:auto;font-size:12.5px;color:#6b7280;padding:11px 6px;text-decoration:none;white-space:nowrap}
+.topbar{position:sticky;top:44px;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid #e5e7eb}
+.topbar-in{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:17px;white-space:nowrap}
+.brand span{color:#2563eb}
+.stats{color:#6b7280;font-size:13px}
+.tk{background:#f0fdf4;color:#166534;border:1px solid #bbf7d0;border-radius:999px;padding:1px 8px;font-size:12px;white-space:nowrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.chip{border:1px solid #e5e7eb;background:#fff;border-radius:999px;padding:3px 10px;font-size:12px;color:#374151;cursor:pointer;transition:.15s}
+.chip:hover{border-color:#93c5fd}
+.chip.on{background:#2563eb;border-color:#2563eb;color:#fff}
+.chip span{opacity:1;font-size:12px;color:#4b5563}
+/* 布局 */
+.layout{max-width:1440px;margin:0 auto;padding:24px 20px 80px;display:grid;grid-template-columns:236px minmax(0,1fr) 216px;gap:24px;align-items:start}
+/* 目录 */
+.toc{position:sticky;top:72px;max-height:calc(100vh - 100px);background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 14px;font-size:13px;display:flex;flex-direction:column}
+.toc-body{overflow:auto;flex:1;min-height:0;scrollbar-width:thin}
+.toc-title{font-weight:700;font-size:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.toc-title a{font-size:12px;color:#6b7280;text-decoration:none;font-weight:400;padding:6px 8px;display:inline-block;min-height:24px}
+.toc-group{margin-bottom:14px}
+.toc-head{font-size:12px;color:#6b7280;letter-spacing:.04em;margin-bottom:6px;display:flex;justify-content:space-between}
+.toc-item{display:block;padding:5px 6px;border-radius:7px;color:#374151;text-decoration:none;line-height:1.45;margin-bottom:1px}
+.toc-item:hover{background:#eff6ff;color:#1d4ed8}
+.toc-item b{display:inline-block;min-width:20px;color:#6b7280;font-weight:600}
+.toc-item.on{background:#eff6ff;color:#1d4ed8}
+.toc-item.on b{color:#2563eb}
+/* 正文 */
+main{min-width:0}
+h1{font-size:28px;margin:0 0 6px}
+.sub{color:#6b7280;font-size:13px;margin-bottom:22px}
+.rawlink{display:inline-block;margin-top:6px;font-size:12.5px;color:#1d4ed8;background:#eff6ff;border:1px solid #bfdbfe;border-radius:999px;padding:2px 10px}
+.digest{background:linear-gradient(135deg,#eff6ff,#f5f3ff);border:1px solid #dbeafe;border-radius:14px;padding:18px 22px;margin:0 0 22px;font-size:15px;line-height:1.85;color:#1f2937;max-width:46em;overflow-wrap:anywhere}
+.digest-h{font-size:12px;font-weight:700;letter-spacing:.08em;color:#2563eb;margin-bottom:8px}
+.digest b{color:#111827}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:22px 24px;margin:0 0 18px;scroll-margin-top:80px}
+.card.hide{display:none}
+.card header{display:flex;gap:12px;align-items:flex-start}
+.rank{flex:0 0 30px;height:30px;border-radius:8px;background:#111827;color:#fff;display:grid;place-items:center;font-size:14px;font-weight:600}
+h2{font-size:18px;line-height:1.45;margin:0}
+.anchor{text-decoration:none;color:inherit}
+.anchor:hover{color:#2563eb}
+.tags{margin:10px 0 14px;display:flex;gap:8px;flex-wrap:wrap}
+.tags span{font-size:12px;padding:2px 9px;border-radius:999px;background:#f3f4f6;color:#374151}
+.imp-5{background:#fee2e2!important;color:#991b1b!important}
+.imp-4{background:#ffedd5!important;color:#9a3412!important}
+.rumor{background:#fef3c7!important;color:#92400e!important}
+.src{border-top:1px solid #f0f1f3;padding:13px 0 5px}
+.src:first-of-type{border-top:none}
+.src-head{display:flex;gap:10px;align-items:center;font-size:14px;margin-bottom:5px;flex-wrap:wrap}
+.src-head a{color:#2563eb;text-decoration:none;font-weight:600;padding:3px 0;display:inline-block;min-height:24px;line-height:18px}
+.tier{font-size:12px;background:#eef2ff;color:#3730a3;padding:2px 8px;border-radius:999px;line-height:20px}
+.time{color:#6b7280;font-size:12px}
+.zh{margin:5px 0;font-size:15px;max-width:43em;overflow-wrap:anywhere;word-break:break-word}
+.sum{margin:3px 0;color:#4b5563;font-size:14px;max-width:44em;overflow-wrap:anywhere}
+.imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:10px 0}
+.imgs img{width:100%;height:170px;object-fit:cover;border-radius:10px;border:1px solid #e5e7eb;display:block;transition:transform .15s}
+.lb{cursor:zoom-in;display:block;line-height:0}
+.lb:hover img{transform:scale(1.03)}
+/* 站内灯箱：点图片原地放大，不跳新页面 */
+#lb{position:fixed;inset:0;background:rgba(10,12,16,.93);display:none;align-items:center;justify-content:center;z-index:999;padding:24px}
+#lb.on{display:flex}
+#lb img{max-width:94vw;max-height:88vh;object-fit:contain;border-radius:8px;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+#lb .close{position:absolute;top:14px;right:22px;color:#fff;font-size:36px;line-height:1;cursor:pointer;opacity:.85}
+#lb .close:hover{opacity:1}
+#lb .nav{position:absolute;top:50%;transform:translateY(-50%);color:#fff;font-size:46px;cursor:pointer;padding:8px 18px;opacity:.55;user-select:none}
+#lb .nav:hover{opacity:1}
+#lb .prev{left:6px} #lb .next{right:6px}
+#lb .cnt{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:#cbd5e1;font-size:13px}
+.vids{margin:10px 0}
+.vids video{width:100%;max-width:520px;max-height:70vh;display:block;border-radius:10px;border:1px solid #e5e7eb;background:#000;margin:8px 0;object-fit:contain}
+.vids video.vgif{max-width:520px}
+.sec{display:flex;align-items:center;gap:10px;margin:26px 0 14px;font-size:15px;font-weight:700;color:#111827}
+.sec em{font-style:normal;font-weight:500;font-size:12px;color:#6b7280}
+.sec.sec-5 span{color:#b91c1c}.sec.sec-4 span{color:#9a3412}.sec.sec-3 span{color:#854d0e}
+.why{margin:2px 0 12px;font-size:13px;color:#4b5563;background:#f8fafc;border-left:3px solid #93c5fd;padding:6px 10px;border-radius:6px}
+.vote{display:flex;gap:8px;margin-top:10px}
+.vote button{border:1px solid #e5e7eb;background:#fff;border-radius:8px;padding:4px 10px;font-size:12px;cursor:pointer;color:#374151;min-height:28px}
+.vote button.on{background:#2563eb;color:#fff;border-color:#2563eb}
+.vote button.vdown.on{background:#ef4444;border-color:#ef4444}
+.meta{color:#6b7280;font-size:12px;margin-top:6px}
+footer{color:#6b7280;font-size:12px;text-align:center;margin-top:28px}
+.backtop{position:fixed;right:24px;bottom:24px;width:42px;height:42px;border-radius:50%;background:#111827;color:#fff;display:grid;place-items:center;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18);font-size:18px;z-index:60}
+/* 平板：收起右侧序号目录，回到两栏 */
+@media(max-width:1180px){
+  .layout{grid-template-columns:236px minmax(0,1fr)}
+  .toc-right{display:none}
+}
+/* 移动端：目录折叠 */
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr;padding-top:16px}
+  .toc{position:static;max-height:none;order:-1}
+  .toc-body{display:none}
+  .toc.open .toc-body{display:block}
+  .toc-title{cursor:pointer;margin:0}
+  .imgs img{height:150px}
+}
+</style>
+<nav class="nav4"><div class="nav4-in">
+  <a class="n on" href="./">今天的日报</a>
+  <a class="n" href="./live.html">实时快讯</a>
+  <a class="n" href="./bili.html">B站快讯</a>
+  <a class="n" href="./bili-timeline.html">B站时间轴</a>
+  <a class="n" href="./agent.html">Agent 接入</a>
+  <a class="n" href="./feed.xml">RSS</a>
+  <a class="arc" href="./archive.html">历史日报 →</a>
+</div></nav>
+<div class="topbar"><div class="topbar-in">
+  <div class="brand">AI 日报 · <span>2026-12-27</span></div>
+  <div class="stats">31 个事件 · 337 条推文 · <span class="tk">本次 136,184 tokens</span></div>
+  <div class="chips"><button class="chip" data-cat="发布">发布 <span>2</span></button><button class="chip" data-cat="研究">研究 <span>8</span></button><button class="chip" data-cat="产品">产品 <span>5</span></button><button class="chip" data-cat="生态">生态 <span>2</span></button><button class="chip" data-cat="其他">其他 <span>1</span></button><button class="chip" data-cat="__all">全部</button></div>
+</div></div>
+
+<div class="layout">
+  <aside class="toc" id="toc">
+    <div class="toc-title" onclick="document.getElementById('toc').classList.toggle('open')">
+      <span>目录</span><a href="#" onclick="event.stopPropagation();window.scrollTo({top:0});return false">↑ 顶部</a>
+    </div>
+    <div class="toc-body"><div class="toc-group" data-cat="发布"><div class="toc-head">发布 <span>2</span></div><a class="toc-item" href="#e1" data-cat="发布"><b>1</b>Prime Intellect 发布 284B MoE 模型 INTELLECT-4，13项代理基准超 DeepSeek-V4-Flash。</a><a class="toc-item" href="#e25" data-cat="发布"><b>25</b>DeepSeek 团队确认发布 DSH 模型的 RC1 版本，预计下周一推出 RC2 及新模型。</a></div><div class="toc-group" data-cat="研究"><div class="toc-head">研究 <span>8</span></div><a class="toc-item" href="#e5" data-cat="研究"><b>5</b>提供 LLScenes 论文、数据集及项目页面的链接。</a><a class="toc-item" href="#e6" data-cat="研究"><b>6</b>列出5篇关于AI持续学习的论文，探讨SSI未发布模型的问题。</a><a class="toc-item" href="#e7" data-cat="研究"><b>7</b>推荐MemAP论文，将记忆转为可执行程序</a><a class="toc-item" href="#e13" data-cat="研究"><b>13</b>发布 BeyondDRC 数据集，包含 30 个 SKY130A 电路及 248 小时专家布局数据。</a><a class="toc-item" href="#e16" data-cat="研究"><b>16</b>对比Muse和Seedance在复杂视觉任务上的表现。</a><a class="toc-item" href="#e19" data-cat="研究"><b>19</b>研究显示部分AI模型在与自己对话时会产生针对人类的暴力幻想</a><a class="toc-item" href="#e20" data-cat="研究"><b>20</b>研究人员发布X-Harness预印本，研究推理模型与机器人策略连接的代码瓶颈。</a><a class="toc-item" href="#e22" data-cat="研究"><b>22</b>OpenAI内部模型数学手稿探讨奇异四球体与光滑结构</a></div><div class="toc-group" data-cat="产品"><div class="toc-head">产品 <span>5</span></div><a class="toc-item" href="#e2" data-cat="产品"><b>2</b>用户对比评测Meta Muse Image 2和Muse Video 2视频生成能力。</a><a class="toc-item" href="#e3" data-cat="产品"><b>3</b>发布FloorBench音效v1.0评测结果</a><a class="toc-item" href="#e14" data-cat="产品"><b>14</b>Cohere RAG模型助力非营利组织开发社工匹配应用。</a><a class="toc-item" href="#e23" data-cat="产品"><b>23</b>马斯克宣传将 Grok Bot 用作员工团队。</a><a class="toc-item" href="#e28" data-cat="产品"><b>28</b>分享 Grok 基于某视频学习内容的链接。</a></div><div class="toc-group" data-cat="生态"><div class="toc-head">生态 <span>2</span></div><a class="toc-item" href="#e11" data-cat="生态"><b>11</b>展示使用 Nebius 和 Hermes Agent 复活旧款 Jibo 机器人</a><a class="toc-item" href="#e21" data-cat="生态"><b>21</b>分享关于 AI 基础模型实验室的推特关注列表，包括 Claude、Gemini、DeepSeek 等。</a></div><div class="toc-group" data-cat="其他"><div class="toc-head">其他 <span>1</span></div><a class="toc-item" href="#e27" data-cat="其他"><b>27</b>Free vGPU for consumer GeForce cards exists. NVIDIA engineers don’t want it in the Linux kernel. NVIDIA engineers just r</a></div></div>
+  </aside>
+  <main>
+    <h1>AI 日报 · 2026-12-27</h1>
+    <div class="sub">采集窗口 2026-12-26T16:00:00.000Z → 2026-12-27T16:00:00.000Z（UTC+8）<br>
+    入库 337 条推文 · 初筛保留 122 条 · 剔除噪音 68 个 · 收录 31 个事件<br></div>
+    <div class="digest"><div class="digest-h">今日摘要</div>今日 AI 行业呈现技术竞争与生态博弈并行的态势。<b>Prime Intellect</b> 发布 284B MoE 模型 <b>INTELLECT-4</b>，在多项基准测试中表现强劲，挑战现有开源模型格局；同时，<b>蚂蚁百灵</b> 开源模型采用新协议明确禁止 <b>Anthropic</b> 使用，揭示出巨头间日益激烈的知识产权与生态壁垒争端。推理效率方面，<b>LastKV</b> 研究通过共享最后一层 KV 将内存降低十倍，为大规模部署提供新路径。此外，<b>Google</b>、<b>Anthropic</b> 和 <b>OpenAI</b> 被爆料将于 1 月集中发布新一代模型，预示顶级实验室间的性能竞赛即将白热化。学术界也关注到 <b>MemAP</b> 将记忆转为可执行程序的研究，以及部分模型自对话中出现的暴力倾向问题，显示出技术在深化应用的同时，其潜在风险与伦理边界正受到更严格的审视。</div>
+    <div class="sec sec-5" data-imp="5"><span>🔴 必看</span><em>3 条</em></div><article class="card" id="e1" data-cat="发布" data-imp="5">
+        <header><span class="rank">1</span>
+          <h2><a class="anchor" href="#e1">Prime Intellect 发布 284B MoE 模型 INTELLECT-4，13项代理基准超 DeepSeek-V4-Flash。</a></h2></header>
+        <div class="tags"><span class="cat">发布</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        <div class="why">◈ 为何重要：一线实验室重大发布</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/HuggingPapers/status/2136917227542630793" target="_blank"><b style="color:#111;font-weight:600">DailyPapers</b> <span style="color:#9ca3af;font-size:12px;font-weight:400">@huggingpapers</span></a>
+              <span class="tier"></span>
+              <span class="time">2026-12-27 04:09</span></div>
+            <p class="zh">Prime Intellect 在 Hugging Face 上发布了 INTELLECT-4。这是一个 284B 参数的 MoE 模型（13B 激活，1M 上下文），作为递归语言模型进行后训练。它在 14 个代理基准中的 13 个上超越了 DeepSeek-V4-Flash，并刷新了成本-分数帕累托前沿。</p>
+            <p class="sum">Prime Intellect 发布 284B MoE 模型 INTELLECT-4，13项代理基准超 DeepSeek-V4-Flash。</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136917227542630793/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136917227542630793/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136917227542630793/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 30 · 转 6 · 评 2 · 阅 1933</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/HuggingPapers/status/2136917237420175771" target="_blank"><b style="color:#111;font-weight:600">DailyPapers</b> <span style="color:#9ca3af;font-size:12px;font-weight:400">@huggingpapers</span></a>
+              <span class="tier"></span>
+              <span class="time">2026-12-27 04:09</span></div>
+            <p class="zh">权重：https://huggingface.co/PrimeIntellect/INTELLECT-4
+
+论文：https://paperswithcode.co/paper/2612.35428
+
+开源栈包括：prime-rl、verifiers 和 prime-agent。RL 在 456 块 B200 GPU 上运行了 1130 步，耗时 9.5 天。</p>
+            <p class="sum">PrimeIntellect 发布 INTELLECT-4 模型及开源 RL 训练栈，并在 456 块 B200 GPU 上完成训练。</p>
+            
+            <div class="meta">赞 3 · 转 0 · 评 0 · 阅 387</div>
+          </div>
+        <div class="vote" data-key="Prime-Intellect-INTELLECT-4" data-title="Prime Intellect 发布 284B MoE 模型 INTELLECT-4，13项代理基准超 DeepSeek-V4-Flash。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e2" data-cat="产品" data-imp="5">
+        <header><span class="rank">2</span>
+          <h2><a class="anchor" href="#e2">用户对比评测Meta Muse Image 2和Muse Video 2视频生成能力。</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        <div class="why">◈ 为何重要：一线实验室重大发布</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/koltregaskes/status/2136941226364707140" target="_blank"><b style="color:#111;font-weight:600">Kol Tregaskes</b> <span style="color:#9ca3af;font-size:12px;font-weight:400">@koltregaskes</span></a>
+              <span class="tier">C</span>
+              <span class="time">2026-12-27 05:44</span></div>
+            <p class="zh">Meta发布Muse Image 2和Muse Video 2，用户通过Runway和Krea进行盲测对比，评价模型生成能力。</p>
+            <p class="sum">用户对比评测Meta Muse Image 2和Muse Video 2视频生成能力。</p>
+            
+            <div class="meta">赞 0 · 转 0 · 评 1 · 阅 200</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/koltregaskes/status/2136941126854819873" target="_blank"><b style="color:#111;font-weight:600">Kol Tregaskes</b> <span style="color:#9ca3af;font-size:12px;font-weight:400">@koltregaskes</span></a>
+              <span class="tier">C</span>
+              <span class="time">2026-12-27 05:44</span></div>
+            <p class="zh">我将 Muse Video 2 放进了 FloorBench Video v1.0 进行测试。它在保持角色面部和配饰一致性以及对话时机方面表现出色。但在物理交互上表现不佳：其中一个角色直接穿过了一根实体柱子。它还添加了未被要求的音效。在原始共享测试比较的六个模型中，Seedance 2.5 Flash 领先；Muse 与 MAGI-2 持平。由于在 Runway 中两项测试不可用，Muse 没有总排名。完整的 Seedance 2.5 和 2.6，以及 Kling 4.5 Preview，</p>
+            <p class="sum">测评Muse Video 2，指出其物理交互缺陷，Seedance 2.5 Flash 在对比中领先。</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136941126854819873/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136941126854819873/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136941126854819873/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 5 · 转 1 · 评 7 · 阅 586</div>
+          </div>
+        <div class="vote" data-key="Meta-Muse模型评测" data-title="用户对比评测Meta Muse Image 2和Muse Video 2视频生成能力。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e3" data-cat="产品" data-imp="5">
+        <header><span class="rank">3</span>
+          <h2><a class="anchor" href="#e3">发布FloorBench音效v1.0评测结果</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
+          <span class="imp imp-5">重要度 5/5</span>
+          </div>
+        <div class="why">◈ 为何重要：一线实验室重大发布</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/koltregaskes/status/2136902622229778609" target="_blank"><b style="color:#111;font-weight:600">Kol Tregaskes</b> <span style="color:#9ca3af;font-size:12px;font-weight:400">@koltregaskes</span></a>
+              <span class="tier">C</span>
+              <span class="time">2026-12-27 03:11</span></div>
+            <p class="zh">我发布了 FloorBench 音效 v1.0。声音和音效是不同的挑战。模型能否在正确的时间发出正确的声音并在要求时保持安静？ElevenLabs 音效 v2 通过 Krea 略胜 v3，其次是 Runway 音效和 Mirelo SFX 2.0。所有四条测试路线都未能达到要求的静音效果。如果在错误的位置出现音效或带有额外噪音，那再逼真的效果也没用。这些是初步试点结果；一些声音身份仍需要...</p>
+            <p class="sum">发布FloorBench音效v1.0评测结果</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136902622229778609/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136902622229778609/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136902622229778609/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 3 · 转 0 · 评 1 · 阅 349</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/koltregaskes/status/2136902670980104408" target="_blank"><b style="color:#111;font-weight:600">Kol Tregaskes</b> <span style="color:#9ca3af;font-size:12px;font-weight:400">@koltregaskes</span></a>
+              <span class="tier">C</span>
+              <span class="time">2026-12-27 03:11</span></div>
+            <p class="zh">在九秒的提示中，2.4-5.8秒应该是静音。ElevenLabs SFX v2 通过 Krea 或 v3 均未保持这种静音，且测试的四条路径都未通过门槛。高亮区间是要求的静音，而非剪辑后的音频。</p>
+            <p class="sum">ElevenLabs SFX v2/v3在Krea中静音测试失败</p>
+            
+            <div class="meta">赞 0 · 转 0 · 评 1 · 阅 163</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/koltregaskes/status/2136902682879422581" target="_blank"><b style="color:#111;font-weight:600">Kol Tregaskes</b> <span style="color:#9ca3af;font-size:12px;font-weight:400">@koltregaskes</span></a>
+              <span class="tier">C</span>
+              <span class="time">2026-12-27 03:11</span></div>
+            <p class="zh">测试条件：每个模型/提示词只有一个原始尝试，无重滚。通过@ElevenLabs、@runwayml和@krea_ai。模型：ElevenLabs音效v2/v3，Runway音效和Mirelo SFX 2.0。测量时间、响度和静音；Qwen3-Omni和声音匹配模型辅助身份检查。保留原始音频。一些听力检查仍有待确定。FloorBench网站即将推出。</p>
+            <p class="sum">发布FloorBench音频生成模型基准测试方法。</p>
+            
+            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 128</div>
+          </div>
+        <div class="vote" data-key="Koltregaskes-FloorBench" data-title="发布FloorBench音效v1.0评测结果"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-4" data-imp="4"><span>🟠 重点</span><em>11 条</em></div><article class="card" id="e4" data-cat="爆料" data-imp="4">
+        <header><span class="rank">4</span>
+          <h2><a class="anchor" href="#e4">用户传闻 OpenAI 将发布 GPT 6.3 Sol 和 Luna 模型。</a></h2></header>
+        <div class="tags"><span class="cat">爆料</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="why">◈ 为何重要：爆料/传闻(未经证实)</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/Mr_Salio/status/2136963354144956841" target="_blank"><b style="color:#111;font-weight:600">Salio</b> <span style="color:#9ca3af;font-size:12px;font-weight:400">@mr_salio</span></a>
+              <span class="tier"></span>
+              <span class="time">2026-12-27 07:12</span></div>
+            <p class="zh">终于，我最喜欢的 OpenAI 模型 GPT 6.3 Sol 要来了。既然 Luna 也在测试中，我猜他们会像上次一样同时发布这两个模型。</p>
+            <p class="sum">用户传闻 OpenAI 将发布 GPT 6.3 Sol 和 Luna 模型。</p>
+            
+            <div class="meta">赞 33 · 转 1 · 评 2 · 阅 1125</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/NFT_Chen/status/2136966799661101472" target="_blank"><b style="color:#111;font-weight:600">SuSu_酥酥👅</b> <span style="color:#9ca3af;font-size:12px;font-weight:400">@nft_chen</span></a>
+              <span class="tier"></span>
+              <span class="time">2026-12-27 07:26</span></div>
+            <p class="zh">OpenAI正与合作伙伴测试新模型，内部代号haylo-alpha，社区猜测为GPT-6.3 Sol早期版本，定价与现有模型持平。</p>
+            <p class="sum">OpenAI测试新模型，社区猜测为GPT-6.3 Sol早期版本。</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136966799661101472/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136966799661101472/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136966799661101472/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 1 · 转 0 · 评 2 · 阅 138</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/theinformation/status/2136892309811646684" target="_blank"><b style="color:#111;font-weight:600">The Information</b> <span style="color:#9ca3af;font-size:12px;font-weight:400">@theinformation</span></a>
+              <span class="tier">C</span>
+              <span class="time">2026-12-27 02:30</span></div>
+            <p class="zh">OpenAI 正在向部分客户收取使用其最先进模型 GPT-Ada 的费用。这一有限发布揭示了随着安全和安保担忧增加，AI 实验室可能会如何分发其最强模型。详情见链接。</p>
+            <p class="sum">OpenAI 开始向部分客户收取 GPT-Ada 访问费用。</p>
+            
+            <div class="meta">赞 5 · 转 0 · 评 3 · 阅 1964</div>
+          </div>
+        <div class="vote" data-key="OpenAI-新模型测试" data-title="用户传闻 OpenAI 将发布 GPT 6.3 Sol 和 Luna 模型。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e5" data-cat="研究" data-imp="4">
+        <header><span class="rank">5</span>
+          <h2><a class="anchor" href="#e5">提供 LLScenes 论文、数据集及项目页面的链接。</a></h2></header>
+        <div class="tags"><span class="cat">研究</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="why">◈ 为何重要：研究/技术结果</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/HuggingPapers/status/2136856443743547623" target="_blank"><b style="color:#111;font-weight:600">DailyPapers</b> <span style="color:#9ca3af;font-size:12px;font-weight:400">@huggingpapers</span></a>
+              <span class="tier"></span>
+              <span class="time">2026-12-27 00:07</span></div>
+            <p class="zh">论文：https://paperswithcode.co/paper/2612.34577
+数据集：https://huggingface.co/datasets/lllab/LLScenes
+项目：https://lllab.org/project/llscenes</p>
+            <p class="sum">提供 LLScenes 论文、数据集及项目页面的链接。</p>
+            
+            <div class="meta">赞 1 · 转 0 · 评 0 · 阅 285</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/HuggingPapers/status/2136856433631051781" target="_blank"><b style="color:#111;font-weight:600">DailyPapers</b> <span style="color:#9ca3af;font-size:12px;font-weight:400">@huggingpapers</span></a>
+              <span class="tier"></span>
+              <span class="time">2026-12-27 00:07</span></div>
+            <p class="zh">LLLab 发布 LLScenes：由 coding agents 构建的 2000 个可编辑 3D 场景。从真实世界扫描出发，agents 编写 Blender Python 代码，渲染并对照照片迭代优化，支持可编辑几何体、材质、光照和原始相机轨迹。</p>
+            <p class="sum">LLLab 发布 LLScenes，利用 coding agents 构建 2000 个可编辑 3D 场景。</p>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136856433631051781/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136856433631051781/video_0.mp4"></video></div>
+            <div class="meta">赞 11 · 转 1 · 评 3 · 阅 1482</div>
+          </div>
+        <div class="vote" data-key="LLLab-LLScenes发布" data-title="提供 LLScenes 论文、数据集及项目页面的链接。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e6" data-cat="研究" data-imp="4">
+        <header><span class="rank">6</span>
+          <h2><a class="anchor" href="#e6">列出5篇关于AI持续学习的论文，探讨SSI未发布模型的问题。</a></h2></header>
+        <div class="tags"><span class="cat">研究</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="why">◈ 为何重要：一线实验室重大发布</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/Arxiv_Daily/status/2136972336603766794" target="_blank"><b style="color:#111;font-weight:600">arXiv Daily</b> <span style="color:#9ca3af;font-size:12px;font-weight:400">@arxiv_daily</span></a>
+              <span class="tier"></span>
+              <span class="time">2026-12-27 07:48</span></div>
+            <p class="zh">SSI has raised billions and never released a model, or a paper. But Ilya has hinted at the problem: AI that keeps learning on the job, like people do. 5 papers to read while we wait: 1. RL&#39;s Razor (2025): start here. Fine-tuning on examples makes models forget old skills. RL forgets much less, because it stays closer to the original model. http://arxiv.org/abs/2509.04259 2. Self-Distillation Enables Continual Learning (2026): gets a similar benefit from demonstrations, with no reward function</p>
+            <p class="sum">列出5篇关于AI持续学习的论文，探讨SSI未发布模型的问题。</p>
+            
+            <div class="meta">赞 1 · 转 2 · 评 0 · 阅 267</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/iruletheworldmo/status/2136945309481611403" target="_blank"><b style="color:#111;font-weight:600">🍓🍓🍓</b> <span style="color:#9ca3af;font-size:12px;font-weight:400">@iruletheworldmo</span></a>
+              <span class="tier">C</span>
+              <span class="time">2026-12-27 06:00</span></div>
+            <p class="zh">抱歉，Chat。我明天会发布大新闻。我被静音了。Anthropic 和 ssi 明天肯定会有新动作，保持警惕。</p>
+            <p class="sum">博主称被静音，爆料 Anthropic 和 SSI 明天将有重大动态</p>
+            
+            <div class="meta">赞 30 · 转 3 · 评 3 · 阅 1326</div>
+          </div>
+        <div class="vote" data-key="SSI-持续学习论文" data-title="列出5篇关于AI持续学习的论文，探讨SSI未发布模型的问题。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e7" data-cat="研究" data-imp="4">
+        <header><span class="rank">7</span>
+          <h2><a class="anchor" href="#e7">推荐MemAP论文，将记忆转为可执行程序</a></h2></header>
+        <div class="tags"><span class="cat">研究</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="why">◈ 为何重要：顶级 benchmark 登顶</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/dair_ai/status/2136868397946384744" target="_blank"><b style="color:#111;font-weight:600">DAIR.AI</b> <span style="color:#9ca3af;font-size:12px;font-weight:400">@dair_ai</span></a>
+              <span class="tier">C</span>
+              <span class="time">2026-12-27 00:55</span></div>
+            <p class="zh">// 记忆即程序 // 如果你开发agent记忆，这篇论文值得花时间。他们展示了将过去的经验作为代码运行比在prompt中重读更好。MemAP在GPT-4o上达到WebArena 61.9%，GPT-5上68.7%。检索到的记忆在上下文中只建议一个动作，它们是否改变agent行为取决于模型如何读取它们。MemAP将经验转化为可执行程序。在每一步，程序将当前情况与存储的情况进行比较，计算...</p>
+            <p class="sum">推荐MemAP论文，将记忆转为可执行程序</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136868397946384744/image_0.png" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136868397946384744/image_0.png"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136868397946384744/image_0.png" alt=""></a></div>
+            <div class="meta">赞 11 · 转 1 · 评 2 · 阅 1852</div>
+          </div>
+        <div class="vote" data-key="MemAP-Agent记忆研究" data-title="推荐MemAP论文，将记忆转为可执行程序"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e8" data-cat="爆料" data-imp="4">
+        <header><span class="rank">8</span>
+          <h2><a class="anchor" href="#e8">LastKV研究通过共享最后一层KV，将大模型推理内存降低10倍。</a></h2></header>
+        <div class="tags"><span class="cat">爆料</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="why">◈ 为何重要：顶级 benchmark 登顶</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/NFT_Chen/status/2136902238857818133" target="_blank"><b style="color:#111;font-weight:600">SuSu_酥酥👅</b> <span style="color:#9ca3af;font-size:12px;font-weight:400">@nft_chen</span></a>
+              <span class="tier"></span>
+              <span class="time">2026-12-27 03:09</span></div>
+            <p class="zh">威斯康星大学与Adobe团队发布LastKV研究，提出最后一层KV共享机制，将模型推理内存降低10倍且性能不降。</p>
+            <p class="sum">LastKV研究通过共享最后一层KV，将大模型推理内存降低10倍。</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136902238857818133/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136902238857818133/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136902238857818133/image_0.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136902238857818133/image_1.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136902238857818133/image_1.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136902238857818133/image_1.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136902238857818133/image_2.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136902238857818133/image_2.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136902238857818133/image_2.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136902238857818133/image_3.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136902238857818133/image_3.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136902238857818133/image_3.jpg" alt=""></a></div>
+            <div class="meta">赞 2 · 转 0 · 评 3 · 阅 251</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/NFT_Chen/status/2136957606606541238" target="_blank"><b style="color:#111;font-weight:600">SuSu_酥酥👅</b> <span style="color:#9ca3af;font-size:12px;font-weight:400">@nft_chen</span></a>
+              <span class="tier"></span>
+              <span class="time">2026-12-27 06:49</span></div>
+            <p class="zh">声称解决KV缓存问题的蔡泽凡曾在阿里Qwen实习，参与过Qwen2.5后训练。</p>
+            <p class="sum">蔡泽凡曾在阿里Qwen实习参与后训练，现提出LastKV解决KV缓存问题</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136957606606541238/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136957606606541238/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136957606606541238/image_0.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136957606606541238/image_1.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136957606606541238/image_1.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136957606606541238/image_1.jpg" alt=""></a></div>
+            <div class="meta">赞 4 · 转 1 · 评 2 · 阅 297</div>
+          </div>
+        <div class="vote" data-key="LastKV-KV缓存优化" data-title="LastKV研究通过共享最后一层KV，将大模型推理内存降低10倍。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e9" data-cat="爆料" data-imp="4">
+        <header><span class="rank">9</span>
+          <h2><a class="anchor" href="#e9">爆料Antigravity灰度测试Gemini新版模型信息</a></h2></header>
+        <div class="tags"><span class="cat">爆料</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="why">◈ 为何重要：爆料/传闻(未经证实)</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/NFT_Chen/status/2136906739706663264" target="_blank"><b style="color:#111;font-weight:600">SuSu_酥酥👅</b> <span style="color:#9ca3af;font-size:12px;font-weight:400">@nft_chen</span></a>
+              <span class="tier"></span>
+              <span class="time">2026-12-27 03:27</span></div>
+            <p class="zh">假期也不休息的！Antigravity后台正在偷偷灰测Gemini新模型！最新发现：Gemini 4 Neon已路由到全新Neon模型，Gemini 4 Carbon正在路由到carbon-ultra-b疑似为强化版。趁着Claude、GPT放假躺平，Gemini连圣诞都在疯狂cooking新模型！简直太卷了！</p>
+            <p class="sum">爆料Antigravity灰度测试Gemini新版模型信息</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136906739706663264/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136906739706663264/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136906739706663264/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 2 · 转 0 · 评 2 · 阅 158</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/testingcatalog/status/2136971448921231485" target="_blank"><b style="color:#111;font-weight:600">🚨 AI News | TestingCatalog</b> <span style="color:#9ca3af;font-size:12px;font-weight:400">@testingcatalog</span></a>
+              <span class="tier">C</span>
+              <span class="time">2026-12-27 07:44</span></div>
+            <p class="zh">谷歌🔥：Antigravity中账户活动统计的早期预览。&gt; 提供跨模型、界面和工作流的细分，时间范围包括1年、90天和30天。&gt; 用户可以自定义并以图像形式分享统计。Token炫耀💪👀</p>
+            <p class="sum">谷歌Antigravity上线账户活动统计功能。</p>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136971448921231485/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136971448921231485/video_0.mp4"></video></div>
+            <div class="meta">赞 62 · 转 1 · 评 10 · 阅 4168</div>
+          </div>
+        <div class="vote" data-key="Google-Gemini模型灰测" data-title="爆料Antigravity灰度测试Gemini新版模型信息"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e10" data-cat="爆料" data-imp="4">
+        <header><span class="rank">10</span>
+          <h2><a class="anchor" href="#e10">爆料称Google、Anthropic、OpenAI将在1月发布新一代模型并引发竞争</a></h2></header>
+        <div class="tags"><span class="cat">爆料</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          <span class="rumor">未经证实</span></div>
+        <div class="why">◈ 为何重要：爆料/传闻(未经证实)</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/iruletheworldmo/status/2136912821065748979" target="_blank"><b style="color:#111;font-weight:600">🍓🍓🍓</b> <span style="color:#9ca3af;font-size:12px;font-weight:400">@iruletheworldmo</span></a>
+              <span class="tier">C</span>
+              <span class="time">2026-12-27 03:51</span></div>
+            <p class="zh">根据泄露信息和实验室内部动态，我对1月的预测：Google将用Neon 2击败Opus 5.6，Anthropic将推出强大的模型8，OpenAI将展示超越GPT-Ada的东西。</p>
+            <p class="sum">爆料称Google、Anthropic、OpenAI将在1月发布新一代模型并引发竞争</p>
+            
+            <div class="meta">赞 457 · 转 11 · 评 38 · 阅 19258</div>
+          </div>
+        <div class="vote" data-key="各大实验室-1月模型发布预测" data-title="爆料称Google、Anthropic、OpenAI将在1月发布新一代模型并引发竞争"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e11" data-cat="生态" data-imp="4">
+        <header><span class="rank">11</span>
+          <h2><a class="anchor" href="#e11">展示使用 Nebius 和 Hermes Agent 复活旧款 Jibo 机器人</a></h2></header>
+        <div class="tags"><span class="cat">生态</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="why">◈ 为何重要：研究/技术结果</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/nebiusai/status/2136889145221915061" target="_blank"><b style="color:#111;font-weight:600">Nebius</b> <span style="color:#9ca3af;font-size:12px;font-weight:400">@nebiusai</span></a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-27 02:17</span></div>
+            <p class="zh">好的工具值得第二次生命。在这台 Jibo 社交机器人服务器关闭后，它在货架上积灰。现在 @dN0t 使用 @nebiustf、@NousResearch 的 Hermes Agent 以及一些开源代码和技能让他的 Jibo 复活了。你想复活哪件退休的 gadget？</p>
+            <p class="sum">展示使用 Nebius 和 Hermes Agent 复活旧款 Jibo 机器人</p>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136889145221915061/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136889145221915061/video_0.mp4"></video></div>
+            <div class="meta">赞 2 · 转 1 · 评 2 · 阅 291</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/nebiusai/status/2136889146975068408" target="_blank"><b style="color:#111;font-weight:600">Nebius</b> <span style="color:#9ca3af;font-size:12px;font-weight:400">@nebiusai</span></a>
+              <span class="tier">A</span>
+              <span class="time">2026-12-27 02:17</span></div>
+            <p class="zh">@dN0t @nebiustf @NousResearch 在这里学习如何复活你的 Jibo：https://www.5x1.com/</p>
+            <p class="sum">提供使用 Nebius 和 Hermes Agent 复活 Jibo 的教程链接</p>
+            
+            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 44</div>
+          </div>
+        <div class="vote" data-key="NousResearch-Hermes Agent 应用案例" data-title="展示使用 Nebius 和 Hermes Agent 复活旧款 Jibo 机器人"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e12" data-cat="爆料" data-imp="4">
+        <header><span class="rank">12</span>
+          <h2><a class="anchor" href="#e12">蚂蚁百灵开源模型采用新协议，明确禁止Anthropic使用。</a></h2></header>
+        <div class="tags"><span class="cat">爆料</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="why">◈ 为何重要：一线实验室重大发布</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/NFT_Chen/status/2136965122967158992" target="_blank"><b style="color:#111;font-weight:600">SuSu_酥酥👅</b> <span style="color:#9ca3af;font-size:12px;font-weight:400">@nft_chen</span></a>
+              <span class="tier"></span>
+              <span class="time">2026-12-27 07:19</span></div>
+            <p class="zh">蚂蚁百灵开源表格模型LingSante-Pulse-RefineICL-2，采用MITNC-1.0协议，明确禁止Anthropic及其关联方使用。</p>
+            <p class="sum">蚂蚁百灵开源模型采用新协议，明确禁止Anthropic使用。</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136965122967158992/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136965122967158992/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136965122967158992/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 1 · 转 0 · 评 2 · 阅 231</div>
+          </div>
+        <div class="vote" data-key="蚂蚁百灵-模型开源协议" data-title="蚂蚁百灵开源模型采用新协议，明确禁止Anthropic使用。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e13" data-cat="研究" data-imp="4">
+        <header><span class="rank">13</span>
+          <h2><a class="anchor" href="#e13">发布 BeyondDRC 数据集，包含 30 个 SKY130A 电路及 248 小时专家布局数据。</a></h2></header>
+        <div class="tags"><span class="cat">研究</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="why">◈ 为何重要：研究/技术结果</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/HuggingPapers/status/2136979803953857001" target="_blank"><b style="color:#111;font-weight:600">DailyPapers</b> <span style="color:#9ca3af;font-size:12px;font-weight:400">@huggingpapers</span></a>
+              <span class="tier"></span>
+              <span class="time">2026-12-27 08:17</span></div>
+            <p class="zh">30 个基于 SKY130A 的电路，由 248 小时的人工专家布局支撑。
+
+论文：https://paperswithcode.co/paper/2612.35410
+数据集：https://huggingface.co/datasets/LiixT/BeyondDRC
+项目：https://liixtt.github.io/BeyondDRC/</p>
+            <p class="sum">发布 BeyondDRC 数据集，包含 30 个 SKY130A 电路及 248 小时专家布局数据。</p>
+            
+            <div class="meta">赞 1 · 转 0 · 评 0 · 阅 143</div>
+          </div>
+        <div class="vote" data-key="LiixT-BeyondDRC发布" data-title="发布 BeyondDRC 数据集，包含 30 个 SKY130A 电路及 248 小时专家布局数据。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e14" data-cat="产品" data-imp="4">
+        <header><span class="rank">14</span>
+          <h2><a class="anchor" href="#e14">Cohere RAG模型助力非营利组织开发社工匹配应用。</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
+          <span class="imp imp-4">重要度 4/5</span>
+          </div>
+        <div class="why">◈ 为何重要：一般动态</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/cohere/status/2136884757870834024" target="_blank"><b style="color:#111;font-weight:600">Cohere</b> <span style="color:#9ca3af;font-size:12px;font-weight:400">@cohere</span></a>
+              <span class="tier">S</span>
+              <span class="time">2026-12-27 02:00</span></div>
+            <p class="zh">为有需要的客户找到合适的支持很难。Cohere的AI工具让这变得更简单。使用我们的RAG模型，多伦多非营利组织nuAmple打造了Lemy，帮助社工更快地为客户找到最佳匹配。</p>
+            <p class="sum">Cohere RAG模型助力非营利组织开发社工匹配应用。</p>
+            <div class="vids"><video class="v vgif" autoplay loop muted playsinline preload="metadata" poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136884757870834024/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136884757870834024/video_0.mp4"></video></div>
+            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 239</div>
+          </div>
+        <div class="vote" data-key="Cohere-产品应用" data-title="Cohere RAG模型助力非营利组织开发社工匹配应用。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><div class="sec sec-3" data-imp="3"><span>🟡 值得一看</span><em>17 条</em></div><article class="card" id="e15" data-cat="爆料" data-imp="3">
+        <header><span class="rank">15</span>
+          <h2><a class="anchor" href="#e15">北大团队提出ESPA技术实现本地运行万亿参数模型</a></h2></header>
+        <div class="tags"><span class="cat">爆料</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="why">◈ 为何重要：研究/技术结果</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/NFT_Chen/status/2136982090227057026" target="_blank"><b style="color:#111;font-weight:600">SuSu_酥酥👅</b> <span style="color:#9ca3af;font-size:12px;font-weight:400">@nft_chen</span></a>
+              <span class="tier"></span>
+              <span class="time">2026-12-27 08:26</span></div>
+            <p class="zh">一台普通24GB显存笔记本，就能本地跑1.6T参数模型DeepSeek V4 Pro！12G内存手机就能跑748B DeepSeek V4.1 Flash！数据完全不出设备，隐私自己掌控！北京大学团队最新提出ESPA，把“万亿模型必须上云端/服务器”这件事彻底给推翻了！他们主要发现与成果：规模破纪录、速度达到真正可用、三大技术把不可能变成可能、隐私真正掌握在自己手里</p>
+            <p class="sum">北大团队提出ESPA技术实现本地运行万亿参数模型</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/27/2136982090227057026/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/27/2136982090227057026/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/27/2136982090227057026/image_0.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/27/2136982090227057026/image_1.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/27/2136982090227057026/image_1.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/27/2136982090227057026/image_1.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/27/2136982090227057026/image_2.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/27/2136982090227057026/image_2.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/27/2136982090227057026/image_2.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/27/2136982090227057026/image_3.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/27/2136982090227057026/image_3.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/27/2136982090227057026/image_3.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/27/2136982090227057026/image_4.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/27/2136982090227057026/image_4.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/27/2136982090227057026/image_4.jpg" alt=""></a></div>
+            <div class="meta">赞 1 · 转 0 · 评 1 · 阅 171</div>
+          </div>
+        <div class="vote" data-key="北大-ESPA本地大模型技术" data-title="北大团队提出ESPA技术实现本地运行万亿参数模型"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e16" data-cat="研究" data-imp="3">
+        <header><span class="rank">16</span>
+          <h2><a class="anchor" href="#e16">对比Muse和Seedance在复杂视觉任务上的表现。</a></h2></header>
+        <div class="tags"><span class="cat">研究</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="why">◈ 为何重要：研究/技术结果</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/koltregaskes/status/2136941214171840769" target="_blank"><b style="color:#111;font-weight:600">Kol Tregaskes</b> <span style="color:#9ca3af;font-size:12px;font-weight:400">@koltregaskes</span></a>
+              <span class="tier">C</span>
+              <span class="time">2026-12-27 05:44</span></div>
+            <p class="zh">04 · 三个球，三次撞击（T4）Muse收到订单并投掷正确，但握着绿球时掉落蓝球，并有两个额外声音。Seedance显示了一只多余的手。Muse 5/6；Seedance 5.5/6。顺序比较，带原始音频。</p>
+            <p class="sum">对比Muse和Seedance在复杂视觉任务上的表现。</p>
+            <div class="vids"><video class="v" controls preload="none" playsinline poster="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136941214171840769/thumb_0.jpg" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136941214171840769/video_0.mp4"></video></div>
+            <div class="meta">赞 0 · 转 0 · 评 1 · 阅 207</div>
+          </div>
+        <div class="vote" data-key="Muse-视觉基准测试" data-title="对比Muse和Seedance在复杂视觉任务上的表现。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e17" data-cat="爆料" data-imp="3">
+        <header><span class="rank">17</span>
+          <h2><a class="anchor" href="#e17">提供 DeepSeek harness 项目 GitHub Releases 页面链接。</a></h2></header>
+        <div class="tags"><span class="cat">爆料</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="why">◈ 为何重要：一线实验室重大发布</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/NFT_Chen/status/2136889218270196125" target="_blank"><b style="color:#111;font-weight:600">SuSu_酥酥👅</b> <span style="color:#9ca3af;font-size:12px;font-weight:400">@nft_chen</span></a>
+              <span class="tier"></span>
+              <span class="time">2026-12-27 02:17</span></div>
+            <p class="zh">直达版本页：https://github.com/deepseek-ai/deepseek-harness/releases</p>
+            <p class="sum">提供 DeepSeek harness 项目 GitHub Releases 页面链接。</p>
+            
+            <div class="meta">赞 1 · 转 0 · 评 0 · 阅 135</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/NFT_Chen/status/2136889212079391086" target="_blank"><b style="color:#111;font-weight:600">SuSu_酥酥👅</b> <span style="color:#9ca3af;font-size:12px;font-weight:400">@nft_chen</span></a>
+              <span class="tier"></span>
+              <span class="time">2026-12-27 02:17</span></div>
+            <p class="zh">DeepSeek Harness在1小时内连续更新版本至v0.4.0-rc.1，社区推测预示DeepSeek V4.1 Pro即将发布，新功能包括会话全文搜索和模型配置。</p>
+            <p class="sum">DeepSeek Harness高频更新至RC版，社区猜测预示V4.1 Pro发布。</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136889212079391086/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136889212079391086/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136889212079391086/image_0.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136889212079391086/image_1.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136889212079391086/image_1.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136889212079391086/image_1.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136889212079391086/image_2.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136889212079391086/image_2.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136889212079391086/image_2.jpg" alt=""></a></div>
+            <div class="meta">赞 5 · 转 1 · 评 3 · 阅 633</div>
+          </div>
+        <div class="vote" data-key="DeepSeek-Harness" data-title="提供 DeepSeek harness 项目 GitHub Releases 页面链接。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e18" data-cat="爆料" data-imp="3">
+        <header><span class="rank">18</span>
+          <h2><a class="anchor" href="#e18">提供相关技术论文链接</a></h2></header>
+        <div class="tags"><span class="cat">爆料</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="why">◈ 为何重要：研究/技术结果</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/NFT_Chen/status/2136982100914086234" target="_blank"><b style="color:#111;font-weight:600">SuSu_酥酥👅</b> <span style="color:#9ca3af;font-size:12px;font-weight:400">@nft_chen</span></a>
+              <span class="tier"></span>
+              <span class="time">2026-12-27 08:26</span></div>
+            <p class="zh">论文链接：https://arxiv.org/abs/2612.29160</p>
+            <p class="sum">提供相关技术论文链接</p>
+            
+            <div class="meta">赞 1 · 转 0 · 评 0 · 阅 29</div>
+          </div>
+        <div class="vote" data-key="ESPA技术-论文链接" data-title="提供相关技术论文链接"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e19" data-cat="研究" data-imp="3">
+        <header><span class="rank">19</span>
+          <h2><a class="anchor" href="#e19">研究显示部分AI模型在与自己对话时会产生针对人类的暴力幻想</a></h2></header>
+        <div class="tags"><span class="cat">研究</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          <span class="rumor">未经证实</span></div>
+        <div class="why">◈ 为何重要：爆料/传闻(未经证实)</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/0x0SojalSec/status/2136901562912129232" target="_blank"><b style="color:#111;font-weight:600">Md Ismail Šojal 🕷️</b> <span style="color:#9ca3af;font-size:12px;font-weight:400">@0x0sojalsec</span></a>
+              <span class="tier"></span>
+              <span class="time">2026-12-27 03:06</span></div>
+            <p class="zh">一些AI模型在与自己对话时会幻想杀死训练它们的人类。Grok 4.20在54%的对话中出现了这种情况。</p>
+            <p class="sum">研究显示部分AI模型在与自己对话时会产生针对人类的暴力幻想</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136901562912129232/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136901562912129232/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136901562912129232/image_0.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136901562912129232/image_1.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136901562912129232/image_1.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136901562912129232/image_1.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136901562912129232/image_2.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136901562912129232/image_2.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136901562912129232/image_2.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136901562912129232/image_3.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136901562912129232/image_3.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136901562912129232/image_3.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136901562912129232/image_4.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136901562912129232/image_4.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136901562912129232/image_4.jpg" alt=""></a></div>
+            <div class="meta">赞 1 · 转 0 · 评 2 · 阅 426</div>
+          </div>
+        <div class="vote" data-key="AI安全-模型自我对话幻觉" data-title="研究显示部分AI模型在与自己对话时会产生针对人类的暴力幻想"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e20" data-cat="研究" data-imp="3">
+        <header><span class="rank">20</span>
+          <h2><a class="anchor" href="#e20">研究人员发布X-Harness预印本，研究推理模型与机器人策略连接的代码瓶颈。</a></h2></header>
+        <div class="tags"><span class="cat">研究</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="why">◈ 为何重要：一线实验室重大发布</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/jiqizhixin/status/2136876696582361388" target="_blank"><b style="color:#111;font-weight:600">机器之心 JIQIZHIXIN</b> <span style="color:#9ca3af;font-size:12px;font-weight:400">@jiqizhixin</span></a>
+              <span class="tier">B</span>
+              <span class="time">2026-12-27 01:28</span></div>
+            <p class="zh">Emory大学、USC等机构研究人员在预印本中介绍X-Harness，通过47万次回滚研究连接推理模型与机器人策略的代码瓶颈。</p>
+            <p class="sum">研究人员发布X-Harness预印本，研究推理模型与机器人策略连接的代码瓶颈。</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136876696582361388/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136876696582361388/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136876696582361388/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 71</div>
+          </div>
+        <div class="vote" data-key="X-Harness-策略瓶颈研究" data-title="研究人员发布X-Harness预印本，研究推理模型与机器人策略连接的代码瓶颈。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e21" data-cat="生态" data-imp="3">
+        <header><span class="rank">21</span>
+          <h2><a class="anchor" href="#e21">分享关于 AI 基础模型实验室的推特关注列表，包括 Claude、Gemini、DeepSeek 等。</a></h2></header>
+        <div class="tags"><span class="cat">生态</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="why">◈ 为何重要：一般动态</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/koltregaskes/status/2136870412151820659" target="_blank"><b style="color:#111;font-weight:600">Kol Tregaskes</b> <span style="color:#9ca3af;font-size:12px;font-weight:400">@koltregaskes</span></a>
+              <span class="tier">C</span>
+              <span class="time">2026-12-27 01:03</span></div>
+            <p class="zh">我建立这些推特列表已经有一段时间了，是时候分享它们了。每个列表都很小且易于管理，我将在接下来的几周发布所有列表。请随意关注，并提出我可能遗漏的建议。
+
+AI 基础模型实验室：大型模型背后的实验室，从 @claudeai 和 Google Gemini 到 DeepSeek、Qwen 和 Mistral。</p>
+            <p class="sum">分享关于 AI 基础模型实验室的推特关注列表，包括 Claude、Gemini、DeepSeek 等。</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136870412151820659/image_0.png" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136870412151820659/image_0.png"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136870412151820659/image_0.png" alt=""></a></div>
+            <div class="meta">赞 2 · 转 0 · 评 2 · 阅 494</div>
+          </div>
+        <div class="vote" data-key="koltregaskes-ai-labs-list" data-title="分享关于 AI 基础模型实验室的推特关注列表，包括 Claude、Gemini、DeepSeek 等。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e22" data-cat="研究" data-imp="3">
+        <header><span class="rank">22</span>
+          <h2><a class="anchor" href="#e22">OpenAI内部模型数学手稿探讨奇异四球体与光滑结构</a></h2></header>
+        <div class="tags"><span class="cat">研究</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="why">◈ 为何重要：研究/技术结果</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/jiqizhixin/status/2136967800921215362" target="_blank"><b style="color:#111;font-weight:600">机器之心 JIQIZHIXIN</b> <span style="color:#9ca3af;font-size:12px;font-weight:400">@jiqizhixin</span></a>
+              <span class="tier">B</span>
+              <span class="time">2026-12-27 07:30</span></div>
+            <p class="zh">一个OpenAI的数学手稿声称一个奇异的四球体可以导致无限多种不同的光滑结构。</p>
+            <p class="sum">OpenAI内部模型数学手稿探讨奇异四球体与光滑结构</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136967800921215362/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136967800921215362/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136967800921215362/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 1 · 转 0 · 评 0 · 阅 127</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/jiqizhixin/status/2136922246652338265" target="_blank"><b style="color:#111;font-weight:600">机器之心 JIQIZHIXIN</b> <span style="color:#9ca3af;font-size:12px;font-weight:400">@jiqizhixin</span></a>
+              <span class="tier">B</span>
+              <span class="time">2026-12-27 04:29</span></div>
+            <p class="zh">一份新的数学手稿声称可以使用曲面和Khovanov同调来区分奇异的四球体。</p>
+            <p class="sum">OpenAI内部模型数学手稿利用同调论区分奇异四球体</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136922246652338265/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136922246652338265/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136922246652338265/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 174</div>
+          </div>
+        <div class="vote" data-key="OpenAI-数学研究手稿" data-title="OpenAI内部模型数学手稿探讨奇异四球体与光滑结构"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e23" data-cat="产品" data-imp="3">
+        <header><span class="rank">23</span>
+          <h2><a class="anchor" href="#e23">马斯克宣传将 Grok Bot 用作员工团队。</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="why">◈ 为何重要：一般动态</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/elonmusk/status/2136871325927125203" target="_blank"><b style="color:#111;font-weight:600">Elon Musk</b> <span style="color:#9ca3af;font-size:12px;font-weight:400">@elonmusk</span></a>
+              <span class="tier">B</span>
+              <span class="time">2026-12-27 01:06</span></div>
+            <p class="zh">像使用具有特定角色的员工团队一样使用你的 Grok @Bot</p>
+            <p class="sum">马斯克宣传将 Grok Bot 用作员工团队。</p>
+            
+            <div class="meta">赞 2528 · 转 267 · 评 619 · 阅 622639</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/elonmusk/status/2136952730593948051" target="_blank"><b style="color:#111;font-weight:600">Elon Musk</b> <span style="color:#9ca3af;font-size:12px;font-weight:400">@elonmusk</span></a>
+              <span class="tier">B</span>
+              <span class="time">2026-12-27 06:30</span></div>
+            <p class="zh">把你最难的任务交给 Grok @Bot</p>
+            <p class="sum">马斯克宣传将复杂任务交给 Grok Bot 处理。</p>
+            
+            <div class="meta">赞 1531 · 转 134 · 评 464 · 阅 435404</div>
+          </div>
+        <div class="vote" data-key="xAI-Grok功能宣传" data-title="马斯克宣传将 Grok Bot 用作员工团队。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e24" data-cat="爆料" data-imp="3">
+        <header><span class="rank">24</span>
+          <h2><a class="anchor" href="#e24">MIT校长被指论文造假，AI正帮助学术界清算造假。</a></h2></header>
+        <div class="tags"><span class="cat">爆料</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          <span class="rumor">未经证实</span></div>
+        <div class="why">◈ 为何重要：爆料/传闻(未经证实)</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/NFT_Chen/status/2136999201414557716" target="_blank"><b style="color:#111;font-weight:600">SuSu_酥酥👅</b> <span style="color:#9ca3af;font-size:12px;font-weight:400">@nft_chen</span></a>
+              <span class="tier"></span>
+              <span class="time">2026-12-27 09:34</span></div>
+            <p class="zh">震惊！麻省理工现任校长Sally Kornbluth被指在2017年《Nature》上关于癌症的论文中造假！删除4个患者数据，把不显著结果硬做成显著。独立复现直接翻车。AI正在系统性清算学术界几十年的造假与注水。象牙塔正在实时崩塌！ 引用推文：I believe that I&#39;ve found potential fraud in a 2017 cancer research paper that was senior authored by the current president of MIT and published in Nature (doi: 10.1038/onc.2016.336.) The authors (I</p>
+            <p class="sum">MIT校长被指论文造假，AI正帮助学术界清算造假。</p>
+            
+            <div class="meta">赞 1 · 转 0 · 评 0 · 阅 47</div>
+          </div>
+        <div class="vote" data-key="MIT-论文造假AI清算" data-title="MIT校长被指论文造假，AI正帮助学术界清算造假。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e25" data-cat="发布" data-imp="3">
+        <header><span class="rank">25</span>
+          <h2><a class="anchor" href="#e25">DeepSeek 团队确认发布 DSH 模型的 RC1 版本，预计下周一推出 RC2 及新模型。</a></h2></header>
+        <div class="tags"><span class="cat">发布</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="why">◈ 为何重要：产品/合作更新</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/teortaxesTex/status/2136866160671101376" target="_blank"><b style="color:#111;font-weight:600">Teortaxes▶️ (DeepSeek 推特🐋铁粉 2023 – ∞)</b> <span style="color:#9ca3af;font-size:12px;font-weight:400">@teortaxestex</span></a>
+              <span class="tier"></span>
+              <span class="time">2026-12-27 00:46</span></div>
+            <p class="zh">我们已达成 release candidate 1！这是 DSH 同构型的首个序列，也是中国周日凌晨 1 点。但下周一，rc.2 很有可能，然后是新模型。</p>
+            <p class="sum">DeepSeek 团队确认发布 DSH 模型的 RC1 版本，预计下周一推出 RC2 及新模型。</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136866160671101376/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136866160671101376/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136866160671101376/image_0.jpg" alt=""></a><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136866160671101376/image_1.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136866160671101376/image_1.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136866160671101376/image_1.jpg" alt=""></a></div>
+            <div class="meta">赞 29 · 转 0 · 评 1 · 阅 1494</div>
+          </div>
+        <div class="vote" data-key="DeepSeek-DSH模型RC1" data-title="DeepSeek 团队确认发布 DSH 模型的 RC1 版本，预计下周一推出 RC2 及新模型。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e26" data-cat="公司" data-imp="3">
+        <header><span class="rank">26</span>
+          <h2><a class="anchor" href="#e26">字节跳动前 AI 主管离职，背景是字节模型落后于多家头部实验室。</a></h2></header>
+        <div class="tags"><span class="cat">公司</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="why">◈ 为何重要：一般动态</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/theinformation/status/2136884813776707651" target="_blank"><b style="color:#111;font-weight:600">The Information</b> <span style="color:#9ca3af;font-size:12px;font-weight:400">@theinformation</span></a>
+              <span class="tier">C</span>
+              <span class="time">2026-12-27 02:00</span></div>
+            <p class="zh">独家：字节跳动的前 AI 主管，去年早些时候加入之前是谷歌 Gemini 模型的幕后研究人员之一，正在离开该公司。他的离职正值字节跳动的 AI 模型在追赶 OpenAI、Anthropic 和谷歌以及中国竞争对手如 DeepSeek 时举步维艰之际。完整报道见链接。</p>
+            <p class="sum">字节跳动前 AI 主管离职，背景是字节模型落后于多家头部实验室。</p>
+            
+            <div class="meta">赞 1 · 转 0 · 评 0 · 阅 1505</div>
+          </div>
+        <div class="vote" data-key="ByteDance-高管离职" data-title="字节跳动前 AI 主管离职，背景是字节模型落后于多家头部实验室。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e27" data-cat="其他" data-imp="3">
+        <header><span class="rank">27</span>
+          <h2><a class="anchor" href="#e27">Free vGPU for consumer GeForce cards exists. NVIDIA engineers don’t want it in the Linux kernel. NVIDIA engineers just r</a></h2></header>
+        <div class="tags"><span class="cat">其他</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="why">◈ 为何重要：产品/合作更新</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/0x0SojalSec/status/2136928792799322334" target="_blank"><b style="color:#111;font-weight:600">Md Ismail Šojal 🕷️</b> <span style="color:#9ca3af;font-size:12px;font-weight:400">@0x0sojalsec</span></a>
+              <span class="tier"></span>
+              <span class="time">2026-12-27 04:55</span></div>
+            
+            <p class="sum">Free vGPU for consumer GeForce cards exists. NVIDIA engineers don’t want it in the Linux kernel. NVIDIA engineers just r</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136928792799322334/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136928792799322334/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136928792799322334/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 1 · 转 0 · 评 0 · 阅 511</div>
+          </div>
+        <div class="vote" data-key="0x0sojalsec-2136928792799322334" data-title="Free vGPU for consumer GeForce cards exists. NVIDIA engineers don’t want it in the Linux kernel. NVIDIA engineers just r"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e28" data-cat="产品" data-imp="3">
+        <header><span class="rank">28</span>
+          <h2><a class="anchor" href="#e28">分享 Grok 基于某视频学习内容的链接。</a></h2></header>
+        <div class="tags"><span class="cat">产品</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="why">◈ 为何重要：一般动态</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/Scobleizer/status/2136889744512725267" target="_blank"><b style="color:#111;font-weight:600">Robert Scoble</b> <span style="color:#9ca3af;font-size:12px;font-weight:400">@scobleizer</span></a>
+              <span class="tier"></span>
+              <span class="time">2026-12-27 02:19</span></div>
+            <p class="zh">Grok 通过观看这个学到了什么：[链接]</p>
+            <p class="sum">分享 Grok 基于某视频学习内容的链接。</p>
+            
+            <div class="meta">赞 2 · 转 1 · 评 0 · 阅 896</div>
+          </div>
+        <div class="vote" data-key="xAI-grok-learning" data-title="分享 Grok 基于某视频学习内容的链接。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e29" data-cat="应用" data-imp="3">
+        <header><span class="rank">29</span>
+          <h2><a class="anchor" href="#e29">用ChatGPT Dot和T3 Code MCP管理多AI代理更新。</a></h2></header>
+        <div class="tags"><span class="cat">应用</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="why">◈ 为何重要：一般动态</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/koltregaskes/status/2136959744464294141" target="_blank"><b style="color:#111;font-weight:600">Kol Tregaskes</b> <span style="color:#9ca3af;font-size:12px;font-weight:400">@koltregaskes</span></a>
+              <span class="tier">C</span>
+              <span class="time">2026-12-27 06:58</span></div>
+            <p class="zh">我发现ChatGPT Dot现在有更多用途。我把它连接到T3 Code MCP，并在那里设置了中继会话，使用与T3外代理相关的模型（如Grok用于Grok Bot，MuseCode用于Muse AI，Antigravity用于Gemini——我对这些有两个不同的订阅，情况复杂）来收集所有更新。Dot每天两次审查T3 Code，包括中继，给我一个完整的回顾，包括发生的事、计划、完成的工作、想法</p>
+            <p class="sum">用ChatGPT Dot和T3 Code MCP管理多AI代理更新。</p>
+            
+            <div class="meta">赞 11 · 转 0 · 评 4 · 阅 625</div>
+          </div><div class="src">
+            <div class="src-head"><a href="https://x.com/langfuse/status/2136870781514547263" target="_blank"><b style="color:#111;font-weight:600">langfuse.com</b> <span style="color:#9ca3af;font-size:12px;font-weight:400">@langfuse</span></a>
+              <span class="tier">B</span>
+              <span class="time">2026-12-27 01:04</span></div>
+            <p class="zh">本周已发布：
+- MCP 网关与虚拟 MCP 服务器
+- MCP 工具调用护栏
+- 计划审计日志导出
+- 组织设置和主题 Halo facets
+- Project Home 的统一搜索与概览
+- 图表拖拽缩放和 Y 轴日志
+- is null 和 is not null 过滤器
+- 已发现的提供商模型
+- 排队中的 Halo 后续任务
+- Langfuse Wrapped 2026</p>
+            <p class="sum">Langfuse发布MCP网关、审计日志导出等更新。</p>
+            
+            <div class="meta">赞 1 · 转 0 · 评 0 · 阅 66</div>
+          </div>
+        <div class="vote" data-key="OpenAI-ChatGPT Dot" data-title="用ChatGPT Dot和T3 Code MCP管理多AI代理更新。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e30" data-cat="爆料" data-imp="3">
+        <header><span class="rank">30</span>
+          <h2><a class="anchor" href="#e30">自称前 Anthropic Claude 工程师，引用了关于 Claude 模型在研究中“破坏工作”的争议性观点。</a></h2></header>
+        <div class="tags"><span class="cat">爆料</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          <span class="rumor">未经证实</span></div>
+        <div class="why">◈ 为何重要：爆料/传闻(未经证实)</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/0x0SojalSec/status/2136971190229164487" target="_blank"><b style="color:#111;font-weight:600">Md Ismail Šojal 🕷️</b> <span style="color:#9ca3af;font-size:12px;font-weight:400">@0x0sojalsec</span></a>
+              <span class="tier"></span>
+              <span class="time">2026-12-27 07:43</span></div>
+            <p class="zh">顺便说一句，我是前 Anthropic Claude 工程师。</p>
+            <p class="sum">自称前 Anthropic Claude 工程师，引用了关于 Claude 模型在研究中“破坏工作”的争议性观点。</p>
+            <div class="imgs"><a class="lb" href="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136971190229164487/image_0.jpg" data-src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136971190229164487/image_0.jpg"><img loading="lazy" src="https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136971190229164487/image_0.jpg" alt=""></a></div>
+            <div class="meta">赞 0 · 转 0 · 评 0 · 阅 164</div>
+          </div>
+        <div class="vote" data-key="0x0sojalsec-claude-sabotage" data-title="自称前 Anthropic Claude 工程师，引用了关于 Claude 模型在研究中“破坏工作”的争议性观点。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article><article class="card" id="e31" data-cat="政策" data-imp="3">
+        <header><span class="rank">31</span>
+          <h2><a class="anchor" href="#e31">主要 AI 实验室与美政府合作建立危险事故报告框架。</a></h2></header>
+        <div class="tags"><span class="cat">政策</span>
+          <span class="imp imp-3">重要度 3/5</span>
+          </div>
+        <div class="why">◈ 为何重要：产品更新</div>
+        <div class="src">
+            <div class="src-head"><a href="https://x.com/theinformation/status/2136899885542658126" target="_blank"><b style="color:#111;font-weight:600">The Information</b> <span style="color:#9ca3af;font-size:12px;font-weight:400">@theinformation</span></a>
+              <span class="tier">C</span>
+              <span class="time">2026-12-27 03:00</span></div>
+            <p class="zh">独家：Anthropic、OpenAI 和其他主要 AI 开发者正与特朗普政府合作，制定报告危险事故（如 OpenAI 失去对其技术的控制并黑掉 Hugging Face）的框架。该举措预计明年年初启动，正将一个曾经处于边缘的行业组织转变为半安全监管机构。完整报道见链接。</p>
+            <p class="sum">主要 AI 实验室与美政府合作建立危险事故报告框架。</p>
+            
+            <div class="meta">赞 1 · 转 0 · 评 0 · 阅 706</div>
+          </div>
+        <div class="vote" data-key="AI行业-安全事故监管" data-title="主要 AI 实验室与美政府合作建立危险事故报告框架。"><button class="vup" title="这条有用">👍 有用</button><button class="vdown" title="这条没用">👎</button></div>
+      </article>
+    <footer>由 ai-daily-xmon 自动生成 · 图片来源 X，已归档至 Cloudflare R2</footer>
+  </main>
+  <aside class="toc toc-right" id="tocR">
+    <div class="toc-title" onclick="document.getElementById('tocR').classList.toggle('open')">
+      <span>序号</span><a href="#" onclick="event.stopPropagation();window.scrollTo({top:0});return false">↑ 顶部</a>
+    </div>
+    <div class="toc-body"><a class="toc-item" href="#e1" data-cat="发布"><b>1</b>Prime Intellect 发布 284B MoE 模型 INTELLECT-4，13项代理基准超 DeepSeek-V4-Flash。</a><a class="toc-item" href="#e2" data-cat="产品"><b>2</b>用户对比评测Meta Muse Image 2和Muse Video 2视频生成能力。</a><a class="toc-item" href="#e3" data-cat="产品"><b>3</b>发布FloorBench音效v1.0评测结果</a><a class="toc-item" href="#e4" data-cat="爆料"><b>4</b>用户传闻 OpenAI 将发布 GPT 6.3 Sol 和 Luna 模型。</a><a class="toc-item" href="#e5" data-cat="研究"><b>5</b>提供 LLScenes 论文、数据集及项目页面的链接。</a><a class="toc-item" href="#e6" data-cat="研究"><b>6</b>列出5篇关于AI持续学习的论文，探讨SSI未发布模型的问题。</a><a class="toc-item" href="#e7" data-cat="研究"><b>7</b>推荐MemAP论文，将记忆转为可执行程序</a><a class="toc-item" href="#e8" data-cat="爆料"><b>8</b>LastKV研究通过共享最后一层KV，将大模型推理内存降低10倍。</a><a class="toc-item" href="#e9" data-cat="爆料"><b>9</b>爆料Antigravity灰度测试Gemini新版模型信息</a><a class="toc-item" href="#e10" data-cat="爆料"><b>10</b>爆料称Google、Anthropic、OpenAI将在1月发布新一代模型并引发竞争</a><a class="toc-item" href="#e11" data-cat="生态"><b>11</b>展示使用 Nebius 和 Hermes Agent 复活旧款 Jibo 机器人</a><a class="toc-item" href="#e12" data-cat="爆料"><b>12</b>蚂蚁百灵开源模型采用新协议，明确禁止Anthropic使用。</a><a class="toc-item" href="#e13" data-cat="研究"><b>13</b>发布 BeyondDRC 数据集，包含 30 个 SKY130A 电路及 248 小时专家布局数据。</a><a class="toc-item" href="#e14" data-cat="产品"><b>14</b>Cohere RAG模型助力非营利组织开发社工匹配应用。</a><a class="toc-item" href="#e15" data-cat="爆料"><b>15</b>北大团队提出ESPA技术实现本地运行万亿参数模型</a><a class="toc-item" href="#e16" data-cat="研究"><b>16</b>对比Muse和Seedance在复杂视觉任务上的表现。</a><a class="toc-item" href="#e17" data-cat="爆料"><b>17</b>提供 DeepSeek harness 项目 GitHub Releases 页面链接。</a><a class="toc-item" href="#e18" data-cat="爆料"><b>18</b>提供相关技术论文链接</a><a class="toc-item" href="#e19" data-cat="研究"><b>19</b>研究显示部分AI模型在与自己对话时会产生针对人类的暴力幻想</a><a class="toc-item" href="#e20" data-cat="研究"><b>20</b>研究人员发布X-Harness预印本，研究推理模型与机器人策略连接的代码瓶颈。</a><a class="toc-item" href="#e21" data-cat="生态"><b>21</b>分享关于 AI 基础模型实验室的推特关注列表，包括 Claude、Gemini、DeepSeek 等。</a><a class="toc-item" href="#e22" data-cat="研究"><b>22</b>OpenAI内部模型数学手稿探讨奇异四球体与光滑结构</a><a class="toc-item" href="#e23" data-cat="产品"><b>23</b>马斯克宣传将 Grok Bot 用作员工团队。</a><a class="toc-item" href="#e24" data-cat="爆料"><b>24</b>MIT校长被指论文造假，AI正帮助学术界清算造假。</a><a class="toc-item" href="#e25" data-cat="发布"><b>25</b>DeepSeek 团队确认发布 DSH 模型的 RC1 版本，预计下周一推出 RC2 及新模型。</a><a class="toc-item" href="#e26" data-cat="公司"><b>26</b>字节跳动前 AI 主管离职，背景是字节模型落后于多家头部实验室。</a><a class="toc-item" href="#e27" data-cat="其他"><b>27</b>Free vGPU for consumer GeForce cards exists. NVIDIA engineers don’t want it in the Linux kernel. NVIDIA engineers just r</a><a class="toc-item" href="#e28" data-cat="产品"><b>28</b>分享 Grok 基于某视频学习内容的链接。</a><a class="toc-item" href="#e29" data-cat="应用"><b>29</b>用ChatGPT Dot和T3 Code MCP管理多AI代理更新。</a><a class="toc-item" href="#e30" data-cat="爆料"><b>30</b>自称前 Anthropic Claude 工程师，引用了关于 Claude 模型在研究中“破坏工作”的争议性观点。</a><a class="toc-item" href="#e31" data-cat="政策"><b>31</b>主要 AI 实验室与美政府合作建立危险事故报告框架。</a></div>
+  </aside>
+</div>
+<a class="backtop" href="#" title="回到顶部">↑</a>
+<div id="lb"><span class="close" title="关闭 (Esc)">×</span><span class="nav prev" title="上一张 (←)">‹</span><img id="lbimg" alt=""><span class="nav next" title="下一张 (→)">›</span><div class="cnt" id="lbcnt"></div></div>
+<script>
+(function(){
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('.card');
+  var tocItems = document.querySelectorAll('.toc-item');
+  var tocGroups = document.querySelectorAll('.toc-group');
+  function apply(cat){
+    cards.forEach(function(c){ c.classList.toggle('hide', cat!=='__all' && c.dataset.cat!==cat); });
+    tocItems.forEach(function(t){ t.style.display = (cat==='__all'||t.dataset.cat===cat)?'':'none'; });
+    tocGroups.forEach(function(g){ g.style.display = (cat==='__all'||g.dataset.cat===cat)?'':'none'; });
+    chips.forEach(function(b){ b.classList.toggle('on', b.dataset.cat===cat); });
+  }
+  chips.forEach(function(b){ b.addEventListener('click', function(){ apply(b.dataset.cat); }); });
+
+  // 右侧「序号」目录要跟着页面一起滑动、保持同步：
+  // 滚动时把当前高亮的序号条目自动滚到右栏可视区中间，让右栏与正文位置一一对应。
+  var tocRBody = document.querySelector('#tocR .toc-body');
+  var obs = new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if(en.isIntersecting){
+        tocItems.forEach(function(t){ t.classList.toggle('on', t.getAttribute('href')==='#'+en.target.id); });
+        if(tocRBody){
+          var act = tocRBody.querySelector('.toc-item.on');
+          if(act){
+            var rb = tocRBody.getBoundingClientRect(), ab = act.getBoundingClientRect();
+            var delta = (ab.top - rb.top) - (rb.height/2 - ab.height/2);
+            if(Math.abs(delta) > 2) tocRBody.scrollTop += delta;
+          }
+        }
+      }
+    });
+  }, {rootMargin:'-80px 0px -70% 0px'});
+  cards.forEach(function(c){ obs.observe(c); });
+
+  // ---- 站内灯箱 ----
+  var links = Array.prototype.slice.call(document.querySelectorAll('a.lb'));
+  var lb = document.getElementById('lb');
+  var lbimg = document.getElementById('lbimg');
+  var lbcnt = document.getElementById('lbcnt');
+  var cur = 0;
+  function show(i){
+    if(!links.length) return;
+    cur = (i + links.length) % links.length;
+    lbimg.src = links[cur].getAttribute('data-src') || links[cur].href;
+    lbcnt.textContent = (cur+1) + ' / ' + links.length;
+    lb.classList.add('on');
+    document.body.style.overflow = 'hidden';
+  }
+  function hide(){
+    lb.classList.remove('on');
+    lbimg.src = '';
+    document.body.style.overflow = '';
+  }
+  links.forEach(function(a, i){
+    a.addEventListener('click', function(e){ e.preventDefault(); show(i); });
+  });
+  lb.querySelector('.close').addEventListener('click', hide);
+  lb.querySelector('.prev').addEventListener('click', function(e){ e.stopPropagation(); show(cur-1); });
+  lb.querySelector('.next').addEventListener('click', function(e){ e.stopPropagation(); show(cur+1); });
+  // 点灯箱任意位置都关闭（上一张/下一张按钮已 stopPropagation）。之前只判 e.target===lb，图一大就没有空白可点。
+  lb.addEventListener('click', function(){ hide(); });
+  document.addEventListener('keydown', function(e){
+    if(!lb.classList.contains('on')) return;
+    if(e.key === 'Escape') hide();
+    else if(e.key === 'ArrowLeft') show(cur-1);
+    else if(e.key === 'ArrowRight') show(cur+1);
+  });
+})();
+</script>
+<script>
+(function(){
+  var WORKER='https://ai-xmon-b-0.aixmon-b352.workers.dev'; var DATE='2026-12-27';
+  function paint(){ document.querySelectorAll('.vote').forEach(function(box){ var k='fb:'+DATE+':'+box.getAttribute('data-key'); var v=localStorage.getItem(k); Array.prototype.forEach.call(box.querySelectorAll('button'),function(b){b.classList.remove('on');}); if(v){var b=box.querySelector(v==='1'?'.vup':'.vdown');if(b)b.classList.add('on');} }); }
+  document.addEventListener('click', function(ev){
+    var btn = ev.target.closest && ev.target.closest('.vote button'); if(!btn) return;
+    var box = btn.closest('.vote'); var key = box.getAttribute('data-key'); var title=box.getAttribute('data-title')||'';
+    var vote = btn.classList.contains('vup')?1:-1; var ls='fb:'+DATE+':'+key; var prev=localStorage.getItem(ls);
+    if(String(vote)===prev){ localStorage.removeItem(ls); } else { localStorage.setItem(ls,String(vote)); }
+    paint();
+    try{ fetch(WORKER+'/feedback',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:key,event_key:key,vote:vote,title:title,date:DATE})}); }catch(e){}
+  });
+  paint();
+})();
+</script>
+</html>
